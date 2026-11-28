@@ -131,6 +131,18 @@
    "cupom": "BLACK40",
    "resultado": "'Cupom inválido' (15h29; valia às 14h10)",
    "testado_em": "Asics Superblast 3 Unissex SG4-02M9-026 tam. 41 (lojista Trilha Sports) -> R$ 1.147,41 no Pix / R$ 1.349,90 no cartão (de R$ 1.699,90)"
+  },
+  {
+   "loja": "Fut Fanatics",
+   "cupom": "BLACK10",
+   "resultado": "vale: 10% OFF no produto (19h55)",
+   "testado_em": "Olympikus Corre Turbo Preto e Verde tam. 41 -> R$ 431,91 (de R$ 479,90); tamanhos 39 a 42 e 44; item removido do carrinho"
+  },
+  {
+   "loja": "Fut Fanatics",
+   "cupom": "BLACK10",
+   "resultado": "não testado (o item não entrou no carrinho)",
+   "testado_em": "Olympikus Corre Max 2 Cinza e Branco"
   }
  ]
 }

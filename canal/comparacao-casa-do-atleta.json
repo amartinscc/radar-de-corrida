@@ -185,5 +185,37 @@
    "radar": null,
    "resultado": "sem parceira"
   }
+ ],
+ "2026-11-28 19h58": [
+  {
+   "modelo": "Olympikus Corre Turbo",
+   "genero": "Masculino e Feminino",
+   "casa": {
+    "preco": 431.91,
+    "cupom": "BLACK10 (Fut Fanatics; R$ 388,72 no Pix)"
+   },
+   "radar": {
+    "loja": "Fut Fanatics",
+    "preco_final": 431.91,
+    "cupom": "BLACK10",
+    "link": "https://www.futfanatics.com.br/tenis-olympikus-corre-turbo-preto-e-verde"
+   },
+   "resultado": "igual"
+  },
+  {
+   "modelo": "Olympikus Corre Max 2",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 323.92,
+    "cupom": "BLACK10 (Pix), story de 14h25"
+   },
+   "radar": {
+    "loja": "Fut Fanatics",
+    "preco_final": null,
+    "cupom": "BLACK10 (não testado)",
+    "link": "https://www.futfanatics.com.br/tenis-olympikus-corre-max-2-cinza-e-branco"
+   },
+   "resultado": "igual"
+  }
  ]
 }
