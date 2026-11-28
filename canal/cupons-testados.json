@@ -143,6 +143,18 @@
    "cupom": "BLACK10",
    "resultado": "não testado (o item não entrou no carrinho)",
    "testado_em": "Olympikus Corre Max 2 Cinza e Branco"
+  },
+  {
+   "loja": "Fut Fanatics",
+   "cupom": "BLACK10",
+   "resultado": "vale: 10% OFF no produto + 10% no Pix (20h25)",
+   "testado_em": "Olympikus Corre Turbo Preto e Verde tam. 41 -> R$ 431,91 / R$ 388,72 no Pix; item removido do carrinho"
+  },
+  {
+   "loja": "Fut Fanatics",
+   "cupom": "BLACK10",
+   "resultado": "vale: 10% OFF no produto + 10% no Pix (20h30)",
+   "testado_em": "Olympikus Corre Max 2 Cinza e Branco tam. 41 -> R$ 359,91 / R$ 323,92 no Pix; item removido do carrinho"
   }
  ]
 }
