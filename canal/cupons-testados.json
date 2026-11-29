@@ -156,5 +156,25 @@
    "resultado": "vale: 10% OFF no produto + 10% no Pix (20h30)",
    "testado_em": "Olympikus Corre Max 2 Cinza e Branco tam. 41 -> R$ 359,91 / R$ 323,92 no Pix; item removido do carrinho"
   }
+ ],
+ "2026-11-29": [
+  {
+   "loja": "Puma",
+   "cupom": "PUMABF30",
+   "resultado": "vale: 30% no carrinho (exceto 'Excluídos das promoções': Deviate NITRO 4/Elite 4, Velocity NITRO 5, MagMax NITRO 2, Fast-R)",
+   "testado_em": "ForeverRun NITRO 2 Feminino verde 38,5 -> R$ 384,99; Electrify NITRO 4 Masculino 41 -> R$ 419,99 (09h25)"
+  },
+  {
+   "loja": "Puma",
+   "cupom": "PUMA30",
+   "resultado": "recusado: 'Verifique o código e tente novamente. Talvez ele já tenha sido aplicado ou a promoção expirou' (09h24)",
+   "testado_em": "ForeverRun NITRO 2 Feminino"
+  },
+  {
+   "loja": "Netshoes",
+   "cupom": "FITNESS20 / BLACKNETS / BLACK40 / MIZUNO10",
+   "resultado": "FITNESS20 'Carrinho não elegível'; os demais 'Cupom inválido' (09h40)",
+   "testado_em": "Mizuno Neo Vortex Feminino SIC-00BP-022-37 (vendido pela Mizuno) -> R$ 296,99 à vista"
+  }
  ]
 }
