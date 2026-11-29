@@ -175,6 +175,24 @@
    "cupom": "FITNESS20 / BLACKNETS / BLACK40 / MIZUNO10",
    "resultado": "FITNESS20 'Carrinho não elegível'; os demais 'Cupom inválido' (09h40)",
    "testado_em": "Mizuno Neo Vortex Feminino SIC-00BP-022-37 (vendido pela Mizuno) -> R$ 296,99 à vista"
+  },
+  {
+   "loja": "Netshoes",
+   "cupom": "BLACK50",
+   "resultado": "'Carrinho não elegível à promoção' (13h55; banner 'R$ 50 em compras acima de R$ 599')",
+   "testado_em": "Asics Novablast 6 Feminino Azul+Branco SG4-02CR-058 tam. 40 (vendido pela Netshoes) -> R$ 749,99; tamanhos 34 a 40; item removido"
+  },
+  {
+   "loja": "Netshoes",
+   "cupom": "EVO",
+   "resultado": "vale: R$ 100 OFF (14h00; story 'somente até hoje')",
+   "testado_em": "Adidas Adizero Evo SL Masculino FBA-86ET-304 tam. 40 (vendido pela Netshoes) -> R$ 699,99; tamanhos 38, 39, 40 e 42 pela Netshoes; item removido"
+  },
+  {
+   "loja": "Fut Fanatics",
+   "cupom": "BLACK10",
+   "resultado": "vale: 10% OFF no produto + 10% no Pix (14h05)",
+   "testado_em": "Olympikus Corre Turbo Preto e Verde tam. 41 -> R$ 431,91 / R$ 388,72 no Pix; Corre Max 2 Cinza e Branco tam. 40 -> R$ 359,91 / R$ 323,92 no Pix; itens removidos (o Corre Max 2 de ontem ainda estava no carrinho)"
   }
  ]
 }

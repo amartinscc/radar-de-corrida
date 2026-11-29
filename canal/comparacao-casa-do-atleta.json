@@ -217,5 +217,117 @@
    },
    "resultado": "igual"
   }
+ ],
+ "2026-11-29 13h50": [
+  {
+   "modelo": "Adidas Adizero Evo SL",
+   "genero": "Masculino e Feminino",
+   "casa": {
+    "preco": 699.99,
+    "cupom": "EVO"
+   },
+   "radar": {
+    "loja": "Netshoes",
+    "preco_final": 699.99,
+    "cupom": "EVO",
+    "link": "https://www.netshoes.com.br/p/tenis-adidas-adizero-evo-sl-masculino-FBA-86ET-304"
+   },
+   "resultado": "igual"
+  },
+  {
+   "modelo": "Adidas Adizero Evo SL ATR",
+   "genero": "-",
+   "casa": {
+    "preco": 899.99,
+    "cupom": "EVO"
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  },
+  {
+   "modelo": "Puma Deviate Nitro 4",
+   "genero": "Masculino e Feminino",
+   "casa": {
+    "preco": 854.99,
+    "cupom": "ACASADOATLETA (Pix)"
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  },
+  {
+   "modelo": "Adidas Hyperboost Run",
+   "genero": "Masculino",
+   "casa": {
+    "preco": 899.99,
+    "cupom": null
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  },
+  {
+   "modelo": "Asics Novablast 6",
+   "genero": "Feminino",
+   "casa": {
+    "preco": 699.99,
+    "cupom": null
+   },
+   "radar": {
+    "loja": "Netshoes",
+    "preco_final": 749.99,
+    "cupom": "BLACK50 não elegível",
+    "link": "https://www.netshoes.com.br/p/tenis-asics-novablast-6-feminino-SG4-02CR-058"
+   },
+   "resultado": "acima"
+  },
+  {
+   "modelo": "Asics Megablast (compre 1 ganhe outro, MEGABF)",
+   "genero": "-",
+   "casa": {
+    "preco": 999.99,
+    "cupom": "MEGABF"
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  },
+  {
+   "modelo": "Olympikus Corre Max 2",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 323.92,
+    "cupom": "BLACK10 (Pix)"
+   },
+   "radar": {
+    "loja": "Fut Fanatics",
+    "preco_final": 359.91,
+    "cupom": "BLACK10 (R$ 323,92 no Pix)",
+    "link": "https://www.futfanatics.com.br/tenis-olympikus-corre-max-2-cinza-e-branco"
+   },
+   "resultado": "igual"
+  },
+  {
+   "modelo": "Olympikus Corre Turbo",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 388.72,
+    "cupom": "BLACK10 (Pix)"
+   },
+   "radar": {
+    "loja": "Fut Fanatics",
+    "preco_final": 431.91,
+    "cupom": "BLACK10 (R$ 388,72 no Pix)",
+    "link": "https://www.futfanatics.com.br/tenis-olympikus-corre-turbo-preto-e-verde"
+   },
+   "resultado": "igual"
+  },
+  {
+   "modelo": "Runsifly Flare Elite, Li-Ning Red Hare 9, Anta C202 7, Dynafish Xiaonian, Qiaodan Feiying Plaid 2.0 e Leili 2.0 GT, Xtep 160X 7.0",
+   "genero": "-",
+   "casa": {
+    "preco": null,
+    "cupom": "ACASADOATLETA"
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  }
  ]
 }
