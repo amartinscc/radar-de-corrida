@@ -26,5 +26,16 @@
   "cupom": "nenhum soma: BLACK30 aceito no carrinho mas sem desconto; CUMULUSBF (story 'compre Kayano 33 e ganhe Cumulus 28') aceito sem brinde no carrinho com Kayano ASICS Brasil + Cumulus Decathlon",
   "condicao": "tamanhos 39 a 44; conferido no carrinho 10h35; origem: story @decathlonbrasil (promo Kayano+Cumulus) · achado relâmpago NÃO publicado: rodada sem acesso à pasta C:\\zap-claude\\dados (Canal/OPERACAO)"
  },
- "2026-11-29 13h50 · achados": "⚠️ Sem acesso à pasta C:\\zap-claude\\dados nesta rodada (não conectada à tarefa) — nada foi ao Canal nem perguntado à Aline. Nenhum item novo disparou: Evo SL R$ 699,99 com EVO (Netshoes, testado), Corre Turbo R$ 431,91/388,72 Pix e Corre Max 2 R$ 359,91/323,92 Pix com BLACK10 (Fut Fanatics, testados) empatam com a Casa do Atleta, mas já foram ao Canal em 28/11 pelo mesmo preço. 👀 Casa do Atleta mais barata: Asics Novablast 6 Fem R$ 699,99 lá × R$ 749,99 na Netshoes (BLACK50 não elegível)."
+ "2026-11-29 13h50 · achados": "⚠️ Sem acesso à pasta C:\\zap-claude\\dados nesta rodada (não conectada à tarefa) — nada foi ao Canal nem perguntado à Aline. Nenhum item novo disparou: Evo SL R$ 699,99 com EVO (Netshoes, testado), Corre Turbo R$ 431,91/388,72 Pix e Corre Max 2 R$ 359,91/323,92 Pix com BLACK10 (Fut Fanatics, testados) empatam com a Casa do Atleta, mas já foram ao Canal em 28/11 pelo mesmo preço. 👀 Casa do Atleta mais barata: Asics Novablast 6 Fem R$ 699,99 lá × R$ 749,99 na Netshoes (BLACK50 não elegível).",
+ "2026-11-29 15h40": {
+  "nome": "Tênis Asics Raiden 5 Masculino Preto e Laranja",
+  "loja": "Fut Fanatics",
+  "preco": "R$ 186,22 no Pix com BLACK10 (R$ 206,91 no cartão com BLACK10)",
+  "de": "R$ 379,90 (-51% no Pix; preço cheio ASICS R$ 379,99 na página do Radar)",
+  "link": "https://www.futfanatics.com.br/tenis-asics-raiden-5-preto-e-laranja",
+  "pagina_radar": "https://radardecorrida.com.br/tenis/asics-asics-raiden-5-masculino/",
+  "foto": "",
+  "cupom": "BLACK10 aceito no carrinho às 15h35 (10% no produto); o story citava BLACK5 a R$ 196,57 — BLACK10 dá menos",
+  "condicao": "tamanhos 39 a 43 (38 e 44 esgotados); menor preço já visto pelo Radar (página do site: R$ 284,99); origem: story @futfanatics 'Aquecimento Black da Fut' · achado relâmpago NÃO publicado: rodada sem acesso à pasta C:\\zap-claude\\dados (Canal/OPERACAO)"
+ }
 }
