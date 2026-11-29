@@ -329,5 +329,52 @@
    "radar": null,
    "resultado": "sem parceira"
   }
+ ],
+ "2026-11-29 19h50": [
+  {
+   "modelo": "Mizuno Neo Vista 2",
+   "genero": "Masculino e Feminino",
+   "casa": {
+    "preco": 575.99,
+    "cupom": "NIVER20 (Pix; R$ 639,99 no cartão)"
+   },
+   "radar": {
+    "loja": "Mizuno",
+    "preco_final": 799.99,
+    "cupom": null,
+    "link": "https://mizuno.com.br/tenis-de-corrida-mizuno-neo-vista-2-102328001-012/p"
+   },
+   "resultado": "acima"
+  },
+  {
+   "modelo": "Mizuno Hyperwarp Pro",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 935.99,
+    "cupom": "NIVER20 (Pix; R$ 1.039,99 no cartão)"
+   },
+   "radar": {
+    "loja": "Mizuno",
+    "preco_final": 1299.99,
+    "cupom": null,
+    "link": "https://mizuno.com.br/tenis-de-corrida-mizuno-hyperwarp-pro-102369003-004/p"
+   },
+   "resultado": "acima"
+  },
+  {
+   "modelo": "Mizuno Hyperwarp Elite",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 1079.99,
+    "cupom": "NIVER20 (Pix; R$ 1.199,99 no cartão)"
+   },
+   "radar": {
+    "loja": "Mizuno",
+    "preco_final": 1499.99,
+    "cupom": null,
+    "link": "https://mizuno.com.br/tenis-de-corrida-mizuno-hyperwarp-elite-102370003-004/p"
+   },
+   "resultado": "acima"
+  }
  ]
 }
