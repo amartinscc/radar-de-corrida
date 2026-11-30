@@ -194,5 +194,43 @@
    "resultado": "vale: 10% OFF no produto + 10% no Pix (14h05)",
    "testado_em": "Olympikus Corre Turbo Preto e Verde tam. 41 -> R$ 431,91 / R$ 388,72 no Pix; Corre Max 2 Cinza e Branco tam. 40 -> R$ 359,91 / R$ 323,92 no Pix; itens removidos (o Corre Max 2 de ontem ainda estava no carrinho)"
   }
+ ],
+ "2026-11-30": [
+  {
+   "loja": "Mizuno",
+   "cupom": "NIVER20",
+   "resultado": "vale: 20% no carrinho (checkout VTEX, item adicionado e removido; 08h54)",
+   "testado_em": "Neo Vista 2 Masc 35 -> R$ 639,99; Neo Vista 2 Fem 34 -> R$ 639,99; Neo Vista 3 38 -> R$ 1.119,99; Wave Rebellion Pro 3 34 -> R$ 719,99; Wave Rebellion Flash 2 -> R$ 479,99; Neo Vortex -> R$ 263,99; Wave Dynasty 5 Fem/Masc -> R$ 199,99; Neo Pryzma Fem -> R$ 239,99; Atlantis 2 -> R$ 159,99; shorts High 2x1 -> R$ 95,99; Compress -> R$ 87,99; Run Spark 2 -> R$ 47,99"
+  },
+  {
+   "loja": "Mizuno",
+   "cupom": "BLACK100",
+   "resultado": "só nos itens da coleção 955: Wave Rebellion Flash 2 R$ 599,99 -> R$ 499,99; não elegível nos demais testados (08h54)",
+   "testado_em": "13 produtos Mizuno"
+  },
+  {
+   "loja": "Mizuno",
+   "cupom": "BLACK60",
+   "resultado": "não elegível em nenhum dos 14 produtos testados (08h54)",
+   "testado_em": "tênis e roupas Mizuno"
+  },
+  {
+   "loja": "Decathlon",
+   "cupom": "CORRE15 / 10OFFNOPIX / PARTNER",
+   "resultado": "não aplicaram no carrinho anônimo (checkout VTEX aceitou o código, desconto 0; Pix/condições não simuláveis) — sem preco_final (08h54)",
+   "testado_em": "Corre 5 Olympikus Bege 35 (R$ 499,99)"
+  },
+  {
+   "loja": "Netshoes",
+   "cupom": "EVO",
+   "resultado": "não testado no carrinho; selo da página: R$ 100 off em compras acima de R$ 400 até 30/11 -> Evo SL R$ 1.099,99 vira R$ 999,99 (acima da Centauro R$ 799,99)",
+   "testado_em": "Adizero Evo SL Masculino (só 1 unidade no 42)"
+  },
+  {
+   "loja": "Fut Fanatics",
+   "cupom": "BLACK10",
+   "resultado": "não testado nesta rodada (preco_final retirado)",
+   "testado_em": "Corre Turbo, Corre Max 2"
+  }
  ]
 }
