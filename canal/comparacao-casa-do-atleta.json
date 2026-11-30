@@ -513,5 +513,67 @@
    "radar": null,
    "resultado": "sem parceira"
   }
+ ],
+ "2026-11-30 13h50": [
+  {
+   "modelo": "adidas Adizero Evo SL",
+   "genero": "Masculino e Feminino",
+   "casa": {
+    "preco": 759.9,
+    "cupom": "Pix (R$ 799,89 no cartão)"
+   },
+   "radar": null,
+   "resultado": "sem parceira (Mercado Livre sem Evo SL; Netshoes R$ 1.099,99 de manhã)"
+  },
+  {
+   "modelo": "Olympikus Corre Max 2",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 323.92,
+    "cupom": "BLACK10 (Pix; R$ 359,91 no cartão; Fut Fanatics)"
+   },
+   "radar": {
+    "loja": "Fut Fanatics",
+    "preco_final": 359.91,
+    "cupom": "BLACK10 (testado 13h50; R$ 323,92 no Pix)",
+    "link": "https://www.futfanatics.com.br/tenis-olympikus-corre-max-2-cinza-e-branco"
+   },
+   "resultado": "igual"
+  },
+  {
+   "modelo": "Olympikus Corre Turbo",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 388.72,
+    "cupom": "BLACK10 (Pix; R$ 431,91 no cartão; Fut Fanatics)"
+   },
+   "radar": {
+    "loja": "Fut Fanatics",
+    "preco_final": null,
+    "cupom": "BLACK10 (vale; tam. 40 testado a R$ 529,90 antes do cupom)",
+    "link": "https://www.futfanatics.com.br/tenis-olympikus-corre-turbo-preto-e-verde"
+   },
+   "resultado": "não confirmado (preço varia por tamanho)"
+  },
+  {
+   "modelo": "Qiaodan Feiying Plaid 2.0",
+   "genero": "Masculino",
+   "casa": {
+    "preco": 639.85,
+    "cupom": "ACASADOATLETA"
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  },
+  {
+   "modelo": "Principais modelos +R$ 100 off (Centauro)",
+   "genero": "vários",
+   "casa": {
+    "preco": null,
+    "cupom": "BLACK100 (Centauro)"
+   },
+   "radar": null,
+   "resultado": "sem parceira (Centauro não é parceira)"
+  }
  ]
 }
