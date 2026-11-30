@@ -1,5 +1,5 @@
 {
- "conferido": "2026-11-26",
+ "conferido": "2026-11-30",
  "itens": [
   {
    "loja": "Puma",
@@ -252,13 +252,11 @@
    "loja": "Decathlon",
    "nome": "Luva de Treino Masculina Under Armour Training Glove",
    "marca": "Under Armour",
-   "preco": 139.99,
+   "preco": 199.99,
    "link": "https://www.decathlon.com.br/luva-de-treino-masculina-under-armour-training-glove-2145284990/p",
    "categoria": "Acessórios",
-   "de": 199.99,
    "genero": "Masculino",
-   "foto": "https://decathlonstore.vtexassets.com/arquivos/ids/35423351/16841169256223.jpg",
-   "black": true
+   "foto": "https://decathlonstore.vtexassets.com/arquivos/ids/35423351/16841169256223.jpg"
   },
   {
    "loja": "Decathlon",
@@ -340,8 +338,7 @@
    "link": "https://www.decathlon.com.br/short-masculino-com-ziper-para-treino-120-preto-8547823-domyos/p",
    "categoria": "Roupas",
    "genero": "Masculino",
-   "foto": "https://decathlonstore.vtexassets.com/arquivos/ids/132026580/shorts-masculino-de-academia-preto-4g1.jpg",
-   "black": true
+   "foto": "https://decathlonstore.vtexassets.com/arquivos/ids/132026580/shorts-masculino-de-academia-preto-4g1.jpg"
   },
   {
    "loja": "Decathlon",
@@ -502,7 +499,6 @@
    "preco": 1499.99,
    "link": "https://www.decathlon.com.br/tenis-masculino-de-corrida-deviate-nitro-4-amarelo-8999926-puma/p",
    "foto": "https://decathlonstore.vtexassets.com/arquivos/ids/175017232/tenis-de-corrida-puma-deviate-nitro-4-amarelo.jpg",
-   "black": true,
    "motivos": [
     "mais_vendido"
    ]
@@ -528,7 +524,7 @@
    "categoria": "Tênis",
    "genero": "Feminino",
    "modalidade": "CrossFit",
-   "preco": 349.99,
+   "preco": 299.99,
    "de": 499.99,
    "link": "https://www.decathlon.com.br/tenis-de-treino-feminino-under-armour-tribase-reps-2145433048/p",
    "foto": "https://decathlonstore.vtexassets.com/arquivos/ids/172578957/16916271213740.jpg",
@@ -545,6 +541,29 @@
    "de": 787,
    "link": "https://www.decathlon.com.br/tenis-reebok-nano-gym-masculino-black-coral-2145908455/p",
    "foto": "https://decathlonstore.vtexassets.com/arquivos/ids/174189124/17701425101317.jpg"
+  },
+  {
+   "loja": "Decathlon",
+   "nome": "Top de Treino Feminino Under Armour Crossback Mid Print",
+   "marca": "Under Armour",
+   "categoria": "Roupas",
+   "genero": "Feminino",
+   "preco": 79.99,
+   "de": 189.99,
+   "link": "https://www.decathlon.com.br/top-de-treino-feminino-under-armour-crossback-mid-print-2145659794/p",
+   "foto": "https://decathlonstore.vtexassets.com/arquivos/ids/170003908/17581383068445.jpg"
+  },
+  {
+   "loja": "Decathlon",
+   "nome": "Tênis de Treino Under Armour Tribase Cross 2 SE Feminino",
+   "marca": "Under Armour",
+   "categoria": "Tênis",
+   "genero": "Feminino",
+   "preco": 449.99,
+   "de": 549.99,
+   "link": "https://www.decathlon.com.br/tenis-de-treino-under-armour-tribase-cross-2-se-feminino-2145964869/p",
+   "foto": "https://decathlonstore.vtexassets.com/arquivos/ids/178505382/17835857201561.jpg",
+   "modalidade": "CrossFit"
   }
  ]
 }
