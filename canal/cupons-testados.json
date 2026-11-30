@@ -243,6 +243,12 @@
    "cupom": "BLACK10",
    "resultado": "vale: 10% no carrinho (13h50; itens adicionados e removidos, nada finalizado)",
    "testado_em": "Olympikus Corre Max 2 Cinza e Branco tam. 41 (R$ 399,90) -> R$ 359,91 no cartão e R$ 323,92 no Pix (tamanhos 39 a 44); Corre Turbo tam. 40 saiu a R$ 529,90 no carrinho (anúncio 'a partir de R$ 479,90'), cupom também vale; Asics Raiden 5 R$ 229,90 -> R$ 206,91"
+  },
+  {
+   "loja": "Fut Fanatics",
+   "cupom": "BLACK10",
+   "resultado": "vale: 10% no carrinho (Tray; item adicionado e removido; 19h55); +10% no Pix",
+   "testado_em": "Corre Turbo Feminino Cinza e Preto 37: R$ 479,90 -> R$ 431,91 (R$ 388,72 no Pix); tamanhos 35 a 38. A página do produto mostra também o cupom CYBER10 (10%), não testado"
   }
  ]
 }

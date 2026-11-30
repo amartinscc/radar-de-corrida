@@ -575,5 +575,102 @@
    "radar": null,
    "resultado": "sem parceira (Centauro não é parceira)"
   }
+ ],
+ "2026-11-30 19h55": [
+  {
+   "modelo": "Olympikus Corre Turbo",
+   "genero": "Feminino (35 a 38)",
+   "casa": {
+    "preco": 388.72,
+    "cupom": "CYBER10 (Pix; R$ 431,91 no cartão; Fut Fanatics)"
+   },
+   "radar": {
+    "loja": "Fut Fanatics",
+    "preco_final": 431.91,
+    "cupom": "BLACK10 (testado 19h55; R$ 388,72 no Pix)",
+    "link": "https://www.futfanatics.com.br/tenis-olympikus-corre-turbo-feminino-cinza-e-preto"
+   },
+   "resultado": "igual"
+  },
+  {
+   "modelo": "Puma Deviate Nitro 4",
+   "genero": "Feminino (35 a 39) e lilás 39/40/42/44",
+   "casa": {
+    "preco": 854.99,
+    "cupom": "ACASADOATLETA (Pix; R$ 899,99 no cartão)"
+   },
+   "radar": {
+    "loja": "Netshoes",
+    "preco_final": 949.99,
+    "cupom": "sem cupom (Pix)",
+    "link": "https://www.netshoes.com.br/p/tenis-puma-deviate-nitro-4-feminino-PI3-75KF-004"
+   },
+   "resultado": "acima (Puma oficial R$ 1.499,99, excluído das promoções; Decathlon R$ 999,99)"
+  },
+  {
+   "modelo": "New Balance FuelCell Rebel V5",
+   "genero": "vários (34 ao 47)",
+   "casa": {
+    "preco": 559.99,
+    "cupom": "desconto automático no carrinho"
+   },
+   "radar": {
+    "loja": "Decathlon",
+    "preco_final": 599.99,
+    "cupom": "10% no Pix: R$ 539,99",
+    "link": "https://www.decathlon.com.br/tenis-masculino-de-corrida-fuelcell-rebel-v5-preto-9045439-new-balance/p"
+   },
+   "resultado": "abaixo no Pix (R$ 539,99), já no Canal em 28/11 13h00 pelo mesmo preço"
+  },
+  {
+   "modelo": "adidas Adizero Evo SL",
+   "genero": "Feminino 34/35/37 e Masculino 39 a 44",
+   "casa": {
+    "preco": 699.99,
+    "cupom": "BLACK100 (Centauro)"
+   },
+   "radar": null,
+   "resultado": "sem parceira mais barata (Decathlon R$ 899,99 a R$ 1.099,99; EVO da Netshoes venceu em 29/11)"
+  },
+  {
+   "modelo": "adidas Adizero Evo SL ATR",
+   "genero": "Masculino e Feminino",
+   "casa": {
+    "preco": 799.99,
+    "cupom": "BLACK100 (Centauro)"
+   },
+   "radar": null,
+   "resultado": "sem parceira (Decathlon R$ 1.299,99)"
+  },
+  {
+   "modelo": "ASICS Superblast 3",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 1199.99,
+    "cupom": "BLACK100 (Centauro)"
+   },
+   "radar": null,
+   "resultado": "acima (Mercado Livre a partir de ~R$ 1.486; Netshoes sem preço)"
+  },
+  {
+   "modelo": "adidas Hyperboost Edge",
+   "genero": "Masculino e Feminino",
+   "casa": {
+    "preco": 1299.99,
+    "cupom": "BLACK100 (Centauro)"
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  },
+  {
+   "modelo": "Li-Ning Feidian 7 Challenger / Elite 7 e Anta C202 G9",
+   "genero": "vários",
+   "casa": {
+    "preco": 809.1,
+    "cupom": "ACASADOATLETA (loja própria)"
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  }
  ]
 }
