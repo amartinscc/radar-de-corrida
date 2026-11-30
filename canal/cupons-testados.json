@@ -231,6 +231,12 @@
    "cupom": "BLACK10",
    "resultado": "não testado nesta rodada (preco_final retirado)",
    "testado_em": "Corre Turbo, Corre Max 2"
+  },
+  {
+   "loja": "Mizuno",
+   "cupom": "NIVER20",
+   "resultado": "vale: 20% no carrinho (checkout VTEX, 09h55 e reconferido 10h16–10h46)",
+   "testado_em": "Wave Rebellion Flash 3 -> R$ 559,99; Wave Dynasty 5 Masc/Fem -> R$ 199,99; Neo Vista 2 Masc/Fem -> R$ 639,99; Wave Rebellion Pro 3 -> R$ 719,99; itens removidos"
   }
  ]
 }
