@@ -176,7 +176,14 @@ Leia este arquivo antes de mexer no radar. Atualize-o sempre que mudar regras, t
   - "fotos" dentro de uma prova: link das fotos oficiais daquela prova (mostra o botão "📸 Fotos oficiais" no card).
 - **Compartilhar fotógrafo (desde 27/11/2026, pedido do Leandro):** cada fotógrafo tem o botão "Compartilhar", que gera o story no formato do radar (`drawStory(o, p, f)` com o selo "FOTÓGRAFO DO RADAR": foto do perfil, nome, @ do Instagram, cidades/estado, "Fotos à venda em <site>" e o cupom, se houver) e o link `radardecorrida.com.br/#fotografo=<slug do nome>`, que abre o espaço de fotógrafos e destaca a bolinha. Evento PostHog `compartilhar_fotografo`.
 - Enquanto "fotografos" e "fotos_oficiais" estiverem vazios ou ausentes, o botão "Fotógrafos" fica escondido.
-- A tarefa de provas deve copiar esses campos exatamente como estão (inclusive o "fotos" das provas que continuam no radar).
+- A tarefa de provas deve copiar esses campos exatamente como estão (inclusive o "fotos" das provas que continuam no radar). O mesmo vale para "transporte" e "retirada_kit".
+
+## Transporte e Retirada de kit (criados em 30/11/2026, pedido do Leandro; ESCONDIDOS até haver cadastro)
+- Mesmo modelo do espaço dos fotógrafos: botões "🚐 Transporte" e "🎽 Retirada de kit" ao lado do "📸 Fotógrafos" na aba Provas. Tocar esconde a lista de provas e abre o espaço próprio, com "← Provas" para voltar. Links diretos: radardecorrida.com.br/#transporte e /#retirada-kit.
+- Dados MANUAIS no radar-data (nenhuma tarefa agendada cria, altera ou remove): "transporte" e "retirada_kit", listas de {nome, link (WhatsApp ou Instagram do serviço), estado (UF), locais? (lista de cidades/bairros), provas? (texto ou lista), cupom?, site?, foto? (URL; sem foto mostra o emoji)}. Só entra quem aceitou a parceria.
+- Quem tem cupom aparece primeiro. Filtro por estado quando houver 2+ UFs. Eventos PostHog: `aba_aberta {aba: transporte|retirada-kit}`, `clique_servico`, `cupom_copiado`.
+- Mesma regra dos fotógrafos: sem destaque especial e sem espaço entre os parceiros; cupom dá mais visibilidade só dentro do próprio espaço.
+- Enquanto a lista estiver vazia ou ausente, o botão fica escondido. A tarefa de provas deve copiar esses campos exatamente como estão.
 
 ## Página Hyrox (desde 08/11/2026)
 - Endereço: **radardecorrida.com.br/hyrox/**. O `hyrox/index.html` é GERADO: `python3 src/hyrox.py` junta `src/hyrox-template.html` com o CSS inteiro do radar principal (`src/template.html`), as abas redondas, o mapa dos estados (STATES), a aba Treine comigo (mesmo conteúdo e código do radar principal) e a assessoria do `index.html`. Rodar de novo quando mudar o visual do radar principal ou a assessoria. Não editar `hyrox/index.html` à mão.

@@ -747,6 +747,8 @@ section h2{font:800 22px/1 var(--display);margin:8px 0 10px}
     <div class="toolbar">
       <button class="fbtn" type="button" id="e-fbtn" aria-expanded="false" aria-controls="e-fpanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg> Filtros <span class="n" hidden></span></button>
       <button class="fotobtn" type="button" id="e-fotobtn" hidden><span aria-hidden="true">📸</span> Fotógrafos</button>
+      <button class="fotobtn" type="button" id="e-trbtn" hidden><span aria-hidden="true">🚐</span> Transporte</button>
+      <button class="fotobtn" type="button" id="e-kitbtn" hidden><span aria-hidden="true">🎽</span> Retirada de kit</button>
       <select id="e-uf" aria-label="Estado"></select>
     </div>
     <div class="fpanel" id="e-fpanel" hidden>
@@ -764,6 +766,24 @@ section h2{font:800 22px/1 var(--display);margin:8px 0 10px}
         <div class="chips" id="fg-chips" role="group" aria-label="Filtrar por estado"></div>
         <div class="pgrid" id="fg-grid"></div>
         <div class="of" id="fg-of" hidden><h4>Fotos oficiais das provas</h4><div class="ofr" id="fg-ofr"></div></div>
+      </section>
+    </div>
+    <div id="e-tr" hidden>
+      <div class="toolbar"><button class="voltabtn" type="button" id="e-tr-voltar">← Provas</button></div>
+      <section class="fg" aria-label="Transporte para provas">
+        <h3><span aria-hidden="true">🚐</span> Transporte para provas</h3>
+        <p class="sub">Vans e excursões para chegar à largada sem estresse. Toque no serviço para falar direto com ele. O cupom é exclusivo para quem segue o Radar.</p>
+        <div class="chips" id="tr-chips" role="group" aria-label="Filtrar por estado"></div>
+        <div class="pgrid" id="tr-grid"></div>
+      </section>
+    </div>
+    <div id="e-kit" hidden>
+      <div class="toolbar"><button class="voltabtn" type="button" id="e-kit-voltar">← Provas</button></div>
+      <section class="fg" aria-label="Retirada de kit">
+        <h3><span aria-hidden="true">🎽</span> Retirada de kit</h3>
+        <p class="sub">Não pode buscar o seu kit? Estes serviços retiram para você. Toque no serviço para falar direto com ele. O cupom é exclusivo para quem segue o Radar.</p>
+        <div class="chips" id="kit-chips" role="group" aria-label="Filtrar por estado"></div>
+        <div class="pgrid" id="kit-grid"></div>
       </section>
     </div>
     <div class="list" id="e-list"></div>
@@ -18091,6 +18111,50 @@ section h2{font:800 22px/1 var(--display);margin:8px 0 10px}
   if(location.hash === '#fotografos') setTimeout(() => modo(true), 400);
   const mf = (location.hash||'').match(/^#fotografo=([a-z0-9-]+)$/);
   if(mf) setTimeout(() => { modo(true); const el = grid.querySelector('[data-slug="' + mf[1] + '"]'); if(el){ el.classList.add('hilite'); el.scrollIntoView({block:'center'}); } if(window.posthog) posthog.capture('abriu_link_compartilhado', {tipo: 'fotografo', item: mf[1], achou: !!el}); }, 400);
+})();
+</script>
+<script>
+/* Transporte e Retirada de kit (criados em 30/11/2026, escondidos): mesmo modelo do espaço dos fotógrafos. Cada botão só aparece quando houver item em radar-data "transporte" ou "retirada_kit" ({nome, link, estado, locais?, provas?, cupom?, site?, foto?}). Quem tem cupom aparece primeiro. Links diretos #transporte e #retirada-kit */
+(function(){
+  let d; try{ d = JSON.parse(document.getElementById('radar-data').textContent); }catch(e){ return; }
+  const P = document.getElementById('p-provas'), fp = document.getElementById('e-fpanel'), L = document.getElementById('e-list');
+  const ini = n => n.split(/\s+/).filter(Boolean).slice(0,2).map(w => w[0]).join('').toUpperCase();
+  [['transporte','tr','transporte','🚐'],['retirada_kit','kit','retirada-kit','🎽']].forEach(([campo, k, hash, em]) => {
+    const it = (d[campo]||[]).filter(f => f && f.nome && f.link).sort((a,b) => (b.cupom?1:0) - (a.cupom?1:0));
+    const btn = document.getElementById('e-' + k + 'btn'), box = document.getElementById('e-' + k);
+    if(!btn || !box || !it.length) return;
+    btn.hidden = false;
+    const tb = btn.closest('.toolbar'), grid = document.getElementById(k + '-grid'), chips = document.getElementById(k + '-chips');
+    let loc = 'Todos';
+    function draw(){
+      grid.innerHTML = '';
+      it.filter(f => loc==='Todos' || f.estado===loc).forEach(f => {
+        const b = document.createElement('div'); b.className = 'pb';
+        const a = document.createElement('a'); a.className = 'pbl'; a.href = f.link; a.target = '_blank'; a.rel = 'noopener';
+        const c = document.createElement('span'); c.className = 'pbc' + (f.foto ? '' : ' cam');
+        if(f.foto){ const im = new Image(); im.src = f.foto; im.alt = ''; im.loading = 'lazy'; c.appendChild(im); } else c.textContent = em;
+        const n = document.createElement('span'); n.className = 'pbn'; n.textContent = f.nome;
+        a.append(c, n); b.appendChild(a);
+        a.addEventListener('click', () => { if(window.posthog) posthog.capture('clique_servico', {tipo: campo, servico: f.nome, destino: 'contato'}); });
+        const lugar = [...(f.locais||[]), f.estado].filter(Boolean); if(lugar.length){ const l = document.createElement('span'); l.className = 'loc'; l.textContent = '📍 ' + lugar.join(' · '); b.appendChild(l); }
+        if(f.provas){ const l = document.createElement('span'); l.className = 'loc'; l.textContent = '🏁 ' + (Array.isArray(f.provas) ? f.provas.join(' · ') : f.provas); b.appendChild(l); }
+        if(f.site){ const v = document.createElement('a'); v.className = 'ver'; v.href = f.site; v.target = '_blank'; v.rel = 'noopener'; v.textContent = 'Site'; v.addEventListener('click', () => { if(window.posthog) posthog.capture('clique_servico', {tipo: campo, servico: f.nome, destino: 'site'}); }); b.appendChild(v); }
+        if(f.cupom){ const q = document.createElement('button'); q.type = 'button'; q.className = 'pcup'; q.textContent = f.cupom;
+          q.addEventListener('click', () => { navigator.clipboard && navigator.clipboard.writeText(f.cupom); q.classList.add('ok'); q.textContent = 'Copiado!'; setTimeout(() => { q.classList.remove('ok'); q.textContent = f.cupom; }, 1600); if(window.posthog) posthog.capture('cupom_copiado', {parceiro: campo + ': ' + f.nome, cupom: f.cupom}); });
+          b.appendChild(q); }
+        grid.appendChild(b);
+      });
+    }
+    const locs = ['Todos', ...[...new Set(it.map(f => f.estado).filter(Boolean))].sort()];
+    if(locs.length > 2) locs.forEach(t => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = t; c.setAttribute('aria-pressed', t===loc);
+      c.addEventListener('click', () => { loc = t; chips.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x===c)); draw(); }); chips.appendChild(c); });
+    draw();
+    const notas = [...P.querySelectorAll(':scope > p.note')];
+    function modo(on){ [tb, L, ...notas].forEach(e => e && (e.hidden = on)); if(on && fp) fp.hidden = true; box.hidden = !on; if(on){ if(window.posthog) posthog.capture('aba_aberta', {aba: hash}); box.scrollIntoView({block:'start', behavior:'smooth'}); } else tb.scrollIntoView({block:'start', behavior:'smooth'}); }
+    btn.addEventListener('click', () => modo(true));
+    document.getElementById('e-' + k + '-voltar').addEventListener('click', () => modo(false));
+    if(location.hash === '#' + hash) setTimeout(() => modo(true), 400);
+  });
 })();
 </script>
 </body>
