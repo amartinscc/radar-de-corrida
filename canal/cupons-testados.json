@@ -250,5 +250,49 @@
    "resultado": "vale: 10% no carrinho (Tray; item adicionado e removido; 19h55); +10% no Pix",
    "testado_em": "Corre Turbo Feminino Cinza e Preto 37: R$ 479,90 -> R$ 431,91 (R$ 388,72 no Pix); tamanhos 35 a 38. A página do produto mostra também o cupom CYBER10 (10%), não testado"
   }
+ ],
+ "2026-12-01": [
+  {
+   "loja": "Fut Fanatics",
+   "cupom": "CYBER10",
+   "resultado": "vale: 10% em todo o carrinho (Corre Turbo Bege 41 R$ 479,90 -> R$ 431,91; Pix R$ 388,72; item adicionado e removido, 09h01)",
+   "testado_em": "Tênis Olympikus Corre Turbo Bege 41 (só 41 e 44 nessa cor)"
+  },
+  {
+   "loja": "Fut Fanatics",
+   "cupom": "BLACK10",
+   "resultado": "ainda aplicado no carrinho (10%), substituído pelo CYBER10 do selo da página",
+   "testado_em": "carrinho"
+  },
+  {
+   "loja": "Mizuno",
+   "cupom": "NIVER20 / BLACK100",
+   "resultado": "expirados (checkout VTEX pela nuvem: 'Cupom expirado')",
+   "testado_em": "Neo Vortex"
+  },
+  {
+   "loja": "Mizuno",
+   "cupom": "APP15",
+   "resultado": "não elegível no site (só no app)",
+   "testado_em": "Neo Vortex"
+  },
+  {
+   "loja": "Olympikus",
+   "cupom": "CYBER10 / BLACK40 / RELAMPAGO20 / POSCORRE",
+   "resultado": "inválidos",
+   "testado_em": "Corre 4"
+  },
+  {
+   "loja": "Decathlon",
+   "cupom": "ESPORTE10 / 10OFFNOPIX / CORRE15 / PARTNER",
+   "resultado": "ESPORTE10 e 10OFFNOPIX expirados; CORRE15 e PARTNER sem desconto no carrinho anônimo",
+   "testado_em": "Corre 5 Olympikus e KD900X LD+"
+  },
+  {
+   "loja": "Lauri Esporte",
+   "cupom": "CORRIDA10 / AWIN10",
+   "resultado": "não testados no carrinho (só condição, sem preco_final)",
+   "testado_em": "-"
+  }
  ]
 }

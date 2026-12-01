@@ -672,5 +672,122 @@
    "radar": null,
    "resultado": "sem parceira"
   }
+ ],
+ "2026-12-01 09h01": [
+  {
+   "modelo": "Olympikus Corre Turbo",
+   "genero": "Masculino e Feminino",
+   "casa": {
+    "preco": 431.91,
+    "cupom": "CYBER10 (Fut Fanatics; Pix R$ 388,72)"
+   },
+   "radar": {
+    "loja": "Fut Fanatics",
+    "preco_final": 431.91,
+    "cupom": "CYBER10",
+    "link": "https://www.futfanatics.com.br/tenis-olympikus-corre-turbo"
+   },
+   "resultado": "igual (já no Canal 28/11 20h27 pelo mesmo preço)"
+  },
+  {
+   "modelo": "Olympikus Corre Max 2",
+   "genero": "Masculino e Feminino",
+   "casa": {
+    "preco": 359.91,
+    "cupom": "BLACK10 (Fut Fanatics)"
+   },
+   "radar": {
+    "loja": "Fut Fanatics",
+    "preco_final": 359.91,
+    "cupom": "CYBER10",
+    "link": "https://www.futfanatics.com.br/tenis-olympikus-corre-max-2-cinza-e-branco"
+   },
+   "resultado": "igual (já no Canal 28/11 20h44)"
+  },
+  {
+   "modelo": "Olympikus Corre 5 (Guaraná)",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 449.91,
+    "cupom": "BLACK10"
+   },
+   "radar": {
+    "loja": "Fut Fanatics",
+    "preco_final": 413.91,
+    "cupom": "CYBER10",
+    "link": "https://www.futfanatics.com.br/tenis-olympikus-corre-5-branco"
+   },
+   "resultado": "abaixo (Corre 5 Branco R$ 459,90 -> R$ 413,91; tamanhos não conferidos)"
+  },
+  {
+   "modelo": "Puma Deviate Nitro 4",
+   "genero": "Feminino",
+   "casa": {
+    "preco": 854.99,
+    "cupom": "ACASADOATLETA (Pix)"
+   },
+   "radar": {
+    "loja": "Fut Fanatics",
+    "preco_final": 1034.91,
+    "cupom": "CYBER10",
+    "link": "https://www.futfanatics.com.br/tenis-puma-deviate-nitro-4-wns-feminino-roxo"
+   },
+   "resultado": "acima"
+  },
+  {
+   "modelo": "New Balance FuelCell Rebel V5",
+   "genero": "vários",
+   "casa": {
+    "preco": 559.99,
+    "cupom": "desconto no carrinho"
+   },
+   "radar": {
+    "loja": "Mercado Livre",
+    "preco_final": 639.25,
+    "cupom": null,
+    "link": null
+   },
+   "resultado": "acima"
+  },
+  {
+   "modelo": "adidas Adizero Evo SL / Evo SL ATR",
+   "genero": "Masculino e Feminino",
+   "casa": {
+    "preco": 699.99,
+    "cupom": "BLACK100 (Centauro)"
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  },
+  {
+   "modelo": "ASICS Superblast 3",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 1199.99,
+    "cupom": "BLACK100 (Centauro)"
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  },
+  {
+   "modelo": "adidas Hyperboost Edge",
+   "genero": "Masculino e Feminino",
+   "casa": {
+    "preco": 1299.99,
+    "cupom": "BLACK100 (Centauro)"
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  },
+  {
+   "modelo": "Li-Ning Red Hare 9 / Feidian 7 / Qiaodan Feiying Plaid 2 / Anta C202 G9",
+   "genero": "vários",
+   "casa": {
+    "preco": 639.85,
+    "cupom": "ACASADOATLETA"
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  }
  ]
 }
