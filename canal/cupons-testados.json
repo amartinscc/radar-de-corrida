@@ -293,6 +293,20 @@
    "cupom": "CORRIDA10 / AWIN10",
    "resultado": "não testados no carrinho (só condição, sem preco_final)",
    "testado_em": "-"
+  },
+  {
+   "loja": "Lauri Esporte",
+   "cupom": "NATAL10",
+   "resultado": "novo na API da Awin (10% em todo o site + 10% no Pix, até 01/01/2027); não testado no carrinho nesta rodada",
+   "testado_em": "-",
+   "horario": "13h55"
+  },
+  {
+   "loja": "Fut Fanatics",
+   "cupom": "CYBER10",
+   "resultado": "selo ainda na página do Corre 5 às 13h50 (carrinho testado às 09h01)",
+   "testado_em": "Tênis Olympikus Corre 5 Branco",
+   "horario": "13h50"
   }
  ]
 }

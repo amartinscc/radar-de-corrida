@@ -789,5 +789,66 @@
    "radar": null,
    "resultado": "sem parceira"
   }
+ ],
+ "2026-12-01 13h55": [
+  {
+   "modelo": "Olympikus Corre 5 (Guaraná / todas as cores)",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 404.92,
+    "cupom": "CYBER10 (Pix; R$ 449,91 no cartão)"
+   },
+   "radar": {
+    "loja": "Fut Fanatics",
+    "preco_final": 413.91,
+    "cupom": "CYBER10",
+    "link": "https://www.futfanatics.com.br/tenis-olympikus-corre-5-branco"
+   },
+   "resultado": "abaixo",
+   "obs": "cartão 413,91 × 449,91; Pix ~372,52 × 404,92; preço 459,90 e selo CYBER10 reconferidos 13h50, tamanhos 39 a 44; carrinho testado às 09h01"
+  },
+  {
+   "modelo": "ASICS Gel-Nimbus 28",
+   "genero": "Feminino",
+   "casa": {
+    "preco": 699.99,
+    "cupom": "sem cupom (cartão)"
+   },
+   "radar": {
+    "loja": "Mercado Livre",
+    "preco_final": 699.0,
+    "cupom": null,
+    "link": "https://produto.mercadolivre.com.br/MLB-4338571441-tnis-asics-gel-nimbus-28-feminino-corrida-caminhada-_JM"
+   },
+   "resultado": "igual",
+   "obs": "R$ 699 (R$ 643,08 no Pix), mas só 34 e 35 ('última em estoque', vendedor KUMA ESPORTES): poucos tamanhos, não vale post; demais Nimbus 28 fem no ML a partir de R$ 735,08 no Pix"
+  },
+  {
+   "modelo": "adidas Adizero Evo SL 2",
+   "genero": "Masculino e Feminino",
+   "casa": {
+    "preco": 1139.99,
+    "cupom": "Pix (R$ 1.199,99 cartão)"
+   },
+   "radar": null,
+   "resultado": "sem parceira",
+   "obs": "não achado no Mercado Livre (só Duramo SL 2 / Adizero SL2)"
+  },
+  {
+   "modelo": "PUMA Deviate Nitro Elite 4",
+   "genero": "Masculino e Feminino",
+   "casa": {
+    "preco": 1899.91,
+    "cupom": "Pix (R$ 1.999,90 cartão)"
+   },
+   "radar": {
+    "loja": "Puma",
+    "preco_final": 1899.99,
+    "cupom": null,
+    "link": "https://br.puma.com/pd/tenis-de-corrida-deviate-nitrotm-elite-4-masculino/312127.html"
+   },
+   "resultado": "igual",
+   "obs": "preço cheio na Puma (excluído das promoções); sem desconto, não é super achado"
+  }
  ]
 }
