@@ -427,7 +427,9 @@ section h2{font:800 22px/1 var(--display);margin:8px 0 10px}
 .partner .pcopy b{letter-spacing:.06em}
 .partner .pcopy small{color:var(--accent);font-weight:700;font-size:11px}
 .deal .rcup{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:8px;font-size:13px;color:var(--accent);font-weight:600}
-.deal .rcup .pcopy{display:inline-flex;align-items:center;gap:8px;background:var(--surface);color:var(--ink);border:1.5px dashed var(--mauve);font:600 13px var(--body);padding:7px 12px;border-radius:999px;cursor:pointer}
+.deal .rcup{min-width:0;max-width:100%}
+.deal .rcup .pcopy{display:inline-flex;align-items:center;gap:6px;max-width:100%;box-sizing:border-box;min-width:0;background:var(--surface);color:var(--ink);border:1.5px dashed var(--mauve);font:600 12px var(--body);padding:6px 10px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.deal .rcup .pcopy b{letter-spacing:.04em}
 .deal .rcup .pcopy b{letter-spacing:.06em}
 .deal .rcup .pcopy small{color:var(--accent);font-weight:700;font-size:11px}
 .partner a.arrow{text-decoration:none}
@@ -12847,7 +12849,7 @@ section h2{font:800 22px/1 var(--display);margin:8px 0 10px}
    "data": "2027-01-17",
    "nome": "Acadêmicos da Grande Rio Run",
    "local": "Rua Almirante Barroso, Centro, Duque de Caxias",
-   "link": "https://www.ticketsports.com.br/e/89005",
+   "link": "https://www.ticketsports.com.br/e/GRANDE-RIO-RUN--89005",
    "status": "aberta",
    "distancias": "5 km, 10 km e caminhada 3 km",
    "cidade": "Duque de Caxias",
@@ -17242,7 +17244,7 @@ section h2{font:800 22px/1 var(--display);margin:8px 0 10px}
       if(p.cupom){ // cupom da Aline para a inscrição (só manual)
         const rc = document.createElement('div'); rc.className = 'rcup';
         const cp = document.createElement('button'); cp.type = 'button'; cp.className = 'pcopy';
-        cp.innerHTML = 'Cupom <b></b> <small>copiar</small>'; cp.querySelector('b').textContent = p.cupom;
+        cp.innerHTML = '<b></b> <small>copiar</small>'; cp.querySelector('b').textContent = p.cupom;
         cp.setAttribute('aria-label', 'Copiar cupom ' + p.cupom);
         cp.addEventListener('click', async ev => {
           ev.preventDefault(); ev.stopPropagation();
