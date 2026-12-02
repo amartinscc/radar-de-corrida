@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Vídeo do seu percurso · Radar de Corrida</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@700&family=Urbanist:wght@600;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#0C0B0F;--surface:#17141C;--line:#2C2632;--ink:#F4ECF4;--muted:#A99BAB;--hot:#F28A5C;--good:#5FCB94;--bad:#F07070;
+--display:"Urbanist",system-ui,sans-serif;--body:"Plus Jakarta Sans",system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body)}
+.wrap{max-width:560px;margin:0 auto;padding:22px 18px 60px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
+header img{height:46px}
+.tag{font-size:11px;letter-spacing:3px;color:var(--hot);font-weight:700;text-transform:uppercase}
+h1{font-family:var(--display);font-weight:800;font-size:30px;line-height:1.1;margin:8px 0 10px}
+.lead{color:var(--muted);font-size:15px;line-height:1.55;margin:0 0 22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px}
+.card h2{font-family:var(--display);font-size:17px;margin:0 0 4px}
+.card p.sub{color:var(--muted);font-size:13px;margin:0 0 14px;line-height:1.5}
+label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
+input,select{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#100E14;color:var(--ink);font:500 15px var(--body)}
+input:focus,select:focus{outline:2px solid var(--hot);border-color:transparent}
+.seg{display:flex;gap:6px;background:#100E14;border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:6px}
+.seg button{flex:1;border:0;border-radius:999px;padding:10px;background:transparent;color:var(--muted);font:600 13px var(--body);cursor:pointer}
+.seg button.on{background:var(--ink);color:#1D1220}
+.hint{font-size:12px;color:var(--muted);line-height:1.5;margin-top:8px}
+.hint b{color:var(--ink)}
+.foto{display:flex;gap:14px;align-items:center;margin-top:6px}
+.foto .prev{width:86px;height:86px;border-radius:50%;border:2px solid var(--hot);background:#100E14 center/cover no-repeat;flex:none;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:11px;text-align:center}
+.pick{display:inline-block;margin:0;padding:12px 20px;border-radius:999px;border:1px solid var(--hot);color:var(--hot);font:700 14px var(--body);cursor:pointer}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);line-height:1.5;margin-top:4px}
+.chk input{width:18px;height:18px;margin-top:2px;flex:none}
+button.go{width:100%;border:0;border-radius:999px;padding:16px;background:var(--hot);color:#1D1220;font:800 16px var(--display);cursor:pointer;margin-top:6px}
+button.go:disabled{opacity:.5;cursor:wait}
+.msg{border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.5;margin-top:14px;display:none}
+.msg.ok{display:block;background:rgba(95,203,148,.12);border:1px solid rgba(95,203,148,.4)}
+.msg.err{display:block;background:rgba(240,112,112,.12);border:1px solid rgba(240,112,112,.4)}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.steps li{display:flex;gap:12px;font-size:14px;line-height:1.45;color:var(--muted)}
+.steps li span{flex:none;width:26px;height:26px;border-radius:8px;background:var(--hot);color:#1D1220;font:700 13px "Outfit";display:flex;align-items:center;justify-content:center}
+.steps li b{color:var(--ink)}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}
+footer a{color:var(--muted)}
+.hide{display:none}
+.pessoa{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px;background:#120F16}
+.pessoa .tit{display:flex;align-items:center;gap:8px;font:700 14px var(--display);margin-bottom:2px}
+.pessoa .dot{width:12px;height:12px;border-radius:50%}
+.pessoa .foto .prev{width:64px;height:64px}
+.duas{display:flex;gap:8px}.duas select{flex:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><img src="data:image/webp;base64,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" alt="Radar de Corrida"><span class="tag">Vídeo do percurso</span></header>
+
+  <div class="tag">Compra confirmada?</div>
+  <h1>Agora é com a gente.<br>Mande seus dados.</h1>
+  <p class="lead">Com o resultado oficial e as fotos, montamos o vídeo da prova trecho a trecho: corridas, estações, colocações e o tempo final. O vídeo chega no e-mail em até <b style="color:var(--ink)">48 horas</b>.</p>
+
+  <form id="f" novalidate>
+    <div class="card">
+      <h2>1 · Qual vídeo você comprou?</h2>
+      <div class="seg" id="tipo">
+        <button type="button" class="on" data-t="individual">Individual</button>
+        <button type="button" data-t="dupla">Dupla</button>
+        <button type="button" data-t="quarteto">Quarteto</button>
+      </div>
+      <label for="email">E-mail da compra</label>
+      <input id="email" type="email" autocomplete="email" required>
+      <p class="hint">Use o mesmo e-mail da compra. É por ele que confirmamos o pedido.</p>
+      <label for="nome">Seu nome</label>
+      <input id="nome" autocomplete="name" required>
+      <label for="whats">WhatsApp (opcional)</label>
+      <input id="whats" inputmode="tel" autocomplete="tel" placeholder="(21) 9 9999-9999">
+    </div>
+
+    <div class="card">
+      <h2>2 · Resultado oficial</h2>
+      <p class="sub">Os tempos vêm direto do site oficial de resultados, sem digitação.</p>
+      <div class="seg" id="modo">
+        <button type="button" class="on" data-m="nome">Pelos dados</button>
+        <button type="button" data-m="link">Tenho o link</button>
+        <button type="button" data-m="print">Tenho o print</button>
+      </div>
+      <div id="m-nome">
+        <label for="prova">Evento (ano e local)</label>
+        <select id="prova"></select>
+        <div class="duas">
+          <div style="flex:1"><label for="dia">Dia da prova</label>
+            <select id="dia"><option value="">Não lembro</option><option value="sabado">Sábado</option><option value="domingo">Domingo</option></select></div>
+          <div style="flex:1"><label for="divisao">Divisão</label><select id="divisao"></select></div>
+        </div>
+        <label for="nprova" id="lnprova">Sobrenome (como foi cadastrado no check-in)</label>
+        <input id="nprova" placeholder="ex.: Martins">
+        <label for="pnome" id="lpnome">Nome</label>
+        <input id="pnome" placeholder="ex.: Ana">
+        <div class="duas">
+          <div style="flex:1"><label for="genero">Gênero</label><select id="genero"></select></div>
+          <div style="flex:1"><label for="categoria">Categoria</label><select id="categoria"></select></div>
+        </div>
+        <label for="pais">País</label>
+        <input id="pais" list="paises" value="Brasil" placeholder="ex.: Brasil">
+        <datalist id="paises"></datalist>
+        <p class="hint">Se mesmo assim houver dúvida sobre qual é o resultado, a gente fala com você antes de gerar.</p>
+      </div>
+      <div id="m-link" class="hide">
+        <label for="link">Link da ficha em results.hyrox.com</label>
+        <input id="link" type="url" placeholder="https://results.hyrox.com/season-9/?content=detail&idp=...">
+        <p class="hint">No site de resultados, busque o nome, abra a ficha e copie o endereço da página.</p>
+      </div>
+      <div id="m-print" class="hide">
+        <label>Print do resultado</label>
+        <div class="foto"><div class="prev" id="pvprint" style="border-radius:12px">print</div><label for="ftprint" class="pick" id="pkprint">Escolher print</label><input id="ftprint" type="file" accept="image/*" class="hide"></div>
+        <p class="hint">O print precisa mostrar o nome, a prova e os tempos (a ficha do site de resultados ou o resumo do app).</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3 · Quem aparece no vídeo</h2>
+      <p class="sub" id="sub3">Nome do jeito que vai aparecer no vídeo (até 22 caracteres) e uma foto de frente, com o rosto bem visível.</p>
+      <div id="equipe" class="hide">
+        <label for="nequipe">Nome da equipe no vídeo</label>
+        <input id="nequipe" maxlength="22" placeholder="ex.: Equipe Martins">
+      </div>
+      <div id="pessoas"></div>
+    </div>
+
+    <div class="card">
+      <label class="chk"><input id="ok" type="checkbox" required>
+        <span id="txtok">Autorizo o Radar de Corrida a usar o resultado oficial e as fotos enviadas para produzir o vídeo. Os dados não são compartilhados com terceiros.</span></label>
+      <button class="go" id="go" type="submit">Enviar e gerar o vídeo</button>
+      <div class="msg" id="msg"></div>
+    </div>
+  </form>
+
+  <div class="card">
+    <h2>Como funciona</h2>
+    <ul class="steps">
+      <li><span>1</span><div><b>Conferimos a compra</b> pelo e-mail informado. Cada compra vale um vídeo.</div></li>
+      <li><span>2</span><div><b>Buscamos os tempos oficiais</b> e montamos o vídeo vertical (1080×1920), pronto para Reels e Stories.</div></li>
+      <li><span>3</span><div><b>Você recebe o link para baixar</b> no e-mail, em até 48 horas.</div></li>
+    </ul>
+  </div>
+
+  <footer>Radar de Corrida · <a href="https://radardecorrida.com.br">radardecorrida.com.br</a> · <a href="https://instagram.com/radardecorrida">@radardecorrida</a></footer>
+</div>
+
+<script>
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbychZSJFEiTu4y8ByyrZHega9CYolCV44dKrPU-IDfEoRRG0oDNi9p8k_tqMSN7iMazqA/exec";
+const PROVAS = ["2026 Sao Paulo", "2026 Rio de Janeiro", "2026 Fortaleza", "2025 Sao Paulo", "2025 Rio de Janeiro", "2026 APAC Championship Brisbane", "2026 Abu Dhabi", "2026 Acapulco", "2026 Amsterdam", "2026 Anaheim", "2026 Athens", "2026 Auckland", "2026 Bangkok", "2026 Bangkok 1", "2026 Barcelona", "2026 Beijing", "2026 Beijing I", "2026 Bengaluru", "2026 Berlin", "2026 Bilbao", "2026 Birmingham", "2026 Bologna", "2026 Bordeaux", "2026 Boston", "2026 Brisbane", "2026 Budapest", "2026 Buenos Aires", "2026 Cairo", "2026 Cancun", "2026 Cape Town", "2026 Cape Town 1", "2026 Cardiff", "2026 Chengdu", "2026 Chiba", "2026 Cologne", "2026 Copenhagen", "2026 Dallas", "2026 Delhi", "2026 Denver", "2026 Dubai", "2026 Dublin", "2026 Düsseldorf", "2026 EMEA London Olympia", "2026 Gdansk", "2026 Geneva", "2026 Glasgow", "2026 Guadalajara", "2026 Guangzhou", "2026 Gujarat", "2026 Hamburg", "2026 Hangzhou", "2026 Heerenveen", "2026 Helsinki", "2026 Hong Kong", "2026 Houston", "2026 Incheon", "2026 Istanbul", "2026 Istanbul 1", "2026 Izmir", "2026 Jakarta", "2026 Johannesburg", "2026 Karlsruhe", "2026 Katowice", "2026 Las Vegas", "2026 Lisboa", "2026 London Excel", "2026 London Olympia", "2026 Lyon", "2026 Maastricht", "2026 Malaga", "2026 Manchester", "2026 Mechelen", "2026 Mexico City", "2026 Miami", "2026 Milan", "2026 Monterrey", "2026 Mumbai", "2026 New York", "2026 Nice", "2026 Osaka", "2026 Oslo", "2026 Ottawa", "2026 Paris GP", "2026 Perth", "2026 Phoenix", "2026 Poznan", "2026 Puebla", "2026 Riga", "2026 Rimini", "2026 Rome", "2026 Rotterdam", "2026 Salt Lake City", "2026 Sanya", "2026 Seoul", "2026 Shanghai", "2026 Shenzhen", "2026 Singapore", "2026 St. Gallen", "2026 Stockholm", "2026 Sydney", "2026 Taipei", "2026 Tampa", "2026 Tenerife", "2026 Toronto", "2026 Toulouse", "2026 Turin", "2026 Utrecht", "2026 Valencia", "2026 Vienna", "2026 Warsaw", "2026 Washington DC", "2026 Wuhan", "2025 Abu Dhabi", "2025 Acapulco", "2025 Anaheim", "2025 Atlanta", "2025 Beijing", "2025 Birmingham", "2025 Bordeaux", "2025 Boston", "2025 Cape Town", "2025 Chicago", "2025 Dallas", "2025 Delhi", "2025 Dublin", "2025 Frankfurt", "2025 Gdansk", "2025 Geneva", "2025 Gent", "2025 Hamburg", "2025 Hong Kong", "2025 Johannesburg", "2025 London Excel", "2025 Maastricht", "2025 Madrid", "2025 Melbourne", "2025 Mexico City", "2025 Mumbai", "2025 Oslo", "2025 Paris", "2025 Perth", "2025 Poznan", "2025 Rome", "2025 Seoul", "2025 Shanghai", "2025 Shenzhen", "2025 Singapore", "2025 Singapore Expo", "2025 Stockholm", "2025 Stuttgart", "2025 Sydney", "2025 Toronto", "2025 Utrecht", "2025 Valencia", "2025 Vancouver", "2025 Verona", "2025 Yokohama"];
+const CORES = ["#D1D6E5", "#F28A5C", "#70D4C2", "#AD9CF5"];
+const EST = ["SkiErg", "Sled Push", "Sled Pull", "Burpee Broad Jump", "Remo", "Farmers Carry", "Sandbag Lunges", "Wall Balls"];
+const $ = id => document.getElementById(id);
+PROVAS.forEach(p => { const o = document.createElement("option"); o.value = p; o.textContent = p.replace("Sao Paulo", "São Paulo"); $("prova").appendChild(o); });
+let tipo = "individual", modo = "nome"; const fotos = [];
+function seg(id, attr, cb) {
+  document.querySelectorAll(`#${id} button`).forEach(b => b.onclick = () => {
+    document.querySelectorAll(`#${id} button`).forEach(x => x.classList.toggle("on", x === b)); cb(b.dataset[attr]);
+  });
+}
+seg("modo", "m", m => { modo = m; ["nome", "link", "print"].forEach(k => $("m-" + k).classList.toggle("hide", m !== k)); });
+const PAISES = ["Brasil", "Argentina", "Portugal", "Estados Unidos", "Chile", "Uruguai", "Paraguai", "Colômbia", "Peru", "México", "Venezuela", "Equador", "Bolívia", "Espanha", "Itália", "França", "Alemanha", "Reino Unido", "Irlanda", "Holanda", "Bélgica", "Suíça", "Áustria", "Polônia", "Suécia", "Noruega", "Dinamarca", "Canadá", "Austrália", "Nova Zelândia", "África do Sul", "Japão", "China", "Coreia do Sul", "Índia", "Emirados Árabes Unidos", "Angola", "Moçambique", "Cabo Verde"];
+PAISES.forEach(p => { const o = document.createElement("option"); o.value = p; $("paises").appendChild(o); });
+let printB64 = "";
+$("ftprint").onchange = async e => { const f = e.target.files[0]; if (!f) return; printB64 = await reduz(f, 2000, 0.9);
+  $("pvprint").style.backgroundImage = `url(${printB64})`; $("pvprint").textContent = ""; $("pkprint").textContent = "Trocar print"; };
+async function reduz(f, max, q) {
+  const img = new Image(); img.src = URL.createObjectURL(f); await img.decode();
+  const k = Math.min(1, max / Math.max(img.width, img.height));
+  const c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); return c.toDataURL("image/jpeg", q);
+}
+function opcoes(id, lista) { $(id).innerHTML = lista.map(([v, t]) => `<option value="${v}">${t}</option>`).join(""); }
+seg("tipo", "t", t => { tipo = t; montar(); });
+function montar() {
+  const n = tipo === "individual" ? 1 : tipo === "dupla" ? 2 : 4;
+  $("equipe").classList.toggle("hide", tipo !== "quarteto");
+  $("lnprova").textContent = n === 1 ? "Sobrenome (como foi cadastrado no check-in)" : "Sobrenome de um dos integrantes (como foi cadastrado no check-in)";
+  $("lpnome").textContent = n === 1 ? "Nome" : "Nome desse integrante";
+  opcoes("divisao", tipo === "individual" ? [["open", "Open"], ["pro", "PRO"]] : tipo === "dupla" ? [["open", "Doubles"], ["pro", "Pro Doubles"]] : [["open", "Team Relay"]]);
+  opcoes("genero", n === 1 ? [["", "Selecione"], ["M", "Masculino"], ["F", "Feminino"]] : [["", "Selecione"], ["M", "Masculino"], ["F", "Feminino"], ["X", "Misto"]]);
+  const faixas = ["16-24", "25-29", "30-34", "35-39", "40-44", "45-49", "50-54", "55-59", "60-64", "65-69", "70+"];
+  opcoes("categoria", [["", "Não sei"]].concat(tipo === "quarteto" ? [["U40", "Até 39 (U40)"], ["40+", "40+"]] : faixas.map(f => [f, f])));
+  $("sub3").textContent = n === 1 ? "Nome do jeito que vai aparecer no vídeo (até 22 caracteres) e uma foto de frente, com o rosto bem visível."
+    : n === 2 ? "Cada integrante aparece com uma cor. Nome do jeito que vai aparecer no vídeo (até 22 caracteres) e uma foto de frente de cada um."
+    : "Cada integrante aparece com uma cor e faz as suas duas estações. Informe nome, foto e as duas estações de cada um.";
+  const box = $("pessoas"); box.innerHTML = ""; fotos.length = n; fotos.fill("");
+  for (let i = 0; i < n; i++) {
+    const el = document.createElement("div"); el.className = n === 1 ? "" : "pessoa";
+    el.innerHTML = (n === 1 ? "" : `<div class="tit"><span class="dot" style="background:${CORES[i]}"></span>Integrante ${i + 1}</div>`) +
+      `<label for="nv${i}">${n === 1 ? "Como seu nome vai aparecer no vídeo" : "Nome no vídeo"}</label><input id="nv${i}" maxlength="22" placeholder="ex.: ${["Ana Martins", "Bruno Lima", "Carla Souza", "Diego Alves"][i]}">` +
+      (tipo === "quarteto" ? `<label>Estações deste integrante</label><div class="duas"><select id="ea${i}"></select><select id="eb${i}"></select></div>` : "") +
+      `<label>Foto</label><div class="foto"><div class="prev" id="pv${i}" style="border-color:${n === 1 ? "var(--hot)" : CORES[i]}">foto</div><label for="ft${i}" class="pick" id="pk${i}">Escolher foto</label><input id="ft${i}" type="file" accept="image/*" class="hide"></div>`;
+    box.appendChild(el);
+    if (tipo === "quarteto") ["ea", "eb"].forEach((k, j) => {
+      const s = $(k + i); s.innerHTML = `<option value="">${j ? "2ª" : "1ª"} estação</option>` + EST.map((e, x) => `<option value="${x}">${x + 1} · ${e}</option>`).join("");
+    });
+    $("ft" + i).onchange = async e => {
+      const f = e.target.files[0]; if (!f) return;
+      const img = new Image(); img.src = URL.createObjectURL(f); await img.decode();
+      const k = Math.min(1, 1400 / Math.max(img.width, img.height));
+      const c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      fotos[i] = c.toDataURL("image/jpeg", 0.88);
+      $("pv" + i).style.backgroundImage = `url(${fotos[i]})`; $("pv" + i).textContent = ""; $("pk" + i).textContent = "Trocar foto";
+    };
+  }
+}
+montar();
+function aviso(t, ok) { const m = $("msg"); m.className = "msg " + (ok ? "ok" : "err"); m.textContent = t; }
+$("f").onsubmit = async e => {
+  e.preventDefault();
+  const n = fotos.length;
+  const membros = []; const estacao_de = Array(8).fill(null);
+  for (let i = 0; i < n; i++) {
+    const nv = $("nv" + i).value.trim();
+    if (!nv) return aviso(n === 1 ? "Escreva como o seu nome vai aparecer no vídeo." : `Escreva o nome do integrante ${i + 1}.`);
+    if (!fotos[i]) return aviso(n === 1 ? "Escolha uma foto." : `Escolha a foto do integrante ${i + 1}.`);
+    if (tipo === "quarteto") for (const k of ["ea", "eb"]) {
+      const v = $(k + i).value; if (v === "") return aviso(`Escolha as duas estações do integrante ${i + 1}.`);
+      if (estacao_de[+v] !== null) return aviso(`A estação ${+v + 1} (${EST[+v]}) foi escolhida duas vezes.`);
+      estacao_de[+v] = i;
+    }
+    membros.push({ nome: nv, foto: fotos[i] });
+  }
+  const d = { acao: "enviar", tipo, email: $("email").value.trim(), nome: $("nome").value.trim(), whatsapp: $("whats").value.trim(),
+    nome_video: tipo === "quarteto" ? $("nequipe").value.trim() : tipo === "dupla" ? membros.map(m => m.nome.split(" ")[0]).join(" & ") : membros[0].nome,
+    link_ficha: modo === "link" ? $("link").value.trim() : "", nome_na_prova: modo === "nome" ? $("nprova").value.trim() : "",
+    prova: modo === "nome" ? $("prova").value : "", print: modo === "print" ? printB64 : "",
+    busca: modo === "nome" ? { primeiro: $("pnome").value.trim(), dia: $("dia").value, divisao: $("divisao").value, genero: $("genero").value,
+      categoria: $("categoria").value, pais: $("pais").value.trim() } : null, membros, estacao_de: tipo === "quarteto" ? estacao_de : null };
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) return aviso("Confira o e-mail da compra.");
+  if (!d.nome) return aviso("Informe o seu nome.");
+  if (tipo === "quarteto" && !d.nome_video) return aviso("Escreva o nome da equipe.");
+  if (modo === "link" && !d.link_ficha.startsWith("https://results.hyrox.com/")) return aviso("O link precisa ser da ficha em results.hyrox.com.");
+  if (modo === "nome" && !d.nome_na_prova) return aviso("Informe o sobrenome cadastrado no check-in.");
+  if (modo === "nome" && !d.busca.primeiro) return aviso("Informe o nome.");
+  if (modo === "nome" && !d.busca.genero) return aviso("Selecione o gênero.");
+  if (modo === "print" && !d.print) return aviso("Escolha o print do resultado.");
+  if (!$("ok").checked) return aviso("Marque a autorização para seguirmos.");
+  $("go").disabled = true; $("go").textContent = "Enviando…";
+  try {
+    const r = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(d) });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.erro || "Não foi possível enviar.");
+    $("f").querySelectorAll("input,select,button").forEach(x => x.disabled = true);
+    aviso(j.pago
+      ? `Recebemos tudo! Pedido ${j.id}. O vídeo chega no e-mail ${d.email} em até 48 horas.`
+      : `Recebemos os dados (pedido ${j.id}), mas ainda não encontramos uma compra paga deste vídeo com o e-mail ${d.email}. Se você acabou de pagar, não precisa fazer nada: assim que a confirmação chegar, o vídeo entra na fila. Se comprou com outro e-mail, envie de novo usando esse e-mail.`, true);
+    $("go").textContent = "Enviado";
+  } catch (x) {
+    aviso(x.message + " Tente de novo em instantes."); $("go").disabled = false; $("go").textContent = "Enviar e gerar o vídeo";
+  }
+};
+</script>
+</body>
+</html>
