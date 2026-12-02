@@ -1,6 +1,270 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>Aprovações · Radar de Corrida</title>
-<!-- Link fixo (Leandro, 27/11/2026): o destino pode mudar sem trocar o link que a Aline usa. Trocar só a URL abaixo. -->
-<meta http-equiv="refresh" content="0;url=https://claude.ai/artifact/Anzx1E8KvY2tFBBqxwJ5TH"><link rel="canonical" href="https://claude.ai/artifact/Anzx1E8KvY2tFBBqxwJ5TH">
-<style>body{margin:0;background:#1D1220;color:#F4ECF4;font:16px system-ui;display:grid;place-items:center;min-height:100vh}a{color:#F28A5B}</style></head>
-<body><p>Abrindo Aprovações… <a href="https://claude.ai/artifact/Anzx1E8KvY2tFBBqxwJ5TH">toque aqui se não abrir</a></p><script>location.replace("https://claude.ai/artifact/Anzx1E8KvY2tFBBqxwJ5TH")</script></body></html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Aprovações · Radar de Corrida</title>
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Quadro de aprovações da Aline. Lê e grava na planilha "Agência Radar · Operação" (Google Drive)
+   pelo serviço da base (Apps Script). Não depende do PC, da central nem de nenhuma conta do Claude.
+   A chave de acesso vem no link da Aline (#k=...) e fica guardada no aparelho dela. */
+:root{color-scheme:light dark;
+  --plum:#1D1220;--lilac:#B993E0;--lilac-soft:light-dark(#EFE6F8,#2E2136);
+  --orange:#FF7A2F;--orange-soft:light-dark(#FFF0E6,#3A2318);--green:#23A36B;--green-soft:light-dark(#E5F6EE,#16301F);
+  --bg:light-dark(#F7F3FA,#140C17);--card:light-dark(#FFFFFF,#22162A);--ink:light-dark(#1D1220,#F4EEF6);
+  --muted:light-dark(#6B5A72,#B8A8BF);--line:light-dark(#E4D9EA,#3A2C42)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
+header{background:var(--plum);color:#F4EEF6;padding:clamp(22px,4vw,40px) max(5vw,16px) 0}
+.marca{font:700 14px/1 Urbanist,sans-serif;color:var(--lilac);margin:0 0 10px}
+h1{font:800 clamp(28px,5vw,42px)/1.05 Urbanist,sans-serif;margin:0 0 10px}
+.intro{margin:0;max-width:62ch;color:#D8CCDD}
+.passos{display:flex;flex-wrap:wrap;gap:8px 18px;margin:16px 0 0;padding:0;list-style:none;font-size:14px;color:#E9DFF0}
+.passos b{color:#fff}
+.abas{display:flex;gap:6px;margin-top:22px}
+.abas button{border:0;border-radius:12px 12px 0 0;padding:12px 18px;font:700 15px Urbanist,sans-serif;background:transparent;color:#D8CCDD;cursor:pointer}
+.abas button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+main{padding:22px max(5vw,16px);max-width:1280px;margin:0 auto}
+.aviso{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--muted);margin-bottom:16px}
+.aviso.ok{border-color:var(--green);color:var(--ink)}
+.quadro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.col{background:var(--lilac-soft);border-radius:18px;padding:12px;min-height:220px;border:2px solid transparent}
+.col[data-c=pendencias]{background:var(--orange-soft)}.col[data-c=aprovados]{background:var(--green-soft)}
+.col.alvo{border-color:var(--lilac)}
+.col h2{display:flex;align-items:center;gap:8px;font:700 18px/1.2 Urbanist,sans-serif;margin:4px 6px}
+.col h2 .n{margin-left:auto;font:700 13px/1 "Plus Jakarta Sans";background:var(--card);border-radius:999px;padding:5px 10px;color:var(--muted)}
+.col .dica{font-size:13px;color:var(--muted);margin:0 6px 12px}
+.ponto{width:10px;height:10px;border-radius:50%;background:var(--lilac);flex:none}
+[data-c=pendencias] .ponto{background:var(--orange)}[data-c=aprovados] .ponto{background:var(--green)}
+.lista{display:grid;gap:10px}
+.vazio{border:2px dashed var(--line);border-radius:14px;padding:20px 14px;text-align:center;color:var(--muted);font-size:14px}
+.cartao{background:var(--card);border-radius:14px;padding:14px 14px 12px;box-shadow:0 1px 0 var(--line),0 6px 18px -12px rgba(29,18,32,.35);border-left:5px solid var(--lilac)}
+[data-c=pendencias] .cartao{border-left-color:var(--orange)}[data-c=aprovados] .cartao{border-left-color:var(--green)}
+.cartao.arrastando{opacity:.35}
+.topo{display:flex;gap:10px;align-items:flex-start}
+.alca{flex:none;width:44px;height:44px;margin:-6px -6px 0 auto;border:0;background:transparent;color:var(--muted);border-radius:10px;cursor:grab;touch-action:none;display:grid;place-items:center}
+.fmt{display:inline-block;font:700 12px/1 "Plus Jakarta Sans";padding:5px 9px;border-radius:999px;background:var(--plum);color:#fff;margin-bottom:8px}
+.fmt.aj{background:var(--orange);color:#1D1220;margin-left:4px}
+.cartao h3{font:700 17px/1.25 Urbanist,sans-serif;margin:0 0 6px}
+.meta{font-size:14px;color:var(--muted);margin:0}.meta b{color:var(--ink);font-weight:600}
+.desc{font-size:14px;margin:8px 0 0;white-space:pre-line}
+details.leg{margin-top:8px;font-size:14px}details.leg summary{cursor:pointer;font-weight:600;color:var(--muted)}
+details.leg p{white-space:pre-line;background:var(--bg);border-radius:10px;padding:10px;margin:6px 0 0}
+.midia{margin-top:12px;display:grid;gap:8px}
+.midia iframe{display:block;width:100%;aspect-ratio:9/16;max-height:72vh;border:0;border-radius:12px;background:#000}
+.fotos{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+.fotos button{flex:0 0 78%;scroll-snap-align:start;padding:0;border:0;border-radius:12px;overflow:hidden;background:#000;cursor:zoom-in}
+.fotos button:only-child{flex-basis:100%}
+.fotos img{display:block;width:100%;max-height:60vh;object-fit:contain}
+.sem-midia{font-size:13px;color:var(--muted);margin:10px 0 0}
+.depois{margin-top:10px;font-size:13px;font-weight:600;color:var(--muted)}
+.chave{display:flex;margin-top:6px;border:1.5px solid var(--line);border-radius:12px;padding:3px;gap:3px;background:var(--bg)}
+.chave button{flex:1 1 0;min-height:40px;border:0;border-radius:9px;background:transparent;color:var(--ink);font:600 14px "Plus Jakarta Sans";cursor:pointer;padding:6px 8px}
+.chave button[aria-pressed=true]{background:var(--orange);color:#1D1220}
+label.pend{display:block;margin-top:12px;font-size:13px;font-weight:600;color:light-dark(#B5480E,#FFA46B)}
+textarea{width:100%;margin-top:6px;min-height:84px;resize:vertical;font:16px/1.45 "Plus Jakarta Sans",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--orange);border-radius:10px;padding:10px}
+textarea.erro{box-shadow:0 0 0 3px rgba(255,122,47,.35)}
+.mover{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.mover button{flex:1 1 0;min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 13px "Plus Jakarta Sans";cursor:pointer;padding:6px 8px}
+.mover button[aria-pressed=true]{background:var(--plum);border-color:var(--plum);color:#fff}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--lilac);outline-offset:2px}
+.barra{position:fixed;left:0;right:0;bottom:0;background:var(--plum);color:#F4EEF6;padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:14px;flex-wrap:wrap;z-index:5}
+.barra .res{font-size:14px;flex:1 1 220px}.barra .res b{color:#fff}
+.btn{min-height:48px;border:0;border-radius:12px;padding:0 22px;background:var(--orange);color:#1D1220;font:700 16px "Plus Jakarta Sans";cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn[disabled]{opacity:.6;cursor:wait}
+.btn.sec{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.fantasma{position:fixed;pointer-events:none;z-index:20;width:min(320px,80vw);transform:rotate(2deg);box-shadow:0 18px 40px -10px rgba(29,18,32,.5)}
+.fantasma iframe{display:none}
+.modal{position:fixed;inset:0;background:rgba(20,12,23,.6);display:none;place-items:center;padding:16px;z-index:30}
+.modal.aberto{display:grid}
+#zoom{background:rgba(10,6,12,.92)}#zoom img{max-width:100%;max-height:86vh;border-radius:12px;display:block}
+#zoom .fechar{position:fixed;top:12px;right:12px;background:#fff;color:#1D1220}
+/* cronograma */
+.semana{display:grid;gap:14px}
+.dia{background:var(--card);border-radius:16px;padding:14px 16px;border:1px solid var(--line)}
+.dia h3{font:800 18px/1.2 Urbanist,sans-serif;margin:0 0 10px;text-transform:capitalize}
+.item{display:grid;grid-template-columns:56px 1fr auto;gap:10px;align-items:start;padding:8px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0}
+.item .h{font-weight:700;color:var(--muted);font-size:14px}
+.item .t{font-weight:600}.item .s{font-size:13px;color:var(--muted)}
+.st{font:700 12px/1 "Plus Jakarta Sans";padding:6px 9px;border-radius:999px;background:var(--lilac-soft);white-space:nowrap}
+.st.publicada{background:var(--green-soft);color:var(--green)}.st.aprovacao,.st.ajuste{background:var(--orange-soft);color:light-dark(#B5480E,#FFA46B)}.st.aprovada{background:var(--green-soft)}
+@media(max-width:820px){.quadro{grid-template-columns:minmax(0,1fr)}.col{min-height:0}}
+</style>
+</head>
+<body>
+<header>
+  <p class="marca">Radar de Corrida · Agência</p>
+  <h1>Suas aprovações</h1>
+  <p class="intro">As peças esperando a sua decisão, com o vídeo e as fotos dentro do cartão. O que você enviar aqui chega direto na base da agência, na hora.</p>
+  <ul class="passos">
+    <li><b>1.</b> Assista à peça no cartão</li>
+    <li><b>2.</b> Leve para Aprovados ou Pendências</li>
+    <li><b>3.</b> Em Pendências, escreva o que corrigir</li>
+    <li><b>4.</b> Toque em <b>Enviar para a agência</b></li>
+  </ul>
+  <div class="abas" role="tablist">
+    <button role="tab" id="t-ap" aria-selected="true" data-aba="ap">Aprovações</button>
+    <button role="tab" id="t-cr" aria-selected="false" data-aba="cr">Cronograma</button>
+  </div>
+</header>
+<main>
+  <div id="aviso" class="aviso">Carregando…</div>
+  <section id="p-ap"><div id="quadro" class="quadro" hidden></div></section>
+  <section id="p-cr" hidden><div id="semana" class="semana"></div></section>
+</main>
+<div class="barra" id="barra" hidden>
+  <div class="res" id="resumo"></div>
+  <button class="btn" id="enviar" type="button">Enviar para a agência</button>
+</div>
+<div class="modal" id="zoom" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+  <button class="btn fechar" id="zoomFechar" type="button">Fechar</button>
+  <img id="zoomImg" alt="">
+</div>
+<script>
+{
+const API = 'https://script.google.com/macros/s/AKfycbxaD8qsZ3NXDdLb8IWMHTd6ykoiZSvKsRby_Gpke8oDLrTGSGgK5dPLLn1jbHCdXphL/exec';
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+const COLS = [
+  { c: 'aline', nome: 'Para Aline', dica: 'Peças novas esperando sua análise.' },
+  { c: 'pendencias', nome: 'Pendências', dica: 'Precisa de ajuste: escreva o que corrigir.' },
+  { c: 'aprovados', nome: 'Aprovados', dica: 'Pode seguir como está.' }
+];
+const curto = { aline: 'Para Aline', pendencias: 'Pendência', aprovados: 'Aprovado' };
+/* chave: vem no link (#k=...) e fica guardada no aparelho */
+let K = '';
+try { const m = location.hash.match(/k=([\w-]+)/); if (m) { K = m[1]; localStorage.setItem('radar-quadro-k', K); history.replaceState(null, '', location.pathname + (location.hash.includes('cronograma') ? '#cronograma' : '')); } else K = localStorage.getItem('radar-quadro-k') || ''; } catch (e) {}
+let rascunho = {}; try { rascunho = JSON.parse(localStorage.getItem('radar-quadro-rascunho') || '{}'); } catch (e) {}
+const guardar = () => { try { localStorage.setItem('radar-quadro-rascunho', JSON.stringify(rascunho)); } catch (e) {} };
+let pecas = [], arr = null;
+const estado = id => rascunho[id] || (rascunho[id] = { coluna: 'aline', ajuste: '', depois: 'rever' });
+const msg = (t, ok) => { const a = $('#aviso'); a.hidden = !t; a.textContent = t || ''; a.classList.toggle('ok', !!ok); };
+
+function midia(p) {
+  const m = p.midia || [];
+  if (!m.length) return '<p class="sem-midia">A mídia desta peça ainda não foi anexada. Peça à agência antes de aprovar.</p>';
+  const v = m.filter(x => x.tipo === 'video'), f = m.filter(x => x.tipo !== 'video');
+  return `<div class="midia">
+    ${v.map(x => `<iframe src="https://drive.google.com/file/d/${esc(x.id)}/preview" allow="autoplay" loading="lazy" title="Vídeo da peça"></iframe>`).join('')}
+    ${f.length ? `<div class="fotos">${f.map(x => `<button type="button" data-zoom="${esc(x.id)}" aria-label="Ampliar"><img src="https://drive.google.com/thumbnail?id=${esc(x.id)}&sz=w1600" alt="${esc(p.titulo)}" loading="lazy"></button>`).join('')}</div>` : ''}
+  </div>`;
+}
+function quandoPub(p) { if (!p.data) return 'a definir'; const d = new Date(p.data + 'T12:00:00'); return d.toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: '2-digit' }).replace('.', '') + (p.hora ? ' · ' + p.hora : ''); }
+function cartao(p) {
+  const e = estado(p.id), c = e.coluna;
+  return `<article class="cartao" data-id="${esc(p.id)}">
+    <div class="topo"><div>
+      ${p.formato ? `<span class="fmt">${esc(p.formato)}</span>` : ''}${p.status === 'ajuste' ? '<span class="fmt aj">versão corrigida</span>' : ''}
+      <h3>${esc(p.titulo)}</h3>
+      <p class="meta">Publicação: <b>${esc(quandoPub(p))}</b></p>
+    </div>
+    <button class="alca" type="button" data-arrastar="${esc(p.id)}" aria-label="Arrastar" title="Arrastar"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><g fill="currentColor"><circle cx="7" cy="4" r="1.7"/><circle cx="13" cy="4" r="1.7"/><circle cx="7" cy="10" r="1.7"/><circle cx="13" cy="10" r="1.7"/><circle cx="7" cy="16" r="1.7"/><circle cx="13" cy="16" r="1.7"/></g></svg></button></div>
+    ${midia(p)}
+    ${p.descricao ? `<p class="desc">${esc(p.descricao)}</p>` : ''}
+    ${p.legenda ? `<details class="leg"><summary>Ver a legenda</summary><p>${esc(p.legenda)}</p></details>` : ''}
+    ${c === 'pendencias' ? `<label class="pend" for="p-${esc(p.id)}">O que precisa ser corrigido?</label>
+      <textarea id="p-${esc(p.id)}" data-id="${esc(p.id)}" placeholder="Ex.: trocar a música, aumentar a legenda, conferir o preço…">${esc(e.ajuste)}</textarea>
+      <p class="depois">Depois do ajuste:</p>
+      <div class="chave" role="group">
+        <button type="button" data-depois="${esc(p.id)}" data-v="rever" aria-pressed="${e.depois !== 'publicar'}">Quero ver de novo</button>
+        <button type="button" data-depois="${esc(p.id)}" data-v="publicar" aria-pressed="${e.depois === 'publicar'}">Pode publicar</button>
+      </div>` : ''}
+    <div class="mover" role="group" aria-label="Mover para">
+      ${COLS.map(k => `<button type="button" data-mover="${esc(p.id)}" data-para="${k.c}" aria-pressed="${c === k.c}">${curto[k.c]}</button>`).join('')}
+    </div>
+  </article>`;
+}
+function render() {
+  const foco = document.activeElement?.dataset?.id;
+  $('#quadro').innerHTML = COLS.map(k => {
+    const l = pecas.filter(p => estado(p.id).coluna === k.c);
+    return `<section class="col" data-c="${k.c}"><h2><span class="ponto"></span>${k.nome}<span class="n">${l.length}</span></h2><p class="dica">${k.dica}</p>
+      <div class="lista">${l.length ? l.map(cartao).join('') : '<div class="vazio">Leve uma peça para cá</div>'}</div></section>`;
+  }).join('');
+  if (foco) { const t = document.querySelector(`textarea[data-id="${CSS.escape(foco)}"]`); if (t) { t.focus(); t.setSelectionRange(t.value.length, t.value.length); } }
+  const n = c => pecas.filter(p => estado(p.id).coluna === c).length;
+  $('#resumo').innerHTML = `<b>${n('aprovados')}</b> aprovado(s) · <b>${n('pendencias')}</b> com pendência · <b>${n('aline')}</b> para analisar`;
+}
+function mover(id, para) { estado(id).coluna = para; guardar(); render(); if (para === 'pendencias') setTimeout(() => document.querySelector(`textarea[data-id="${CSS.escape(id)}"]`)?.focus(), 30); }
+
+/* arrastar pela alça */
+document.addEventListener('pointerdown', e => {
+  const h = e.target.closest('[data-arrastar]'); if (!h) return; e.preventDefault();
+  const card = h.closest('.cartao'); const g = card.cloneNode(true); g.classList.add('fantasma'); document.body.appendChild(g); card.classList.add('arrastando');
+  arr = { id: h.dataset.arrastar, card, g, alvo: null }; pos(e);
+});
+function pos(e) { if (!arr) return; arr.g.style.left = (e.clientX - 30) + 'px'; arr.g.style.top = (e.clientY - 24) + 'px';
+  const col = document.elementFromPoint(e.clientX, e.clientY)?.closest('.col'); document.querySelectorAll('.col.alvo').forEach(c => c !== col && c.classList.remove('alvo'));
+  if (col) col.classList.add('alvo'); arr.alvo = col?.dataset.c || null;
+  if (e.clientY < 70) scrollBy(0, -12); else if (e.clientY > innerHeight - 150) scrollBy(0, 12); }
+document.addEventListener('pointermove', e => { if (arr) { e.preventDefault(); pos(e); } }, { passive: false });
+function soltar() { if (!arr) return; const { id, card, g, alvo } = arr; arr = null; g.remove(); card.classList.remove('arrastando'); document.querySelectorAll('.col.alvo').forEach(c => c.classList.remove('alvo')); if (alvo) mover(id, alvo); }
+document.addEventListener('pointerup', soltar); document.addEventListener('pointercancel', soltar);
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-mover]'); if (b) mover(b.dataset.mover, b.dataset.para);
+  const d = e.target.closest('[data-depois]'); if (d) { estado(d.dataset.depois).depois = d.dataset.v; guardar(); d.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === d))); }
+  const z = e.target.closest('[data-zoom]'); if (z) { $('#zoomImg').src = `https://drive.google.com/thumbnail?id=${z.dataset.zoom}&sz=w2400`; $('#zoom').classList.add('aberto'); }
+  const a = e.target.closest('[data-aba]'); if (a) aba(a.dataset.aba);
+});
+$('#zoomFechar').addEventListener('click', () => $('#zoom').classList.remove('aberto'));
+document.addEventListener('input', e => { const t = e.target.closest('textarea[data-id]'); if (!t) return; t.classList.remove('erro'); estado(t.dataset.id).ajuste = t.value; guardar(); });
+
+async function api(acao, corpo) {
+  if (corpo) { const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ ...corpo, acao, k: K }) }); return r.json(); }
+  const r = await fetch(`${API}?acao=${acao}&k=${encodeURIComponent(K)}&_=${Date.now()}`); return r.json();
+}
+$('#enviar').addEventListener('click', async () => {
+  const ap = pecas.filter(p => estado(p.id).coluna === 'aprovados');
+  const pe = pecas.filter(p => estado(p.id).coluna === 'pendencias');
+  const falta = pe.filter(p => !estado(p.id).ajuste.trim());
+  if (falta.length) { falta.forEach(p => document.querySelector(`textarea[data-id="${CSS.escape(p.id)}"]`)?.classList.add('erro'));
+    document.querySelector(`textarea[data-id="${CSS.escape(falta[0].id)}"]`)?.focus(); msg('Falta escrever o que corrigir em ' + (falta.length === 1 ? '1 peça' : falta.length + ' peças') + ' de Pendências.'); return; }
+  if (!ap.length && !pe.length) { msg('Leve ao menos uma peça para Aprovados ou Pendências antes de enviar.'); return; }
+  const b = $('#enviar'); b.disabled = true; b.textContent = 'Enviando…';
+  try {
+    const decisoes = [...ap.map(p => ({ id: p.id, decisao: 'aprovado' })), ...pe.map(p => ({ id: p.id, decisao: 'ajuste', ajuste: estado(p.id).ajuste.trim(), depois: estado(p.id).depois }))];
+    const r = await api('decisoes', { decisoes });
+    if (!r.ok) throw new Error(r.erro || 'erro');
+    r.gravados.forEach(id => delete rascunho[id]); guardar();
+    msg(`Recebido pela agência ✓ ${r.gravados.length} decisão(ões) gravada(s) às ${new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}. O Leandro foi avisado por e-mail.`, true);
+    await carregar(true);
+  } catch (e) { msg('Não consegui enviar agora (' + e.message + '). Suas escolhas continuam salvas neste aparelho: tente de novo em instantes.'); }
+  b.disabled = false; b.textContent = 'Enviar para a agência';
+});
+
+function nomeStatus(s) { return ({ ideia: 'ideia', producao: 'em produção', aprovacao: 'para você aprovar', ajuste: 'em ajuste', aprovada: 'aprovada', publicada: 'publicada', pausada: 'pausada', 'aguardando Aline': 'aguardando você' })[s] || s; }
+async function cronograma() {
+  $('#semana').innerHTML = '<div class="aviso">Carregando o cronograma…</div>';
+  try {
+    const r = await api('cronograma'); if (!r.ok) throw new Error(r.erro);
+    const it = r.itens.filter(x => x['Data'] && !['cancelada', 'concluida'].includes(x['Status'])).sort((a, b) => (a['Data'] + a['Hora']).localeCompare(b['Data'] + b['Hora']));
+    const dias = {}; it.forEach(x => (dias[x['Data']] = dias[x['Data']] || []).push(x));
+    $('#semana').innerHTML = Object.keys(dias).slice(0, 16).map(d => `<div class="dia"><h3>${new Date(d + 'T12:00:00').toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: '2-digit' })}</h3>
+      ${dias[d].map(x => `<div class="item"><span class="h">${esc(x['Hora'] || '—')}</span><div><div class="t">${esc(x['Título'])}</div><div class="s">${esc(x['Formato'])} · ${esc(x['Pilar'])}</div></div><span class="st ${esc(x['Status'])}">${esc(nomeStatus(x['Status']))}</span></div>`).join('')}</div>`).join('') || '<div class="aviso">Nada programado ainda.</div>';
+  } catch (e) { $('#semana').innerHTML = `<div class="aviso">Não consegui carregar o cronograma (${esc(e.message)}).</div>`; }
+}
+function aba(q) { $('#t-ap').setAttribute('aria-selected', q === 'ap'); $('#t-cr').setAttribute('aria-selected', q === 'cr'); $('#p-ap').hidden = q !== 'ap'; $('#p-cr').hidden = q !== 'cr'; $('#barra').hidden = q !== 'ap' || !pecas.length; if (q === 'cr') cronograma(); }
+
+async function carregar(silencioso) {
+  if (!K) { msg('Este link precisa da sua chave. Abra o quadro pelo link que a agência mandou para você.'); return; }
+  try {
+    const r = await api('quadro'); if (!r.ok) throw new Error(r.erro === 'chave' ? 'chave inválida' : r.erro);
+    pecas = r.pecas.filter(p => p.status !== 'aprovada');
+    Object.keys(rascunho).forEach(id => { if (!pecas.some(p => p.id === id)) delete rascunho[id]; }); guardar();
+    if (!silencioso) msg(pecas.length ? '' : 'Tudo em dia! Nenhuma peça esperando a sua aprovação agora.', !pecas.length);
+    else if (!pecas.length) msg($('#aviso').textContent + ' Tudo em dia agora.', true);
+    $('#quadro').hidden = !pecas.length; $('#barra').hidden = !pecas.length || $('#p-ap').hidden;
+    render();
+  } catch (e) { msg('Não consegui abrir o quadro agora (' + e.message + '). Confira a internet e abra de novo.'); }
+}
+carregar();
+if (location.hash.includes('cronograma')) aba('cr');
+}
+</script>
+</body>
+</html>
