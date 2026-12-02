@@ -221,3 +221,8 @@ Leia este arquivo antes de mexer no radar. Atualize-o sempre que mudar regras, t
 - SEM foto e SEM @ da Aline nas artes (a marca é a empresa Radar de Corrida, para facilitar parceiros que não querem associar a marca a uma pessoa). O @amartinscc continua no site e na bio do Radar. Também saíram "Cupom da Aline" (vira "Cupom X") e o selo "A Aline vai correr" das artes e legendas automáticas.
 - Prévias de link (`og/`, `src/paginas.py`, VERSAO v2) e capas dos carrosséis do fim de semana e do mês (`src/carrossel.py` c7, `src/carrossel_mes.py` m5) usam o logo oficial no lugar da foto da Aline.
 - As artes do Modo Aline (Eu vou correr, pós-prova, kit para a parceira) continuam com a Aline: são dela, para o perfil dela.
+
+
+## Links da Ticket Sports (02/12/2026)
+- A Ticket Sports mudou o site: `ticketsports.com.br/e/<id>` sozinho abre com "Erro ao carregar os dados do evento". O formato que funciona é `/e/<texto>--<id>` (dois hífens antes do número).
+- Corrigidos os 249 links de provas no index.html. O template (JS) e o `src/paginas.py` normalizam automaticamente qualquer link da Ticket Sports que chegue fora do formato, então as tarefas automáticas não reintroduzem o problema.

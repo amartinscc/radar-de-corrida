@@ -1032,6 +1032,8 @@ __DATA__
   const nomeK = s => String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'');
   const LOJAS = {}; ((data.parceiros||{}).marcas||[]).forEach(m => { LOJAS[nomeK(m.nome)] = m; });
   const lojaDe = o => LOJAS[nomeK(o && o.loja)] || null;
+  // Ticket Sports: o link só abre no formato /e/<texto>--<id>; /e/<id> sozinho dá "Erro ao carregar os dados do evento" (02/12/2026)
+  (data.provas||[]).forEach(p => { try{ if(p.link && /ticketsports\.com\.br/i.test(p.link) && !/--\d{4,7}\/?$/.test(p.link.split(/[?#]/)[0])){ const id = (p.link.split(/[?#]/)[0].match(/(\d{4,7})\/?$/)||[])[1]; if(id){ const sl = (p.nome||'evento').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60) || 'evento'; p.link = 'https://www.ticketsports.com.br/e/' + sl + '--' + id; } } }catch(e){} });
   data.ofertas = (data.ofertas||[]).filter(o => { const m = lojaDe(o); return m && !m.oculto && o.link && typeof o.preco === 'number'; })
     .map(o => { const m = lojaDe(o); return (!m.afiliada && !o.cupom && m.cupom) ? {...o, cupom: m.cupom, cupomAline: true} : o; });
   const tenis = withOff(data.ofertas), roupas = withOff(data.artigos);

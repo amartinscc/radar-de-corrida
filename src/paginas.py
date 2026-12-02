@@ -405,6 +405,11 @@ def main():
     novos_man, gravadas, ativos = {}, 0, {'prova': set(), 'tenis': set()}
 
     provas = d.get('provas') or []
+    for _p in provas:  # Ticket Sports só abre /e/<texto>--<id> (02/12/2026)
+        _l = _p.get('link') or ''
+        if 'ticketsports.com.br' in _l and not re.search(r'--\d{4,7}/?$', _l.split('?')[0]):
+            _mm = re.search(r'(\d{4,7})/?(?:[?#].*)?$', _l)
+            if _mm: _p['link'] = f"https://www.ticketsports.com.br/e/{slug(_p['nome'])[:60].rstrip('-') or 'evento'}--{_mm.group(1)}"
     ps = slugs(provas, prova_base, prova_extra)
     ofertas = achados_ativos(d)
     ts = slugs(ofertas, tenis_base, tenis_extra)
