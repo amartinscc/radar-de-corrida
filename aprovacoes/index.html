@@ -31,9 +31,13 @@ h1{font:800 clamp(28px,5vw,42px)/1.05 Urbanist,sans-serif;margin:0 0 10px}
 main{padding:22px max(5vw,16px);max-width:1280px;margin:0 auto}
 .aviso{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--muted);margin-bottom:16px}
 .aviso.ok{border-color:var(--green);color:var(--ink)}
-.quadro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.quadro{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start}
 .col{background:var(--lilac-soft);border-radius:18px;padding:12px;min-height:220px;border:2px solid transparent}
-.col[data-c=pendencias]{background:var(--orange-soft)}.col[data-c=aprovados]{background:var(--green-soft)}
+.col[data-c=pendencias]{background:var(--orange-soft)}.col[data-c=ajustando]{background:light-dark(#EEEAF0,#1E1622);border:2px dashed var(--line)}[data-c=ajustando] .ponto{background:var(--muted)}[data-c=ajustando] .cartao{border-left-color:var(--muted)}
+.pedido{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--orange-soft);font-size:14px}.pedido b{display:block;font-size:12px;color:light-dark(#B5480E,#FFA46B)}
+.fmt.ok{background:var(--green);color:#fff;margin-left:4px}
+.chave button[data-v=agora][aria-pressed=true]{background:#D93025;color:#fff}
+.modal .caixa{background:var(--card);color:var(--ink);border-radius:18px;max-width:560px;width:100%;max-height:90vh;overflow:auto;padding:22px}.caixa h2{font:800 24px/1.15 Urbanist,sans-serif;margin:0 0 8px}.caixa pre{white-space:pre-wrap;background:var(--bg);border-radius:12px;padding:14px;font:14px/1.5 'Plus Jakarta Sans',sans-serif;margin:12px 0 16px;border:1px solid var(--line)}.acoes{display:flex;gap:10px;flex-wrap:wrap}.col[data-c=aprovados]{background:var(--green-soft)}
 .col.alvo{border-color:var(--lilac)}
 .col h2{display:flex;align-items:center;gap:8px;font:700 18px/1.2 Urbanist,sans-serif;margin:4px 6px}
 .col h2 .n{margin-left:auto;font:700 13px/1 "Plus Jakarta Sans";background:var(--card);border-radius:999px;padding:5px 10px;color:var(--muted)}
@@ -93,7 +97,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid va
 .item .t{font-weight:600}.item .s{font-size:13px;color:var(--muted)}
 .st{font:700 12px/1 "Plus Jakarta Sans";padding:6px 9px;border-radius:999px;background:var(--lilac-soft);white-space:nowrap}
 .st.publicada{background:var(--green-soft);color:var(--green)}.st.aprovacao,.st.ajuste{background:var(--orange-soft);color:light-dark(#B5480E,#FFA46B)}.st.aprovada{background:var(--green-soft)}
-@media(max-width:820px){.quadro{grid-template-columns:minmax(0,1fr)}.col{min-height:0}}
+@media(max-width:1100px){.quadro{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:820px){.quadro{grid-template-columns:minmax(0,1fr)}.col{min-height:0}}
 </style>
 </head>
 <body>
@@ -106,6 +110,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid va
     <li><b>2.</b> Leve para Aprovados ou Pendências</li>
     <li><b>3.</b> Em Pendências, escreva o que corrigir</li>
     <li><b>4.</b> Toque em <b>Enviar para a agência</b></li>
+    <li>🚨 Precisa no ar já? Em Aprovados, marque <b>Postar agora</b></li>
   </ul>
   <div class="abas" role="tablist">
     <button role="tab" id="t-ap" aria-selected="true" data-aba="ap">Aprovações</button>
@@ -121,6 +126,18 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid va
   <div class="res" id="resumo"></div>
   <button class="btn" id="enviar" type="button">Enviar para a agência</button>
 </div>
+<div class="modal" id="mAgora" role="dialog" aria-modal="true" aria-labelledby="mAgoraT">
+  <div class="caixa">
+    <h2 id="mAgoraT">Mensagem copiada ✓</h2>
+    <p style="margin:0">Cole na conversa com a <b>central no WhatsApp</b> da agência para postar agora:</p>
+    <pre id="txtAgora"></pre>
+    <div class="acoes">
+      <a class="btn" id="zapAgora" href="#" target="_blank" rel="noopener">Abrir o WhatsApp da agência</a>
+      <button class="btn sec" id="copiarAgora" type="button">Copiar de novo</button>
+      <button class="btn sec" id="fecharAgora" type="button">Fechar</button>
+    </div>
+  </div>
+</div>
 <div class="modal" id="zoom" role="dialog" aria-modal="true" aria-label="Foto ampliada">
   <button class="btn fechar" id="zoomFechar" type="button">Fechar</button>
   <img id="zoomImg" alt="">
@@ -133,16 +150,20 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<':
 const COLS = [
   { c: 'aline', nome: 'Para Aline', dica: 'Peças novas esperando sua análise.' },
   { c: 'pendencias', nome: 'Pendências', dica: 'Precisa de ajuste: escreva o que corrigir.' },
-  { c: 'aprovados', nome: 'Aprovados', dica: 'Pode seguir como está.' }
+  { c: 'aprovados', nome: 'Aprovados', dica: 'Pode seguir como está.' },
+  { c: 'ajustando', nome: 'Aguardando ajuste', dica: 'A agência está corrigindo. Volta para você quando estiver pronto.', fixa: true }
 ];
+const ZAP = '5521920509729';
 const curto = { aline: 'Para Aline', pendencias: 'Pendência', aprovados: 'Aprovado' };
+const MOVEIS = COLS.filter(k => !k.fixa);
 /* chave: vem no link (#k=...) e fica guardada no aparelho */
 let K = '';
 try { const m = location.hash.match(/k=([\w-]+)/); if (m) { K = m[1]; localStorage.setItem('radar-quadro-k', K); history.replaceState(null, '', location.pathname + (location.hash.includes('cronograma') ? '#cronograma' : '')); } else K = localStorage.getItem('radar-quadro-k') || ''; } catch (e) {}
 let rascunho = {}; try { rascunho = JSON.parse(localStorage.getItem('radar-quadro-rascunho') || '{}'); } catch (e) {}
 const guardar = () => { try { localStorage.setItem('radar-quadro-rascunho', JSON.stringify(rascunho)); } catch (e) {} };
 let pecas = [], arr = null;
-const estado = id => rascunho[id] || (rascunho[id] = { coluna: 'aline', ajuste: '', depois: 'rever' });
+const estado = id => rascunho[id] || (rascunho[id] = { coluna: 'aline', ajuste: '', depois: 'rever', quando: 'programado' });
+const colDe = p => p.status === 'ajuste' ? 'ajustando' : estado(p.id).coluna;
 const msg = (t, ok) => { const a = $('#aviso'); a.hidden = !t; a.textContent = t || ''; a.classList.toggle('ok', !!ok); };
 
 function midia(p) {
@@ -156,11 +177,18 @@ function midia(p) {
 }
 function quandoPub(p) { if (!p.data) return 'a definir'; const d = new Date(p.data + 'T12:00:00'); return d.toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: '2-digit' }).replace('.', '') + (p.hora ? ' · ' + p.hora : ''); }
 function cartao(p) {
-  const e = estado(p.id), c = e.coluna;
+  const e = estado(p.id), c = colDe(p);
+  if (c === 'ajustando') return `<article class="cartao" data-id="${esc(p.id)}">
+    ${p.formato ? `<span class="fmt">${esc(p.formato)}</span>` : ''}
+    <h3>${esc(p.titulo)}</h3>
+    ${p.pedido_ajuste ? `<div class="pedido"><b>Você pediu</b>${esc(p.pedido_ajuste)}${p.depois ? `<br><small>Depois do ajuste: ${esc(p.depois)}</small>` : ''}</div>` : ''}
+    ${midia(p)}
+  </article>`;
   return `<article class="cartao" data-id="${esc(p.id)}">
     <div class="topo"><div>
-      ${p.formato ? `<span class="fmt">${esc(p.formato)}</span>` : ''}${p.status === 'ajuste' ? '<span class="fmt aj">versão corrigida</span>' : ''}
+      ${p.formato ? `<span class="fmt">${esc(p.formato)}</span>` : ''}${p.corrigida ? '<span class="fmt aj">versão corrigida</span>' : ''}
       <h3>${esc(p.titulo)}</h3>
+      ${p.corrigida && p.pedido_ajuste ? `<p class="meta">Ajuste feito: <b>${esc(p.pedido_ajuste)}</b></p>` : ''}
       <p class="meta">Publicação: <b>${esc(quandoPub(p))}</b></p>
     </div>
     <button class="alca" type="button" data-arrastar="${esc(p.id)}" aria-label="Arrastar" title="Arrastar"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><g fill="currentColor"><circle cx="7" cy="4" r="1.7"/><circle cx="13" cy="4" r="1.7"/><circle cx="7" cy="10" r="1.7"/><circle cx="13" cy="10" r="1.7"/><circle cx="7" cy="16" r="1.7"/><circle cx="13" cy="16" r="1.7"/></g></svg></button></div>
@@ -174,21 +202,26 @@ function cartao(p) {
         <button type="button" data-depois="${esc(p.id)}" data-v="rever" aria-pressed="${e.depois !== 'publicar'}">Quero ver de novo</button>
         <button type="button" data-depois="${esc(p.id)}" data-v="publicar" aria-pressed="${e.depois === 'publicar'}">Pode publicar</button>
       </div>` : ''}
+    ${c === 'aprovados' ? `<p class="depois">Quando publicar:</p>
+      <div class="chave" role="group">
+        <button type="button" data-quando="${esc(p.id)}" data-v="programado" aria-pressed="${e.quando !== 'agora'}">No horário programado</button>
+        <button type="button" data-quando="${esc(p.id)}" data-v="agora" aria-pressed="${e.quando === 'agora'}">🚨 Postar agora</button>
+      </div>` : ''}
     <div class="mover" role="group" aria-label="Mover para">
-      ${COLS.map(k => `<button type="button" data-mover="${esc(p.id)}" data-para="${k.c}" aria-pressed="${c === k.c}">${curto[k.c]}</button>`).join('')}
+      ${MOVEIS.map(k => `<button type="button" data-mover="${esc(p.id)}" data-para="${k.c}" aria-pressed="${c === k.c}">${curto[k.c]}</button>`).join('')}
     </div>
   </article>`;
 }
 function render() {
   const foco = document.activeElement?.dataset?.id;
   $('#quadro').innerHTML = COLS.map(k => {
-    const l = pecas.filter(p => estado(p.id).coluna === k.c);
+    const l = pecas.filter(p => colDe(p) === k.c);
     return `<section class="col" data-c="${k.c}"><h2><span class="ponto"></span>${k.nome}<span class="n">${l.length}</span></h2><p class="dica">${k.dica}</p>
-      <div class="lista">${l.length ? l.map(cartao).join('') : '<div class="vazio">Leve uma peça para cá</div>'}</div></section>`;
+      <div class="lista">${l.length ? l.map(cartao).join('') : `<div class="vazio">${k.fixa ? 'Nenhum ajuste em andamento' : 'Leve uma peça para cá'}</div>`}</div></section>`;
   }).join('');
   if (foco) { const t = document.querySelector(`textarea[data-id="${CSS.escape(foco)}"]`); if (t) { t.focus(); t.setSelectionRange(t.value.length, t.value.length); } }
-  const n = c => pecas.filter(p => estado(p.id).coluna === c).length;
-  $('#resumo').innerHTML = `<b>${n('aprovados')}</b> aprovado(s) · <b>${n('pendencias')}</b> com pendência · <b>${n('aline')}</b> para analisar`;
+  const n = c => pecas.filter(p => colDe(p) === c).length;
+  $('#resumo').innerHTML = `<b>${n('aprovados')}</b> aprovado(s) · <b>${n('pendencias')}</b> com pendência · <b>${n('aline')}</b> para analisar · <b>${n('ajustando')}</b> em ajuste`;
 }
 function mover(id, para) { estado(id).coluna = para; guardar(); render(); if (para === 'pendencias') setTimeout(() => document.querySelector(`textarea[data-id="${CSS.escape(id)}"]`)?.focus(), 30); }
 
@@ -203,15 +236,18 @@ function pos(e) { if (!arr) return; arr.g.style.left = (e.clientX - 30) + 'px'; 
   if (col) col.classList.add('alvo'); arr.alvo = col?.dataset.c || null;
   if (e.clientY < 70) scrollBy(0, -12); else if (e.clientY > innerHeight - 150) scrollBy(0, 12); }
 document.addEventListener('pointermove', e => { if (arr) { e.preventDefault(); pos(e); } }, { passive: false });
-function soltar() { if (!arr) return; const { id, card, g, alvo } = arr; arr = null; g.remove(); card.classList.remove('arrastando'); document.querySelectorAll('.col.alvo').forEach(c => c.classList.remove('alvo')); if (alvo) mover(id, alvo); }
+function soltar() { if (!arr) return; const { id, card, g, alvo } = arr; arr = null; g.remove(); card.classList.remove('arrastando'); document.querySelectorAll('.col.alvo').forEach(c => c.classList.remove('alvo')); if (alvo && alvo !== 'ajustando') mover(id, alvo); }
 document.addEventListener('pointerup', soltar); document.addEventListener('pointercancel', soltar);
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-mover]'); if (b) mover(b.dataset.mover, b.dataset.para);
   const d = e.target.closest('[data-depois]'); if (d) { estado(d.dataset.depois).depois = d.dataset.v; guardar(); d.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === d))); }
+  const q = e.target.closest('[data-quando]'); if (q) { estado(q.dataset.quando).quando = q.dataset.v; guardar(); q.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === q))); }
   const z = e.target.closest('[data-zoom]'); if (z) { $('#zoomImg').src = `https://drive.google.com/thumbnail?id=${z.dataset.zoom}&sz=w2400`; $('#zoom').classList.add('aberto'); }
   const a = e.target.closest('[data-aba]'); if (a) aba(a.dataset.aba);
 });
 $('#zoomFechar').addEventListener('click', () => $('#zoom').classList.remove('aberto'));
+$('#fecharAgora').addEventListener('click', () => $('#mAgora').classList.remove('aberto'));
+$('#copiarAgora').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('#txtAgora').textContent); $('#copiarAgora').textContent = 'Copiado ✓'; } catch (e) { $('#copiarAgora').textContent = 'Selecione o texto e copie'; } });
 document.addEventListener('input', e => { const t = e.target.closest('textarea[data-id]'); if (!t) return; t.classList.remove('erro'); estado(t.dataset.id).ajuste = t.value; guardar(); });
 
 async function api(acao, corpo) {
@@ -219,20 +255,29 @@ async function api(acao, corpo) {
   const r = await fetch(`${API}?acao=${acao}&k=${encodeURIComponent(K)}&_=${Date.now()}`); return r.json();
 }
 $('#enviar').addEventListener('click', async () => {
-  const ap = pecas.filter(p => estado(p.id).coluna === 'aprovados');
-  const pe = pecas.filter(p => estado(p.id).coluna === 'pendencias');
+  const ap = pecas.filter(p => colDe(p) === 'aprovados');
+  const pe = pecas.filter(p => colDe(p) === 'pendencias');
   const falta = pe.filter(p => !estado(p.id).ajuste.trim());
   if (falta.length) { falta.forEach(p => document.querySelector(`textarea[data-id="${CSS.escape(p.id)}"]`)?.classList.add('erro'));
     document.querySelector(`textarea[data-id="${CSS.escape(falta[0].id)}"]`)?.focus(); msg('Falta escrever o que corrigir em ' + (falta.length === 1 ? '1 peça' : falta.length + ' peças') + ' de Pendências.'); return; }
   if (!ap.length && !pe.length) { msg('Leve ao menos uma peça para Aprovados ou Pendências antes de enviar.'); return; }
+  const agora = ap.filter(p => estado(p.id).quando === 'agora');
+  let txtAgora = '';
+  if (agora.length) {
+    txtAgora = `🚨 *POSTAR AGORA* (quadro da Aline, ${new Date().toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })})\n` +
+      agora.map(p => `• ${p.formato ? p.formato + ' ' : ''}"${p.titulo}"\n   ID: ${p.id}`).join('\n') +
+      `\nJá aprovado e marcado na planilha com Dono = central. Central: reservar, conferir e publicar agora; depois registrar o link.`;
+    try { await navigator.clipboard.writeText(txtAgora); } catch (err) { /* o botão Copiar de novo resolve */ }
+  }
   const b = $('#enviar'); b.disabled = true; b.textContent = 'Enviando…';
   try {
-    const decisoes = [...ap.map(p => ({ id: p.id, decisao: 'aprovado' })), ...pe.map(p => ({ id: p.id, decisao: 'ajuste', ajuste: estado(p.id).ajuste.trim(), depois: estado(p.id).depois }))];
+    const decisoes = [...ap.map(p => ({ id: p.id, decisao: 'aprovado', agora: estado(p.id).quando === 'agora' })), ...pe.map(p => ({ id: p.id, decisao: 'ajuste', ajuste: estado(p.id).ajuste.trim(), depois: estado(p.id).depois }))];
     const r = await api('decisoes', { decisoes });
     if (!r.ok) throw new Error(r.erro || 'erro');
     r.gravados.forEach(id => delete rascunho[id]); guardar();
     msg(`Recebido pela agência ✓ ${r.gravados.length} decisão(ões) gravada(s) às ${new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}. O Leandro foi avisado por e-mail.`, true);
     await carregar(true);
+    if (txtAgora) { $('#txtAgora').textContent = txtAgora; $('#zapAgora').href = `https://wa.me/${ZAP}?text=${encodeURIComponent(txtAgora)}`; $('#mAgora').classList.add('aberto'); }
   } catch (e) { msg('Não consegui enviar agora (' + e.message + '). Suas escolhas continuam salvas neste aparelho: tente de novo em instantes.'); }
   b.disabled = false; b.textContent = 'Enviar para a agência';
 });
@@ -255,10 +300,12 @@ async function carregar(silencioso) {
   try {
     const r = await api('quadro'); if (!r.ok) throw new Error(r.erro === 'chave' ? 'chave inválida' : r.erro);
     pecas = r.pecas.filter(p => p.status !== 'aprovada');
+    pecas.filter(p => p.status === 'ajuste').forEach(p => { delete rascunho[p.id]; });
     Object.keys(rascunho).forEach(id => { if (!pecas.some(p => p.id === id)) delete rascunho[id]; }); guardar();
-    if (!silencioso) msg(pecas.length ? '' : 'Tudo em dia! Nenhuma peça esperando a sua aprovação agora.', !pecas.length);
+    const paraEla = pecas.filter(p => p.status !== 'ajuste').length;
+    if (!silencioso) msg(paraEla ? '' : 'Tudo em dia! Nenhuma peça esperando a sua aprovação agora.', !paraEla);
     else if (!pecas.length) msg($('#aviso').textContent + ' Tudo em dia agora.', true);
-    $('#quadro').hidden = !pecas.length; $('#barra').hidden = !pecas.length || $('#p-ap').hidden;
+    $('#quadro').hidden = !pecas.length; $('#barra').hidden = !pecas.some(p => p.status !== 'ajuste') || $('#p-ap').hidden;
     render();
   } catch (e) { msg('Não consegui abrir o quadro agora (' + e.message + '). Confira a internet e abra de novo.'); }
 }
