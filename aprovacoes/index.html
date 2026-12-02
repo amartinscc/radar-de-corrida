@@ -5,7 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Aprovações · Radar de Corrida</title>
-<link rel="icon" href="/favicon.png">
+<link rel="icon" href="/aprovacoes/icone-192.png">
+<link rel="manifest" href="/aprovacoes/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/aprovacoes/icone-180.png">
+<meta name="theme-color" content="#1D1220">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Aprovações">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -31,6 +38,7 @@ h1{font:800 clamp(28px,5vw,42px)/1.05 Urbanist,sans-serif;margin:0 0 10px}
 main{padding:22px max(5vw,16px);max-width:1280px;margin:0 auto}
 .aviso{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--muted);margin-bottom:16px}
 .aviso.ok{border-color:var(--green);color:var(--ink)}
+.acesso{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.acesso input{flex:1 1 220px;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:16px 'Plus Jakarta Sans',sans-serif;padding:0 14px}
 .quadro{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start}
 .col{background:var(--lilac-soft);border-radius:18px;padding:12px;min-height:220px;border:2px solid transparent}
 .col[data-c=pendencias]{background:var(--orange-soft)}.col[data-c=ajustando]{background:light-dark(#EEEAF0,#1E1622);border:2px dashed var(--line)}[data-c=ajustando] .ponto{background:var(--muted)}[data-c=ajustando] .cartao{border-left-color:var(--muted)}
@@ -296,7 +304,12 @@ async function cronograma() {
 function aba(q) { $('#t-ap').setAttribute('aria-selected', q === 'ap'); $('#t-cr').setAttribute('aria-selected', q === 'cr'); $('#p-ap').hidden = q !== 'ap'; $('#p-cr').hidden = q !== 'cr'; $('#barra').hidden = q !== 'ap' || !pecas.length; if (q === 'cr') cronograma(); }
 
 async function carregar(silencioso) {
-  if (!K) { msg('Este link precisa da sua chave. Abra o quadro pelo link que a agência mandou para você.'); return; }
+  if (!K) {
+    const a = $('#aviso'); a.hidden = false; a.classList.remove('ok');
+    a.innerHTML = `<b>Primeiro acesso neste aparelho.</b> Abra o quadro pelo link que a agência mandou no WhatsApp, ou cole aqui o código de acesso:<div class="acesso"><input id="codigo" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Código de acesso"><button class="btn" id="entrar" type="button">Entrar</button></div>`;
+    $('#entrar').addEventListener('click', () => { const v = ($('#codigo').value.match(/[\w-]{16,}/) || [''])[0]; if (!v) return; K = v; try { localStorage.setItem('radar-quadro-k', K); } catch (e) {} a.textContent = 'Carregando…'; carregar(); });
+    return;
+  }
   try {
     const r = await api('quadro'); if (!r.ok) throw new Error(r.erro === 'chave' ? 'chave inválida' : r.erro);
     pecas = r.pecas.filter(p => p.status !== 'aprovada');
@@ -311,6 +324,7 @@ async function carregar(silencioso) {
 }
 carregar();
 if (location.hash.includes('cronograma')) aba('cr');
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/aprovacoes/sw.js', { scope: '/aprovacoes/' }).catch(() => {});
 }
 </script>
 </body>

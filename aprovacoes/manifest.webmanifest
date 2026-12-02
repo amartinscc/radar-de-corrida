@@ -1,0 +1,14 @@
+{
+  "name": "Aprovações · Radar de Corrida",
+  "short_name": "Aprovações",
+  "description": "Quadro de aprovações da Aline e cronograma da agência Radar de Corrida.",
+  "start_url": "/aprovacoes/",
+  "scope": "/aprovacoes/",
+  "display": "standalone",
+  "background_color": "#1D1220",
+  "theme_color": "#1D1220",
+  "icons": [
+    { "src": "/aprovacoes/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/aprovacoes/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
