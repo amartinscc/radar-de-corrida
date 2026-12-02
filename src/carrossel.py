@@ -234,7 +234,8 @@ def main(hoje=None):
     domingo = hoje + datetime.timedelta(days=6 - hoje.weekday())
     ini = max(hoje, domingo - datetime.timedelta(days=2))
     provas = [p for p in (d.get('provas') or []) if (p.get('uf') or 'RJ') == 'RJ' and p.get('status') != 'cancelada'
-              and ini.isoformat() <= p['data'] <= domingo.isoformat()]
+              and ini.isoformat() <= p['data'] <= domingo.isoformat()
+              and not p.get('a_confirmar')]
     provas.sort(key=lambda p: (p['data'], not p.get('aline'), not p.get('cupom'), p.get('hora') or '99', p['nome']))
     dias = sorted({datetime.date.fromisoformat(p['data']) for p in provas})
     chave = hashlib.sha1(json.dumps([VERSAO, provas, [str(capa_arquivo(p)) for p in provas], perfil.get('instagram'), hashlib.sha1((perfil.get('foto') or '').encode()).hexdigest()], ensure_ascii=False, sort_keys=True).encode()).hexdigest()

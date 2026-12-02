@@ -1581,6 +1581,11 @@ __DATA__
         capaLocal(p.capa).then(l => { if(l && /^capas\//.test(l)) im.src = l; }).catch(()=>{});
       }
       const pill = el.querySelector('.pill'); pill.textContent = ST[p.status] || ST.confira; pill.classList.add(p.status||'confira');
+      if(p.a_confirmar){ // data/local ainda não confirmados pelo organizador (campo manual): só o mês, sem dia, horário nem agenda
+        pill.textContent = p.a_confirmar; pill.className = 'pill embreve';
+        const bn = el.querySelector('.bib .n'), bt = el.querySelector('.bib .t'); if(bn) bn.textContent = '?'; if(bt) bt.textContent = MES[m-1] + ' · a confirmar';
+        const cdb = el.querySelector('.cdate b'); if(cdb) cdb.textContent = '?';
+        const cal = el.querySelector('.go.cal'); if(cal) cal.remove(); }
       if(p.aline){ const b = document.createElement('span'); b.className = 'alinebadge'; b.textContent = 'A Aline vai correr'; el.querySelector('.info').insertBefore(b, pill); }
       if(p.aline && ehAline){ const rw = document.createElement('div'); rw.className = 'artrow'; [['Eu vou correr', 'vou'], ['Pós-prova', 'pos']].forEach(([tx, tp]) => { const ab = document.createElement('button'); ab.type = 'button'; ab.className = 'artbtn'; ab.innerHTML = '<span aria-hidden="true">✦</span> '; ab.append(tx); ab.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); abrirArte(tp, p); }); rw.appendChild(ab); }); el.querySelector('.info').appendChild(rw); }
       const shb = document.createElement('button'); shb.className = 'sharebtn'; shb.type = 'button'; shb.setAttribute('aria-label','Compartilhar prova'); shb.title = 'Compartilhar prova';
@@ -1874,14 +1879,14 @@ __DATA__
       if(f.cupom){ yy += 24; c.font = '800 40px ' + D; ls('2px'); const t = 'CUPOM ' + f.cupom, w = c.measureText(t).width + 72; c.fillStyle = '#F28A5B'; rr(c, cx - w/2, yy, w, 80, 40); c.fill(); c.fillStyle = '#1D1220'; c.textAlign = 'center'; c.fillText(t, cx, yy + 55); ls('0px'); }
       nota = 'Fotógrafos de corrida no radardecorrida.com.br';
     } else if(p){
-      const [pyy, pmm, pdd] = p.data.split('-').map(Number), dow = new Date(Date.UTC(pyy, pmm-1, pdd)).getUTCDay();
+      const [pyy, pmm, pdd] = p.data.split('-').map(Number), dow = new Date(Date.UTC(pyy, pmm-1, pdd)).getUTCDay(), ac = !!p.a_confirmar;
       // provas: a capa oficial da prova (a mesma da aba Provas), com a data numa etiqueta laranja
       const capa = await carregaImg(await capaLocal(p.capa));
       if(capa){ cobre(capa);
-        const dt = String(pdd).padStart(2,'0') + ' ' + MESF[pmm-1].slice(0,3).toUpperCase(); c.font = '800 60px ' + D; const tw = c.measureText(dt).width + 70;
+        const dt = ac ? MESF[pmm-1].slice(0,3).toUpperCase() + ' · A CONFIRMAR' : String(pdd).padStart(2,'0') + ' ' + MESF[pmm-1].slice(0,3).toUpperCase(); c.font = '800 60px ' + D; const tw = c.measureText(dt).width + 70;
         c.save(); c.shadowColor = 'rgba(0,0,0,.3)'; c.shadowBlur = 30; c.fillStyle = '#F28A5B'; rr(c, cx - tw/2, by + bh - 46, tw, 92, 28); c.fill(); c.restore(); c.fillStyle = '#1D1220'; c.textAlign = 'center'; c.fillText(dt, cx, by + bh + 21); }
-      else bloco(String(pdd).padStart(2,'0'), MESF[pmm-1].slice(0,3).toUpperCase());
-      yy += capa ? 20 : 0; linha([capa ? '' : String(pdd).padStart(2,'0') + ' ' + MESF[pmm-1].slice(0,3).toUpperCase(), DOW[dow].toUpperCase(), p.hora ? p.hora.replace(':','h') : ''].filter(Boolean).join(' · '), '700 34px ' + D, '#DDB9DD', 1, 50);
+      else bloco(ac ? '?' : String(pdd).padStart(2,'0'), MESF[pmm-1].slice(0,3).toUpperCase());
+      yy += capa ? 20 : 0; linha((ac ? [p.a_confirmar.toUpperCase()] : [capa ? '' : String(pdd).padStart(2,'0') + ' ' + MESF[pmm-1].slice(0,3).toUpperCase(), DOW[dow].toUpperCase(), p.hora ? p.hora.replace(':','h') : '']).filter(Boolean).join(' · '), '700 34px ' + D, '#DDB9DD', 1, 50);
       yy += 18; linha(p.nome, '800 70px ' + D, '#F4ECF4', 2, 76); yy += 26;
       if(p.local) linha('📍 ' + p.local, '600 36px ' + B, '#F4ECF4', 1, 54);
       if(p.distancias) linha(p.distancias, '600 36px ' + B, '#F4ECF4', 1, 54);
@@ -1932,7 +1937,7 @@ __DATA__
     shKind = f ? 'fotografo' : o ? (o.parceiro ? 'parceiro' : 'tenis') : p ? 'prova' : ''; shSlug = (f ? f.slug : o ? (o.parceiro ? o.pslug : o.slug) : (p||{}).slug) || '';
     shLink = (shKind === 'parceiro' || shKind === 'fotografo') ? RADAR_URL + '#' + shKind + '=' + shSlug : shSlug ? RADAR_URL + shKind + '/' + shSlug + '/?c=1' : RADAR_URL;
     if(f){ const lg = [...(f.locais||[]), f.estado].filter(Boolean).join(' · '); shTxt = '📸 ' + f.nome + ', fotógrafo de corrida' + (lg ? ' (' + lg + ')' : '') + (f.cupom ? ' · cupom ' + f.cupom + ' nas fotos' : ''); }
-    else if(p){ const [yy,mm,dd] = p.data.split('-'); shTxt = p.nome + ' · ' + dd + '/' + mm + (p.local ? ' · ' + p.local : '') + (p.cupom ? ' · cupom ' + p.cupom + ' na inscrição' : ''); }
+    else if(p){ const [yy,mm,dd] = p.data.split('-'); shTxt = p.nome + ' · ' + (p.a_confirmar ? p.a_confirmar.toLowerCase() : dd + '/' + mm) + (p.local ? ' · ' + p.local : '') + (p.cupom ? ' · cupom ' + p.cupom + ' na inscrição' : ''); }
     else if(o && o.parceiro){ shTxt = o.nome + (typeof o.preco === 'number' ? ' por ' + brl(o.preco) : '') + ' na ' + o.marca + (o.cupom ? ' · cupom ' + o.cupom : ''); }
     else if(o){ shTxt = o.nome + ' por ' + brl(o.fin || o.preco) + (o.off ? ' (-' + o.off + '%)' : '') + ' na ' + o.loja + (o.cupom ? ', cupom ' + o.cupom : ''); }
     else shTxt = 'Provas e ofertas de corrida todos os dias';

@@ -138,7 +138,8 @@ def main(hoje=None):
     por_uf = {}
     for uf, _, _ in UFS:
         ps = [p for p in (d.get('provas') or []) if (p.get('uf') or 'RJ') == uf and p.get('status') != 'cancelada'
-              and ini.isoformat() <= p['data'] <= fim.isoformat()]
+              and ini.isoformat() <= p['data'] <= fim.isoformat()
+              and not p.get('a_confirmar')]
         ps.sort(key=lambda p: (p['data'], not p.get('aline'), not p.get('cupom'), p.get('hora') or '99', p['nome']))
         por_uf[uf] = ps
     tot = {uf: len(ps) for uf, ps in por_uf.items()}

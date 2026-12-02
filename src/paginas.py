@@ -191,11 +191,11 @@ def imagem(item, tipo, perfil, ofertas_em):
     dr.rounded_rectangle((kx - 130, y0 + 40, kx + 130, y0 + 150), 26, fill='#B28AB1')
     if tipo == 'prova':
         y, m, d = map(int, item['data'].split('-'))
-        centro(dr, kx, y0 + 44, f'{d:02d}', D(72), '#1D1220')
+        centro(dr, kx, y0 + 44, '?' if item.get('a_confirmar') else f'{d:02d}', D(72), '#1D1220')
         centro(dr, kx, y0 + 120, MESF[m - 1].upper(), B(20), '#1D1220')
         dow = DOW[datetime.date(y, m, d).weekday()]
         lugar = item.get('cidade') if (item.get('uf') or 'RJ') != 'RJ' and item.get('cidade') else (item.get('regiao') or 'Rio de Janeiro')
-        centro(dr, kx, y0 + 172, f'{dow} · {lugar}'.upper(), B(20), '#6B5A6E')
+        centro(dr, kx, y0 + 172, (f'a confirmar · {lugar}' if item.get('a_confirmar') else f'{dow} · {lugar}').upper(), B(20), '#6B5A6E')
         yy = y0 + 210
         for l in quebra(dr, item['nome'], D(46), larg, 2):
             centro(dr, kx, yy, l, D(46), '#1D1220'); yy += 54
@@ -322,6 +322,7 @@ def evento(p, sl, img, desc):
     if p.get('lat') is not None and p.get('lng') is not None:
         lugar['geo'] = {'@type': 'GeoCoordinates', 'latitude': p['lat'], 'longitude': p['lng']}
     inicio = p['data'] + (f"T{p['hora']}:00-03:00" if re.fullmatch(r'\d{2}:\d{2}', p.get('hora') or '') else '')
+    if p.get('a_confirmar'): inicio = p['data'][:7]  # data a confirmar pelo organizador: só o mês
     ev = {'@context': 'https://schema.org', '@type': 'SportsEvent', 'name': p['nome'], 'startDate': inicio,
           'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
           'eventStatus': 'https://schema.org/EventCancelled' if p.get('status') == 'cancelada' else 'https://schema.org/EventPostponed' if p.get('status') == 'adiada' else 'https://schema.org/EventScheduled',
@@ -427,10 +428,10 @@ def main():
             y, m, dd = map(int, it['data'].split('-'))
             lugar = it.get('local') or ''
             if (it.get('uf') or 'RJ') != 'RJ': lugar = ', '.join(x for x in [lugar, (it.get('cidade') or '') + ' - ' + it['uf']] if x)
-            partes = [f'{dd:02d} de {MESF[m - 1]} de {y}', lugar, it.get('distancias'), ST.get(it.get('status'))]
+            partes = [it['a_confirmar'] + f' (previsão: {MESF[m - 1].lower()} de {y})' if it.get('a_confirmar') else f'{dd:02d} de {MESF[m - 1]} de {y}', lugar, it.get('distancias'), ST.get(it.get('status'))]
             desc = ' · '.join(x for x in partes if x) + ('. A Aline vai correr!' if it.get('aline') else '.') + (f" Cupom da Aline na inscrição: {it['cupom']}." if it.get('cupom') else '') + ' Achado no Radar de Corrida da Aline.'
             cidade = it.get('cidade') or ('Rio de Janeiro' if (it.get('uf') or 'RJ') == 'RJ' else '')
-            tb = f"{it['nome']} – {dd} de {MESF[m - 1]} de {y}" + (f", {cidade}" if cidade else '')
+            tb = f"{it['nome']} – " + (f"{MESF[m - 1].lower()} de {y}, data a confirmar" if it.get('a_confirmar') else f"{dd} de {MESF[m - 1]} de {y}") + (f", {cidade}" if cidade else '')
             html_ = pagina('prova', sl, it['nome'], desc, img, f'#prova={sl}', 'Ver inscrição', it.get('link'), True, tb, evento(it, sl, img, desc))
         else:
             off = round((1 - it['preco'] / it['de']) * 100) if it.get('de') and it['de'] > it['preco'] else 0
