@@ -209,6 +209,9 @@ function montar() {
     };
   }
 }
+{ const q = new URLSearchParams(location.search), t0 = q.get("tipo"), em = q.get("email");
+  if (["dupla", "quarteto"].includes(t0)) { const b = document.querySelector(`#tipo [data-t="${t0}"]`); if (b) b.click(); }
+  if (em && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) $("email").value = em; }
 montar();
 function aviso(t, ok) { const m = $("msg"); m.className = "msg " + (ok ? "ok" : "err"); m.textContent = t; }
 $("f").onsubmit = async e => {
