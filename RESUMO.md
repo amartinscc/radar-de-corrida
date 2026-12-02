@@ -226,3 +226,7 @@ Leia este arquivo antes de mexer no radar. Atualize-o sempre que mudar regras, t
 ## Links da Ticket Sports (02/12/2026)
 - A Ticket Sports mudou o site: `ticketsports.com.br/e/<id>` sozinho abre com "Erro ao carregar os dados do evento". O formato que funciona é `/e/<texto>--<id>` (dois hífens antes do número).
 - Corrigidos os 249 links de provas no index.html. O template (JS) e o `src/paginas.py` normalizam automaticamente qualquer link da Ticket Sports que chegue fora do formato, então as tarefas automáticas não reintroduzem o problema.
+
+## Links genéricos do Vamu Correr (02/12/2026)
+- Regra para as tarefas de provas: o link da prova nunca pode ser uma página de listagem (`vamucorrer.com.br/corridas/por-mes/...`, `running.life/running-calendar/...`). Use a página da própria prova (`vamucorrer.com.br/corrida/<nome>-<AAAA-MM-DD>`), e de preferência o site de inscrição do organizador. Se não achar a página da prova, não invente: mantenha a prova com status "confira".
+- 19 links do Vamu Correr que apontavam para a lista do mês foram trocados pela página da prova. Ficaram 6 sem correspondência segura (nomes ambíguos ou ausentes na lista): Círio de Abaetetuba, Circuito das Estações (São José dos Campos e Ribeirão Preto), Corrida do Marinheiro (Santarém), Sew Eurodrive 21k, Corrida da Virada (Ribeirão Preto), além de São Benedito (Serra) no Running.life.
