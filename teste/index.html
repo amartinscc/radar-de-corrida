@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Teste dos vídeos · Radar de Corrida</title>
+<meta name="description" content="Seu resultado oficial do HYROX vira um vídeo trecho a trecho, pronto para postar.">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@700&family=Urbanist:wght@600;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#0C0B0F;--surface:#17141C;--line:#2C2632;--ink:#F4ECF4;--muted:#A99BAB;--hot:#F28A5C}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+.wrap{max-width:560px;margin:0 auto;padding:22px 18px 40px}
+.top{display:flex;justify-content:space-between;align-items:center}.top img{height:46px}
+.pill{font-size:10px;letter-spacing:2px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 10px}
+.tag{font-size:11px;letter-spacing:3px;color:var(--hot);font-weight:700;text-transform:uppercase;margin-top:28px}
+h1{font-family:Urbanist,sans-serif;font-weight:800;font-size:34px;line-height:1.05;margin:8px 0 12px}
+.lead{color:var(--muted);font-size:15px;line-height:1.55;margin:0}
+.phones{display:flex;gap:10px;justify-content:center;margin:26px -6px}
+.phones img{width:31%;border-radius:16px;border:2px solid var(--line)}.phones img.mid{border-color:var(--hot);transform:translateY(-10px)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:14px}
+.card h2{font-family:Urbanist,sans-serif;font-size:19px;margin:0 0 12px}
+ul.ok{list-style:none;padding:0;margin:0;display:grid;gap:10px}ul.ok li{font-size:14px;line-height:1.45;color:var(--muted);padding-left:26px;position:relative}
+ul.ok li:before{content:"";position:absolute;left:0;top:3px;width:14px;height:14px;border-radius:4px;background:var(--hot)}
+ul.ok li b{color:var(--ink)}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:12px}.steps li{display:flex;gap:12px;font-size:14px;line-height:1.45;color:var(--muted)}
+.steps span{flex:none;width:26px;height:26px;border-radius:8px;background:var(--hot);color:#1D1220;font:700 13px Outfit;display:flex;align-items:center;justify-content:center}.steps b{color:var(--ink)}
+.price{text-align:center;padding:24px 20px}.price small{color:var(--muted);font-size:13px}
+.price .v{font-family:Outfit,sans-serif;font-size:52px;margin:4px 0}.price .v sup{font-size:20px;vertical-align:top;margin-right:4px}
+.planos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 4px}
+.pl{border:1px solid var(--line);border-radius:14px;padding:12px 6px;background:#100E14}.pl b{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+.pl span{font-family:Outfit,sans-serif;font-size:26px}.pl sup{font-size:12px;margin-right:2px}
+.btn{display:block;width:100%;border:0;border-radius:999px;padding:17px;background:var(--hot);color:#1D1220;font:800 17px Urbanist,sans-serif;text-align:center;margin-top:10px}
+.mini{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.5}
+details{border-top:1px solid var(--line);padding:12px 0}details:first-of-type{border-top:0}
+summary{font-weight:600;font-size:14px;cursor:pointer}details p{color:var(--muted);font-size:13px;line-height:1.55;margin:8px 0 0}
+footer{text-align:center;color:var(--muted);font-size:11px;line-height:1.6;margin-top:20px}
+
+.hero{position:relative;margin:24px auto 8px;width:min(300px,78%);aspect-ratio:9/16;border-radius:22px;overflow:hidden;border:2px solid var(--hot);background:#000}
+.hero video,.pv video{width:100%;height:100%;object-fit:cover;display:block}
+.som{position:absolute;right:10px;bottom:10px;border:0;border-radius:999px;padding:8px 12px;background:rgba(12,11,15,.78);color:var(--ink);font:600 12px "Plus Jakarta Sans";cursor:pointer}
+.sec{font-family:Urbanist,sans-serif;font-size:22px;margin:30px 0 4px}.sub{color:var(--muted);font-size:14px;margin:0 0 14px;line-height:1.5}
+.prod{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px;display:grid;grid-template-columns:132px 1fr;gap:16px;align-items:center}
+.pv{aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.prod h3{font-family:Urbanist,sans-serif;font-size:20px;margin:0 0 2px}.prod .pr{font-family:Outfit,sans-serif;font-size:30px;margin:4px 0 6px}.prod .pr sup{font-size:13px;margin-right:3px}
+.prod p{color:var(--muted);font-size:13px;line-height:1.45;margin:0 0 10px}
+.prod a.btn{margin-top:4px;padding:13px;font-size:15px;text-decoration:none}
+.eg{font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-top:6px;text-align:center}
+@media(max-width:380px){.prod{grid-template-columns:110px 1fr;gap:12px}}
+</style></head><body><div class="wrap">
+<div class="top"><a href="/"><img src="data:image/webp;base64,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" alt="Radar de Corrida"></a></div>
+
+<div class="tag">Página de teste · não divulgar</div>
+<h1>Teste os vídeos do Radar</h1>
+<p class="lead">Obrigado por ajudar! Escolha um ou mais vídeos abaixo. O cupom de teste <b>RADARTESTE</b> já entra sozinho no pagamento, e o valor cai para cerca de R$ 5 a R$ 8.</p>
+<div class="card"><h2>Como testar</h2><ul class="steps">
+<li><span>1</span><div><b>Clique em "Comprar com o cupom de teste"</b> no vídeo que quiser e confira se o preço já aparece com desconto.</div></li>
+<li><span>2</span><div><b>Pague</b> com Pix ou cartão, usando o seu e-mail de verdade.</div></li>
+<li><span>3</span><div><b>Depois de pagar</b>, você é levado para a página onde manda os dados: nome, foto, resultado e o que mais for pedido. Use o mesmo e-mail da compra.</div></li>
+<li><span>4</span><div><b>Espere o vídeo no e-mail</b> (remetente radardecorrida@gmail.com). Olhe também a caixa de spam.</div></li>
+<li><span>5</span><div><b>Conte para a gente</b> o que achou: o que ficou confuso, o que deu erro, quanto tempo levou para o vídeo chegar e se os dados saíram certos. Responda o e-mail do vídeo ou escreva para radardecorrida@gmail.com.</div></li>
+</ul></div>
+<h2 class="sec">HYROX</h2>
+<div class="card"><h3 style="margin:0 0 4px">Individual</h3>
+<p style="margin:0 0 6px"><s style="opacity:.6">R$ 29,90</s> &nbsp;<b>R$ 5,08 no teste</b></p>
+<p class="sub" style="margin:0 0 12px">O que vai precisar: Seu resultado de uma prova HYROX individual (2025 ou 2026).</p>
+<a class="btn" href="https://pay.kiwify.com.br/pmtKx5e?coupon=RADARTESTE">Comprar com o cupom de teste</a></div>
+<div class="card"><h3 style="margin:0 0 4px">Dupla</h3>
+<p style="margin:0 0 6px"><s style="opacity:.6">R$ 39,90</s> &nbsp;<b>R$ 6,78 no teste</b></p>
+<p class="sub" style="margin:0 0 12px">O que vai precisar: Resultado de uma dupla HYROX e as fotos dos dois.</p>
+<a class="btn" href="https://pay.kiwify.com.br/J4j3u6D?coupon=RADARTESTE">Comprar com o cupom de teste</a></div>
+<div class="card"><h3 style="margin:0 0 4px">Quarteto (revezamento)</h3>
+<p style="margin:0 0 6px"><s style="opacity:.6">R$ 49,90</s> &nbsp;<b>R$ 8,48 no teste</b></p>
+<p class="sub" style="margin:0 0 12px">O que vai precisar: Resultado de um revezamento HYROX e as fotos dos quatro.</p>
+<a class="btn" href="https://pay.kiwify.com.br/VNjeSQr?coupon=RADARTESTE">Comprar com o cupom de teste</a></div>
+<h2 class="sec">Corrida de rua · no mapa</h2>
+<div class="card"><h3 style="margin:0 0 4px">Individual</h3>
+<p style="margin:0 0 6px"><s style="opacity:.6">R$ 24,90</s> &nbsp;<b>R$ 5,23 no teste</b></p>
+<p class="sub" style="margin:0 0 12px">O que vai precisar: Certificado da prova e a atividade do relógio (Strava, Garmin…) ou um print do mapa oficial.</p>
+<a class="btn" href="https://pay.kiwify.com.br/rfPFxnk?coupon=RADARTESTE">Comprar com o cupom de teste</a></div>
+<div class="card"><h3 style="margin:0 0 4px">Dupla</h3>
+<p style="margin:0 0 6px"><s style="opacity:.6">R$ 34,90</s> &nbsp;<b>R$ 5,93 no teste</b></p>
+<p class="sub" style="margin:0 0 12px">O que vai precisar: Certificados dos dois e a atividade ou o mapa.</p>
+<a class="btn" href="https://pay.kiwify.com.br/t4J6MLF?coupon=RADARTESTE">Comprar com o cupom de teste</a></div>
+<div class="card"><h3 style="margin:0 0 4px">Grupo até 4</h3>
+<p style="margin:0 0 6px"><s style="opacity:.6">R$ 44,90</s> &nbsp;<b>R$ 7,63 no teste</b></p>
+<p class="sub" style="margin:0 0 12px">O que vai precisar: Certificados de todos e a atividade ou o mapa.</p>
+<a class="btn" href="https://pay.kiwify.com.br/HAsgeqQ?coupon=RADARTESTE">Comprar com o cupom de teste</a></div>
+<h2 class="sec">Corrida de rua · linha do tempo</h2>
+<div class="card"><h3 style="margin:0 0 4px">Individual</h3>
+<p style="margin:0 0 6px"><s style="opacity:.6">R$ 19,90</s> &nbsp;<b>R$ 5,17 no teste</b></p>
+<p class="sub" style="margin:0 0 12px">O que vai precisar: Só o certificado (tempo, colocação geral e na categoria) e uma foto.</p>
+<a class="btn" href="https://pay.kiwify.com.br/XbtNciA?coupon=RADARTESTE">Comprar com o cupom de teste</a></div>
+<div class="card"><h3 style="margin:0 0 4px">Dupla</h3>
+<p style="margin:0 0 6px"><s style="opacity:.6">R$ 29,90</s> &nbsp;<b>R$ 5,08 no teste</b></p>
+<p class="sub" style="margin:0 0 12px">O que vai precisar: Certificados e fotos dos dois. Podem ter corrido distâncias diferentes.</p>
+<a class="btn" href="https://pay.kiwify.com.br/4mSCvg2?coupon=RADARTESTE">Comprar com o cupom de teste</a></div>
+<div class="card"><h3 style="margin:0 0 4px">Grupo até 4</h3>
+<p style="margin:0 0 6px"><s style="opacity:.6">R$ 39,90</s> &nbsp;<b>R$ 6,78 no teste</b></p>
+<p class="sub" style="margin:0 0 12px">O que vai precisar: Certificados e fotos de 3 ou 4 pessoas.</p>
+<a class="btn" href="https://pay.kiwify.com.br/lBJoNLE?coupon=RADARTESTE">Comprar com o cupom de teste</a></div>
+
+<footer>Radar de Corrida · radardecorrida.com.br · @radardecorrida<br>Página de teste, válida só durante os testes.</footer>
+
+</div>
+</body>
+</html>
