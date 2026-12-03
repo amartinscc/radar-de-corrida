@@ -50,6 +50,9 @@ footer a{color:var(--muted)}
 .pessoa .dot{width:12px;height:12px;border-radius:50%}
 .pessoa .foto .prev{width:64px;height:64px}
 .duas{display:flex;gap:8px}.duas select{flex:1}
+.seg.mini button{padding:8px;font-size:12px}
+.int{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.msg a{color:var(--hot);font-weight:700}
 </style>
 </head>
 <body>
@@ -59,7 +62,7 @@ footer a{color:var(--muted)}
   
   <div class="tag">Compra confirmada?</div>
   <h1>Agora é com a gente.<br>Mande os dados do grupo.</h1>
-  <p class="lead">Cada um fez a sua prova individual. Com o resultado oficial e a foto de cada pessoa, montamos o vídeo com um andar para cada um, trecho a trecho, até a comemoração juntos. Chega no e-mail em até <b style="color:var(--ink)">48 horas</b>.</p>
+  <p class="lead">Cada andar do prédio é uma pessoa que fez a prova individual, ou uma dupla, ou um quarteto. Com o resultado oficial e uma foto de cada andar, montamos o vídeo, trecho a trecho, até a comemoração juntos. Chega no e-mail em até <b style="color:var(--ink)">48 horas</b>.</p>
   <form id="f" novalidate>
     <div class="card">
       <h2>1 · Sua compra</h2>
@@ -76,7 +79,7 @@ footer a{color:var(--muted)}
     </div>
     <div class="card">
       <h2>2 · O evento</h2>
-      <p class="sub">Todos precisam ter feito a prova individual (Open ou PRO) no mesmo evento.</p>
+      <p class="sub">Todos os andares precisam ser do mesmo evento (individual, dupla ou quarteto, Open ou PRO).</p>
       <label for="prova">Evento (ano e local)</label><select id="prova"></select>
       <label for="dia">Dia da prova</label>
       <select id="dia"><option value="">Não lembro / dias diferentes</option><option value="sabado">Sábado</option><option value="domingo">Domingo</option></select>
@@ -84,9 +87,11 @@ footer a{color:var(--muted)}
       <datalist id="paises"></datalist>
     </div>
     <div class="card">
-      <h2>3 · Quem aparece no vídeo</h2>
-      <p class="sub">Para cada pessoa: o nome do jeito que vai aparecer no vídeo, uma foto de frente e os dados para acharmos o resultado oficial (o link da ficha em results.hyrox.com ou o nome e o sobrenome do check-in).</p>
+      <h2>3 · Os andares do prédio</h2>
+      <p class="sub">Para cada andar: se foi individual, dupla ou quarteto, o nome do jeito que vai aparecer no vídeo, uma foto de frente e os dados para acharmos o resultado oficial (o link da ficha em results.hyrox.com ou o nome e o sobrenome do check-in).</p>
+      <p class="hint">Andar de <b>dupla: +R$ 5</b> · andar de <b>quarteto: +R$ 10</b>. É o adicional que aparece na hora de pagar. Até 2 duplas e 2 quartetos por vídeo.</p>
       <div id="pessoas"></div>
+      <p class="hint" id="resumo"></p>
     </div>
     <div class="card">
       <label class="chk"><input id="ok" type="checkbox" required>
@@ -112,24 +117,36 @@ const qtd = () => tipo === "amigos2" ? 2 : +$("n").value;
 async function reduz(f, max, q) { const img = new Image(); img.src = URL.createObjectURL(f); await img.decode();
   const k = Math.min(1, max / Math.max(img.width, img.height)); const c = document.createElement("canvas");
   c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); return c.toDataURL("image/jpeg", q); }
+const ADIC = { dupla: ["TYhUBFq", "MiLCGCE"], quarteto: ["Ove5ECd", "USK5oHB"] };
+const EX = ["Ana", "Bruno", "Carla", "Diego"];
+function resumo() { const d = P.slice(0, qtd()).filter(p => p.t === "dupla").length, q = P.slice(0, qtd()).filter(p => p.t === "quarteto").length;
+  $("resumo").innerHTML = (d || q) ? `Adicionais deste vídeo: ${[d ? `${d} andar${d > 1 ? "es" : ""} de dupla (+R$ ${d * 5})` : "", q ? `${q} andar${q > 1 ? "es" : ""} de quarteto (+R$ ${q * 10})` : ""].filter(Boolean).join(" e ")}. Marque ${d && q ? "os adicionais" : "o adicional"} na hora de pagar.` : ""; }
 function montar() {
   const n = qtd(); $("qtd").classList.toggle("hide", tipo !== "amigos4"); let h = "";
-  for (let i = 0; i < n; i++) { const p = P[i] = P[i] || { modo: "nome", genero: "", divisao: "open" };
-    h += `<div class="pessoa"><div class="tit"><span class="dot" style="background:${CORES[i]}"></span>Pessoa ${i + 1}</div>
-      <label>Nome no vídeo</label><input data-i="${i}" data-k="nome" maxlength="22" placeholder="ex.: ${["Ana", "Bruno", "Carla", "Diego"][i]}" value="${p.nome || ""}">
-      <label>Foto</label><div class="foto"><div class="prev" style="border-color:${CORES[i]};${p.foto ? `background-image:url(${p.foto});font-size:0` : ""}">foto</div>
+  for (let i = 0; i < n; i++) { const p = P[i] = P[i] || { modo: "nome", genero: "", divisao: "open", t: "individual", int: [] };
+    const k = p.t === "dupla" ? 2 : p.t === "quarteto" ? 4 : 0, eq = k > 0;
+    h += `<div class="pessoa"><div class="tit"><span class="dot" style="background:${CORES[i]}"></span>Andar ${i + 1}</div>
+      <div class="seg mini">${["individual", "dupla", "quarteto"].map(t => `<button type="button" data-t2="${i}:${t}" class="${p.t === t ? "on" : ""}">${t === "individual" ? "Individual" : t === "dupla" ? "Dupla (+R$ 5)" : "Quarteto (+R$ 10)"}</button>`).join("")}</div>
+      <label>${eq ? (p.t === "dupla" ? "Nome da dupla no vídeo" : "Nome da equipe no vídeo") : "Nome no vídeo"}</label><input data-i="${i}" data-k="nome" maxlength="22" placeholder="ex.: ${eq ? (p.t === "dupla" ? "Bruno & Carla" : "Equipe Martins") : EX[i]}" value="${p.nome || ""}">
+      ${eq ? `<label>${p.t === "dupla" ? "Os dois integrantes" : "Os quatro integrantes, na ordem do revezamento"}</label><div class="int">${Array.from({ length: k }, (_, q) => `<input data-i="${i}" data-q="${q}" maxlength="18" placeholder="Integrante ${q + 1}" value="${p.int[q] || ""}">`).join("")}</div>
+        <p class="hint">Cada integrante ganha a sua cor no vídeo, com legenda.${p.t === "dupla" ? " Na dupla, os dois dividem cada estação, como na prova." : ""}</p>` : ""}
+      <label>Foto${eq ? " (de frente, de um integrante ou da equipe)" : ""}</label><div class="foto"><div class="prev" style="border-color:${CORES[i]};${p.foto ? `background-image:url(${p.foto});font-size:0` : ""}">foto</div>
         <label for="ft${i}" class="pick">${p.foto ? "Trocar foto" : "Escolher foto"}</label><input id="ft${i}" data-f="${i}" type="file" accept="image/*" class="hide"></div>
-      <label>Resultado oficial</label>
+      <label>Resultado oficial${eq ? (p.t === "dupla" ? " da dupla" : " do quarteto") : ""}</label>
       <div class="seg"><button type="button" data-m="${i}:nome" class="${p.modo === "nome" ? "on" : ""}">Pelo nome</button><button type="button" data-m="${i}:link" class="${p.modo === "link" ? "on" : ""}">Tenho o link</button></div>
       ${p.modo === "link" ? `<input data-i="${i}" data-k="link" type="url" placeholder="https://results.hyrox.com/season-9/?content=detail&idp=..." value="${p.link || ""}">`
-      : `<div class="duas"><div style="flex:1"><label>Nome (check-in)</label><input data-i="${i}" data-k="primeiro" placeholder="ex.: Ana" value="${p.primeiro || ""}"></div>
+      : `<div class="duas"><div style="flex:1"><label>Nome (check-in${eq ? " de um integrante" : ""})</label><input data-i="${i}" data-k="primeiro" placeholder="ex.: ${eq ? "Bruno" : EX[i]}" value="${p.primeiro || ""}"></div>
          <div style="flex:1"><label>Sobrenome (check-in)</label><input data-i="${i}" data-k="sobrenome" placeholder="ex.: Martins" value="${p.sobrenome || ""}"></div></div>
-        <div class="duas"><div style="flex:1"><label>Gênero</label><select data-i="${i}" data-k="genero"><option value="">Selecione</option><option value="M" ${p.genero === "M" ? "selected" : ""}>Masculino</option><option value="F" ${p.genero === "F" ? "selected" : ""}>Feminino</option></select></div>
-         <div style="flex:1"><label>Divisão</label><select data-i="${i}" data-k="divisao"><option value="open">Open</option><option value="pro" ${p.divisao === "pro" ? "selected" : ""}>PRO</option></select></div></div>
+        <div class="duas"><div style="flex:1"><label>Gênero</label><select data-i="${i}" data-k="genero"><option value="">Selecione</option><option value="M" ${p.genero === "M" ? "selected" : ""}>Masculino</option><option value="F" ${p.genero === "F" ? "selected" : ""}>Feminino</option>${eq ? `<option value="X" ${p.genero === "X" ? "selected" : ""}>Misto</option>` : ""}</select></div>
+         <div style="flex:1"><label>Divisão</label><select data-i="${i}" data-k="divisao">${p.t === "quarteto" ? `<option value="open">Team Relay</option>` : `<option value="open">${p.t === "dupla" ? "Doubles" : "Open"}</option><option value="pro" ${p.divisao === "pro" ? "selected" : ""}>${p.t === "dupla" ? "Pro Doubles" : "PRO"}</option>`}</select></div></div>
         <label>País</label><input data-i="${i}" data-k="pais" list="paises" value="${p.pais || "Brasil"}">`}
     </div>`; }
-  $("pessoas").innerHTML = h;
+  $("pessoas").innerHTML = h; resumo();
   document.querySelectorAll("#pessoas [data-k]").forEach(el => el.oninput = el.onchange = () => { P[el.dataset.i][el.dataset.k] = el.value; });
+  document.querySelectorAll("#pessoas [data-q]").forEach(el => el.oninput = () => { P[el.dataset.i].int[+el.dataset.q] = el.value; });
+  document.querySelectorAll("#pessoas [data-t2]").forEach(b => b.onclick = () => { const [i, t] = b.dataset.t2.split(":"); const p = P[i];
+    if (t !== "individual" && P.slice(0, qtd()).filter((x, j) => j != i && x.t === t).length >= 2) return aviso(`O vídeo aceita até 2 andares de ${t}.`);
+    p.t = t; if (t === "quarteto") p.divisao = "open"; if (t === "individual" && p.genero === "X") p.genero = ""; montar(); });
   document.querySelectorAll("#pessoas [data-m]").forEach(b => b.onclick = () => { const [i, m] = b.dataset.m.split(":"); P[i].modo = m; montar(); });
   document.querySelectorAll("#pessoas [data-f]").forEach(el => el.onchange = async () => { const f = el.files[0]; if (!f) return; P[el.dataset.f].foto = await reduz(f, 1400, 0.88); montar(); });
 }
@@ -146,13 +163,14 @@ $("f").onsubmit = async e => { e.preventDefault();
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return aviso("Confira o e-mail da compra.");
   if (!$("nome").value.trim()) return aviso("Informe o seu nome.");
   const membros = [];
-  for (let i = 0; i < n; i++) { const p = P[i], q = ` (pessoa ${i + 1})`;
+  for (let i = 0; i < n; i++) { const p = P[i], q = ` (andar ${i + 1})`, k = p.t === "dupla" ? 2 : p.t === "quarteto" ? 4 : 0;
     if (!(p.nome || "").trim()) return aviso("Escreva o nome no vídeo" + q + ".");
+    if (k && Array.from({ length: k }, (_, j) => (p.int[j] || "").trim()).some(x => !x)) return aviso("Escreva o nome de todos os integrantes" + q + ".");
     if (!p.foto) return aviso("Escolha a foto" + q + ".");
     if (p.modo === "link") { if (!(p.link || "").trim().startsWith("https://results.hyrox.com/")) return aviso("O link precisa ser da ficha em results.hyrox.com" + q + "."); }
     else { if (!(p.primeiro || "").trim() || !(p.sobrenome || "").trim()) return aviso("Informe o nome e o sobrenome do check-in" + q + ".");
       if (!p.genero) return aviso("Selecione o gênero" + q + "."); }
-    membros.push({ nome: p.nome.trim(), foto: p.foto, link_ficha: p.modo === "link" ? p.link.trim() : "", nome_na_prova: p.modo === "nome" ? p.sobrenome.trim() : "",
+    membros.push({ nome: p.nome.trim(), tipo: p.t, integrantes: k ? p.int.slice(0, k).map(x => x.trim()) : null, foto: p.foto, link_ficha: p.modo === "link" ? p.link.trim() : "", nome_na_prova: p.modo === "nome" ? p.sobrenome.trim() : "",
       busca: p.modo === "nome" ? { primeiro: p.primeiro.trim(), genero: p.genero, divisao: p.divisao || "open", pais: (p.pais || "Brasil").trim() } : null }); }
   if (!$("ok").checked) return aviso("Marque a autorização para seguirmos.");
   const d = { acao: "enviar", tipo, email, nome: $("nome").value.trim(), whatsapp: $("whats").value.trim(), prova: $("prova").value, dia: $("dia").value,
@@ -161,8 +179,13 @@ $("f").onsubmit = async e => { e.preventDefault();
   try { const r = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(d) });
     const j = await r.json(); if (!j.ok) throw new Error(j.erro || "Não foi possível enviar.");
     $("f").querySelectorAll("input,select,button").forEach(x => x.disabled = true);
+    const lk = [j.duplas ? ADIC.dupla[j.duplas - 1] : "", j.quartetos ? ADIC.quarteto[j.quartetos - 1] : ""].filter(Boolean)
+      .map(c => `<a href="https://pay.kiwify.com.br/${c}?email=${encodeURIComponent(email)}" target="_blank" rel="noopener">pagar o adicional</a>`).join(" e ");
+    if (j.pago && j.falta) { const m = $("msg"); m.className = "msg ok"; $("go").textContent = "Enviado";
+      m.innerHTML = `Recebemos os dados e a compra (pedido ${j.id}). Falta só o adicional dos andares de dupla/quarteto (R$ ${j.falta}): ${lk}, com o mesmo e-mail ${email}. Assim que o pagamento confirmar, o vídeo entra na fila sozinho e chega em até 48 horas.`; return; }
     aviso(j.pago ? `Recebemos tudo! Pedido ${j.id}. O vídeo chega no e-mail ${email} em até 48 horas.`
       : `Recebemos os dados (pedido ${j.id}), mas ainda não encontramos uma compra paga deste vídeo com o e-mail ${email}. Se você acabou de pagar, não precisa fazer nada: assim que a confirmação chegar, o vídeo entra na fila. Se comprou com outro e-mail, envie de novo usando esse e-mail.`, true);
+    if (!j.pago && lk) $("msg").innerHTML += ` O grupo tem andar de dupla/quarteto: se não marcou o adicional na compra, ${lk} com o mesmo e-mail.`;
     $("go").textContent = "Enviado";
   } catch (x) { aviso(x.message + " Tente de novo em instantes."); $("go").disabled = false; $("go").textContent = "Enviar e gerar o vídeo"; } };
 </script>

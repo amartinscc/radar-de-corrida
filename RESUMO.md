@@ -247,8 +247,10 @@ Leia este arquivo antes de mexer no radar. Atualize-o sempre que mudar regras, t
 - Cupom RADARTESTE em todos os produtos: 83% (79% no Individual com mapa e 74% no Individual linha do tempo, limite da Kiwify). Remover o cupom e a página ao fim dos testes.
 
 ## HYROX · Grupo de amigos (modelo prédio) — aprovado 03/12
-- Para quem fez o HYROX individual no mesmo evento; um andar por pessoa. Kiwify: 2 pessoas R$39,90 pay.kiwify.com.br/jAG4qI1 · 3 ou 4 pessoas R$49,90 BrnzGgE.
+- Mesmo evento; cada andar é uma pessoa (individual), uma dupla ou um quarteto (até 2 duplas e 2 quartetos). Kiwify: 2 pessoas R$39,90 pay.kiwify.com.br/jAG4qI1 · 3 ou 4 pessoas R$49,90 BrnzGgE.
 - Formulário: /video/amigos/?tipo=amigos2|amigos4. Backend tipos amigos2/amigos4 (nome do produto contém "Grupo de amigos"; "3 ou 4" = amigos4). Não renomear.
-- Robô do PC: processar.py --tipo amigos busca a ficha individual de cada pessoa (ficha.py), confere mesmo evento e gera hyrox_predio.py (32 s).
+- Robô do PC: processar.py --tipo amigos busca a ficha de cada andar (ficha.py --tipo individual|dupla|quarteto), confere o tipo e o mesmo evento e gera hyrox_predio.py.
+- Andares mistos (03/12): adicional pago por order bump nos dois produtos. Produtos (sem cupom, sem página de obrigado): 1 andar de dupla R$5 TYhUBFq · 2 andares de dupla R$10 MiLCGCE · 1 andar de quarteto R$10 Ove5ECd · 2 andares de quarteto R$20 USK5oHB. Nome contém "Adicional" (backend classifica como 'adicional'; não renomear).
+- Backend v6: o formulário manda tipo e integrantes por andar; precisa = duplas×5 + quartetos×10; crédito = adicionais pagos pelo e-mail (produto separado ou dentro do pedido principal, sem contar duas vezes) menos o já usado por outros pedidos. Sem crédito suficiente: status falta_adicional (obs mostra o valor); pendentes_ reconfere a cada rodada e libera para na_fila quando o adicional é pago. O formulário mostra o link do adicional.
 - /percurso e /corrida aceitam ?cupom=CODIGO: o cupom é aplicado em todos os botões de compra (ex.: ?cupom=RADARTESTE nos testes).
 - Grupo de amigos: duração = formato mais longo entre os andares (só individuais 46,6 s; com quarteto 50,8 s; com dupla 58,8 s). Cada integrante com cor própria e legenda; dupla divide a estação (metade cada um).
