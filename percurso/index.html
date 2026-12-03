@@ -104,4 +104,7 @@ const hv=document.getElementById("hv"),som=document.getElementById("som");
 som.onclick=()=>{hv.muted=!hv.muted;if(!hv.muted)hv.play();som.textContent=hv.muted?"🔊 Ativar som":"🔇 Sem som";};
 document.querySelectorAll(".pv video").forEach(v=>v.addEventListener("play",()=>{document.querySelectorAll("video").forEach(o=>{if(o!==v&&o!==hv)o.pause();});hv.muted=true;som.textContent="🔊 Ativar som";}));
 </script>
+<script>/* ?cupom=CODIGO: aplica o cupom em todos os botões de compra (testes e parcerias) */
+(function(){var c=new URLSearchParams(location.search).get("cupom");if(!c||!/^[A-Za-z0-9_-]{3,30}$/.test(c))return;
+document.querySelectorAll('a[href*="pay.kiwify.com.br/"]').forEach(function(a){var u=new URL(a.href);u.searchParams.set("coupon",c.toUpperCase());a.href=u.toString();});})();</script>
 </body></html>
