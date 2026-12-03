@@ -1,5 +1,5 @@
 {
- "conferido": "2026-11-30",
+ "conferido": "2026-12-03",
  "eventos": [
   {
    "titulo": "Challenge Day - Hyrox Edition",
@@ -102,6 +102,38 @@
    "obs": "Treino funcional inspirado no HYROX promovido pela marca Canú; pede look Canú.",
    "lat": -20.1942,
    "lng": -40.221
+  },
+  {
+   "titulo": "Simulado HYROX Santa Romana",
+   "academia": "Santa Romana (unidade City América; simulado inspirado no HYROX, não oficial)",
+   "tipo": "Simulado",
+   "bairro": "City América",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "inicio": "2026-12-19",
+   "valor": "R$ 60 a R$ 80 (lote atual)",
+   "acesso": "Aberto ao público (inscrição na Fit Games)",
+   "link": "https://fitgames.com.br/eventos/simulado-hyrox-santa-romana",
+   "fonte": "https://hugocross.com.br/eventos/simulado-hyrox-santa-romana-sao-paulo-2026/",
+   "obs": "Duplas Open e Pro (feminino, masculino e misto) e Pro individual. Rua dos Radialistas.",
+   "lat": -23.497,
+   "lng": -46.745
+  },
+  {
+   "titulo": "Sprint Day 2026: Versão Hyrox",
+   "academia": "Sprint Centro de Treinamento Funcional (não oficial)",
+   "tipo": "Simulado",
+   "bairro": "Centro",
+   "cidade": "Pederneiras",
+   "uf": "SP",
+   "inicio": "2026-12-20",
+   "valor": "R$ 40 a R$ 60 (lote até 11/12)",
+   "acesso": "Aberto ao público (inscrição na Fit Games)",
+   "link": "https://fitgames.com.br/eventos/sprint-day-2026-versao-hyrox",
+   "fonte": "https://hugocross.com.br/eventos/sprint-day-2026-versao-hyrox-pederneiras/",
+   "obs": "Individual, categorias Iniciante e Avançado (feminino e masculino). Avenida Brasil.",
+   "lat": -22.3517,
+   "lng": -48.775
   },
   {
    "titulo": "ELAS Experience - Edição HYROX",

@@ -1,5 +1,5 @@
 {
- "conferido": "2026-11-30",
+ "conferido": "2026-12-03",
  "itens": [
   {
    "loja": "Puma",
@@ -191,39 +191,36 @@
    "loja": "Decathlon",
    "nome": "Tênis de Treino Under Armour Project Rock 8 Feminino",
    "marca": "Under Armour",
-   "preco": 399.99,
+   "preco": 589.99,
    "link": "https://www.decathlon.com.br/tenis-de-treino-under-armour-project-rock-8-feminino-2145896207/p",
    "categoria": "Tênis",
    "de": 1099.99,
    "genero": "Feminino",
    "foto": "https://decathlonstore.vtexassets.com/arquivos/ids/172961850/17654867517061.jpg",
-   "black": true,
    "modalidade": "CrossFit"
   },
   {
    "loja": "Decathlon",
    "nome": "Tênis de Treino Under Armour Tribase Reign 6 Feminino",
    "marca": "Under Armour",
-   "preco": 449.99,
+   "preco": 539.99,
    "link": "https://www.decathlon.com.br/tenis-de-treino-under-armour-tribase-reign-6-feminino-2145936484/p",
    "categoria": "Tênis",
    "de": 899.99,
    "genero": "Feminino",
    "foto": "https://decathlonstore.vtexassets.com/arquivos/ids/177241487/17795244182585.jpg",
-   "black": true,
    "modalidade": "CrossFit"
   },
   {
    "loja": "Decathlon",
    "nome": "Tênis de Treino Masculino Under Armour Project Rock 7",
    "marca": "Under Armour",
-   "preco": 569.99,
+   "preco": 689.99,
    "link": "https://www.decathlon.com.br/tenis-de-treino-masculino-under-armour-project-rock-7-2145725642/p",
    "categoria": "Tênis",
    "de": 1099.99,
    "genero": "Masculino",
    "foto": "https://decathlonstore.vtexassets.com/arquivos/ids/164093170/17326440062226.jpg",
-   "black": true,
    "modalidade": "CrossFit"
   },
   {
@@ -317,8 +314,7 @@
    "categoria": "Roupas",
    "de": 179.99,
    "genero": "Feminino",
-   "foto": "https://decathlonstore.vtexassets.com/arquivos/ids/179984048/top-feminino-para-treino-ms-adidas-bordo-p1.jpg",
-   "black": true
+   "foto": "https://decathlonstore.vtexassets.com/arquivos/ids/179984048/top-feminino-para-treino-ms-adidas-bordo-p1.jpg"
   },
   {
    "loja": "Decathlon",
@@ -357,7 +353,7 @@
    "marca": "Under Armour",
    "categoria": "Roupas",
    "genero": "Feminino",
-   "preco": 119.99,
+   "preco": 284.99,
    "de": 399.99,
    "link": "https://www.decathlon.com.br/shorts-biker-feminino-under-armour-meridian-2144934331/p",
    "foto": "https://decathlonstore.vtexassets.com/arquivos/ids/21186769/16371397797529.jpg"
@@ -368,11 +364,10 @@
    "marca": "Under Armour",
    "categoria": "Roupas",
    "genero": "Feminino",
-   "preco": 74.99,
+   "preco": 64.99,
    "de": 159.99,
    "link": "https://www.decathlon.com.br/camiseta-de-treino-feminina-under-armour-motion-crossover-2145647097/p",
-   "foto": "https://decathlonstore.vtexassets.com/arquivos/ids/170007931/17581388612093.jpg",
-   "black": true
+   "foto": "https://decathlonstore.vtexassets.com/arquivos/ids/170007931/17581388612093.jpg"
   },
   {
    "loja": "Decathlon",
@@ -484,7 +479,6 @@
    "de": 1499.99,
    "link": "https://www.decathlon.com.br/tenis-feminino-de-corrida-deviate-nitro-4-branco-9044265-puma/p",
    "foto": "https://decathlonstore.vtexassets.com/arquivos/ids/175510904/tenis-feminino-running-deviate-nitro-4-puma-branco.jpg",
-   "black": true,
    "motivos": [
     "mais_vendido"
    ]
@@ -524,11 +518,10 @@
    "categoria": "Tênis",
    "genero": "Feminino",
    "modalidade": "CrossFit",
-   "preco": 299.99,
+   "preco": 349.99,
    "de": 499.99,
    "link": "https://www.decathlon.com.br/tenis-de-treino-feminino-under-armour-tribase-reps-2145433048/p",
-   "foto": "https://decathlonstore.vtexassets.com/arquivos/ids/172578957/16916271213740.jpg",
-   "black": true
+   "foto": "https://decathlonstore.vtexassets.com/arquivos/ids/172578957/16916271213740.jpg"
   },
   {
    "loja": "Decathlon",
@@ -548,7 +541,7 @@
    "marca": "Under Armour",
    "categoria": "Roupas",
    "genero": "Feminino",
-   "preco": 79.99,
+   "preco": 119.99,
    "de": 189.99,
    "link": "https://www.decathlon.com.br/top-de-treino-feminino-under-armour-crossback-mid-print-2145659794/p",
    "foto": "https://decathlonstore.vtexassets.com/arquivos/ids/170003908/17581383068445.jpg"
@@ -559,11 +552,34 @@
    "marca": "Under Armour",
    "categoria": "Tênis",
    "genero": "Feminino",
-   "preco": 449.99,
-   "de": 549.99,
+   "preco": 599.99,
    "link": "https://www.decathlon.com.br/tenis-de-treino-under-armour-tribase-cross-2-se-feminino-2145964869/p",
    "foto": "https://decathlonstore.vtexassets.com/arquivos/ids/178505382/17835857201561.jpg",
    "modalidade": "CrossFit"
+  },
+  {
+   "loja": "Decathlon",
+   "nome": "Tênis Reebok Nano X5 Edge Feminino Moon/Grey 1",
+   "marca": "Reebok",
+   "categoria": "Tênis",
+   "genero": "Feminino",
+   "modalidade": "CrossFit",
+   "preco": 849.6,
+   "link": "https://www.decathlon.com.br/tenis-reebok-nano-x5-edge-feminino-moon-grey-1-2145932464/p",
+   "foto": "https://decathlonstore.vtexassets.com/arquivos/ids/176831637/17787781837046.jpg",
+   "de": 1181
+  },
+  {
+   "loja": "Decathlon",
+   "nome": "Tênis Under Armour Tribase Cross 2 Unissex",
+   "marca": "Under Armour",
+   "categoria": "Tênis",
+   "genero": "Unissex",
+   "modalidade": "CrossFit",
+   "preco": 339.9,
+   "link": "https://www.decathlon.com.br/tenis-under-armour-tribase-cross-2-unissex-2146025702/p",
+   "foto": "https://decathlonstore.vtexassets.com/arquivos/ids/182026478/17930207096390.jpg",
+   "de": 549.9
   }
  ]
 }
