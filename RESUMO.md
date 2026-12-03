@@ -243,5 +243,10 @@ Leia este arquivo antes de mexer no radar. Atualize-o sempre que mudar regras, t
 - Pedido pago entra como status 'montar_trajeto' e avisa radardecorrida@gmail.com; a montagem do trajeto ainda não é automática.
 
 ## /teste (página de testes, noindex, não divulgar)
-- radardecorrida.com.br/teste/ lista os 9 produtos com link de compra já com ?coupon=RADARTESTE.
+- radardecorrida.com.br/teste/ lista os 11 produtos com link de compra já com ?coupon=RADARTESTE.
 - Cupom RADARTESTE em todos os produtos: 83% (79% no Individual com mapa e 74% no Individual linha do tempo, limite da Kiwify). Remover o cupom e a página ao fim dos testes.
+
+## HYROX · Grupo de amigos (modelo prédio) — aprovado 03/12
+- Para quem fez o HYROX individual no mesmo evento; um andar por pessoa. Kiwify: 2 pessoas R$39,90 pay.kiwify.com.br/jAG4qI1 · 3 ou 4 pessoas R$49,90 BrnzGgE.
+- Formulário: /video/amigos/?tipo=amigos2|amigos4. Backend tipos amigos2/amigos4 (nome do produto contém "Grupo de amigos"; "3 ou 4" = amigos4). Não renomear.
+- Robô do PC: processar.py --tipo amigos busca a ficha individual de cada pessoa (ficha.py), confere mesmo evento e gera hyrox_predio.py (32 s).
