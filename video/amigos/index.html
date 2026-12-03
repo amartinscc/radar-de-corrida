@@ -51,6 +51,7 @@ footer a{color:var(--muted)}
 .pessoa .foto .prev{width:64px;height:64px}
 .duas{display:flex;gap:8px}.duas select{flex:1}
 .seg.mini button{padding:8px;font-size:12px}
+.membro{border-top:1px dashed var(--line);margin-top:14px;padding-top:6px}.tit2{font-weight:700;font-size:13px;color:var(--muted);margin-top:6px}
 .int{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .msg a{color:var(--hot);font-weight:700}
 </style>
@@ -71,7 +72,7 @@ footer a{color:var(--muted)}
         <button type="button" data-t="3">3</button>
         <button type="button" data-t="4">4</button>
       </div>
-      <p class="hint" id="preco">2 no vídeo: R$ 39,90 · 3 ou 4: R$ 49,90. Uma dupla ou um quarteto conta como 1.</p>
+      <p class="hint" id="preco">2 no vídeo: R$ 39,90 · 3 ou 4: R$ 49,90. Uma dupla ou um quarteto conta como 1 (pode ser todo mundo em dupla ou em quarteto): cada dupla soma R$ 5 e cada quarteto R$ 10.</p>
       <label for="email">Seu e-mail</label>
       <input id="email" type="email" autocomplete="email" required>
       <p class="hint">É para esse e-mail que mandamos o vídeo. Ele já vai preenchido no pagamento.</p>
@@ -90,7 +91,7 @@ footer a{color:var(--muted)}
     <div class="card">
       <h2>3 · Quem aparece no vídeo</h2>
       <p class="sub">Para cada um: o nome do jeito que vai aparecer no vídeo, uma foto de frente e os dados para acharmos o resultado oficial (o nome e o sobrenome do check-in ou o link da ficha em results.hyrox.com).</p>
-      <p class="hint">Alguém correu em <b>dupla ou quarteto</b>? Também entra, cada integrante na sua cor: <b>+R$ 5</b> por dupla e <b>+R$ 10</b> por quarteto (até 2 de cada).</p>
+      <p class="hint">Alguém correu em <b>dupla ou quarteto</b>? Também entra, cada integrante na sua cor: <b>+R$ 5</b> por dupla e <b>+R$ 10</b> por quarteto (pode ser todo mundo em dupla ou em quarteto).</p>
       <div id="pessoas"></div>
       <p class="hint" id="resumo"></p>
     </div>
@@ -119,38 +120,53 @@ const qtd = () => N;
 async function reduz(f, max, q) { const img = new Image(); img.src = URL.createObjectURL(f); await img.decode();
   const k = Math.min(1, max / Math.max(img.width, img.height)); const c = document.createElement("canvas");
   c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); return c.toDataURL("image/jpeg", q); }
-const ADIC = { dupla: ["TYhUBFq", "MiLCGCE"], quarteto: ["Ove5ECd", "USK5oHB"] };
-const EX = ["Ana", "Bruno", "Carla", "Diego"];
-function resumo() { const d = P.slice(0, qtd()).filter(p => p.t === "dupla").length, q = P.slice(0, qtd()).filter(p => p.t === "quarteto").length;
-  $("resumo").innerHTML = (d || q) ? `Adicional deste vídeo: ${[d ? `${d} dupla${d > 1 ? "s" : ""} (+R$ ${d * 5})` : "", q ? `${q} quarteto${q > 1 ? "s" : ""} (+R$ ${q * 10})` : ""].filter(Boolean).join(" e ")}. Marque ${d && q ? "os adicionais" : "o adicional"} na hora de pagar.` : ""; }
+const EST = ["SkiErg", "Sled Push", "Sled Pull", "Burpee Broad Jump", "Remo", "Farmers Carry", "Sandbag Lunges", "Wall Balls"];
+const OFERTA = { amigos2: ["jAG4qI1", "9yX60Lq", "ViBAX0S", "030b5o9", "DruV54Q"],
+  amigos4: ["BrnzGgE", "fGoQE6X", "QtHjTtt", "NEoFPzF", "BUaVrf0", "EKYGHBC", "ugUgCtS", "TajqYDm", "BRqM2mg"] };
+const EX = ["Ana Martins", "Bruno Lima", "Carla Souza", "Diego Alves"];
+const FAIXAS = ["16-24", "25-29", "30-34", "35-39", "40-44", "45-49", "50-54", "55-59", "60-64", "65-69", "70+"];
+const KQ = t => t === "dupla" ? 2 : t === "quarteto" ? 4 : 0;
+const brl = v => "R$ " + v.toFixed(2).replace(".", ",");
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+function conta() { const sl = P.slice(0, qtd()); const d = sl.filter(p => p.t === "dupla").length, q = sl.filter(p => p.t === "quarteto").length; return { d, q, u: d + 2 * q }; }
+function resumo() { const { d, q, u } = conta(), base = tipo === "amigos2" ? 39.9 : 49.9;
+  $("resumo").innerHTML = `Valor deste vídeo: <b>${brl(base + 5 * u)}</b>` + (u ? ` (${[d ? `${d} dupla${d > 1 ? "s" : ""} +${brl(5 * d)}` : "", q ? `${q} quarteto${q > 1 ? "s" : ""} +${brl(10 * q)}` : ""].filter(Boolean).join(", ")})` : "") + "."; }
+function opt(v, t, cur) { return `<option value="${v}" ${cur === v ? "selected" : ""}>${t}</option>`; }
 function montar() {
   const n = qtd(); let h = "";
-  for (let i = 0; i < n; i++) { const p = P[i] = P[i] || { modo: "nome", genero: "", divisao: "open", t: "individual", int: [] };
-    const k = p.t === "dupla" ? 2 : p.t === "quarteto" ? 4 : 0, eq = k > 0;
-    h += `<div class="pessoa"><div class="tit"><span class="dot" style="background:${CORES[i]}"></span>${i + 1} · ${p.t === "dupla" ? "Dupla" : p.t === "quarteto" ? "Quarteto" : "Pessoa"}</div>
+  for (let i = 0; i < n; i++) { const p = P[i] = P[i] || { modo: "nome", genero: "", divisao: "open", categoria: "", t: "individual", mem: [] };
+    const k = KQ(p.t), eq = k > 0, tn = p.t === "dupla" ? "dupla" : "quarteto";
+    for (let j = 0; j < k; j++) p.mem[j] = p.mem[j] || {};
+    const fotoBox = (key, f, cor) => `<label>Foto</label><div class="foto"><div class="prev" style="border-color:${cor};${f ? `background-image:url(${f});font-size:0` : ""}">foto</div>
+        <label for="ft${key}" class="pick">${f ? "Trocar foto" : "Escolher foto"}</label><input id="ft${key}" data-f="${key}" type="file" accept="image/*" class="hide"></div>`;
+    h += `<div class="pessoa"><div class="tit"><span class="dot" style="background:${CORES[i]}"></span>${i + 1} · ${p.t === "dupla" ? "Dupla" : p.t === "quarteto" ? "Quarteto" : "Individual"}</div>
       <div class="seg mini">${["individual", "dupla", "quarteto"].map(t => `<button type="button" data-t2="${i}:${t}" class="${p.t === t ? "on" : ""}">${t === "individual" ? "Individual" : t === "dupla" ? "Dupla (+R$ 5)" : "Quarteto (+R$ 10)"}</button>`).join("")}</div>
-      <label>${eq ? (p.t === "dupla" ? "Nome da dupla no vídeo" : "Nome da equipe no vídeo") : "Nome no vídeo"}</label><input data-i="${i}" data-k="nome" maxlength="22" placeholder="ex.: ${eq ? (p.t === "dupla" ? "Bruno & Carla" : "Equipe Martins") : EX[i]}" value="${p.nome || ""}">
-      ${eq ? `<label>${p.t === "dupla" ? "Os dois integrantes" : "Os quatro integrantes, na ordem do revezamento"}</label><div class="int">${Array.from({ length: k }, (_, q) => `<input data-i="${i}" data-q="${q}" maxlength="18" placeholder="Integrante ${q + 1}" value="${p.int[q] || ""}">`).join("")}</div>
-        <p class="hint">Cada integrante ganha a sua cor no vídeo, com legenda.${p.t === "dupla" ? " Na dupla, os dois dividem cada estação, como na prova." : ""}</p>` : ""}
-      <label>Foto${eq ? " (de frente, de um integrante ou da equipe)" : ""}</label><div class="foto"><div class="prev" style="border-color:${CORES[i]};${p.foto ? `background-image:url(${p.foto});font-size:0` : ""}">foto</div>
-        <label for="ft${i}" class="pick">${p.foto ? "Trocar foto" : "Escolher foto"}</label><input id="ft${i}" data-f="${i}" type="file" accept="image/*" class="hide"></div>
+      ${!eq ? `<label>Nome no vídeo</label><input data-i="${i}" data-k="nome" maxlength="22" placeholder="ex.: ${EX[i]}" value="${esc(p.nome)}">${fotoBox(i + "_x", p.foto, CORES[i])}`
+      : `${p.t === "quarteto" ? `<label>Nome da equipe</label><input data-i="${i}" data-k="nome" maxlength="22" placeholder="ex.: Equipe Martins" value="${esc(p.nome)}">` : ""}
+        <p class="hint">${p.t === "dupla" ? "Cada integrante aparece com uma cor. Nome do jeito que vai aparecer no vídeo e uma foto de frente de cada um. Na dupla, os dois dividem cada estação, como na prova."
+          : "Cada integrante aparece com uma cor e faz as suas duas estações. Informe nome, foto e as duas estações de cada um."}</p>
+        ${p.mem.slice(0, k).map((m, j) => `<div class="membro"><div class="tit2">Integrante ${j + 1}</div>
+          <label>Nome no vídeo</label><input data-i="${i}" data-j="${j}" data-mk="nome" maxlength="18" placeholder="ex.: ${EX[(i + j) % 4].split(" ")[0]}" value="${esc(m.nome)}">
+          ${p.t === "quarteto" ? `<label>Estações deste integrante</label><div class="duas">${["ea", "eb"].map((kk, z) => `<select data-i="${i}" data-j="${j}" data-mk="${kk}"><option value="">${z ? "2ª" : "1ª"} estação</option>${EST.map((e, x) => opt(String(x), `${x + 1} · ${e}`, m[kk])).join("")}</select>`).join("")}</div>` : ""}
+          ${fotoBox(i + "_" + j, m.foto, CORES[i])}</div>`).join("")}`}
       <label>Resultado oficial${eq ? (p.t === "dupla" ? " da dupla" : " do quarteto") : ""}</label>
       <div class="seg"><button type="button" data-m="${i}:nome" class="${p.modo === "nome" ? "on" : ""}">Pelo nome</button><button type="button" data-m="${i}:link" class="${p.modo === "link" ? "on" : ""}">Tenho o link</button></div>
-      ${p.modo === "link" ? `<input data-i="${i}" data-k="link" type="url" placeholder="https://results.hyrox.com/season-9/?content=detail&idp=..." value="${p.link || ""}">`
-      : `<div class="duas"><div style="flex:1"><label>Nome (check-in${eq ? " de um integrante" : ""})</label><input data-i="${i}" data-k="primeiro" placeholder="ex.: ${eq ? "Bruno" : EX[i]}" value="${p.primeiro || ""}"></div>
-         <div style="flex:1"><label>Sobrenome (check-in)</label><input data-i="${i}" data-k="sobrenome" placeholder="ex.: Martins" value="${p.sobrenome || ""}"></div></div>
-        <div class="duas"><div style="flex:1"><label>Gênero</label><select data-i="${i}" data-k="genero"><option value="">Selecione</option><option value="M" ${p.genero === "M" ? "selected" : ""}>Masculino</option><option value="F" ${p.genero === "F" ? "selected" : ""}>Feminino</option>${eq ? `<option value="X" ${p.genero === "X" ? "selected" : ""}>Misto</option>` : ""}</select></div>
-         <div style="flex:1"><label>Divisão</label><select data-i="${i}" data-k="divisao">${p.t === "quarteto" ? `<option value="open">Team Relay</option>` : `<option value="open">${p.t === "dupla" ? "Doubles" : "Open"}</option><option value="pro" ${p.divisao === "pro" ? "selected" : ""}>${p.t === "dupla" ? "Pro Doubles" : "PRO"}</option>`}</select></div></div>
-        <label>País</label><input data-i="${i}" data-k="pais" list="paises" value="${p.pais || "Brasil"}">`}
+      ${p.modo === "link" ? `<input data-i="${i}" data-k="link" type="url" placeholder="https://results.hyrox.com/season-9/?content=detail&idp=..." value="${esc(p.link)}">`
+      : `<div class="duas"><div style="flex:1"><label>${eq ? "Nome desse integrante" : "Nome"}</label><input data-i="${i}" data-k="primeiro" placeholder="ex.: ${EX[i].split(" ")[0]}" value="${esc(p.primeiro)}"></div>
+         <div style="flex:1"><label>${eq ? "Sobrenome de um dos integrantes (check-in)" : "Sobrenome (check-in)"}</label><input data-i="${i}" data-k="sobrenome" placeholder="ex.: Martins" value="${esc(p.sobrenome)}"></div></div>
+        <div class="duas"><div style="flex:1"><label>Gênero</label><select data-i="${i}" data-k="genero">${opt("", "Selecione", p.genero)}${opt("M", "Masculino", p.genero)}${opt("F", "Feminino", p.genero)}${eq ? opt("X", "Misto", p.genero) : ""}</select></div>
+         <div style="flex:1"><label>Divisão</label><select data-i="${i}" data-k="divisao">${p.t === "quarteto" ? opt("open", "Team Relay", "open") : opt("open", p.t === "dupla" ? "Doubles" : "Open", p.divisao) + opt("pro", p.t === "dupla" ? "Pro Doubles" : "PRO", p.divisao)}</select></div></div>
+        <div class="duas"><div style="flex:1"><label>Categoria</label><select data-i="${i}" data-k="categoria">${opt("", "Não sei", p.categoria)}${(p.t === "quarteto" ? [["U40", "Até 39 (U40)"], ["40+", "40+"]] : FAIXAS.map(f => [f, f])).map(([v, t]) => opt(v, t, p.categoria)).join("")}</select></div>
+         <div style="flex:1"><label>País</label><input data-i="${i}" data-k="pais" list="paises" value="${esc(p.pais || "Brasil")}"></div></div>`}
     </div>`; }
   $("pessoas").innerHTML = h; resumo();
   document.querySelectorAll("#pessoas [data-k]").forEach(el => el.oninput = el.onchange = () => { P[el.dataset.i][el.dataset.k] = el.value; });
-  document.querySelectorAll("#pessoas [data-q]").forEach(el => el.oninput = () => { P[el.dataset.i].int[+el.dataset.q] = el.value; });
+  document.querySelectorAll("#pessoas [data-mk]").forEach(el => el.oninput = el.onchange = () => { P[el.dataset.i].mem[+el.dataset.j][el.dataset.mk] = el.value; });
   document.querySelectorAll("#pessoas [data-t2]").forEach(b => b.onclick = () => { const [i, t] = b.dataset.t2.split(":"); const p = P[i];
-    if (t !== "individual" && P.slice(0, qtd()).filter((x, j) => j != i && x.t === t).length >= 2) return aviso(`O vídeo aceita até 2 ${t}s.`);
-    p.t = t; if (t === "quarteto") p.divisao = "open"; if (t === "individual" && p.genero === "X") p.genero = ""; montar(); });
+    p.t = t; p.divisao = "open"; p.categoria = ""; if (t === "individual" && p.genero === "X") p.genero = ""; montar(); });
   document.querySelectorAll("#pessoas [data-m]").forEach(b => b.onclick = () => { const [i, m] = b.dataset.m.split(":"); P[i].modo = m; montar(); });
-  document.querySelectorAll("#pessoas [data-f]").forEach(el => el.onchange = async () => { const f = el.files[0]; if (!f) return; P[el.dataset.f].foto = await reduz(f, 1400, 0.88); montar(); });
+  document.querySelectorAll("#pessoas [data-f]").forEach(el => el.onchange = async () => { const f = el.files[0]; if (!f) return; const [i, j] = el.dataset.f.split("_");
+    const b = await reduz(f, 1400, 0.88); if (j === "x") P[i].foto = b; else P[i].mem[+j].foto = b; montar(); });
 }
 seg("tipo", "t", t => { N = +t; tipo = N === 2 ? "amigos2" : "amigos4"; montar(); });
 { const q = new URLSearchParams(location.search), t0 = q.get("tipo"), em = q.get("email");
@@ -165,25 +181,35 @@ $("f").onsubmit = async e => { e.preventDefault();
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return aviso("Confira o seu e-mail.");
   if (!$("nome").value.trim()) return aviso("Informe o seu nome.");
   const membros = [];
-  for (let i = 0; i < n; i++) { const p = P[i], q = ` (nº ${i + 1})`, k = p.t === "dupla" ? 2 : p.t === "quarteto" ? 4 : 0;
-    if (!(p.nome || "").trim()) return aviso("Escreva o nome no vídeo" + q + ".");
-    if (k && Array.from({ length: k }, (_, j) => (p.int[j] || "").trim()).some(x => !x)) return aviso("Escreva o nome de todos os integrantes" + q + ".");
-    if (!p.foto) return aviso("Escolha a foto" + q + ".");
+  for (let i = 0; i < n; i++) { const p = P[i], q = ` (nº ${i + 1})`, k = KQ(p.t);
+    let integrantes = null, estacao_de = null, nome = (p.nome || "").trim();
+    if (!k) { if (!nome) return aviso("Escreva o nome no vídeo" + q + "."); if (!p.foto) return aviso("Escolha a foto" + q + "."); }
+    else {
+      if (p.t === "quarteto" && !nome) return aviso("Escreva o nome da equipe" + q + ".");
+      for (let j = 0; j < k; j++) { const m = p.mem[j] || {};
+        if (!(m.nome || "").trim()) return aviso(`Escreva o nome do integrante ${j + 1}${q}.`);
+        if (!m.foto) return aviso(`Escolha a foto do integrante ${j + 1}${q}.`); }
+      if (p.t === "quarteto") { estacao_de = Array(8).fill(null);
+        for (let j = 0; j < 4; j++) for (const kk of ["ea", "eb"]) { const v = p.mem[j][kk];
+          if (v === undefined || v === "") return aviso(`Escolha as duas estações do integrante ${j + 1}${q}.`);
+          if (estacao_de[+v] !== null) return aviso(`A estação ${+v + 1} (${EST[+v]}) foi escolhida duas vezes${q}.`); estacao_de[+v] = j; } }
+      integrantes = p.mem.slice(0, k).map(m => ({ nome: m.nome.trim(), foto: m.foto }));
+      if (p.t === "dupla") nome = integrantes.map(m => m.nome.split(" ")[0]).join(" & ");
+    }
     if (p.modo === "link") { if (!(p.link || "").trim().startsWith("https://results.hyrox.com/")) return aviso("O link precisa ser da ficha em results.hyrox.com" + q + "."); }
     else { if (!(p.primeiro || "").trim() || !(p.sobrenome || "").trim()) return aviso("Informe o nome e o sobrenome do check-in" + q + ".");
       if (!p.genero) return aviso("Selecione o gênero" + q + "."); }
-    membros.push({ nome: p.nome.trim(), tipo: p.t, integrantes: k ? p.int.slice(0, k).map(x => x.trim()) : null, foto: p.foto, link_ficha: p.modo === "link" ? p.link.trim() : "", nome_na_prova: p.modo === "nome" ? p.sobrenome.trim() : "",
-      busca: p.modo === "nome" ? { primeiro: p.primeiro.trim(), genero: p.genero, divisao: p.divisao || "open", pais: (p.pais || "Brasil").trim() } : null }); }
+    membros.push({ nome, tipo: p.t, integrantes, estacao_de, foto: k ? "" : p.foto, link_ficha: p.modo === "link" ? p.link.trim() : "", nome_na_prova: p.modo === "nome" ? p.sobrenome.trim() : "",
+      busca: p.modo === "nome" ? { primeiro: p.primeiro.trim(), genero: p.genero, divisao: p.divisao || "open", categoria: p.categoria || "", pais: (p.pais || "Brasil").trim() } : null }); }
   if (!$("ok").checked) return aviso("Marque a autorização para seguirmos.");
   const d = { acao: "enviar", tipo, email, nome: $("nome").value.trim(), whatsapp: $("whats").value.trim(), prova: $("prova").value, dia: $("dia").value,
     nome_video: $("gnome").value.trim(), membros };
-  const nd = membros.filter(m => m.tipo === "dupla").length, nq = membros.filter(m => m.tipo === "quarteto").length, extras = [];
-  if (nd) extras.push({ rotulo: nd === 1 ? "+1 dupla no vídeo" : "+2 duplas no vídeo", valor: nd * 5 });
-  if (nq) extras.push({ rotulo: nq === 1 ? "+1 quarteto no vídeo" : "+2 quartetos no vídeo", valor: nq * 10 });
-  RadarFluxo.revisar({ endpoint: ENDPOINT, dados: d, cod: tipo === "amigos2" ? "jAG4qI1" : "BrnzGgE", total: tipo === "amigos2" ? 39.9 : 49.9, extras,
-    fotos: membros.map(m => m.foto),
+  const { d: nd, q: nq, u } = conta(), base = tipo === "amigos2" ? 39.9 : 49.9;
+  RadarFluxo.revisar({ endpoint: ENDPOINT, dados: d, cod: OFERTA[tipo][u], total: base + 5 * u,
+    fotos: membros.flatMap(m => m.integrantes ? m.integrantes.map(x => x.foto) : [m.foto]),
     linhas: [["Vídeo", "HYROX · Grupo de amigos"], ["Evento", $("prova").selectedOptions[0].textContent],
-      ["No vídeo", membros.map(m => m.integrantes ? `${m.nome} (${m.integrantes.join(", ")})` : m.nome).join(" · ")]] });
+      ["No vídeo", membros.map(m => m.integrantes ? `${m.nome} (${m.tipo}: ${m.integrantes.map(x => x.nome).join(", ")})` : m.nome).join(" · ")],
+      ...(u ? [["Duplas e quartetos", [nd ? `${nd} dupla${nd > 1 ? "s" : ""} (+${brl(5 * nd)})` : "", nq ? `${nq} quarteto${nq > 1 ? "s" : ""} (+${brl(10 * nq)})` : ""].filter(Boolean).join(" · ") + " · já no total"]] : [])] });
 };
 
 </script>
