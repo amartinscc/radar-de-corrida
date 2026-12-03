@@ -850,5 +850,98 @@
    "resultado": "igual",
    "obs": "preço cheio na Puma (excluído das promoções); sem desconto, não é super achado"
   }
+ ],
+ "2026-12-03 10h05": [
+  {
+   "modelo": "Olympikus Corre 5 (Guaraná / todas as cores)",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 404.92,
+    "cupom": "CYBER10 (Pix; R$ 449,91 no cartão)"
+   },
+   "radar": {
+    "loja": "Mercado Livre",
+    "preco_final": 529.99,
+    "cupom": null,
+    "link": "https://www.mercadolivre.com.br/tenis-olympikus-corre-5-feminino/up/MLBU4566714337"
+   },
+   "resultado": "acima",
+   "obs": "Fut Fanatics não lida com cupom nesta rodada; sem cupom testado"
+  },
+  {
+   "modelo": "Asics Gel-Nimbus 28",
+   "genero": "Feminino",
+   "casa": {
+    "preco": 699.99,
+    "cupom": null
+   },
+   "radar": {
+    "loja": "Netshoes",
+    "preco_final": 799.88,
+    "cupom": null,
+    "link": "https://www.netshoes.com.br/p/tenis-asics-gelnimbus-28-feminino-SG4-01UF-384"
+   },
+   "resultado": "acima"
+  },
+  {
+   "modelo": "New Balance FuelCell Rebel V5",
+   "genero": "Feminino",
+   "casa": {
+    "preco": 566.92,
+    "cupom": "CYBER10 (Pix; R$ 629,91 no cartão)"
+   },
+   "radar": {
+    "loja": "Mercado Livre",
+    "preco_final": 731.49,
+    "cupom": null,
+    "link": "https://www.mercadolivre.com.br/tenis-new-balance-fuelcell-rebel-v5-feminino/up/MLBU3976385806"
+   },
+   "resultado": "acima"
+  },
+  {
+   "modelo": "Asics Gel-Pulse 17",
+   "genero": "Masculino",
+   "casa": {
+    "preco": 269.99,
+    "cupom": "ACASADOATLETA (só 41, 42, 43)"
+   },
+   "radar": {
+    "loja": "Amazon",
+    "preco_final": 284.99,
+    "cupom": null,
+    "link": "https://www.amazon.com.br/dp/B0H9BXP3CP"
+   },
+   "resultado": "acima"
+  },
+  {
+   "modelo": "adidas Adizero Adios Pro 5",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 2199.99,
+    "cupom": null
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  },
+  {
+   "modelo": "Nike Alphafly 4",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 2256.24,
+    "cupom": "PRIMEIRACOMPRA (Pix, só app)"
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  },
+  {
+   "modelo": "Li-Ning Red Hare 9 / Anta Zone 2 / Anta C202 7 / Anta C202 G9 2.0 / Qiaodan Feiying Plaid 2.0 / Dynafish Xiaonian",
+   "genero": "Unissex",
+   "casa": {
+    "preco": null,
+    "cupom": "ACASADOATLETA"
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  }
  ]
 }
