@@ -250,3 +250,5 @@ Leia este arquivo antes de mexer no radar. Atualize-o sempre que mudar regras, t
 - Para quem fez o HYROX individual no mesmo evento; um andar por pessoa. Kiwify: 2 pessoas R$39,90 pay.kiwify.com.br/jAG4qI1 · 3 ou 4 pessoas R$49,90 BrnzGgE.
 - Formulário: /video/amigos/?tipo=amigos2|amigos4. Backend tipos amigos2/amigos4 (nome do produto contém "Grupo de amigos"; "3 ou 4" = amigos4). Não renomear.
 - Robô do PC: processar.py --tipo amigos busca a ficha individual de cada pessoa (ficha.py), confere mesmo evento e gera hyrox_predio.py (32 s).
+- /percurso e /corrida aceitam ?cupom=CODIGO: o cupom é aplicado em todos os botões de compra (ex.: ?cupom=RADARTESTE nos testes).
+- Grupo de amigos: duração = formato mais longo entre os andares (só individuais 46,6 s; com quarteto 50,8 s; com dupla 58,8 s). Cada integrante com cor própria e legenda; dupla divide a estação (metade cada um).
