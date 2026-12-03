@@ -236,7 +236,8 @@ Leia este arquivo antes de mexer no radar. Atualize-o sempre que mudar regras, t
 
 ## /corrida (vídeo do percurso · corrida de rua) — oculta (noindex), em aprovação
 - Página de venda: radardecorrida.com.br/corrida/ · envio de dados: /corrida/enviar/?tipo=individual|dupla|grupo
-- Kiwify: Individual R$24,90 pay.kiwify.com.br/rfPFxnk · Dupla R$34,90 t4J6MLF · Grupo até 4 R$44,90 HAsgeqQ
+- Linha do tempo (sem mapa, gerada pelo robô): Individual R$19,90 pay.kiwify.com.br/XbtNciA · Dupla R$29,90 4mSCvg2 · Grupo R$39,90 lBJoNLE; formulário /corrida/enviar/?tipo=...&versao=linha. Nomes dos produtos contêm "Linha do tempo" (o backend usa isso).
+- Kiwify (mapa): Individual R$24,90 pay.kiwify.com.br/rfPFxnk · Dupla R$34,90 t4J6MLF · Grupo até 4 R$44,90 HAsgeqQ
 - Os nomes dos produtos contêm "Corrida de rua" (o backend usa isso para identificar o tipo). Não renomear.
 - Exemplos: Fernanda (individual) e Simone + Fernanda (dupla), com autorização delas informada pelo Leandro em 03/12; grupo com atletas fictícios.
 - Pedido pago entra como status 'montar_trajeto' e avisa radardecorrida@gmail.com; a montagem do trajeto ainda não é automática.
