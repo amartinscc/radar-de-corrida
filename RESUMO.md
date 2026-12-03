@@ -261,3 +261,8 @@ Leia este arquivo antes de mexer no radar. Atualize-o sempre que mudar regras, t
 - A página de obrigado da Kiwify continua apontando para o formulário: fluxo.js reconhece o pedido salvo no navegador (até 6 h) e mostra "Pagamento recebido". Sem pedido salvo, o formulário funciona como antes (comprou primeiro, manda depois).
 - ?cupom=CODIGO nas páginas de venda passa para o formulário e dele para a Kiwify.
 - Grupo de amigos: o texto não fala mais em andar/prédio ("a prova de todos na mesma tela"). Exemplo principal: 4 amigos individuais (percurso/v/amigos4ind.mp4).
+
+## Grupo de amigos v2 (03/12 noite)
+- Cada participante: individual, dupla ou quarteto, sem limite (pode ser todo mundo em dupla ou em quarteto). Dupla/quarteto pedem os mesmos dados do produto Dupla/Quarteto: nome e foto de cada integrante, nome da equipe e estações de cada um (quarteto), resultado pelo check-in (gênero com Misto, divisão, categoria) ou link.
+- Preço pela oferta da Kiwify (sem order bump): 2 pessoas jAG4qI1 39,90 · +5 9yX60Lq · +10 ViBAX0S · +15 030b5o9 · +20 DruV54Q; 3 ou 4 BrnzGgE 49,90 · +5 fGoQE6X · +10 QtHjTtt · +15 NEoFPzF · +20 BUaVrf0 · +25 EKYGHBC · +30 ugUgCtS · +35 TajqYDm · +40 BRqM2mg. Extra = 5 × duplas + 10 × quartetos. O backend (v7) lê o checkout_link do webhook (OFERTA_EXTRA).
+- Robô: foto de cada integrante (rosto por integrante), estacao_de do quarteto define quem corre/faz cada estação; no topo do vídeo aparece a foto de quem está no trecho; no placar, a foto de todos.
