@@ -238,5 +238,5 @@ Leia este arquivo antes de mexer no radar. Atualize-o sempre que mudar regras, t
 - Página de venda: radardecorrida.com.br/corrida/ · envio de dados: /corrida/enviar/?tipo=individual|dupla|grupo
 - Kiwify: Individual R$24,90 pay.kiwify.com.br/rfPFxnk · Dupla R$34,90 t4J6MLF · Grupo até 4 R$44,90 HAsgeqQ
 - Os nomes dos produtos contêm "Corrida de rua" (o backend usa isso para identificar o tipo). Não renomear.
-- Exemplos da página e do Reels usam só atletas fictícios (Ana Martins, Bruno Lima, Carla Souza).
+- Exemplos: Fernanda (individual) e Simone + Fernanda (dupla), com autorização delas informada pelo Leandro em 03/12; grupo com atletas fictícios.
 - Pedido pago entra como status 'montar_trajeto' e avisa radardecorrida@gmail.com; a montagem do trajeto ainda não é automática.
