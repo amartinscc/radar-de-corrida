@@ -254,3 +254,10 @@ Leia este arquivo antes de mexer no radar. Atualize-o sempre que mudar regras, t
 - Backend v6: o formulário manda tipo e integrantes por andar; precisa = duplas×5 + quartetos×10; crédito = adicionais pagos pelo e-mail (produto separado ou dentro do pedido principal, sem contar duas vezes) menos o já usado por outros pedidos. Sem crédito suficiente: status falta_adicional (obs mostra o valor); pendentes_ reconfere a cada rodada e libera para na_fila quando o adicional é pago. O formulário mostra o link do adicional.
 - /percurso e /corrida aceitam ?cupom=CODIGO: o cupom é aplicado em todos os botões de compra (ex.: ?cupom=RADARTESTE nos testes).
 - Grupo de amigos: duração = formato mais longo entre os andares (só individuais 46,6 s; com quarteto 50,8 s; com dupla 58,8 s). Cada integrante com cor própria e legenda; dupla divide a estação (metade cada um).
+
+## Fluxo "preencha, confira e pague" (03/12, aprovado)
+- Páginas de venda (/percurso e /corrida) não levam mais direto à Kiwify: os botões abrem o formulário com ?tipo=…&inicio=1 (amigos: /video/amigos/?inicio=1, escolhe 2, 3 ou 4).
+- Formulário = etapa 1. Etapa 2 (video/fluxo.js) mostra o resumo e o total; "Ir para o pagamento" salva os dados (status sem_compra) e abre a Kiwify com email, name e coupon preenchidos. O backend libera o pedido sozinho quando a compra chega (pendentes_ reconfere).
+- A página de obrigado da Kiwify continua apontando para o formulário: fluxo.js reconhece o pedido salvo no navegador (até 6 h) e mostra "Pagamento recebido". Sem pedido salvo, o formulário funciona como antes (comprou primeiro, manda depois).
+- ?cupom=CODIGO nas páginas de venda passa para o formulário e dele para a Kiwify.
+- Grupo de amigos: o texto não fala mais em andar/prédio ("a prova de todos na mesma tela"). Exemplo principal: 4 amigos individuais (percurso/v/amigos4ind.mp4).
