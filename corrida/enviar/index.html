@@ -93,7 +93,7 @@ footer a{color:var(--muted)}
       <div style="flex:1"><label for="cidade">Cidade</label><input id="cidade" maxlength="40" placeholder="Rio de Janeiro"></div></div>
   </div>
 
-  <div class="card">
+  <div class="card" id="cardtraj">
     <h2>3 · O trajeto</h2>
     <p class="sub">Precisamos de um destes dois:</p>
     <div class="seg" id="traj">
@@ -132,6 +132,7 @@ const ENDPOINT = "https://script.google.com/macros/s/AKfycbychZSJFEiTu4y8ByyrZHe
 const CORES = ["#D1D6E5", "#F28A5C", "#70D4C2", "#AD9CF5"];
 const DIST = ["5 km", "10 km", "15 km", "21 km", "42 km", "3 km", "Outra"];
 const $ = id => document.getElementById(id);
+const LINHA = new URLSearchParams(location.search).get("versao") === "linha";
 let tipo = "rua_individual", traj = "atividade", atv = null, mapa = null; const P = [];
 function seg(id, attr, cb) {
   document.querySelectorAll(`#${id} button`).forEach(b => b.onclick = () => { if (b.disabled) return;
@@ -154,7 +155,7 @@ function qtd() { return tipo === "rua_individual" ? 1 : tipo === "rua_dupla" ? 2
 function montar() {
   const n = qtd();
   $("qtd").classList.toggle("hide", tipo !== "rua_grupo"); $("grupo").classList.toggle("hide", n === 1);
-  $("tit4").textContent = n === 1 ? "4 · Você na prova" : "4 · Quem correu";
+  $("tit4").textContent = (LINHA ? "3" : "4") + (n === 1 ? " · Você na prova" : " · Quem correu");
   let h = "";
   for (let i = 0; i < n; i++) {
     P[i] = P[i] || {};
@@ -165,6 +166,10 @@ function montar() {
       <input data-i="${i}" data-k="outra" class="${P[i].dist === "Outra" ? "" : "hide"}" placeholder="Quantos km? Ex.: 7,5" value="${P[i].outra || ""}" style="margin-top:8px">
       <label>Foto</label><div class="foto"><div class="prev" id="pv${i}" style="${P[i].foto ? `background-image:url(${P[i].foto});font-size:0` : ""}">foto</div>
         <label class="pick" for="ft${i}">${P[i].foto ? "Trocar foto" : "Escolher foto"}</label><input id="ft${i}" data-f="${i}" type="file" accept="image/*" class="hide"></div>
+      ${LINHA ? `<label>Tempo líquido (oficial)</label><input data-i="${i}" data-k="tempo" inputmode="numeric" placeholder="Ex.: 0:54:12" value="${P[i].tempo || ""}">
+      <div class="duas"><div style="flex:1"><label>Colocação geral</label><input data-i="${i}" data-k="geral" inputmode="numeric" placeholder="Ex.: 512" value="${P[i].geral || ""}"></div>
+        <div style="flex:1"><label>Na categoria</label><input data-i="${i}" data-k="categoria" inputmode="numeric" placeholder="Ex.: 48" value="${P[i].categoria || ""}"></div></div>
+      <p class="hint">Copie do certificado ou do site de resultados. O vídeo usa exatamente esses números.</p>` : ""}
       <label>Resultado oficial</label><div class="drop"><label class="pick" for="rc${i}">${P[i].cert ? "Trocar print" : "Print do certificado"}</label>
         <input id="rc${i}" data-c="${i}" type="file" accept="image/*,application/pdf" class="hide"><span class="nm">${P[i].certNome || ""}</span></div>
       <p class="ou">ou cole o link do resultado</p><input data-i="${i}" data-k="cert_link" placeholder="https://..." value="${P[i].cert_link || ""}">
@@ -184,6 +189,8 @@ function montar() {
 seg("tipo", "t", t => { tipo = t; montar(); });
 $("n").onchange = montar;
 { const q = new URLSearchParams(location.search), t0 = q.get("tipo"), em = q.get("email");
+  if (LINHA) { $("cardtraj").classList.add("hide"); document.querySelector(".lead").textContent = "Com o seu resultado oficial e a sua foto, montamos o vídeo da sua prova em linha do tempo, quilômetro a quilômetro, até a chegada.";
+    document.querySelector("header .tag").textContent = "Corrida de rua · linha do tempo"; $("tit4").textContent = "3 · Você na prova"; }
   if (["individual", "dupla", "grupo"].includes(t0)) {
     const b = document.querySelector(`#tipo [data-t="rua_${t0}"]`); if (b) b.click();
     document.querySelectorAll("#tipo button").forEach(x => { if (x.dataset.t !== "rua_" + t0) { x.disabled = true; x.style.opacity = .35; x.style.cursor = "not-allowed"; } });
@@ -197,27 +204,29 @@ $("go").onclick = async () => {
   const n = qtd(), email = $("email").value.trim();
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return aviso("Confira o e-mail da compra.");
   if (!$("prova").value.trim()) return aviso("Informe o nome da prova.");
-  if (traj === "atividade" && !atv && !$("lkatv").value.trim()) return aviso("Envie o arquivo da atividade ou cole o link (ou escolha o print do mapa oficial).");
-  if (traj === "mapa" && !mapa) return aviso("Escolha o print do mapa oficial.");
+  if (!LINHA && traj === "atividade" && !atv && !$("lkatv").value.trim()) return aviso("Envie o arquivo da atividade ou cole o link (ou escolha o print do mapa oficial).");
+  if (!LINHA && traj === "mapa" && !mapa) return aviso("Escolha o print do mapa oficial.");
   for (let i = 0; i < n; i++) { const p = P[i] || {}; const q = n === 1 ? "" : ` (pessoa ${i + 1})`;
     if (!(p.nome || "").trim()) return aviso("Informe o nome no vídeo" + q + ".");
     if (!p.foto) return aviso("Escolha a foto" + q + ".");
     if ((p.dist || DIST[0]) === "Outra" && !(p.outra || "").trim()) return aviso("Informe a distância" + q + ".");
+    if (LINHA && !/^\d{1,2}:\d{2}(:\d{2})?$/.test((p.tempo || "").trim())) return aviso("Informe o tempo líquido no formato 0:54:12" + q + ".");
     if (!p.cert && !(p.cert_link || "").trim()) return aviso("Envie o print do certificado ou o link do resultado" + q + "."); }
   if (!$("ok").checked) return aviso("Marque a autorização para continuar.");
-  const d = { acao: "enviar", tipo, email, nome: $("nome").value.trim(), whatsapp: $("zap").value.trim(), prova: $("prova").value.trim(),
+  const d = { acao: "enviar", tipo: LINHA ? tipo.replace("rua_", "linha_") : tipo, email, nome: $("nome").value.trim(), whatsapp: $("zap").value.trim(), prova: $("prova").value.trim(),
     data_prova: $("data").value, cidade: $("cidade").value.trim(), grupo: $("gnome").value.trim(), trajeto_tipo: traj,
-    trajeto: traj === "atividade" ? (atv ? atv.b64 : "") : mapa.b64, trajeto_nome: traj === "atividade" ? (atv ? atv.nome : "") : mapa.nome,
-    trajeto_link: traj === "atividade" ? $("lkatv").value.trim() : "",
+    trajeto: LINHA ? "" : traj === "atividade" ? (atv ? atv.b64 : "") : mapa.b64, trajeto_nome: LINHA ? "" : traj === "atividade" ? (atv ? atv.nome : "") : mapa.nome,
+    trajeto_link: !LINHA && traj === "atividade" ? $("lkatv").value.trim() : "",
     membros: Array.from({ length: n }, (_, i) => { const p = P[i]; const dist = (p.dist || DIST[0]) === "Outra" ? p.outra.trim() + " km" : (p.dist || DIST[0]);
-      return { nome: p.nome.trim(), insta: (p.insta || "").trim(), dist, foto: p.foto, cert: p.cert || "", cert_nome: p.certNome || "", cert_link: (p.cert_link || "").trim() }; }) };
+      return { nome: p.nome.trim(), insta: (p.insta || "").trim(), dist, foto: p.foto, cert: p.cert || "", cert_nome: p.certNome || "", cert_link: (p.cert_link || "").trim(),
+        tempo: (p.tempo || "").trim(), geral: (p.geral || "").trim(), categoria: (p.categoria || "").trim() }; }) };
   $("go").disabled = true; $("go").textContent = "Enviando...";
   try {
     const r = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(d) });
     const j = await r.json();
     if (!j.ok) throw new Error(j.erro || "Não foi possível enviar.");
     $("f").querySelectorAll("input,select,button").forEach(x => x.disabled = true);
-    const prazo = traj === "atividade" ? "48 horas" : "72 horas";
+    const prazo = LINHA ? "24 horas" : traj === "atividade" ? "48 horas" : "72 horas";
     aviso(j.pago ? `Recebemos tudo! Pedido ${j.id}. O vídeo chega no e-mail ${email} em até ${prazo}.`
       : `Recebemos os dados (pedido ${j.id}), mas ainda não encontramos uma compra paga deste vídeo com o e-mail ${email}. Se você acabou de pagar, não precisa fazer nada: assim que a confirmação chegar, o pedido entra na fila. Se comprou com outro e-mail, envie de novo usando esse e-mail.`, true);
     $("go").textContent = "Enviado";
