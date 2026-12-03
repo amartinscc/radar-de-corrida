@@ -233,3 +233,10 @@ Leia este arquivo antes de mexer no radar. Atualize-o sempre que mudar regras, t
 ## Links genéricos do Vamu Correr (02/12/2026)
 - Regra para as tarefas de provas: o link da prova nunca pode ser uma página de listagem (`vamucorrer.com.br/corridas/por-mes/...`, `running.life/running-calendar/...`). Use a página da própria prova (`vamucorrer.com.br/corrida/<nome>-<AAAA-MM-DD>`), e de preferência o site de inscrição do organizador. Se não achar a página da prova, não invente: mantenha a prova com status "confira".
 - 19 links do Vamu Correr que apontavam para a lista do mês foram trocados pela página da prova. Ficaram 6 sem correspondência segura (nomes ambíguos ou ausentes na lista): Círio de Abaetetuba, Circuito das Estações (São José dos Campos e Ribeirão Preto), Corrida do Marinheiro (Santarém), Sew Eurodrive 21k, Corrida da Virada (Ribeirão Preto), além de São Benedito (Serra) no Running.life.
+
+## /corrida (vídeo do percurso · corrida de rua) — oculta (noindex), em aprovação
+- Página de venda: radardecorrida.com.br/corrida/ · envio de dados: /corrida/enviar/?tipo=individual|dupla|grupo
+- Kiwify: Individual R$24,90 pay.kiwify.com.br/rfPFxnk · Dupla R$34,90 t4J6MLF · Grupo até 4 R$44,90 HAsgeqQ
+- Os nomes dos produtos contêm "Corrida de rua" (o backend usa isso para identificar o tipo). Não renomear.
+- Exemplos da página e do Reels usam só atletas fictícios (Ana Martins, Bruno Lima, Carla Souza).
+- Pedido pago entra como status 'montar_trajeto' e avisa radardecorrida@gmail.com; a montagem do trajeto ainda não é automática.
