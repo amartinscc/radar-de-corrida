@@ -241,3 +241,7 @@ Leia este arquivo antes de mexer no radar. Atualize-o sempre que mudar regras, t
 - Os nomes dos produtos contêm "Corrida de rua" (o backend usa isso para identificar o tipo). Não renomear.
 - Exemplos: Fernanda (individual) e Simone + Fernanda (dupla), com autorização delas informada pelo Leandro em 03/12; grupo com atletas fictícios.
 - Pedido pago entra como status 'montar_trajeto' e avisa radardecorrida@gmail.com; a montagem do trajeto ainda não é automática.
+
+## /teste (página de testes, noindex, não divulgar)
+- radardecorrida.com.br/teste/ lista os 9 produtos com link de compra já com ?coupon=RADARTESTE.
+- Cupom RADARTESTE em todos os produtos: 83% (79% no Individual com mapa e 74% no Individual linha do tempo, limite da Kiwify). Remover o cupom e a página ao fim dos testes.
