@@ -210,7 +210,14 @@ function montar() {
   }
 }
 { const q = new URLSearchParams(location.search), t0 = q.get("tipo"), em = q.get("email");
-  if (["dupla", "quarteto"].includes(t0)) { const b = document.querySelector(`#tipo [data-t="${t0}"]`); if (b) b.click(); }
+  if (["individual", "dupla", "quarteto"].includes(t0)) {
+    const b = document.querySelector(`#tipo [data-t="${t0}"]`); if (b) b.click();
+    // veio da compra: trava no tipo comprado
+    document.querySelectorAll("#tipo button").forEach(x => { if (x.dataset.t !== t0) { x.disabled = true; x.style.opacity = .35; x.style.cursor = "not-allowed"; } });
+    const nota = document.createElement("p"); nota.className = "hint";
+    nota.textContent = "Este é o vídeo da sua compra. Para outro formato, faça uma nova compra.";
+    document.getElementById("tipo").after(nota);
+  }
   if (em && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) $("email").value = em; }
 montar();
 function aviso(t, ok) { const m = $("msg"); m.className = "msg " + (ok ? "ok" : "err"); m.textContent = t; }
