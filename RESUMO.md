@@ -266,3 +266,10 @@ Leia este arquivo antes de mexer no radar. Atualize-o sempre que mudar regras, t
 - Cada participante: individual, dupla ou quarteto, sem limite (pode ser todo mundo em dupla ou em quarteto). Dupla/quarteto pedem os mesmos dados do produto Dupla/Quarteto: nome e foto de cada integrante, nome da equipe e estações de cada um (quarteto), resultado pelo check-in (gênero com Misto, divisão, categoria) ou link.
 - Preço pela oferta da Kiwify (sem order bump): 2 pessoas jAG4qI1 39,90 · +5 9yX60Lq · +10 ViBAX0S · +15 030b5o9 · +20 DruV54Q; 3 ou 4 BrnzGgE 49,90 · +5 fGoQE6X · +10 QtHjTtt · +15 NEoFPzF · +20 BUaVrf0 · +25 EKYGHBC · +30 ugUgCtS · +35 TajqYDm · +40 BRqM2mg. Extra = 5 × duplas + 10 × quartetos. O backend (v7) lê o checkout_link do webhook (OFERTA_EXTRA).
 - Robô: foto de cada integrante (rosto por integrante), estacao_de do quarteto define quem corre/faz cada estação; no topo do vídeo aparece a foto de quem está no trecho; no placar, a foto de todos.
+
+## Corrida no mapa automatizada (04/12)
+- Backend v8: o webhook da Kiwify libera na hora os pedidos sem_compra do mesmo e-mail (fluxo pagar no final) e manda o aviso "traçar o trajeto". Novas ações (com chave): avisar_cliente (e-mail ao cliente pelo Radar) e status_rua (montar_trajeto / trajeto_enviado / aguardando_cliente).
+- Acervo de percursos no PC: robo\rua\acervo\indice.json (traçados + corridas; provas do dia = distâncias). Mesmo mapa + mesma distância = mesmo percurso; correção aprovada vale para todas as corridas do mesmo traçado. Traçado aprovado: aterro-monumento (curso flarun) usado pela FLA RUN e pelo Circuito das Estações Inverno. Hidratação é por corrida.
+- Motor: rua/curso_geo.py (qualquer prova: coordenadas + OpenStreetMap), rua/trajeto.py (GPX ou pontos ligados pelas ruas, opção ida e volta), rua/montar_rua.py (gera e entrega).
+- Tarefa agendada "Radar · Trajeto da corrida no mapa (pedidos pagos)" 08h47/13h47/19h47: lê certificado, usa o acervo (só desenha corrida nova), entrega; pede GPX ao cliente se o print não der.
+- Pedido da Simone (a9487132) entregue em 04/12 com o traçado do Aterro.
