@@ -315,5 +315,42 @@
    "testado_em": "Tênis Olympikus Corre 5 Branco 41 (tamanhos 39 a 44 e 46)",
    "horario": "14h00"
   }
+ ],
+ "2026-12-04 09h00": [
+  {
+   "loja": "Decathlon",
+   "cupom": "CORRIDA10",
+   "resultado": "carrinho VTEX pela API (sc padrão) aceitou o código mas não mudou o total; o carrinho da API mostrou o preço cheio R$ 1.499,99 (sc diferente do site): teste inconclusivo, não usado",
+   "testado_em": "Kiprun KD900X LD+ Feminino 37",
+   "horario": "09h00"
+  },
+  {
+   "loja": "Decathlon",
+   "cupom": "10OFFNOPIX",
+   "resultado": "não vale: 'Cupom 10OFFNOPIX expirado' (condição '10% off no Pix' tirada dos achados; o site mostra 5% no Pix acima de R$ 250)",
+   "testado_em": "Kiprun KD900X LD+ Feminino 37",
+   "horario": "09h00"
+  },
+  {
+   "loja": "Decathlon",
+   "cupom": "CORRE15",
+   "resultado": "código aceito, total sem mudança (não elegível para o item)",
+   "testado_em": "Kiprun KD900X LD+ Feminino 37",
+   "horario": "09h00"
+  },
+  {
+   "loja": "Decathlon",
+   "cupom": "KIPRUN15 / PRIMEIRACOMPRA",
+   "resultado": "inválidos",
+   "testado_em": "Kiprun KD900X LD+ Feminino 37",
+   "horario": "09h00"
+  },
+  {
+   "loja": "Decathlon",
+   "cupom": "(carrinho do site)",
+   "resultado": "não testado no carrinho do site: o carrinho do Chrome do PC já tinha um item de outra pessoa (ASICS Gel-Kayano 33) e o KD900X não foi adicionado; nada foi removido nem alterado",
+   "testado_em": "-",
+   "horario": "09h01"
+  }
  ]
 }

@@ -943,5 +943,92 @@
    "radar": null,
    "resultado": "sem parceira"
   }
+ ],
+ "2026-12-04 08h55": [
+  {
+   "modelo": "Olympikus Corre 5",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 372.52,
+    "cupom": "CYBER10 (Pix; R$ 413,91 cartão)"
+   },
+   "radar": {
+    "loja": "Netshoes",
+    "preco_final": 474.99,
+    "cupom": null,
+    "link": "https://www.netshoes.com.br/p/tenis-olympikus-corre-5-SE7-0803-006"
+   },
+   "resultado": "acima"
+  },
+  {
+   "modelo": "Olympikus Corre Trilha 3",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 364.42,
+    "cupom": "CYBER10 (Pix; R$ 404,91 cartão)"
+   },
+   "radar": {
+    "loja": "Amazon",
+    "preco_final": 398.99,
+    "cupom": null,
+    "link": "https://www.amazon.com.br/dp/B0H6SKH17R"
+   },
+   "resultado": "acima"
+  },
+  {
+   "modelo": "Mizuno Neo Vista 3",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 800.99,
+    "cupom": "ATLETA (Pix)"
+   },
+   "radar": {
+    "loja": "Mizuno",
+    "preco_final": 1399.99,
+    "cupom": null,
+    "link": "https://mizuno.com.br"
+   },
+   "resultado": "acima"
+  },
+  {
+   "modelo": "adidas Adizero Evo SL 2",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 1199.99,
+    "cupom": null
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  },
+  {
+   "modelo": "adidas Adizero Adios Pro 5 New York",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 2199.99,
+    "cupom": null
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  },
+  {
+   "modelo": "Nike Alphafly 4",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 2374.99,
+    "cupom": "Pix"
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  },
+  {
+   "modelo": "Qiaodan Leili 2.0 GT",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 719.1,
+    "cupom": "ACASADOATLETA (Pix)"
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  }
  ]
 }
