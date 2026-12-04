@@ -4,3 +4,4 @@ Allow: /
 Sitemap: https://radardecorrida.com.br/sitemap.xml
 Disallow: /aprovacoes/
 Disallow: /cronograma/
+Disallow: /midia/
