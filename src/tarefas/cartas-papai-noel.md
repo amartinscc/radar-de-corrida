@@ -1,0 +1,42 @@
+# Série "Cartas ao Papai Noel" · dezembro/2026 (ideia do Leandro, 04/12/2026)
+
+Um post por dia, de 06/12 a 24/12 (e 25/12 de agradecimento), com a personagem pedindo ao Papai Noel um artigo de corrida
+que ESTÁ EM PROMOÇÃO no Radar hoje, seguido de um story da promoção daquele item.
+
+## Ordem de cada dia (nunca inverter)
+1. PROMOÇÃO PRIMEIRO: escolha o item do dia entre as ofertas conferidas HOJE (Canal do WhatsApp em canal/postados.json, achados do site,
+   Tênis do dia, parceiros com cupom). Reconfira preço, cupom e estoque na loja agora. Sem promoção real e conferida = troque de item.
+   Nunca repita o mesmo produto na série; alterne categorias.
+2. ARTE DA CARTA (feed, 1080x1350): fundo escuro do Radar, título "Querido Papai Noel," e a frase do dia citando a CATEGORIA/MARCA do item
+   (ex.: "quero um Corre 5!"), personagem com arte JÁ APROVADA (C:\Projeto mini aline\04 Aprovadas, recorte do fundo verde; as artes da
+   personagem ficam só no PC/Drive, nunca neste repositório público). Sem preço na arte da carta. Selo "CARTAS AO PAPAI NOEL · DIA N". Logo oficial no canto.
+3. STORY DA PROMOÇÃO (1080x1920): produto, preço conferido, cupom, loja, "Pedido do dia na carta ao Papai Noel 🎅",
+   figurinha de link para o link de afiliado/página do item no espaço vazio (nunca sobre texto). Arte abaixo do cabeçalho do story.
+4. Os dois vão ao quadro da Aline (Drive "Aprovações (mídias)" + Cronograma Status "aprovacao") com legenda pronta.
+   Carta: 18h00 (feed, collab da Aline). Story: 18h05. A Operação das 18h25 publica o que estiver aprovado.
+5. Se o preço mudar até a publicação, a Operação reconfere e não publica o story com preço errado (refaz o story ou avisa).
+
+## Categorias para alternar
+tênis (Canal/achados), garrafa/squeeze de água, gel/carboidrato, boné/viseira, pochete/cinto de corrida, meia de compressão,
+relógio/monitor, fone esportivo, óculos, prendedor/elástico de cabelo, elástico de cadarço (cadarço elástico), pulseira de identificação,
+botton/pin de prova, camiseta/regata dry-fit, short/legging, inscrição de prova com cupom, mochila de hidratação, protetor solar esportivo.
+
+## Banco de frases (adapte ao item do dia; uma por dia, sem repetir)
+- Esse ano eu segui a planilha da Aline direitinho. Quero um {tênis}!
+- Fiz todos os meus treinos de mobilidade sem reclamar. Mereço um {tênis}...
+- Não furei nenhum longão de domingo. Me manda uma {garrafa} pra eu não passar sede.
+- Tomei gel no km certo e não passei mal. Mais {gel}, por favor!
+- Corri no sol de 40 graus do Rio sem reclamar. Preciso de um {boné}.
+- Meu cabelo brigou comigo em todo treino. Me manda um {prendedor}.
+- Amarrei o cadarço 37 vezes no meio da prova. Quero {cadarço elástico}!
+- Corro cedinho sozinha: me dá uma {pulseira de identificação}, por segurança.
+- Juntei medalha o ano todo. Agora quero o {botton/pin} da prova.
+- Fiz o educativo antes do treino, juro. Quero uma {meia de compressão}.
+- Não pulei o aquecimento nenhuma vez. Mereço um {relógio}.
+- Fui no treino de tiro mesmo com sono. Me dá um {fone}?
+- Levei a chave, o celular e o gel na mão a corrida inteira. Quero uma {pochete}!
+- Segui o pace da planilha e não larguei rápido demais. Quero {regata dry-fit}.
+
+## Legenda (modelo)
+Querido Papai Noel, {frase} 🎅 · O pedido de hoje está em promoção no Radar: veja nos stories. · E você, o que pediria? Comenta aqui 👇
+· até 5 hashtags (#corridaderua #runners #natal #radardecorrida + 1 do item)
