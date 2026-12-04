@@ -40,3 +40,5 @@ Antes de começar, leia `C:\zap-claude\dados\radar\OPERACAO.md`, o `cronograma.j
 
 ## Marcação obrigatória (04/12/2026)
 Marcar TODAS as provas e produtoras que aparecem, com figurinha Mencionar (story) ou marcação de pessoas (feed). Só @ verificados.
+
+Posição: menções pequenas no canto inferior direito, em coluna vertical alinhada (ou @ arrastado para fora da tela). Nunca sobre texto. Arte começa abaixo do cabeçalho do story.
