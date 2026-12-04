@@ -273,3 +273,8 @@ Leia este arquivo antes de mexer no radar. Atualize-o sempre que mudar regras, t
 - Motor: rua/curso_geo.py (qualquer prova: coordenadas + OpenStreetMap), rua/trajeto.py (GPX ou pontos ligados pelas ruas, opção ida e volta), rua/montar_rua.py (gera e entrega).
 - Tarefa agendada "Radar · Trajeto da corrida no mapa (pedidos pagos)" 08h47/13h47/19h47: lê certificado, usa o acervo (só desenha corrida nova), entrega; pede GPX ao cliente se o print não der.
 - Pedido da Simone (a9487132) entregue em 04/12 com o traçado do Aterro.
+
+## Formulários · ajustes de 04/12/2026 (feedback dos testes)
+- Rascunho automático (video/fluxo.js `RadarFluxo.rascunho`): tudo o que a pessoa preenche (inclusive fotos) fica salvo no aparelho; se o Android recarregar a página ao abrir a galeria, o formulário volta preenchido. Apagado ao ir para o pagamento.
+- Tempo líquido (corrida linha do tempo): digita só números e os dois-pontos entram sozinhos (`RadarFluxo.tempo`).
+- Cidade: sugestões dos municípios do IBGE enquanto digita (`RadarFluxo.cidades`, lista em video/cidades.js).

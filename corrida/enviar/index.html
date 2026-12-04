@@ -170,6 +170,7 @@ function montar() {
       <label>Foto</label><div class="foto"><div class="prev" id="pv${i}" style="${P[i].foto ? `background-image:url(${P[i].foto});font-size:0` : ""}">foto</div>
         <label class="pick" for="ft${i}">${P[i].foto ? "Trocar foto" : "Escolher foto"}</label><input id="ft${i}" data-f="${i}" type="file" class="hide"></div>
       ${LINHA ? `<label>Tempo líquido (oficial)</label><input data-i="${i}" data-k="tempo" inputmode="numeric" placeholder="Ex.: 0:54:12" value="${P[i].tempo || ""}">
+      <p class="hint" style="margin-top:6px">Digite só os números: os dois-pontos entram sozinhos (005412 vira 0:54:12).</p>
       <div class="duas"><div style="flex:1"><label>Colocação geral</label><input data-i="${i}" data-k="geral" inputmode="numeric" placeholder="Ex.: 512" value="${P[i].geral || ""}"></div>
         <div style="flex:1"><label>Na categoria</label><input data-i="${i}" data-k="categoria" inputmode="numeric" placeholder="Ex.: 48" value="${P[i].categoria || ""}"></div></div>
       <p class="hint">Copie do certificado ou do site de resultados. O vídeo usa exatamente esses números.</p>` : ""}
@@ -183,6 +184,7 @@ function montar() {
     P[el.dataset.i][el.dataset.k] = el.value;
     if (el.dataset.k === "dist") el.parentElement.querySelector('[data-k="outra"]').classList.toggle("hide", el.value !== "Outra");
   });
+  document.querySelectorAll('#pessoas [data-k="tempo"]').forEach(el => RadarFluxo.tempo(el));
   document.querySelectorAll("#pessoas [data-f]").forEach(el => el.onchange = async () => { const f = el.files[0]; if (!f) return;
     P[el.dataset.f].foto = await reduz(f, 1200, 0.9); montar(); });
   document.querySelectorAll("#pessoas [data-c]").forEach(el => el.onchange = async () => { const f = el.files[0]; if (!f) return;
@@ -199,6 +201,18 @@ $("n").onchange = montar;
   }
   if (em && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) $("email").value = em; }
 montar();
+RadarFluxo.cidades($("cidade"));
+RadarFluxo.rascunho({
+  estado: () => ({ tipo, traj, atv, mapa, P: P.slice(0, qtd()) }),
+  aplica: (e, c) => {
+    if (e.tipo) { const b = document.querySelector(`#tipo [data-t="${e.tipo}"]`); if (b) b.click(); }
+    if (e.traj && !LINHA) { const b = document.querySelector(`#traj [data-m="${e.traj}"]`); if (b) b.click(); }
+    if (e.atv && e.atv.b64) { atv = e.atv; $("nmatv").textContent = atv.nome; $("pkatv").textContent = "Trocar arquivo"; }
+    if (e.mapa && e.mapa.b64) { mapa = e.mapa; $("nmmapa").textContent = mapa.nome; $("pkmapa").textContent = "Trocar print"; }
+    if (c.n) $("n").value = c.n;
+    (e.P || []).forEach((x, i) => { P[i] = x || {}; if (!P[i].cert) P[i].certNome = ""; });
+    montar();
+  } });
 RadarFluxo.retorno(LINHA ? ["linha_individual", "linha_dupla", "linha_grupo"] : ["rua_individual", "rua_dupla", "rua_grupo"]);
 function aviso(t, ok) { const m = $("msg"); m.className = "msg " + (ok ? "ok" : "err"); m.textContent = t; }
 $("go").onclick = async () => {
@@ -211,7 +225,7 @@ $("go").onclick = async () => {
     if (!(p.nome || "").trim()) return aviso("Informe o nome no vídeo" + q + ".");
     if (!p.foto) return aviso("Escolha a foto" + q + ".");
     if ((p.dist || DIST[0]) === "Outra" && !(p.outra || "").trim()) return aviso("Informe a distância" + q + ".");
-    if (LINHA && !/^\d{1,2}:\d{2}(:\d{2})?$/.test((p.tempo || "").trim())) return aviso("Informe o tempo líquido no formato 0:54:12" + q + ".");
+    if (LINHA && (!/^\d{1,2}:\d{2}(:\d{2})?$/.test((p.tempo || "").trim()) || p.tempo.trim().split(":").slice(1).some(x => +x > 59))) return aviso("Informe o tempo líquido no formato 0:54:12" + q + ".");
     if (!p.cert && !(p.cert_link || "").trim()) return aviso("Envie o print do certificado ou o link do resultado" + q + "."); }
   if (!$("ok").checked) return aviso("Marque a autorização para continuar.");
   const d = { acao: "enviar", tipo: LINHA ? tipo.replace("rua_", "linha_") : tipo, email, nome: $("nome").value.trim(), whatsapp: $("zap").value.trim(), prova: $("prova").value.trim(),

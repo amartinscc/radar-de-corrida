@@ -176,6 +176,13 @@ seg("tipo", "t", t => { N = +t; tipo = N === 2 ? "amigos2" : "amigos4"; montar()
   if (n0) document.querySelector(`#tipo [data-t="${n0}"]`).click();
   if (em && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) $("email").value = em; }
 montar();
+RadarFluxo.rascunho({
+  estado: () => ({ N, P: P.slice(0, N) }),
+  aplica: e => {
+    if (e.N) { const b = document.querySelector(`#tipo [data-t="${e.N}"]`); if (b) b.click(); }
+    (e.P || []).forEach((x, i) => { if (x) P[i] = x; });
+    montar();
+  } });
 RadarFluxo.retorno(["amigos2", "amigos4"]);
 function aviso(t, ok) { const m = $("msg"); m.className = "msg " + (ok ? "ok" : "err"); m.textContent = t; }
 $("f").onsubmit = async e => { e.preventDefault();

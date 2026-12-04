@@ -219,6 +219,15 @@ function montar() {
   }
   if (em && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) $("email").value = em; }
 montar();
+RadarFluxo.rascunho({
+  estado: () => ({ tipo, modo, fotos: fotos.slice(), printB64 }),
+  aplica: e => {
+    if (e.tipo) { const b = document.querySelector(`#tipo [data-t="${e.tipo}"]`); if (b) b.click(); }
+    if (e.modo) { const b = document.querySelector(`#modo [data-m="${e.modo}"]`); if (b) b.click(); }
+    (e.fotos || []).forEach((f, i) => { if (!f || i >= fotos.length) return; fotos[i] = f;
+      $("pv" + i).style.backgroundImage = `url(${f})`; $("pv" + i).textContent = ""; $("pk" + i).textContent = "Trocar foto"; });
+    if (e.printB64) { printB64 = e.printB64; $("pvprint").style.backgroundImage = `url(${printB64})`; $("pvprint").textContent = ""; $("pkprint").textContent = "Trocar print"; }
+  } });
 RadarFluxo.retorno(["individual", "dupla", "quarteto"]);
 function aviso(t, ok) { const m = $("msg"); m.className = "msg " + (ok ? "ok" : "err"); m.textContent = t; }
 $("f").onsubmit = async e => {

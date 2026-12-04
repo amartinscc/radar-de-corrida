@@ -45,7 +45,74 @@
   }
 
   /* opções: { endpoint, dados, linhas:[[rotulo, valor]], fotos:[b64], total, cod, extras:[{rotulo, valor, cod}], prazo } */
+  /* Rascunho: guarda o que já foi preenchido no próprio aparelho. No Android, abrir a galeria pode fazer o
+     navegador recarregar a página; ao voltar, o formulário é refeito com tudo o que a pessoa já tinha colocado. */
+  const RK = "radar_rascunho:" + location.pathname + ":" + ["tipo", "versao", "n"].map(k => q.get(k) || "").join(":");
+  function limpaRascunho() { try { localStorage.removeItem(RK); } catch (e) {} }
+  function campos() {
+    const c = {}; document.querySelectorAll("#f input[id], #f select[id], #f textarea[id]").forEach(el => {
+      if (el.type === "file") return; c[el.id] = el.type === "checkbox" ? el.checked : el.value; }); return c;
+  }
+  function semFotos(v, lim) {
+    if (typeof v === "string") return v.startsWith("data:") && v.length > lim ? "" : v;
+    if (Array.isArray(v)) return v.map(x => semFotos(x, lim));
+    if (v && typeof v === "object") { const o = {}; for (const k in v) o[k] = semFotos(v[k], lim); return o; }
+    return v;
+  }
+
   window.RadarFluxo = {
+    /* o: { estado(): objeto com o que não está em campos com id (fotos, escolhas), aplica(estado, campos) } */
+    rascunho(o) {
+      let r = null; try { r = JSON.parse(localStorage.getItem(RK) || "null"); } catch (e) {}
+      if (r && Date.now() - r.t < 3 * 86400e3) {
+        try {
+          o.aplica(r.extra || {}, r.campos || {});
+          for (const id in r.campos) { const el = document.getElementById(id); if (!el || el.type === "file") continue;
+            if (el.type === "checkbox") el.checked = !!r.campos[id]; else el.value = r.campos[id]; }
+          if (o.depois) o.depois();
+          css(); const b = document.createElement("div"); b.className = "fx-alerta";
+          b.innerHTML = 'Recuperamos o que você já tinha preenchido neste aparelho. <a href="#" style="color:var(--hot);font-weight:700">Começar do zero</a>';
+          b.querySelector("a").onclick = e => { e.preventDefault(); limpaRascunho(); location.reload(); };
+          const f = document.getElementById("f"); f.insertBefore(b, f.firstChild);
+        } catch (e) { limpaRascunho(); }
+      }
+      let tm = 0;
+      const salva = () => { clearTimeout(tm);
+        let st; try { st = { t: Date.now(), campos: campos(), extra: o.estado() }; } catch (e) { return; }
+        for (const lim of [Infinity, 400000, 0]) {
+          try { localStorage.setItem(RK, JSON.stringify(lim === Infinity ? st : semFotos(st, lim))); return; } catch (e) {} }
+      };
+      const logo = () => { clearTimeout(tm); tm = setTimeout(salva, 700); };
+      document.addEventListener("input", logo, true);
+      document.addEventListener("change", () => { logo(); setTimeout(salva, 2500); setTimeout(salva, 6000); }, true);
+      document.addEventListener("click", logo, true);
+      document.addEventListener("visibilitychange", () => { if (document.hidden) salva(); });
+      window.addEventListener("pagehide", salva);
+      return { salva, limpa: limpaRascunho };
+    },
+    /* Tempo: a pessoa digita só os números e os dois-pontos entram sozinhos (005412 → 0:54:12, 4246 → 42:46). */
+    tempo(el) {
+      const fmt = v => { const d = v.replace(/\D/g, "").slice(0, 6); if (d.length <= 2) return d;
+        if (d.length <= 4) return d.slice(0, d.length - 2) + ":" + d.slice(-2);
+        return String(+d.slice(0, d.length - 4)) + ":" + d.slice(-4, -2) + ":" + d.slice(-2); };
+      el.setAttribute("inputmode", "numeric"); el.setAttribute("autocomplete", "off");
+      el.addEventListener("input", () => { const n = fmt(el.value); if (n !== el.value) { el.value = n; el.dispatchEvent(new Event("change")); } });
+      if (el.value) el.value = fmt(el.value);
+    },
+    /* Cidade: sugere os municípios do Brasil enquanto a pessoa digita. */
+    cidades(el) {
+      const dl = document.createElement("datalist"); dl.id = "fx-cidades"; document.body.appendChild(dl); el.setAttribute("list", dl.id);
+      el.setAttribute("autocomplete", "off");
+      const sem = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+      let L = null;
+      const carrega = () => new Promise(ok => { if (L) return ok(); if (window.RADAR_CIDADES) { L = window.RADAR_CIDADES.split(";").map(x => { const [n, u] = x.split("|"); return [n + " - " + u, sem(n)]; }); return ok(); }
+        const s = document.createElement("script"); s.src = "/video/cidades.js"; s.onload = () => { carrega().then(ok); }; s.onerror = () => ok(); document.head.appendChild(s); });
+      el.addEventListener("focus", carrega, { once: true });
+      el.addEventListener("input", async () => { await carrega(); if (!L) return; const t = sem(el.value.replace(/ - [A-Z]{2}$/, "").trim());
+        if (t.length < 2) { dl.innerHTML = ""; return; }
+        const a = [], b = []; for (const [v, n] of L) { if (n.startsWith(t)) a.push(v); else if (n.includes(" " + t)) b.push(v); if (a.length >= 8) break; }
+        dl.innerHTML = a.concat(b).slice(0, 8).map(v => `<option value="${esc(v)}">`).join(""); });
+    },
     cupom: () => cupom,
     revisar(o) {
       mostraForm(false);
@@ -78,6 +145,7 @@
             return;
           }
           try { localStorage.setItem(CHAVE, JSON.stringify({ id: j.id, email: o.dados.email, tipo: o.dados.tipo, t: Date.now(), prazo: o.prazo || "48 horas" })); } catch (e) {}
+          limpaRascunho();
           bt.textContent = "Abrindo o pagamento…";
           location.href = checkout(o.cod, o.dados.email, o.dados.nome);
         } catch (x) {
@@ -92,7 +160,7 @@
       if (!p || Date.now() - p.t > 6 * 3600e3 || (tipos && tipos.indexOf(p.tipo) < 0)) return false;
       const vindoDaKiwify = !q.has("inicio") && (/kiwify/i.test(document.referrer) || q.has("tipo"));
       if (!vindoDaKiwify) return false;
-      mostraForm(false);
+      limpaRascunho(); mostraForm(false);
       const pn = painel(`<div class="fx-ok">✓</div><div class="tag" style="text-align:center">Pagamento recebido</div>
         <h1 style="text-align:center">Pronto! Seu vídeo está a caminho.</h1>
         <div class="card"><p class="sub" style="margin:0">Pedido <b>${esc(p.id)}</b>. Seus dados já estavam salvos, então não precisa preencher nada de novo. O vídeo chega no e-mail <b>${esc(p.email)}</b> em até ${esc(p.prazo)}.</p></div>
