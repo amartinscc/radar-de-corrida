@@ -352,5 +352,28 @@
    "testado_em": "-",
    "horario": "09h01"
   }
+ ],
+ "2026-12-04 12h20": [
+  {
+   "loja": "Mizuno",
+   "cupom": "NIVER20 / CORRIDA15",
+   "resultado": "expirados no carrinho VTEX",
+   "testado_em": "Wave Sky 9 41 Branco",
+   "horario": "12h20"
+  },
+  {
+   "loja": "Mizuno",
+   "cupom": "SUPER30 / ELA40 / APP15",
+   "resultado": "sem efeito no total (R$ 649,99)",
+   "testado_em": "Wave Sky 9 41 Branco",
+   "horario": "12h20"
+  },
+  {
+   "loja": "Awin (todas as parceiras)",
+   "cupom": "-",
+   "resultado": "API com ofertas ativas só da Lauri Esporte (NATAL10, CORRIDA10, ON10, AWIN10, LAURI10); nada de Mizuno/Decathlon/Olympikus/Puma/Fut Fanatics",
+   "testado_em": "-",
+   "horario": "12h15"
+  }
  ]
 }
