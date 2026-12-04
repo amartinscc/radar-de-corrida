@@ -117,7 +117,8 @@ let N = 2, tipo = "amigos2"; const P = [];
 function seg(id, attr, cb) { document.querySelectorAll(`#${id} button`).forEach(b => b.onclick = () => {
   document.querySelectorAll(`#${id} button`).forEach(x => x.classList.toggle("on", x === b)); cb(b.dataset[attr]); }); }
 const qtd = () => N;
-async function reduz(f, max, q) { const img = new Image(); img.src = URL.createObjectURL(f); await img.decode();
+async function reduz(f, max, q) { const img = new Image(); img.src = URL.createObjectURL(f);
+  try { await img.decode(); } catch (e) { alert("Esse arquivo não abriu como foto. Escolha uma imagem JPG ou PNG (se a foto for de iPhone, um print dela também funciona)."); throw e; }
   const k = Math.min(1, max / Math.max(img.width, img.height)); const c = document.createElement("canvas");
   c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); return c.toDataURL("image/jpeg", q); }
 const EST = ["SkiErg", "Sled Push", "Sled Pull", "Burpee Broad Jump", "Remo", "Farmers Carry", "Sandbag Lunges", "Wall Balls"];
@@ -138,7 +139,7 @@ function montar() {
     const k = KQ(p.t), eq = k > 0, tn = p.t === "dupla" ? "dupla" : "quarteto";
     for (let j = 0; j < k; j++) p.mem[j] = p.mem[j] || {};
     const fotoBox = (key, f, cor) => `<label>Foto</label><div class="foto"><div class="prev" style="border-color:${cor};${f ? `background-image:url(${f});font-size:0` : ""}">foto</div>
-        <label for="ft${key}" class="pick">${f ? "Trocar foto" : "Escolher foto"}</label><input id="ft${key}" data-f="${key}" type="file" accept="image/*" class="hide"></div>`;
+        <label for="ft${key}" class="pick">${f ? "Trocar foto" : "Escolher foto"}</label><input id="ft${key}" data-f="${key}" type="file" class="hide"></div>`;
     h += `<div class="pessoa"><div class="tit"><span class="dot" style="background:${CORES[i]}"></span>${i + 1} · ${p.t === "dupla" ? "Dupla" : p.t === "quarteto" ? "Quarteto" : "Individual"}</div>
       <div class="seg mini">${["individual", "dupla", "quarteto"].map(t => `<button type="button" data-t2="${i}:${t}" class="${p.t === t ? "on" : ""}">${t === "individual" ? "Individual" : t === "dupla" ? "Dupla (+R$ 5)" : "Quarteto (+R$ 10)"}</button>`).join("")}</div>
       ${!eq ? `<label>Nome no vídeo</label><input data-i="${i}" data-k="nome" maxlength="22" placeholder="ex.: ${EX[i]}" value="${esc(p.nome)}">${fotoBox(i + "_x", p.foto, CORES[i])}`

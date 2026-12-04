@@ -108,7 +108,7 @@ footer a{color:var(--muted)}
     </div>
     <div id="m-mapa" class="hide">
       <p class="hint">Um print ou foto do mapa oficial do percurso, que a organização divulga no site ou no Instagram da prova. <b>Entrega em até 72 horas.</b></p>
-      <div class="drop"><label class="pick" for="ftmapa" id="pkmapa">Escolher print</label><input id="ftmapa" type="file" accept="image/*" class="hide"><span class="nm" id="nmmapa"></span></div>
+      <div class="drop"><label class="pick" for="ftmapa" id="pkmapa">Escolher print</label><input id="ftmapa" type="file" class="hide"><span class="nm" id="nmmapa"></span></div>
     </div>
   </div>
 
@@ -140,7 +140,8 @@ function seg(id, attr, cb) {
     document.querySelectorAll(`#${id} button`).forEach(x => x.classList.toggle("on", x === b)); cb(b.dataset[attr]); });
 }
 async function reduz(f, max, q) {
-  const img = new Image(); img.src = URL.createObjectURL(f); await img.decode();
+  const img = new Image(); img.src = URL.createObjectURL(f);
+  try { await img.decode(); } catch (e) { alert("Esse arquivo não abriu como foto. Escolha uma imagem JPG ou PNG (se a foto for de iPhone, um print dela também funciona)."); throw e; }
   const k = Math.min(1, max / Math.max(img.width, img.height));
   const c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
   c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); return c.toDataURL("image/jpeg", q);
@@ -166,7 +167,7 @@ function montar() {
       <label>Distância que correu</label><select data-i="${i}" data-k="dist">${DIST.map(d => `<option ${P[i].dist === d ? "selected" : ""}>${d}</option>`).join("")}</select>
       <input data-i="${i}" data-k="outra" class="${P[i].dist === "Outra" ? "" : "hide"}" placeholder="Quantos km? Ex.: 7,5" value="${P[i].outra || ""}" style="margin-top:8px">
       <label>Foto</label><div class="foto"><div class="prev" id="pv${i}" style="${P[i].foto ? `background-image:url(${P[i].foto});font-size:0` : ""}">foto</div>
-        <label class="pick" for="ft${i}">${P[i].foto ? "Trocar foto" : "Escolher foto"}</label><input id="ft${i}" data-f="${i}" type="file" accept="image/*" class="hide"></div>
+        <label class="pick" for="ft${i}">${P[i].foto ? "Trocar foto" : "Escolher foto"}</label><input id="ft${i}" data-f="${i}" type="file" class="hide"></div>
       ${LINHA ? `<label>Tempo líquido (oficial)</label><input data-i="${i}" data-k="tempo" inputmode="numeric" placeholder="Ex.: 0:54:12" value="${P[i].tempo || ""}">
       <div class="duas"><div style="flex:1"><label>Colocação geral</label><input data-i="${i}" data-k="geral" inputmode="numeric" placeholder="Ex.: 512" value="${P[i].geral || ""}"></div>
         <div style="flex:1"><label>Na categoria</label><input data-i="${i}" data-k="categoria" inputmode="numeric" placeholder="Ex.: 48" value="${P[i].categoria || ""}"></div></div>

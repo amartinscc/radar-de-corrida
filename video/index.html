@@ -113,7 +113,7 @@ footer a{color:var(--muted)}
       </div>
       <div id="m-print" class="hide">
         <label>Print do resultado</label>
-        <div class="foto"><div class="prev" id="pvprint" style="border-radius:12px">print</div><label for="ftprint" class="pick" id="pkprint">Escolher print</label><input id="ftprint" type="file" accept="image/*" class="hide"></div>
+        <div class="foto"><div class="prev" id="pvprint" style="border-radius:12px">print</div><label for="ftprint" class="pick" id="pkprint">Escolher print</label><input id="ftprint" type="file" class="hide"></div>
         <p class="hint">O print precisa mostrar o nome, a prova e os tempos (a ficha do site de resultados ou o resumo do app).</p>
       </div>
     </div>
@@ -169,7 +169,8 @@ let printB64 = "";
 $("ftprint").onchange = async e => { const f = e.target.files[0]; if (!f) return; printB64 = await reduz(f, 2000, 0.9);
   $("pvprint").style.backgroundImage = `url(${printB64})`; $("pvprint").textContent = ""; $("pkprint").textContent = "Trocar print"; };
 async function reduz(f, max, q) {
-  const img = new Image(); img.src = URL.createObjectURL(f); await img.decode();
+  const img = new Image(); img.src = URL.createObjectURL(f);
+  try { await img.decode(); } catch (e) { alert("Esse arquivo não abriu como foto. Escolha uma imagem JPG ou PNG (se a foto for de iPhone, um print dela também funciona)."); throw e; }
   const k = Math.min(1, max / Math.max(img.width, img.height));
   const c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
   c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); return c.toDataURL("image/jpeg", q);
@@ -194,14 +195,15 @@ function montar() {
     el.innerHTML = (n === 1 ? "" : `<div class="tit"><span class="dot" style="background:${CORES[i]}"></span>Integrante ${i + 1}</div>`) +
       `<label for="nv${i}">${n === 1 ? "Como seu nome vai aparecer no vídeo" : "Nome no vídeo"}</label><input id="nv${i}" maxlength="22" placeholder="ex.: ${["Ana Martins", "Bruno Lima", "Carla Souza", "Diego Alves"][i]}">` +
       (tipo === "quarteto" ? `<label>Estações deste integrante</label><div class="duas"><select id="ea${i}"></select><select id="eb${i}"></select></div>` : "") +
-      `<label>Foto</label><div class="foto"><div class="prev" id="pv${i}" style="border-color:${n === 1 ? "var(--hot)" : CORES[i]}">foto</div><label for="ft${i}" class="pick" id="pk${i}">Escolher foto</label><input id="ft${i}" type="file" accept="image/*" class="hide"></div>`;
+      `<label>Foto</label><div class="foto"><div class="prev" id="pv${i}" style="border-color:${n === 1 ? "var(--hot)" : CORES[i]}">foto</div><label for="ft${i}" class="pick" id="pk${i}">Escolher foto</label><input id="ft${i}" type="file" class="hide"></div>`;
     box.appendChild(el);
     if (tipo === "quarteto") ["ea", "eb"].forEach((k, j) => {
       const s = $(k + i); s.innerHTML = `<option value="">${j ? "2ª" : "1ª"} estação</option>` + EST.map((e, x) => `<option value="${x}">${x + 1} · ${e}</option>`).join("");
     });
     $("ft" + i).onchange = async e => {
       const f = e.target.files[0]; if (!f) return;
-      const img = new Image(); img.src = URL.createObjectURL(f); await img.decode();
+      const img = new Image(); img.src = URL.createObjectURL(f);
+  try { await img.decode(); } catch (e) { alert("Esse arquivo não abriu como foto. Escolha uma imagem JPG ou PNG (se a foto for de iPhone, um print dela também funciona)."); throw e; }
       const k = Math.min(1, 1400 / Math.max(img.width, img.height));
       const c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
       c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
