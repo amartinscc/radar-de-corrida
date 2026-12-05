@@ -284,3 +284,10 @@ Leia este arquivo antes de mexer no radar. Atualize-o sempre que mudar regras, t
 - Provas com cupom para o Radar (campo `cupom` da prova): botão "🎟️ Com cupom N" na barra (só aparece se houver prova com cupom), linha "Cupom" no painel de Filtros, etiqueta "Cupom do Radar" e borda laranja no cartão. Evento `provas_cupom`.
 - Radar Hyrox: filtros no mesmo formato do Radar de Corrida, ABAIXO do mapa e dos destaques: botões Provas oficiais / Treinos, depois botão "Filtros" (painel com País e Cidade + Limpar filtros) e o seletor de continente ao lado; em Treinos, só o seletor de cidade.
 - src/hyrox.py: o corte do painel Treine comigo não depende mais do bloco de newsletter "treine" (que saiu do template e quebrava a geração do Hyrox desde 30/11/2026).
+
+## Vídeo do percurso · conferência e avisos repetidos (05/12/2026, aprovado pelo Leandro)
+- Back-end v9 (Apps Script "Radar · Vídeo percurso · Sistema", mesmo endereço): o aviso da Kiwify repetido (mesmo pedido + evento + status) é ignorado (responde ok, sem linha nova e sem liberar de novo).
+- Conferência: ao marcar "conferir", e-mail para radardecorrida@gmail.com e, só na 1ª vez, e-mail ao cliente ("em conferência, chega em até 24 h"). Colunas novas na aba Pedidos: conferir_em, avisado, tentativas. Ações do robô: pendentes_conferir, marcar_avisado, refila.
+- O robô do PC (rodar.py, a cada 15 min) avisa a Aline e o Leandro pelo WhatsApp da agência (arquivo em C:\zap-claude\dados\agendados), uma vez por pedido; das 22h às 7h fica para as 7h. Pedidos TESTE não avisam.
+- A tarefa "Radar · Vídeo do percurso (trajetos e conferência)" (08h47, 13h47, 19h47) tenta resolver (ficha HYROX por outras buscas, print, nova tentativa) e devolve à fila com refila; depois de 24 h põe o pedido no quadro da Aline (Cronograma, status "aguardando Aline"), avisa o cliente e manda push ao Leandro.
+- Mapa da corrida (curso_geo.py): se os servidores Overpass falharem, baixa o mesmo mapa pela API oficial do OpenStreetMap (testado 05/12 com a simulação da Lagoa).
