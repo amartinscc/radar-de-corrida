@@ -1030,5 +1030,117 @@
    "radar": null,
    "resultado": "sem parceira"
   }
+ ],
+ "2026-12-05 08h50": [
+  {
+   "modelo": "adidas Adizero Drive RC",
+   "genero": "Masculino",
+   "casa": {
+    "preco": 599.99,
+    "cupom": null
+   },
+   "radar": {
+    "loja": "Netshoes",
+    "preco_final": 599.99,
+    "cupom": null,
+    "link": "https://www.netshoes.com.br/p/tenis-adidas-adizero-drive-rc-masculino-FBA-2251-172"
+   },
+   "resultado": "igual"
+  },
+  {
+   "modelo": "adidas Adizero Drive RC (34 a 40)",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 526.42,
+    "cupom": "CYBER10 (Pix; R$ 584,91 cartão)"
+   },
+   "radar": {
+    "loja": "Netshoes",
+    "preco_final": 599.99,
+    "cupom": null,
+    "link": "https://www.netshoes.com.br/p/tenis-adidas-adizero-drive-rc-feminino-FBA-2174-234"
+   },
+   "resultado": "acima"
+  },
+  {
+   "modelo": "Asics Gel-Nimbus 28",
+   "genero": "Feminino",
+   "casa": {
+    "preco": 699.99,
+    "cupom": null
+   },
+   "radar": {
+    "loja": "Mercado Livre",
+    "preco_final": 699.0,
+    "cupom": null,
+    "link": "https://produto.mercadolivre.com.br/MLB-4338571441-tnis-asics-gel-nimbus-28-feminino-corrida-caminhada-_JM"
+   },
+   "resultado": "abaixo"
+  },
+  {
+   "modelo": "Asics Superblast 2",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 889.99,
+    "cupom": "MELIQJ (Pix; R$ 899,99 cartão; Mercado Livre)"
+   },
+   "radar": {
+    "loja": "Zattini",
+    "preco_final": 892.99,
+    "cupom": null,
+    "link": "https://www.zattini.com.br/p/tenis-asics-superblast-2-SG4-021W-260"
+   },
+   "resultado": "acima"
+  },
+  {
+   "modelo": "Olympikus Corre Turbo",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 404.92,
+    "cupom": "CYBER10 (Pix; R$ 449,91 cartão; 35 a 38)"
+   },
+   "radar": {
+    "loja": "Netshoes",
+    "preco_final": 479.99,
+    "cupom": null,
+    "link": "https://www.netshoes.com.br/p/tenis-olympikus-corre-turbo-SE7-07ZZ-451"
+   },
+   "resultado": "acima"
+  },
+  {
+   "modelo": "New Balance FuelCell Rebel V5",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 566.92,
+    "cupom": "CYBER10 (Pix; R$ 629,91 cartão)"
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  },
+  {
+   "modelo": "Mizuno Neo Vista 3",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 800.99,
+    "cupom": "ATLETA (Pix; R$ 843,15 cartão)"
+   },
+   "radar": {
+    "loja": "Mizuno",
+    "preco_final": 1399.99,
+    "cupom": null,
+    "link": "https://mizuno.com.br"
+   },
+   "resultado": "acima"
+  },
+  {
+   "modelo": "adidas Adizero Evo SL 2 / Adios Pro 5 / Latin Run 3.0; Nike Alphafly 4; Mizuno Hyperwarp 96; Puma Fast-R Nitro Elite 3 Ekiden; Li-Ning, Anta, Qiaodan, 361° Mega 3 Pro",
+   "genero": "Unissex",
+   "casa": {
+    "preco": null,
+    "cupom": null
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  }
  ]
 }

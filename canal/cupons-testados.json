@@ -375,5 +375,31 @@
    "testado_em": "-",
    "horario": "12h15"
   }
+ ],
+ "2026-12-05": [
+  {
+   "loja": "Netshoes/Zattini",
+   "cupom": "BEMVINDO10 / PRIMEIRA10 (API Rakuten)",
+   "resultado": "não testado: só primeira compra",
+   "testado_em": "—"
+  },
+  {
+   "loja": "Netshoes",
+   "cupom": "(nenhum cupom geral ativo hoje na API Rakuten; página do produto com couponSku 'sem_cupom')",
+   "resultado": "sem cupom",
+   "testado_em": "Olympikus Corre 4 S Feminino R$ 299,99; Mizuno Wave Endeavor 3 Feminino R$ 399,99 (preço da página, sem teste de carrinho)"
+  },
+  {
+   "loja": "Lauri Esporte",
+   "cupom": "NATAL10 (Awin, até 01/01/2027)",
+   "resultado": "não testado no carrinho (achados com 'confira no carrinho', sem preco_final)",
+   "testado_em": "—"
+  },
+  {
+   "loja": "Decathlon",
+   "cupom": "10OFFNOPIX / CORRE15 (selos da API)",
+   "resultado": "não testado hoje (em 04/12: 10OFFNOPIX expirado, CORRE15 sem efeito); só em 'condicao'",
+   "testado_em": "—"
+  }
  ]
 }
