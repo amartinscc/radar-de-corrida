@@ -1842,7 +1842,7 @@ __DATA__
     c.fillStyle = g; c.fillRect(0, 0, W, H);
     [[320, .14], [450, .10], [590, .063], [740, .035]].forEach(([r, a]) => { c.strokeStyle = 'rgba(221,185,221,' + a + ')'; c.lineWidth = 3; c.beginPath(); c.arc(cx, 580, r, 0, Math.PI*2); c.stroke(); });
     // etiquetas do topo
-    const kick = f ? 'FOTÓGRAFO NO RADAR' : p ? 'PROVA NO RADAR' : o ? (o.parceiro ? 'PARCEIRO DO RADAR' : 'ACHADO DO RADAR') : 'RADAR DE HOJE';
+    const kick = f ? (f.genero === 'f' ? 'FOTÓGRAFA NO RADAR' : 'FOTÓGRAFO NO RADAR') : p ? 'PROVA NO RADAR' : o ? (o.parceiro ? 'PARCEIRO DO RADAR' : 'ACHADO DO RADAR') : 'RADAR DE HOJE';
     c.textBaseline = 'alphabetic'; c.textAlign = 'left'; c.fillStyle = '#DDB9DD'; c.font = '800 34px ' + D; ls('10px'); c.fillText(kick, LX, 232); ls('0px');
     let dir = '';
     if(p) dir = (p.uf !== 'RJ' && p.cidade ? p.cidade + ' · ' + p.uf : 'RIO DE JANEIRO');
@@ -1953,7 +1953,7 @@ __DATA__
     const cv = await drawStory(o, p, f);
     shImg.src = cv.toDataURL('image/png');
     shBlob = await new Promise(res => cv.toBlob(res, 'image/png'));
-    const slug = s => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
+    const slug = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
     shName = 'radar-de-corrida-' + (f ? 'fotografo-' + slug(f.nome) : o ? (o.parceiro ? 'parceiro-' : '') + slug(o.marca + '-' + o.nome) : p ? 'prova-' + slug(p.nome) : 'ofertas') + '.png';
     // link da página do item no radar (a prévia no WhatsApp mostra a imagem e o título; o toque abre o radar)
     shKind = f ? 'fotografo' : o ? (o.parceiro ? 'parceiro' : 'tenis') : p ? 'prova' : ''; shSlug = (f ? f.slug : o ? (o.parceiro ? o.pslug : o.slug) : (p||{}).slug) || '';
@@ -3032,7 +3032,7 @@ __DATA__
 /* Fotógrafos na aba Provas: o botão só aparece quando houver fotógrafo cadastrado em radar-data "fotografos" */
 (function(){
   let d; try{ d = JSON.parse(document.getElementById('radar-data').textContent); }catch(e){ return; }
-  const fs = (d.fotografos||[]).filter(f => f && f.nome && f.link).map(f => Object.assign({slug: f.nome.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}, f)), of = (d.fotos_oficiais||[]).filter(o => o && o.nome && o.link);
+  const fs = (d.fotografos||[]).filter(f => f && f.nome && f.link).map(f => Object.assign({slug: f.nome.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}, f)), of = (d.fotos_oficiais||[]).filter(o => o && o.nome && o.link);
   const btn = document.getElementById('e-fotobtn'), box = document.getElementById('e-foto');
   if(!btn || !box || (!fs.length && !of.length)) return;
   btn.hidden = false;
