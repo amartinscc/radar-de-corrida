@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#0B0B0D">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Radar HYROX">
+<meta property="og:title" content="Radar Hyrox da Aline">
 <meta property="og:description" content="Provas oficiais de HYROX no mundo, simulados e aulões no Brasil, onde treinar e o que usar.">
 <meta property="og:url" content="https://radardecorrida.com.br/hyrox/">
 <meta property="og:image" content="https://radardecorrida.com.br/hyrox/og.jpg">
@@ -384,7 +384,9 @@ section h2{font:800 22px/1 var(--display);margin:8px 0 10px}
 .partner .pcopy b{letter-spacing:.06em}
 .partner .pcopy small{color:var(--accent);font-weight:700;font-size:11px}
 .deal .rcup{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:8px;font-size:13px;color:var(--accent);font-weight:600}
-.deal .rcup .pcopy{display:inline-flex;align-items:center;gap:8px;background:var(--surface);color:var(--ink);border:1.5px dashed var(--mauve);font:600 13px var(--body);padding:7px 12px;border-radius:999px;cursor:pointer}
+.deal .rcup{min-width:0;max-width:100%}
+.deal .rcup .pcopy{display:inline-flex;align-items:center;gap:6px;max-width:100%;box-sizing:border-box;min-width:0;background:var(--surface);color:var(--ink);border:1.5px dashed var(--mauve);font:600 12px var(--body);padding:6px 10px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.deal .rcup .pcopy b{letter-spacing:.04em}
 .deal .rcup .pcopy b{letter-spacing:.06em}
 .deal .rcup .pcopy small{color:var(--accent);font-weight:700;font-size:11px}
 .partner a.arrow{text-decoration:none}
@@ -542,6 +544,35 @@ section h2{font:800 22px/1 var(--display);margin:8px 0 10px}
 .pb.alvo .pbc{animation:pbpulse 1.4s ease-in-out 3}
 @keyframes pbpulse{50%{box-shadow:0 0 0 4px var(--mauve),0 4px 12px rgba(29,18,32,.1)}}
 .pb .pbk{border:0;background:none;color:var(--muted);font:600 10.5px var(--body);cursor:pointer;padding:2px}
+/* Fotógrafos (aprovado em 25/11/2026; filtro por estado e link para o Instagram desde 26/11/2026): botão na aba Provas troca a lista de provas pelos fotógrafos; dados em radar-data "fotografos" e "fotos_oficiais"; prova com campo "fotos" ganha o botão Fotos oficiais */
+/* Busca de prova pelo nome e botão Com cupom (05/12/2026, pedido do Leandro) */
+.busca{position:relative}
+.busca input{width:100%;font:500 15px var(--body);padding:11px 14px 11px 40px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.busca svg{position:absolute;left:14px;top:50%;width:17px;height:17px;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.fotobtn[aria-pressed="true"]{background:var(--accent);color:var(--surface);border-color:var(--accent)}
+.fotobtn .n{font:600 12px var(--body);opacity:.8}
+.deal.cupom{border-color:var(--hot);box-shadow:0 0 0 1px color-mix(in srgb,var(--hot) 45%,transparent)}
+.cupbadge{align-self:flex-start;background:var(--hot);color:#fff;font:800 11px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
+.fotobtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--mauve);background:color-mix(in srgb,var(--mauve) 14%,var(--surface));color:var(--accent);font:700 14px var(--body);padding:9px 14px;border-radius:999px;cursor:pointer}
+.voltabtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:700 14px var(--body);padding:9px 14px;border-radius:999px;cursor:pointer;margin-bottom:12px}
+.go.fot{color:var(--accent)}
+.fg{padding:16px 12px 14px;border-radius:22px;background:color-mix(in srgb,var(--mauve) 8%,var(--surface));border:1px solid var(--line)}
+.fg h3{margin:0 0 4px;text-align:center;color:var(--muted);font:700 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase}
+.fg .sub{margin:0 0 12px;text-align:center;color:var(--muted);font:500 12px/1.4 var(--body)}
+.fg .chips{display:flex;gap:6px;overflow-x:auto;padding:0 2px 12px;scrollbar-width:none}
+.fg .chip{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 12px var(--body);padding:6px 12px;border-radius:999px;cursor:pointer}
+.fg .chip[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.fg .pbc.cam{background:linear-gradient(135deg,#B28AB1,#7A4E7D);color:#fff}
+.fg .loc{font:500 10px/1.2 var(--body);color:var(--muted)}
+.fg .fsh{display:inline-flex;align-items:center;gap:4px;margin-top:2px;border:1px solid var(--line);background:var(--surface);color:var(--accent);font:700 10px/1 var(--body);padding:4px 8px;border-radius:999px;cursor:pointer}
+.fg .fsh svg{width:11px;height:11px}
+.fg .pb.hilite .pbc{box-shadow:0 0 0 3px var(--mauve),0 6px 16px rgba(29,18,32,.14)}
+.fg .ver{display:inline-block;margin-top:2px;font:700 10px/1 var(--body);color:#fff;background:var(--accent);padding:5px 8px;border-radius:999px;text-decoration:none}
+.fg .of{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.fg .of h4{margin:0 0 8px;text-align:center;font:700 11px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.fg .ofr{display:flex;gap:8px;overflow-x:auto}
+.fg .ofc{flex:none;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 10px;font:600 12px/1.3 var(--body);color:var(--ink);text-decoration:none}
+.fg .ofc small{display:block;color:var(--muted);font-weight:500}
 /* Parceiros: logos e ofertas */
 .plogos{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .plogos::-webkit-scrollbar{display:none}
@@ -658,7 +689,7 @@ body{background:var(--bg)}
 .modes[hidden]{display:none}
 .modes.sub{padding-left:10px;border-left:2px solid var(--line);margin-top:-4px}
 .modes.sub .chip{font-size:13px;padding:6px 12px}
-.toolbar select{margin-left:0;flex:1 1 140px;min-width:0}
+.fpanel .row select{flex:1 1 160px;min-width:0}
 .deal .thumb + .info{min-width:0}
 .hx-h3{font:800 16px/1.2 var(--display);margin:14px 0 6px}
 .hx-tw{overflow-x:auto;margin:0 0 6px;border:1px solid var(--line);border-radius:14px}
@@ -705,6 +736,14 @@ body{background:var(--bg)}
   </div>
 
   <div class="panel" id="p-provas" role="tabpanel" aria-labelledby="tab-provas">
+    <div class="radar-wrap">
+      <div class="radar" id="radar">
+        <svg id="radar-svg" viewBox="0 0 400 400" role="img" aria-label="Radar das provas oficiais de Hyrox"></svg>
+        <div class="sweep" id="sweep" aria-hidden="true"></div>
+      </div>
+      <div class="radar-cap" id="radar-cap" aria-live="polite"></div>
+      <div class="dq" id="e-dest" role="region" aria-roledescription="carrossel" aria-label="Destaques" hidden></div>
+    </div>
     <div class="modes" role="group" aria-label="O que mostrar">
       <button class="chip" type="button" id="m-provas" aria-pressed="true">Provas oficiais<span class="c" id="n-provas"></span></button>
       <button class="chip" type="button" id="m-treinos" aria-pressed="false">Treinos<span class="c" id="n-treinos"></span></button>
@@ -713,21 +752,16 @@ body{background:var(--bg)}
       <button class="chip" type="button" id="m-eventos" aria-pressed="true">Eventos<span class="c" id="n-eventos"></span></button>
       <button class="chip" type="button" id="m-locais" aria-pressed="false">Onde treinar<span class="c" id="n-locais"></span></button>
     </div>
-    <div class="toolbar" id="f-provas">
+    <!-- filtros no mesmo formato do Radar de Corrida (05/12/2026, pedido do Leandro): abaixo do mapa e dos destaques, botão Filtros com painel + seletor principal ao lado -->
+    <div class="toolbar">
+      <button class="fbtn" type="button" id="h-fbtn" aria-expanded="false" aria-controls="h-fpanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg> Filtros <span class="n" hidden></span></button>
       <select id="f-cont" aria-label="Continente"></select>
-      <select id="f-pais" aria-label="País"></select>
-      <select id="f-cid" aria-label="Cidade"></select>
+      <select id="f-tcid" aria-label="Cidade" hidden></select>
     </div>
-    <div class="toolbar" id="f-treinos" hidden>
-      <select id="f-tcid" aria-label="Cidade"></select>
-    </div>
-    <div class="radar-wrap">
-      <div class="radar" id="radar">
-        <svg id="radar-svg" viewBox="0 0 400 400" role="img" aria-label="Radar das provas oficiais de Hyrox"></svg>
-        <div class="sweep" id="sweep" aria-hidden="true"></div>
-      </div>
-      <div class="radar-cap" id="radar-cap" aria-live="polite"></div>
-      <div class="dq" id="e-dest" role="region" aria-roledescription="carrossel" aria-label="Destaques" hidden></div>
+    <div class="fpanel" id="h-fpanel" hidden>
+      <div class="row"><span class="l">País</span><select id="f-pais" aria-label="País"></select></div>
+      <div class="row"><span class="l">Cidade</span><select id="f-cid" aria-label="Cidade"></select></div>
+      <button class="fclear" type="button" id="h-clear">Limpar filtros</button>
     </div>
     <div class="list" id="e-list"></div>
     <p class="note" id="e-note"></p>
@@ -1049,7 +1083,11 @@ document.addEventListener('DOMContentLoaded', function(){
     opcoes(document.getElementById('f-cid'), {v:'Todas', t:'Todas as cidades'}, cids, fs.cid, v => p2.filter(p => p.cidade===v).length);
     const bt = baseTreino(), tc = [...new Set(bt.map(cidUf))].sort((a,b) => a.localeCompare(b,'pt'));
     opcoes(document.getElementById('f-tcid'), {v:'Todas', t:'Brasil · todas as cidades'}, tc, fs.tcid, v => bt.filter(a => cidUf(a) === v).length);
+    const nf = (fs.pais!=='Todos') + (fs.cid!=='Todas'), sn = document.querySelector('#h-fbtn .n'); sn.textContent = nf; sn.hidden = !nf;
   }
+  { const fb = document.getElementById('h-fbtn'), fp = document.getElementById('h-fpanel');
+    fb.addEventListener('click', () => { const open = fp.hidden; fp.hidden = !open; fb.setAttribute('aria-expanded', String(open)); });
+    document.getElementById('h-clear').addEventListener('click', () => { fs.pais = 'Todos'; fs.cid = 'Todas'; render(); }); }
   document.getElementById('f-cont').addEventListener('change', e => { fs.cont = e.target.value; fs.pais = 'Todos'; fs.cid = 'Todas'; ev('hyrox_filtro', {nivel:'continente', valor: fs.cont}); render(); });
   document.getElementById('f-pais').addEventListener('change', e => { fs.pais = e.target.value; fs.cid = 'Todas'; ev('hyrox_filtro', {nivel:'pais', valor: fs.pais}); render(); });
   document.getElementById('f-cid').addEventListener('change', e => { fs.cid = e.target.value; ev('hyrox_filtro', {nivel:'cidade', valor: fs.cid}); render(); });
@@ -1059,7 +1097,8 @@ document.addEventListener('DOMContentLoaded', function(){
     document.getElementById('m-provas').setAttribute('aria-pressed', String(m==='provas')); document.getElementById('m-treinos').setAttribute('aria-pressed', String(m!=='provas'));
     document.getElementById('m-eventos').setAttribute('aria-pressed', String(m==='eventos')); document.getElementById('m-locais').setAttribute('aria-pressed', String(m==='locais'));
     document.getElementById('m-sub').hidden = m==='provas';
-    document.getElementById('f-provas').hidden = m!=='provas'; document.getElementById('f-treinos').hidden = m==='provas';
+    ['h-fbtn','f-cont'].forEach(id => document.getElementById(id).hidden = m!=='provas'); document.getElementById('f-tcid').hidden = m==='provas';
+    if(m!=='provas'){ document.getElementById('h-fpanel').hidden = true; document.getElementById('h-fbtn').setAttribute('aria-expanded','false'); }
     if(!semEvento){ ev('hyrox_modo', {modo: m}); history.replaceState(null, '', m === 'eventos' ? '#eventos' : m === 'locais' ? '#onde-treinar' : '#provas'); } render(); }
   document.getElementById('m-provas').addEventListener('click', () => modoSet('provas'));
   document.getElementById('m-treinos').addEventListener('click', () => modoSet('eventos'));

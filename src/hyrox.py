@@ -24,7 +24,10 @@ tabs = re.sub(r'<span class="c" id="c-(provas|tenis|roupas|calc)"></span>', '<sp
 tabs = tabs.replace('<span class="lb">Parceiros</span>', '<span class="lb">Parceiros</span>')
 
 i = t.index('<section class="tr-soon"')
-treino_html = '    ' + t[i:t.index('<div class="news" data-origem="treine"', i)].rstrip() + '\n'
+# até o fim do painel Treine comigo (o bloco de newsletter "treine" saiu do radar principal; antes o corte era nele)
+_fim = t.find('<div class="news" data-origem="treine"', i)
+if _fim < 0: _fim = t.index('\n  </div>', i)
+treino_html = '    ' + t[i:_fim].rstrip() + '\n'
 j = t.index('  // assessoria (prévia)')
 treino_js = t[j:t.index('  // compartilhar nos stories', j)]
 

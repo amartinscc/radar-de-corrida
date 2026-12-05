@@ -91,7 +91,7 @@ body{background:var(--bg)}
 .modes[hidden]{display:none}
 .modes.sub{padding-left:10px;border-left:2px solid var(--line);margin-top:-4px}
 .modes.sub .chip{font-size:13px;padding:6px 12px}
-.toolbar select{margin-left:0;flex:1 1 140px;min-width:0}
+.fpanel .row select{flex:1 1 160px;min-width:0}
 .deal .thumb + .info{min-width:0}
 .hx-h3{font:800 16px/1.2 var(--display);margin:14px 0 6px}
 .hx-tw{overflow-x:auto;margin:0 0 6px;border:1px solid var(--line);border-radius:14px}
@@ -133,6 +133,14 @@ __TABS__
   </div>
 
   <div class="panel" id="p-provas" role="tabpanel" aria-labelledby="tab-provas">
+    <div class="radar-wrap">
+      <div class="radar" id="radar">
+        <svg id="radar-svg" viewBox="0 0 400 400" role="img" aria-label="Radar das provas oficiais de Hyrox"></svg>
+        <div class="sweep" id="sweep" aria-hidden="true"></div>
+      </div>
+      <div class="radar-cap" id="radar-cap" aria-live="polite"></div>
+      <div class="dq" id="e-dest" role="region" aria-roledescription="carrossel" aria-label="Destaques" hidden></div>
+    </div>
     <div class="modes" role="group" aria-label="O que mostrar">
       <button class="chip" type="button" id="m-provas" aria-pressed="true">Provas oficiais<span class="c" id="n-provas"></span></button>
       <button class="chip" type="button" id="m-treinos" aria-pressed="false">Treinos<span class="c" id="n-treinos"></span></button>
@@ -141,21 +149,16 @@ __TABS__
       <button class="chip" type="button" id="m-eventos" aria-pressed="true">Eventos<span class="c" id="n-eventos"></span></button>
       <button class="chip" type="button" id="m-locais" aria-pressed="false">Onde treinar<span class="c" id="n-locais"></span></button>
     </div>
-    <div class="toolbar" id="f-provas">
+    <!-- filtros no mesmo formato do Radar de Corrida (05/12/2026, pedido do Leandro): abaixo do mapa e dos destaques, botão Filtros com painel + seletor principal ao lado -->
+    <div class="toolbar">
+      <button class="fbtn" type="button" id="h-fbtn" aria-expanded="false" aria-controls="h-fpanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg> Filtros <span class="n" hidden></span></button>
       <select id="f-cont" aria-label="Continente"></select>
-      <select id="f-pais" aria-label="País"></select>
-      <select id="f-cid" aria-label="Cidade"></select>
+      <select id="f-tcid" aria-label="Cidade" hidden></select>
     </div>
-    <div class="toolbar" id="f-treinos" hidden>
-      <select id="f-tcid" aria-label="Cidade"></select>
-    </div>
-    <div class="radar-wrap">
-      <div class="radar" id="radar">
-        <svg id="radar-svg" viewBox="0 0 400 400" role="img" aria-label="Radar das provas oficiais de Hyrox"></svg>
-        <div class="sweep" id="sweep" aria-hidden="true"></div>
-      </div>
-      <div class="radar-cap" id="radar-cap" aria-live="polite"></div>
-      <div class="dq" id="e-dest" role="region" aria-roledescription="carrossel" aria-label="Destaques" hidden></div>
+    <div class="fpanel" id="h-fpanel" hidden>
+      <div class="row"><span class="l">País</span><select id="f-pais" aria-label="País"></select></div>
+      <div class="row"><span class="l">Cidade</span><select id="f-cid" aria-label="Cidade"></select></div>
+      <button class="fclear" type="button" id="h-clear">Limpar filtros</button>
     </div>
     <div class="list" id="e-list"></div>
     <p class="note" id="e-note"></p>
@@ -453,7 +456,11 @@ document.addEventListener('DOMContentLoaded', function(){
     opcoes(document.getElementById('f-cid'), {v:'Todas', t:'Todas as cidades'}, cids, fs.cid, v => p2.filter(p => p.cidade===v).length);
     const bt = baseTreino(), tc = [...new Set(bt.map(cidUf))].sort((a,b) => a.localeCompare(b,'pt'));
     opcoes(document.getElementById('f-tcid'), {v:'Todas', t:'Brasil · todas as cidades'}, tc, fs.tcid, v => bt.filter(a => cidUf(a) === v).length);
+    const nf = (fs.pais!=='Todos') + (fs.cid!=='Todas'), sn = document.querySelector('#h-fbtn .n'); sn.textContent = nf; sn.hidden = !nf;
   }
+  { const fb = document.getElementById('h-fbtn'), fp = document.getElementById('h-fpanel');
+    fb.addEventListener('click', () => { const open = fp.hidden; fp.hidden = !open; fb.setAttribute('aria-expanded', String(open)); });
+    document.getElementById('h-clear').addEventListener('click', () => { fs.pais = 'Todos'; fs.cid = 'Todas'; render(); }); }
   document.getElementById('f-cont').addEventListener('change', e => { fs.cont = e.target.value; fs.pais = 'Todos'; fs.cid = 'Todas'; ev('hyrox_filtro', {nivel:'continente', valor: fs.cont}); render(); });
   document.getElementById('f-pais').addEventListener('change', e => { fs.pais = e.target.value; fs.cid = 'Todas'; ev('hyrox_filtro', {nivel:'pais', valor: fs.pais}); render(); });
   document.getElementById('f-cid').addEventListener('change', e => { fs.cid = e.target.value; ev('hyrox_filtro', {nivel:'cidade', valor: fs.cid}); render(); });
@@ -463,7 +470,8 @@ document.addEventListener('DOMContentLoaded', function(){
     document.getElementById('m-provas').setAttribute('aria-pressed', String(m==='provas')); document.getElementById('m-treinos').setAttribute('aria-pressed', String(m!=='provas'));
     document.getElementById('m-eventos').setAttribute('aria-pressed', String(m==='eventos')); document.getElementById('m-locais').setAttribute('aria-pressed', String(m==='locais'));
     document.getElementById('m-sub').hidden = m==='provas';
-    document.getElementById('f-provas').hidden = m!=='provas'; document.getElementById('f-treinos').hidden = m==='provas';
+    ['h-fbtn','f-cont'].forEach(id => document.getElementById(id).hidden = m!=='provas'); document.getElementById('f-tcid').hidden = m==='provas';
+    if(m!=='provas'){ document.getElementById('h-fpanel').hidden = true; document.getElementById('h-fbtn').setAttribute('aria-expanded','false'); }
     if(!semEvento){ ev('hyrox_modo', {modo: m}); history.replaceState(null, '', m === 'eventos' ? '#eventos' : m === 'locais' ? '#onde-treinar' : '#provas'); } render(); }
   document.getElementById('m-provas').addEventListener('click', () => modoSet('provas'));
   document.getElementById('m-treinos').addEventListener('click', () => modoSet('eventos'));

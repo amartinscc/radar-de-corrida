@@ -588,6 +588,14 @@ section h2{font:800 22px/1 var(--display);margin:8px 0 10px}
 @keyframes pbpulse{50%{box-shadow:0 0 0 4px var(--mauve),0 4px 12px rgba(29,18,32,.1)}}
 .pb .pbk{border:0;background:none;color:var(--muted);font:600 10.5px var(--body);cursor:pointer;padding:2px}
 /* Fotógrafos (aprovado em 25/11/2026; filtro por estado e link para o Instagram desde 26/11/2026): botão na aba Provas troca a lista de provas pelos fotógrafos; dados em radar-data "fotografos" e "fotos_oficiais"; prova com campo "fotos" ganha o botão Fotos oficiais */
+/* Busca de prova pelo nome e botão Com cupom (05/12/2026, pedido do Leandro) */
+.busca{position:relative}
+.busca input{width:100%;font:500 15px var(--body);padding:11px 14px 11px 40px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.busca svg{position:absolute;left:14px;top:50%;width:17px;height:17px;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.fotobtn[aria-pressed="true"]{background:var(--accent);color:var(--surface);border-color:var(--accent)}
+.fotobtn .n{font:600 12px var(--body);opacity:.8}
+.deal.cupom{border-color:var(--hot);box-shadow:0 0 0 1px color-mix(in srgb,var(--hot) 45%,transparent)}
+.cupbadge{align-self:flex-start;background:var(--hot);color:#fff;font:800 11px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
 .fotobtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--mauve);background:color-mix(in srgb,var(--mauve) 14%,var(--surface));color:var(--accent);font:700 14px var(--body);padding:9px 14px;border-radius:999px;cursor:pointer}
 .voltabtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:700 14px var(--body);padding:9px 14px;border-radius:999px;cursor:pointer;margin-bottom:12px}
 .go.fot{color:var(--accent)}
@@ -748,16 +756,19 @@ section h2{font:800 22px/1 var(--display);margin:8px 0 10px}
     </div>
     <div class="toolbar">
       <button class="fbtn" type="button" id="e-fbtn" aria-expanded="false" aria-controls="e-fpanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg> Filtros <span class="n" hidden></span></button>
+      <button class="fotobtn" type="button" id="e-cupbtn" aria-pressed="false" hidden><span aria-hidden="true">🎟️</span> Com cupom <span class="n"></span></button>
       <button class="fotobtn" type="button" id="e-fotobtn" hidden><span aria-hidden="true">📸</span> Fotógrafos</button>
       <button class="fotobtn" type="button" id="e-trbtn" hidden><span aria-hidden="true">🚐</span> Transporte</button>
       <button class="fotobtn" type="button" id="e-kitbtn" hidden><span aria-hidden="true">🎽</span> Retirada de kit</button>
       <select id="e-uf" aria-label="Estado"></select>
     </div>
+    <div class="busca" id="e-busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="e-q" type="search" placeholder="Buscar prova pelo nome" aria-label="Buscar prova pelo nome" autocomplete="off" enterkeyhint="search"></div>
     <div class="fpanel" id="e-fpanel" hidden>
       <div class="row" id="e-mes"><span class="l">Mês</span></div>
       <div class="row" id="e-reg"><span class="l">Região</span></div>
       <div class="row" id="e-st"><span class="l">Inscrição</span></div>
       <div class="row" id="e-al"><span class="l">Aline</span></div>
+      <div class="row" id="e-cup"><span class="l">Cupom</span></div>
       <button class="fclear" type="button" id="e-clear">Limpar filtros</button>
     </div>
     <div id="e-foto" hidden>
@@ -19079,18 +19090,21 @@ section h2{font:800 22px/1 var(--display);margin:8px 0 10px}
   const ufCount = {}; provas.forEach(p => { const u = p.uf||'RJ'; ufCount[u] = (ufCount[u]||0) + 1; });
   const ufs = Object.keys(ufCount).sort((a,b) => (a==='RJ'?-1:b==='RJ'?1:ufCount[b]-ufCount[a]));
   const ufStart = 'BR'; // começa sempre pelo mapa do Brasil; o estado se escolhe no filtro
-  const es = {mes:'Todas', st:'Todas', reg:'Todas', al:'Todas', uf: ufStart};
+  const es = {mes:'Todas', st:'Todas', reg:'Todas', al:'Todas', cup:'Todas', q:'', uf: ufStart};
   function renderE(){
-    setCount('e-fbtn', [es.mes, es.st, es.reg, es.al]);
-    const base = provas.filter(p => (es.uf==='BR' || (p.uf||'RJ')===es.uf) && (es.mes==='Todas' || p.data.slice(5,7)===es.mes) && (es.st==='Todas' || p.status==='aberta') && (es.al==='Todas' || p.aline));
+    setCount('e-fbtn', [es.mes, es.st, es.reg, es.al, es.cup]);
+    const cb = document.getElementById('e-cupbtn'); cb.setAttribute('aria-pressed', String(es.cup==='sim'));
+    // busca pelo nome: procura em todos os estados (ignora o estado escolhido) e mostra todos os resultados
+    const qn = norm(es.q).trim(), busca = qn.length > 1;
+    const base = provas.filter(p => (busca || es.uf==='BR' || (p.uf||'RJ')===es.uf) && (!busca || norm(p.nome).includes(qn)) && (es.mes==='Todas' || p.data.slice(5,7)===es.mes) && (es.st==='Todas' || p.status==='aberta') && (es.al==='Todas' || p.aline) && (es.cup==='Todas' || p.cupom));
     drawRadar(base);
     const rows = base.filter(p => es.reg==='Todas' || (p.geo && p.geo.reg===es.reg));
-    const LIM = 40, rowsV = es.uf==='BR' ? rows.slice(0, LIM) : rows;
+    const LIM = 40, rowsV = (es.uf==='BR' && !busca) ? rows.slice(0, LIM) : rows;
     fill(document.getElementById('e-list'), rowsV, p => {
       const [y,m,dd] = p.data.split('-').map(Number);
       const dow = DOW[new Date(Date.UTC(y,m-1,dd)).getUTCDay()];
       const el = document.createElement('article');
-      el.className = 'deal' + (p.status==='esgotada' && !p.aline ? ' past-out' : '') + (p.aline ? ' aline' : '');
+      el.className = 'deal' + (p.status==='esgotada' && !p.aline ? ' past-out' : '') + (p.aline ? ' aline' : '') + (p.cupom ? ' cupom' : '');
       el.dataset.slug = p.slug || '';
       el.innerHTML = `<div class="bib date"><div class="n">${String(dd).padStart(2,'0')}</div><div class="t">${MES[m-1]} · ${dow}</div></div>
         <div class="info"><span class="pill"></span><div class="name"></div><div class="det"></div>
@@ -19111,6 +19125,7 @@ section h2{font:800 22px/1 var(--display);margin:8px 0 10px}
         const bn = el.querySelector('.bib .n'), bt = el.querySelector('.bib .t'); if(bn) bn.textContent = '?'; if(bt) bt.textContent = MES[m-1] + ' · a confirmar';
         const cdb = el.querySelector('.cdate b'); if(cdb) cdb.textContent = '?';
         const cal = el.querySelector('.go.cal'); if(cal) cal.remove(); }
+      if(p.cupom){ const cbg = document.createElement('span'); cbg.className = 'cupbadge'; cbg.textContent = '🎟️ Cupom do Radar'; el.querySelector('.info').insertBefore(cbg, pill); }
       if(p.aline){ const b = document.createElement('span'); b.className = 'alinebadge'; b.textContent = 'A Aline vai correr'; el.querySelector('.info').insertBefore(b, pill); }
       if(p.aline && ehAline){ const rw = document.createElement('div'); rw.className = 'artrow'; [['Eu vou correr', 'vou'], ['Pós-prova', 'pos']].forEach(([tx, tp]) => { const ab = document.createElement('button'); ab.type = 'button'; ab.className = 'artbtn'; ab.innerHTML = '<span aria-hidden="true">✦</span> '; ab.append(tx); ab.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); abrirArte(tp, p); }); rw.appendChild(ab); }); el.querySelector('.info').appendChild(rw); }
       const shb = document.createElement('button'); shb.className = 'sharebtn'; shb.type = 'button'; shb.setAttribute('aria-label','Compartilhar prova'); shb.title = 'Compartilhar prova';
@@ -19151,14 +19166,21 @@ section h2{font:800 22px/1 var(--display);margin:8px 0 10px}
       else { tb.innerHTML = '<span>Treinar para essa prova com a Aline</span><small></small>'; tb.querySelector('small').textContent = 'faltam ' + wk + (wk===1?' semana':' semanas');
         dmBtn(tb, 'Oi, Aline! Vi no Radar e quero treinar para a ' + p.nome + ' (' + fmtD(p.data) + '). RADAR'); }
       return el;
-    }, 'Nenhuma prova com esse filtro.');
-    if(es.uf==='BR' && rows.length > LIM){ const nt = document.createElement('p'); nt.className = 'note'; nt.style.gridColumn = '1/-1'; nt.textContent = 'Mostrando as próximas ' + LIM + ' de ' + rows.length + ' provas no Brasil. Escolha um estado no filtro acima para ver todas.'; document.getElementById('e-list').appendChild(nt); }
+    }, busca ? 'Nenhuma prova encontrada com "' + es.q.trim() + '". Confira o nome ou tente só uma palavra.' : 'Nenhuma prova com esse filtro.');
+    if(es.uf==='BR' && !busca && rows.length > LIM){ const nt = document.createElement('p'); nt.className = 'note'; nt.style.gridColumn = '1/-1'; nt.textContent = 'Mostrando as próximas ' + LIM + ' de ' + rows.length + ' provas no Brasil. Escolha um estado no filtro acima para ver todas.'; document.getElementById('e-list').appendChild(nt); }
   }
   const meses = [...new Set(provas.map(p => p.data.slice(5,7)))].sort();
   const mesLabels = {Todas:'Todos'}; meses.forEach(mm => mesLabels[mm] = MESF[Number(mm)-1]);
   chips('e-mes', meses, es, 'mes', renderE, mesLabels);
   chips('e-st', ['aberta'], es, 'st', renderE, {Todas:'Todas', aberta:'Abertas'});
   chips('e-al', ['sim'], es, 'al', renderE, {Todas:'Todas', sim:'A Aline vai correr'});
+  chips('e-cup', ['sim'], es, 'cup', renderE, {Todas:'Todas', sim:'Com cupom do Radar'});
+  { // botão Com cupom: aparece quando há prova com cupom; liga/desliga o mesmo filtro do painel
+    const nc = provas.filter(p => p.cupom).length, cb = document.getElementById('e-cupbtn');
+    cb.hidden = !nc; cb.querySelector('.n').textContent = nc; if(!nc) document.getElementById('e-cup').hidden = true;
+    cb.addEventListener('click', () => { es.cup = es.cup==='sim' ? 'Todas' : 'sim'; document.getElementById('e-cup').querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.v===es.cup))); if(window.posthog) posthog.capture('provas_cupom', {ligado: es.cup==='sim'}); renderE(); });
+    let qT; document.getElementById('e-q').addEventListener('input', e => { es.q = e.target.value; renderE(); clearTimeout(qT); qT = setTimeout(() => { if(window.posthog && es.q.trim().length > 2) posthog.capture('provas_busca', {busca: es.q.trim().slice(0,40)}); }, 1500); });
+  }
   function buildReg(){
     const box = document.getElementById('e-reg'); box.innerHTML = '<span class="l"></span>'; box.hidden = es.uf==='BR'; if(es.uf==='BR') return;
     box.querySelector('.l').textContent = es.uf==='RJ' ? 'Região' : 'Cidade';
@@ -19174,7 +19196,7 @@ section h2{font:800 22px/1 var(--display);margin:8px 0 10px}
   ufSel.value = es.uf;
   ufSel.addEventListener('change', () => { es.uf = ufSel.value; es.reg = 'Todas'; try{ localStorage.setItem('radar-uf', es.uf); }catch(e){} drawBase(es.uf); buildReg(); renderE(); });
   drawBase(es.uf); buildReg(); renderE();
-  toggler('e-fbtn','e-fpanel'); clearer('e-clear', ['e-mes','e-reg','e-st','e-al'], es, ['mes','reg','st','al'], renderE);
+  toggler('e-fbtn','e-fpanel'); clearer('e-clear', ['e-mes','e-reg','e-st','e-al','e-cup'], es, ['mes','reg','st','al','cup'], renderE);
 
 
   // assessoria (prévia)

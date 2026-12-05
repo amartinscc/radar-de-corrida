@@ -278,3 +278,9 @@ Leia este arquivo antes de mexer no radar. Atualize-o sempre que mudar regras, t
 - Rascunho automático (video/fluxo.js `RadarFluxo.rascunho`): tudo o que a pessoa preenche (inclusive fotos) fica salvo no aparelho; se o Android recarregar a página ao abrir a galeria, o formulário volta preenchido. Apagado ao ir para o pagamento.
 - Tempo líquido (corrida linha do tempo): digita só números e os dois-pontos entram sozinhos (`RadarFluxo.tempo`).
 - Cidade: sugestões dos municípios do IBGE enquanto digita (`RadarFluxo.cidades`, lista em video/cidades.js).
+
+## Busca, Com cupom e filtros do Radar Hyrox (05/12/2026, pedido do Leandro)
+- Aba Provas: campo "Buscar prova pelo nome" logo abaixo da barra de Filtros. A busca ignora o estado escolhido (procura no Brasil todo), respeita os demais filtros e mostra todos os resultados (sem o limite de 40). Evento PostHog `provas_busca`.
+- Provas com cupom para o Radar (campo `cupom` da prova): botão "🎟️ Com cupom N" na barra (só aparece se houver prova com cupom), linha "Cupom" no painel de Filtros, etiqueta "Cupom do Radar" e borda laranja no cartão. Evento `provas_cupom`.
+- Radar Hyrox: filtros no mesmo formato do Radar de Corrida, ABAIXO do mapa e dos destaques: botões Provas oficiais / Treinos, depois botão "Filtros" (painel com País e Cidade + Limpar filtros) e o seletor de continente ao lado; em Treinos, só o seletor de cidade.
+- src/hyrox.py: o corte do painel Treine comigo não depende mais do bloco de newsletter "treine" (que saiu do template e quebrava a geração do Hyrox desde 30/11/2026).
