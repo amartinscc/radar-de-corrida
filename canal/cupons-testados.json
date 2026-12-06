@@ -401,5 +401,31 @@
    "resultado": "não testado hoje (em 04/12: 10OFFNOPIX expirado, CORRE15 sem efeito); só em 'condicao'",
    "testado_em": "—"
   }
+ ],
+ "2026-12-06": [
+  {
+   "loja": "Netshoes/Zattini",
+   "cupom": "BEMVINDO10 / PRIMEIRA10 (API Rakuten)",
+   "resultado": "não testado: só primeira compra",
+   "testado_em": "—"
+  },
+  {
+   "loja": "Zattini",
+   "cupom": "TOPZAT (15% na lista, API Rakuten)",
+   "resultado": "não testado: Zattini bloqueou o acesso (Access Denied) depois da leitura dos produtos",
+   "testado_em": "—"
+  },
+  {
+   "loja": "Netshoes",
+   "cupom": "(nenhum cupom geral ativo; banner só PRIMEIRA10 no app, 1ª compra)",
+   "resultado": "sem cupom",
+   "testado_em": "Asics Gel-Nimbus 28 Feminino R$ 699,99 (preço da página 08h58, sem teste de carrinho)"
+  },
+  {
+   "loja": "Lauri Esporte",
+   "cupom": "NATAL10 (Awin, até 01/01/2027)",
+   "resultado": "não testado no carrinho (achados com 'confira no carrinho', sem preco_final)",
+   "testado_em": "—"
+  }
  ]
 }
