@@ -426,6 +426,12 @@
    "cupom": "NATAL10 (Awin, até 01/01/2027)",
    "resultado": "não testado no carrinho (achados com 'confira no carrinho', sem preco_final)",
    "testado_em": "—"
+  },
+  {
+   "loja": "Zattini",
+   "cupom": "TOPZAT",
+   "resultado": "'Cupom inválido' no carrinho (12h26)",
+   "testado_em": "Mizuno Wave Endeavor 3 Masculino tam. 43 (vendido pela Zattini) -> R$ 399,99"
   }
  ]
 }
