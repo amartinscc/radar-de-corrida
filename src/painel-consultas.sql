@@ -66,7 +66,7 @@ FROM (
 GROUP BY p, dim, rotulo
 ORDER BY p, dim, visitas DESC, vezes DESC
 LIMIT 20 BY p, dim
-LIMIT 1000
+LIMIT 5000
 
 -- [2] diario
 SELECT toDate(toTimeZone(timestamp, 'America/Sao_Paulo')) AS dia, uniq(properties.$session_id) AS visitas, uniqIf(properties.$session_id, coalesce(nullIf(session.$entry_utm_source, ''), session.$entry_referring_domain, '') IN ('ig', 'l.instagram.com', 'instagram.com', 'www.instagram.com')) AS instagram FROM events WHERE timestamp >= now() - INTERVAL 92 DAY AND event = '$pageview' GROUP BY dia ORDER BY dia LIMIT 100

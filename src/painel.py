@@ -59,6 +59,9 @@ def main():
         p.setdefault(r['dim'], []).append([rot, int(r['visitas']), int(r['vezes'])])
     if '7' not in periodos or 'evento' not in periodos['7']:
         raise SystemExit('dados sem o período de 7 dias: confira a saída da consulta [1]')
+    faltam = [q for q in ('ontem', '7', '30', '90', 'ant7', 'ant30') if q not in periodos]
+    if faltam:
+        raise SystemExit(f'dados sem os períodos {faltam}: a consulta [1] veio cortada (LIMIT); confira a saída inteira')
     dados = {
         'gerado': agora.strftime('%Y-%m-%dT%H:%M:%S-03:00'),
         'ate': hoje if com_hoje else (agora - datetime.timedelta(days=1)).strftime('%Y-%m-%d'),
