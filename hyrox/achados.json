@@ -1,5 +1,5 @@
 {
- "conferido": "2026-12-03",
+ "conferido": "2026-12-07",
  "itens": [
   {
    "loja": "Puma",
@@ -431,18 +431,6 @@
   },
   {
    "loja": "Decathlon",
-   "nome": "Tênis Reebok Nanoflex TR 3 Masculino Vector Navy/Chalk",
-   "marca": "Reebok",
-   "categoria": "Tênis",
-   "genero": "Masculino",
-   "modalidade": "CrossFit",
-   "preco": 547.2,
-   "de": 761,
-   "link": "https://www.decathlon.com.br/tenis-reebok-nanoflex-tr-3-masculino-vector-navy-chalk-2145940631/p",
-   "foto": "https://decathlonstore.vtexassets.com/arquivos/ids/177573661/17810968215538.jpg"
-  },
-  {
-   "loja": "Decathlon",
    "nome": "Tênis Reebok Nano X3 Froning Masculino Preto",
    "marca": "Reebok",
    "categoria": "Tênis",
@@ -580,6 +568,30 @@
    "link": "https://www.decathlon.com.br/tenis-under-armour-tribase-cross-2-unissex-2146025702/p",
    "foto": "https://decathlonstore.vtexassets.com/arquivos/ids/182026478/17930207096390.jpg",
    "de": 549.9
+  },
+  {
+   "loja": "Amazon",
+   "nome": "Saucony Tênis feminino Endorphin Speed 5",
+   "marca": "Saucony",
+   "categoria": "Tênis",
+   "genero": "Feminino",
+   "preco": 992.59,
+   "link": "https://www.amazon.com.br/dp/B0F9LJS82N",
+   "foto": "https://m.media-amazon.com/images/I/71G7E-7QrTL._AC_SL1500_.jpg",
+   "modalidade": "HYROX",
+   "desde": "2026-12-07"
+  },
+  {
+   "loja": "Amazon",
+   "nome": "PUMA Tênis de corrida masculino Velocity Nitro 4 Preto/prata",
+   "marca": "Puma",
+   "categoria": "Tênis",
+   "genero": "Masculino",
+   "preco": 982.51,
+   "link": "https://www.amazon.com.br/dp/B0FR5397NS",
+   "foto": "https://m.media-amazon.com/images/I/71ms3LAzjQL._AC_SL1500_.jpg",
+   "modalidade": "HYROX",
+   "desde": "2026-12-07"
   }
  ]
 }
