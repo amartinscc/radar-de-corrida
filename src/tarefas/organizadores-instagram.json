@@ -54,6 +54,36 @@
    "perfil": "@granderiorun",
    "conferido": "2026-12-01",
    "nota": "perfil oficial (Acadêmicos do Grande Rio Run); o próprio organizador pediu para ser marcado nos posts"
+  },
+  {
+   "prova": "rei e rainha do mar",
+   "perfil": "@reierainhadomar",
+   "conferido": "2026-12-07",
+   "nota": "perfil oficial Rei e Rainha do Mar (76 mil)"
+  },
+  {
+   "prova": "circuito running music",
+   "perfil": "@circuitorunningmusic",
+   "conferido": "2026-12-07",
+   "nota": "perfil oficial do Circuito Running Music (18 mil)"
+  },
+  {
+   "prova": "olga kos",
+   "perfil": "@institutoolgakos",
+   "conferido": "2026-12-07",
+   "nota": "Instituto Olga Kos, organizador da Corrida Inclusão a Toda Prova (48 mil)"
+  },
+  {
+   "prova": "são garrafa run",
+   "perfil": "@saogarrafa",
+   "conferido": "2026-12-07",
+   "nota": "perfil oficial São Garrafa Run (bio: 13 de dezembro, Icaraí > Piratininga, Ticket Sports)"
+  },
+  {
+   "prova": "chamados para correr",
+   "perfil": "@chamadosparacorrer",
+   "conferido": "2026-12-07",
+   "nota": "perfil oficial (bio: 13 de dezembro, Praça Igara, Cosmos RJ, 2ª edição)"
   }
  ],
  "nao_confirmados": {
@@ -62,6 +92,10 @@
   "desafio dos fortes": "único perfil com esse nome é de Florianópolis",
   "circuito das estações": "@circuitodasestacoes é de beach tennis/padel; o oficial da corrida é @circuitoestacoes (já em perfis)",
   "titan race": "@titanrace é russo",
-  "sest senat": "@sestsenat tem 0 posts, não é oficial"
+  "sest senat": "@sestsenat tem 0 posts, não é oficial",
+  "night run do corre das amigas": "@corredasamigas_ é de Caucaia-CE; @corredasamigas sem nome/bio (07/12)",
+  "corrida gratuita the king": "@thekingrunners sem bio que confirme a prova (07/12)",
+  "virtuosas run": "@virtuosasrun tem 45 seguidores e 1 post; não confirma a 10ª edição (07/12)",
+  "corrida choque x bope": "@corridadochoque é da edição de 2018; sem perfil oficial 2026 confirmado (07/12)"
  }
 }
