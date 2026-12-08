@@ -433,5 +433,33 @@
    "resultado": "'Cupom inválido' no carrinho (12h26)",
    "testado_em": "Mizuno Wave Endeavor 3 Masculino tam. 43 (vendido pela Zattini) -> R$ 399,99"
   }
+ ],
+ "2026-12-08": [
+  {
+   "loja": "Netshoes",
+   "cupom": "(nenhum cupom geral ativo; BEMVINDO10/PRIMEIRA10 só 1ª compra)",
+   "resultado": "sem cupom",
+   "produto": "Tênis Asics Gel-Nimbus 28 Masculino (bege, tam. 42)",
+   "valor_total": 699.99,
+   "tamanhos": "39 a 44",
+   "vendedor": "Netshoes",
+   "testado_em": "carrinho 08h50 (item adicionado e removido; Valor total R$ 699,99, frete grátis, 10x sem juros)"
+  },
+  {
+   "loja": "Netshoes/Zattini",
+   "cupom": "BEMVINDO10 / PRIMEIRA10 (API Rakuten)",
+   "resultado": "não testado: só primeira compra"
+  },
+  {
+   "loja": "Zattini",
+   "cupom": "TOPZAT (15% na lista, API Rakuten, sem código na API)",
+   "resultado": "não testado nesta rodada (inválido em 06/12)"
+  },
+  {
+   "loja": "Lauri Esporte",
+   "cupom": "NATAL10 (Awin, até 01/01)",
+   "resultado": "vale no site: preço com cupom na página (ex.: Cloudsurfer 2 R$ 839 → R$ 755,10)",
+   "testado_em": "página do produto 08h40 (sem teste de carrinho)"
+  }
  ]
 }

@@ -1,637 +1,4 @@
 {
- "2026-11-29 13h50": [
-  {
-   "modelo": "Adidas Adizero Evo SL",
-   "genero": "Masculino e Feminino",
-   "casa": {
-    "preco": 699.99,
-    "cupom": "EVO"
-   },
-   "radar": {
-    "loja": "Netshoes",
-    "preco_final": 699.99,
-    "cupom": "EVO",
-    "link": "https://www.netshoes.com.br/p/tenis-adidas-adizero-evo-sl-masculino-FBA-86ET-304"
-   },
-   "resultado": "igual"
-  },
-  {
-   "modelo": "Adidas Adizero Evo SL ATR",
-   "genero": "-",
-   "casa": {
-    "preco": 899.99,
-    "cupom": "EVO"
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  },
-  {
-   "modelo": "Puma Deviate Nitro 4",
-   "genero": "Masculino e Feminino",
-   "casa": {
-    "preco": 854.99,
-    "cupom": "ACASADOATLETA (Pix)"
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  },
-  {
-   "modelo": "Adidas Hyperboost Run",
-   "genero": "Masculino",
-   "casa": {
-    "preco": 899.99,
-    "cupom": null
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  },
-  {
-   "modelo": "Asics Novablast 6",
-   "genero": "Feminino",
-   "casa": {
-    "preco": 699.99,
-    "cupom": null
-   },
-   "radar": {
-    "loja": "Netshoes",
-    "preco_final": 749.99,
-    "cupom": "BLACK50 não elegível",
-    "link": "https://www.netshoes.com.br/p/tenis-asics-novablast-6-feminino-SG4-02CR-058"
-   },
-   "resultado": "acima"
-  },
-  {
-   "modelo": "Asics Megablast (compre 1 ganhe outro, MEGABF)",
-   "genero": "-",
-   "casa": {
-    "preco": 999.99,
-    "cupom": "MEGABF"
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  },
-  {
-   "modelo": "Olympikus Corre Max 2",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 323.92,
-    "cupom": "BLACK10 (Pix)"
-   },
-   "radar": {
-    "loja": "Fut Fanatics",
-    "preco_final": 359.91,
-    "cupom": "BLACK10 (R$ 323,92 no Pix)",
-    "link": "https://www.futfanatics.com.br/tenis-olympikus-corre-max-2-cinza-e-branco"
-   },
-   "resultado": "igual"
-  },
-  {
-   "modelo": "Olympikus Corre Turbo",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 388.72,
-    "cupom": "BLACK10 (Pix)"
-   },
-   "radar": {
-    "loja": "Fut Fanatics",
-    "preco_final": 431.91,
-    "cupom": "BLACK10 (R$ 388,72 no Pix)",
-    "link": "https://www.futfanatics.com.br/tenis-olympikus-corre-turbo-preto-e-verde"
-   },
-   "resultado": "igual"
-  },
-  {
-   "modelo": "Runsifly Flare Elite, Li-Ning Red Hare 9, Anta C202 7, Dynafish Xiaonian, Qiaodan Feiying Plaid 2.0 e Leili 2.0 GT, Xtep 160X 7.0",
-   "genero": "-",
-   "casa": {
-    "preco": null,
-    "cupom": "ACASADOATLETA"
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  }
- ],
- "2026-11-29 19h50": [
-  {
-   "modelo": "Mizuno Neo Vista 2",
-   "genero": "Masculino e Feminino",
-   "casa": {
-    "preco": 575.99,
-    "cupom": "NIVER20 (Pix; R$ 639,99 no cartão)"
-   },
-   "radar": {
-    "loja": "Mizuno",
-    "preco_final": 799.99,
-    "cupom": null,
-    "link": "https://mizuno.com.br/tenis-de-corrida-mizuno-neo-vista-2-102328001-012/p"
-   },
-   "resultado": "acima"
-  },
-  {
-   "modelo": "Mizuno Hyperwarp Pro",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 935.99,
-    "cupom": "NIVER20 (Pix; R$ 1.039,99 no cartão)"
-   },
-   "radar": {
-    "loja": "Mizuno",
-    "preco_final": 1299.99,
-    "cupom": null,
-    "link": "https://mizuno.com.br/tenis-de-corrida-mizuno-hyperwarp-pro-102369003-004/p"
-   },
-   "resultado": "acima"
-  },
-  {
-   "modelo": "Mizuno Hyperwarp Elite",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 1079.99,
-    "cupom": "NIVER20 (Pix; R$ 1.199,99 no cartão)"
-   },
-   "radar": {
-    "loja": "Mizuno",
-    "preco_final": 1499.99,
-    "cupom": null,
-    "link": "https://mizuno.com.br/tenis-de-corrida-mizuno-hyperwarp-elite-102370003-004/p"
-   },
-   "resultado": "acima"
-  }
- ],
- "2026-11-30 08h54": [
-  {
-   "modelo": "adidas Adizero Evo SL",
-   "genero": "Masculino e Feminino",
-   "casa": {
-    "preco": 699.99,
-    "cupom": "EVO (Netshoes)"
-   },
-   "radar": null,
-   "resultado": "sem parceira (Netshoes R$ 1.099,99; EVO = R$ 100 off pelo selo -> R$ 999,99; Centauro R$ 799,99: fora hoje)"
-  },
-  {
-   "modelo": "adidas Adizero Evo SL ATR",
-   "genero": "Masculino",
-   "casa": {
-    "preco": 899.99,
-    "cupom": "EVO"
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  },
-  {
-   "modelo": "Puma Deviate Nitro 4",
-   "genero": "Masculino e Feminino",
-   "casa": {
-    "preco": 854.99,
-    "cupom": "ACASADOATLETA (Pix)"
-   },
-   "radar": {
-    "loja": "Decathlon",
-    "preco_final": 999.99,
-    "cupom": null,
-    "link": "https://www.decathlon.com.br/tenis-feminino-de-corrida-deviate-nitro-4-branco-9044265-puma/p"
-   },
-   "resultado": "acima"
-  },
-  {
-   "modelo": "adidas Hyperboost Run",
-   "genero": "Masculino",
-   "casa": {
-    "preco": 899.99,
-    "cupom": null
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  },
-  {
-   "modelo": "ASICS Novablast 6",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 699.99,
-    "cupom": null
-   },
-   "radar": {
-    "loja": "Lauri Esporte",
-    "preco_final": 999.0,
-    "cupom": null,
-    "link": "https://www.lauriesporte.com.br/tenis-asics-novablast-6-masculino-verde/p"
-   },
-   "resultado": "acima"
-  },
-  {
-   "modelo": "Olympikus Corre Max 2",
-   "genero": "Masculino e Feminino",
-   "casa": {
-    "preco": 323.92,
-    "cupom": "BLACK10 (Pix; R$ 359,91 no cartão; Fut Fanatics)"
-   },
-   "radar": {
-    "loja": "Fut Fanatics",
-    "preco_final": 399.9,
-    "cupom": "BLACK10 (não testado)",
-    "link": "https://www.futfanatics.com.br/tenis-olympikus-corre-max-2-cinza-e-branco"
-   },
-   "resultado": "acima (cupom não testado nesta rodada)"
-  },
-  {
-   "modelo": "Olympikus Corre Turbo",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 388.72,
-    "cupom": "BLACK10 (Pix; R$ 431,91 no cartão; Fut Fanatics)"
-   },
-   "radar": {
-    "loja": "Fut Fanatics",
-    "preco_final": 479.9,
-    "cupom": "BLACK10 (não testado)",
-    "link": "https://www.futfanatics.com.br/tenis-olympikus-corre-turbo-preto-e-verde"
-   },
-   "resultado": "acima (cupom não testado nesta rodada)"
-  },
-  {
-   "modelo": "Mizuno Hyperwarp Elite",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 1075.99,
-    "cupom": "NIVER20 (Pix; R$ 1.199,99 no cartão)"
-   },
-   "radar": null,
-   "resultado": "sem parceira no radar hoje (não buscado)"
-  },
-  {
-   "modelo": "Mizuno Neo Vista 2",
-   "genero": "Masculino e Feminino",
-   "casa": {
-    "preco": 575.91,
-    "cupom": "NIVER20 (Pix; R$ 639,99 no cartão)"
-   },
-   "radar": {
-    "loja": "Mizuno",
-    "preco_final": 639.99,
-    "cupom": "NIVER20 (testado)",
-    "link": "https://mizuno.com.br/tenis-de-corrida-mizuno-neo-vista-2-102328001-012/p"
-   },
-   "resultado": "igual no cartão (R$ 639,99); Pix da Mizuno não testado"
-  },
-  {
-   "modelo": "Runsifly Flare Elite / Li-Ning Red Hare 9 / Anta C202 7 / Dynafish Xiaonian / Qiaodan Feiying Plaid 2.0 / Xtep 160X 7.0 / Qiaodan Leili 2.0 GT",
-   "genero": "vários",
-   "casa": {
-    "preco": null,
-    "cupom": "ACASADOATLETA (loja própria)"
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  },
-  {
-   "modelo": "ASICS Megablast (compre 1 ganhe outro, MEGABF)",
-   "genero": "vários",
-   "casa": {
-    "preco": 999.99,
-    "cupom": "MEGABF (site ASICS)"
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  }
- ],
- "2026-11-30 13h50": [
-  {
-   "modelo": "adidas Adizero Evo SL",
-   "genero": "Masculino e Feminino",
-   "casa": {
-    "preco": 759.9,
-    "cupom": "Pix (R$ 799,89 no cartão)"
-   },
-   "radar": null,
-   "resultado": "sem parceira (Mercado Livre sem Evo SL; Netshoes R$ 1.099,99 de manhã)"
-  },
-  {
-   "modelo": "Olympikus Corre Max 2",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 323.92,
-    "cupom": "BLACK10 (Pix; R$ 359,91 no cartão; Fut Fanatics)"
-   },
-   "radar": {
-    "loja": "Fut Fanatics",
-    "preco_final": 359.91,
-    "cupom": "BLACK10 (testado 13h50; R$ 323,92 no Pix)",
-    "link": "https://www.futfanatics.com.br/tenis-olympikus-corre-max-2-cinza-e-branco"
-   },
-   "resultado": "igual"
-  },
-  {
-   "modelo": "Olympikus Corre Turbo",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 388.72,
-    "cupom": "BLACK10 (Pix; R$ 431,91 no cartão; Fut Fanatics)"
-   },
-   "radar": {
-    "loja": "Fut Fanatics",
-    "preco_final": null,
-    "cupom": "BLACK10 (vale; tam. 40 testado a R$ 529,90 antes do cupom)",
-    "link": "https://www.futfanatics.com.br/tenis-olympikus-corre-turbo-preto-e-verde"
-   },
-   "resultado": "não confirmado (preço varia por tamanho)"
-  },
-  {
-   "modelo": "Qiaodan Feiying Plaid 2.0",
-   "genero": "Masculino",
-   "casa": {
-    "preco": 639.85,
-    "cupom": "ACASADOATLETA"
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  },
-  {
-   "modelo": "Principais modelos +R$ 100 off (Centauro)",
-   "genero": "vários",
-   "casa": {
-    "preco": null,
-    "cupom": "BLACK100 (Centauro)"
-   },
-   "radar": null,
-   "resultado": "sem parceira (Centauro não é parceira)"
-  }
- ],
- "2026-11-30 19h55": [
-  {
-   "modelo": "Olympikus Corre Turbo",
-   "genero": "Feminino (35 a 38)",
-   "casa": {
-    "preco": 388.72,
-    "cupom": "CYBER10 (Pix; R$ 431,91 no cartão; Fut Fanatics)"
-   },
-   "radar": {
-    "loja": "Fut Fanatics",
-    "preco_final": 431.91,
-    "cupom": "BLACK10 (testado 19h55; R$ 388,72 no Pix)",
-    "link": "https://www.futfanatics.com.br/tenis-olympikus-corre-turbo-feminino-cinza-e-preto"
-   },
-   "resultado": "igual"
-  },
-  {
-   "modelo": "Puma Deviate Nitro 4",
-   "genero": "Feminino (35 a 39) e lilás 39/40/42/44",
-   "casa": {
-    "preco": 854.99,
-    "cupom": "ACASADOATLETA (Pix; R$ 899,99 no cartão)"
-   },
-   "radar": {
-    "loja": "Netshoes",
-    "preco_final": 949.99,
-    "cupom": "sem cupom (Pix)",
-    "link": "https://www.netshoes.com.br/p/tenis-puma-deviate-nitro-4-feminino-PI3-75KF-004"
-   },
-   "resultado": "acima (Puma oficial R$ 1.499,99, excluído das promoções; Decathlon R$ 999,99)"
-  },
-  {
-   "modelo": "New Balance FuelCell Rebel V5",
-   "genero": "vários (34 ao 47)",
-   "casa": {
-    "preco": 559.99,
-    "cupom": "desconto automático no carrinho"
-   },
-   "radar": {
-    "loja": "Decathlon",
-    "preco_final": 599.99,
-    "cupom": "10% no Pix: R$ 539,99",
-    "link": "https://www.decathlon.com.br/tenis-masculino-de-corrida-fuelcell-rebel-v5-preto-9045439-new-balance/p"
-   },
-   "resultado": "abaixo no Pix (R$ 539,99), já no Canal em 28/11 13h00 pelo mesmo preço"
-  },
-  {
-   "modelo": "adidas Adizero Evo SL",
-   "genero": "Feminino 34/35/37 e Masculino 39 a 44",
-   "casa": {
-    "preco": 699.99,
-    "cupom": "BLACK100 (Centauro)"
-   },
-   "radar": null,
-   "resultado": "sem parceira mais barata (Decathlon R$ 899,99 a R$ 1.099,99; EVO da Netshoes venceu em 29/11)"
-  },
-  {
-   "modelo": "adidas Adizero Evo SL ATR",
-   "genero": "Masculino e Feminino",
-   "casa": {
-    "preco": 799.99,
-    "cupom": "BLACK100 (Centauro)"
-   },
-   "radar": null,
-   "resultado": "sem parceira (Decathlon R$ 1.299,99)"
-  },
-  {
-   "modelo": "ASICS Superblast 3",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 1199.99,
-    "cupom": "BLACK100 (Centauro)"
-   },
-   "radar": null,
-   "resultado": "acima (Mercado Livre a partir de ~R$ 1.486; Netshoes sem preço)"
-  },
-  {
-   "modelo": "adidas Hyperboost Edge",
-   "genero": "Masculino e Feminino",
-   "casa": {
-    "preco": 1299.99,
-    "cupom": "BLACK100 (Centauro)"
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  },
-  {
-   "modelo": "Li-Ning Feidian 7 Challenger / Elite 7 e Anta C202 G9",
-   "genero": "vários",
-   "casa": {
-    "preco": 809.1,
-    "cupom": "ACASADOATLETA (loja própria)"
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  }
- ],
- "2026-12-01 09h01": [
-  {
-   "modelo": "Olympikus Corre Turbo",
-   "genero": "Masculino e Feminino",
-   "casa": {
-    "preco": 431.91,
-    "cupom": "CYBER10 (Fut Fanatics; Pix R$ 388,72)"
-   },
-   "radar": {
-    "loja": "Fut Fanatics",
-    "preco_final": 431.91,
-    "cupom": "CYBER10",
-    "link": "https://www.futfanatics.com.br/tenis-olympikus-corre-turbo"
-   },
-   "resultado": "igual (já no Canal 28/11 20h27 pelo mesmo preço)"
-  },
-  {
-   "modelo": "Olympikus Corre Max 2",
-   "genero": "Masculino e Feminino",
-   "casa": {
-    "preco": 359.91,
-    "cupom": "BLACK10 (Fut Fanatics)"
-   },
-   "radar": {
-    "loja": "Fut Fanatics",
-    "preco_final": 359.91,
-    "cupom": "CYBER10",
-    "link": "https://www.futfanatics.com.br/tenis-olympikus-corre-max-2-cinza-e-branco"
-   },
-   "resultado": "igual (já no Canal 28/11 20h44)"
-  },
-  {
-   "modelo": "Olympikus Corre 5 (Guaraná)",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 449.91,
-    "cupom": "BLACK10"
-   },
-   "radar": {
-    "loja": "Fut Fanatics",
-    "preco_final": 413.91,
-    "cupom": "CYBER10",
-    "link": "https://www.futfanatics.com.br/tenis-olympikus-corre-5-branco"
-   },
-   "resultado": "abaixo (Corre 5 Branco R$ 459,90 -> R$ 413,91; tamanhos não conferidos)"
-  },
-  {
-   "modelo": "Puma Deviate Nitro 4",
-   "genero": "Feminino",
-   "casa": {
-    "preco": 854.99,
-    "cupom": "ACASADOATLETA (Pix)"
-   },
-   "radar": {
-    "loja": "Fut Fanatics",
-    "preco_final": 1034.91,
-    "cupom": "CYBER10",
-    "link": "https://www.futfanatics.com.br/tenis-puma-deviate-nitro-4-wns-feminino-roxo"
-   },
-   "resultado": "acima"
-  },
-  {
-   "modelo": "New Balance FuelCell Rebel V5",
-   "genero": "vários",
-   "casa": {
-    "preco": 559.99,
-    "cupom": "desconto no carrinho"
-   },
-   "radar": {
-    "loja": "Mercado Livre",
-    "preco_final": 639.25,
-    "cupom": null,
-    "link": null
-   },
-   "resultado": "acima"
-  },
-  {
-   "modelo": "adidas Adizero Evo SL / Evo SL ATR",
-   "genero": "Masculino e Feminino",
-   "casa": {
-    "preco": 699.99,
-    "cupom": "BLACK100 (Centauro)"
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  },
-  {
-   "modelo": "ASICS Superblast 3",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 1199.99,
-    "cupom": "BLACK100 (Centauro)"
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  },
-  {
-   "modelo": "adidas Hyperboost Edge",
-   "genero": "Masculino e Feminino",
-   "casa": {
-    "preco": 1299.99,
-    "cupom": "BLACK100 (Centauro)"
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  },
-  {
-   "modelo": "Li-Ning Red Hare 9 / Feidian 7 / Qiaodan Feiying Plaid 2 / Anta C202 G9",
-   "genero": "vários",
-   "casa": {
-    "preco": 639.85,
-    "cupom": "ACASADOATLETA"
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  }
- ],
- "2026-12-01 13h55": [
-  {
-   "modelo": "Olympikus Corre 5 (Guaraná / todas as cores)",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 404.92,
-    "cupom": "CYBER10 (Pix; R$ 449,91 no cartão)"
-   },
-   "radar": {
-    "loja": "Fut Fanatics",
-    "preco_final": 413.91,
-    "cupom": "CYBER10",
-    "link": "https://www.futfanatics.com.br/tenis-olympikus-corre-5-branco"
-   },
-   "resultado": "abaixo",
-   "obs": "cartão 413,91 × 449,91; Pix ~372,52 × 404,92; preço 459,90 e selo CYBER10 reconferidos 13h50, tamanhos 39 a 44; carrinho testado às 09h01"
-  },
-  {
-   "modelo": "ASICS Gel-Nimbus 28",
-   "genero": "Feminino",
-   "casa": {
-    "preco": 699.99,
-    "cupom": "sem cupom (cartão)"
-   },
-   "radar": {
-    "loja": "Mercado Livre",
-    "preco_final": 699.0,
-    "cupom": null,
-    "link": "https://produto.mercadolivre.com.br/MLB-4338571441-tnis-asics-gel-nimbus-28-feminino-corrida-caminhada-_JM"
-   },
-   "resultado": "igual",
-   "obs": "R$ 699 (R$ 643,08 no Pix), mas só 34 e 35 ('última em estoque', vendedor KUMA ESPORTES): poucos tamanhos, não vale post; demais Nimbus 28 fem no ML a partir de R$ 735,08 no Pix"
-  },
-  {
-   "modelo": "adidas Adizero Evo SL 2",
-   "genero": "Masculino e Feminino",
-   "casa": {
-    "preco": 1139.99,
-    "cupom": "Pix (R$ 1.199,99 cartão)"
-   },
-   "radar": null,
-   "resultado": "sem parceira",
-   "obs": "não achado no Mercado Livre (só Duramo SL 2 / Adizero SL2)"
-  },
-  {
-   "modelo": "PUMA Deviate Nitro Elite 4",
-   "genero": "Masculino e Feminino",
-   "casa": {
-    "preco": 1899.91,
-    "cupom": "Pix (R$ 1.999,90 cartão)"
-   },
-   "radar": {
-    "loja": "Puma",
-    "preco_final": 1899.99,
-    "cupom": null,
-    "link": "https://br.puma.com/pd/tenis-de-corrida-deviate-nitrotm-elite-4-masculino/312127.html"
-   },
-   "resultado": "igual",
-   "obs": "preço cheio na Puma (excluído das promoções); sem desconto, não é super achado"
-  }
- ],
  "2026-12-03 10h05": [
   {
    "modelo": "Olympikus Corre 5 (Guaraná / todas as cores)",
@@ -1136,6 +503,193 @@
    "casa": {
     "preco": 99.99,
     "cupom": null
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  }
+ ],
+ "2026-12-08 08h37": [
+  {
+   "modelo": "Asics Nimbus 28",
+   "genero": "Masculino",
+   "casa": {
+    "preco": 699.99,
+    "cupom": null
+   },
+   "radar": {
+    "loja": "Netshoes",
+    "preco_final": 699.99,
+    "cupom": null,
+    "link": "https://www.netshoes.com.br/p/tenis-asics-gelnimbus-28-masculino-SG4-01UE-004"
+   },
+   "resultado": "igual"
+  },
+  {
+   "modelo": "Asics Nimbus 28",
+   "genero": "Feminino",
+   "casa": {
+    "preco": 699.99,
+    "cupom": null
+   },
+   "radar": {
+    "loja": "Netshoes",
+    "preco_final": 699.99,
+    "cupom": null,
+    "link": "https://www.netshoes.com.br/p/tenis-asics-nimbus-28-feminino-SG4-02CN-282"
+   },
+   "resultado": "igual"
+  },
+  {
+   "modelo": "Nike Winflo 12",
+   "genero": "Masculino/Feminino",
+   "casa": {
+    "preco": 499.99,
+    "cupom": null
+   },
+   "radar": {
+    "loja": "Netshoes",
+    "preco_final": 499.99,
+    "cupom": null,
+    "link": "https://www.netshoes.com.br/p/tenis-nike-air-winflo-12-masculino-SGL-056O-026"
+   },
+   "resultado": "igual"
+  },
+  {
+   "modelo": "adidas Latin Run 3.0",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 299.99,
+    "cupom": null
+   },
+   "radar": {
+    "loja": "Netshoes",
+    "preco_final": 299.99,
+    "cupom": null,
+    "link": "https://www.netshoes.com.br/p/tenis-adidas-latin-run-3-0-unissex-FBA-86EX-106"
+   },
+   "resultado": "igual"
+  },
+  {
+   "modelo": "Olympikus Corre 5",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 413.91,
+    "cupom": null
+   },
+   "radar": {
+    "loja": "Netshoes",
+    "preco_final": 473.94,
+    "cupom": null,
+    "link": "https://www.netshoes.com.br/p/tenis-olympikus-corre-5-SE7-0803-006"
+   },
+   "resultado": "acima"
+  },
+  {
+   "modelo": "Asics Novablast 6",
+   "genero": "Masculino/Feminino",
+   "casa": {
+    "preco": 679.14,
+    "cupom": "PRESENTE15"
+   },
+   "radar": {
+    "loja": "Netshoes",
+    "preco_final": 769.0,
+    "cupom": null,
+    "link": "https://www.netshoes.com.br/p/tenis-asics-novablast-6-masculino-SG4-02CQ-076"
+   },
+   "resultado": "acima"
+  },
+  {
+   "modelo": "Asics Superblast 3",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 1232.49,
+    "cupom": "PRESENTE15"
+   },
+   "radar": {
+    "loja": "Netshoes",
+    "preco_final": 1529.91,
+    "cupom": null,
+    "link": "https://www.netshoes.com.br/p/tenis-asics-superblast-3-unissex-SG4-02M9-026"
+   },
+   "resultado": "acima"
+  },
+  {
+   "modelo": "Asics Megablast",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 1158.82,
+    "cupom": "ATLETA"
+   },
+   "radar": {
+    "loja": "Netshoes",
+    "preco_final": 1380.96,
+    "cupom": null,
+    "link": "https://www.netshoes.com.br/p/tenis-asics-megablast-unissex-SG4-022N-260"
+   },
+   "resultado": "acima"
+  },
+  {
+   "modelo": "Mizuno Neo Vista 3",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 741.97,
+    "cupom": "ATLETA"
+   },
+   "radar": {
+    "loja": "Netshoes",
+    "preco_final": 1168.9,
+    "cupom": null,
+    "link": "https://www.netshoes.com.br/p/tenis-mizuno-neo-vista-3-unissex-branco-39-SIC-017N-014"
+   },
+   "resultado": "acima"
+  },
+  {
+   "modelo": "adidas Adizero Evo SL 2",
+   "genero": "Masculino/Feminino",
+   "casa": {
+    "preco": 1139.99,
+    "cupom": null
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  },
+  {
+   "modelo": "Fila Racer Speedzone TR",
+   "genero": "Masculino",
+   "casa": {
+    "preco": 314.93,
+    "cupom": null
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  },
+  {
+   "modelo": "Puma Fast-R Nitro Elite 3 Ekiden",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 2199.9,
+    "cupom": null
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  },
+  {
+   "modelo": "Nike Alphafly 4",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 2374.99,
+    "cupom": null
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  },
+  {
+   "modelo": "Xtep Shadow Wing 4 / Qiaodan Feiying Plaid 2.0 / Li-Ning Feidian Elite 6 / Anta C202 G9",
+   "genero": "—",
+   "casa": {
+    "preco": null,
+    "cupom": "ACASADOATLETA"
    },
    "radar": null,
    "resultado": "sem parceira"
