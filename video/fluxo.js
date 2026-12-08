@@ -112,7 +112,48 @@
       pinta();
     });
   }
+
+  /* E-mail com erro comum de domínio (gmial.com, hotmal.com, gmail.con): sugere o certo abaixo do campo. */
+  const DOMS = ["gmail.com", "hotmail.com", "outlook.com", "yahoo.com.br", "yahoo.com", "icloud.com", "live.com", "bol.com.br",
+    "uol.com.br", "terra.com.br", "hotmail.com.br", "outlook.com.br", "msn.com", "me.com", "globo.com", "ig.com.br"];
+  function lev(a, b) { const m = a.length, n = b.length, d = Array.from({ length: m + 1 }, (_, i) => [i, ...Array(n).fill(0)]);
+    for (let j = 1; j <= n; j++) d[0][j] = j;
+    for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    return d[m][n]; }
+  function sugereEmail(v) {
+    const m = String(v || "").trim().toLowerCase().match(/^([^@\s]+)@([^@\s]+)$/); if (!m) return "";
+    let dom = m[2].replace(/\.+$/, "");
+    if (/^gmail\.com\.br$/.test(dom)) dom = "gmail.com";
+    if (DOMS.indexOf(dom) >= 0) return dom === m[2] ? "" : m[1] + "@" + dom;
+    let best = "", bd = 9;
+    DOMS.forEach(x => { const d = lev(dom, x); if (d < bd) { bd = d; best = x; } });
+    return bd > 0 && bd <= 2 ? m[1] + "@" + best : "";
+  }
+  function vigiaEmail() {
+    const el = document.getElementById("email"); if (!el || el.dataset.vigia) return; el.dataset.vigia = "1";
+    const dica = document.createElement("div"); dica.className = "fx-emdica"; dica.style.cssText = "display:none;margin-top:8px;font-size:13px;color:#F4ECF4;background:rgba(242,138,92,.12);border:1px solid #F28A5C;border-radius:10px;padding:9px 12px;line-height:1.45";
+    el.insertAdjacentElement("afterend", dica);
+    const olha = () => { const s = sugereEmail(el.value);
+      if (!s) { dica.style.display = "none"; return; }
+      dica.innerHTML = `Você quis dizer <b>${esc(s)}</b>? <button type="button" style="background:none;border:0;color:#F28A5C;font:700 13px inherit;text-decoration:underline;cursor:pointer;padding:0;margin-left:4px">Corrigir</button>`;
+      dica.style.display = "block";
+      dica.querySelector("button").onclick = () => { el.value = s; dica.style.display = "none"; el.dispatchEvent(new Event("input", { bubbles: true })); }; };
+    el.addEventListener("blur", olha); el.addEventListener("change", olha);
+    el.addEventListener("input", () => { if (dica.style.display !== "none" && !sugereEmail(el.value)) dica.style.display = "none"; });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", vigiaEmail); else setTimeout(vigiaEmail, 0);
+
+  /* Pedidos já enviados neste aparelho (para avisar pedido repetido da mesma prova). */
+  const HIST = "radar_hist";
+  const normP = t => String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  function repetido(d) { if (!d.prova) return null; let h = []; try { h = JSON.parse(localStorage.getItem(HIST) || "[]"); } catch (e) {}
+    return h.find(x => Date.now() - x.t < 86400e3 && x.email === String(d.email).toLowerCase() && x.prova === normP(d.prova)) || null; }
+  function guardaHist(d, id) { let h = []; try { h = JSON.parse(localStorage.getItem(HIST) || "[]"); } catch (e) {}
+    h = h.filter(x => Date.now() - x.t < 7 * 86400e3); h.push({ t: Date.now(), id, email: String(d.email).toLowerCase(), prova: normP(d.prova) });
+    try { localStorage.setItem(HIST, JSON.stringify(h.slice(-20))); } catch (e) {} }
+  const SPAM = `O vídeo chega pelo e-mail <b>radardecorrida@gmail.com</b>. Se não aparecer na caixa de entrada, confira o spam e a aba Promoções.`;
   window.RadarFluxo = {
+    sugereEmail,
     enquadrar,
     /* o: { estado(): objeto com o que não está em campos com id (fotos, escolhas), aplica(estado, campos) } */
     rascunho(o) {
@@ -171,6 +212,7 @@
       mostraForm(false);
       const extras = o.extras || [];
       const tot = o.total + extras.reduce((t, x) => t + x.valor, 0);
+      const rep = repetido(o.dados), sug = sugereEmail(o.dados.email);
       const p = painel(`<div class="fx-passos"><div class="on"></div><div class="on"></div></div>
         <div class="tag" style="margin-top:6px">Etapa 2 de 2 · Confira e pague</div>
         <h1 style="margin-bottom:16px">Tudo certo! Falta só o pagamento.</h1>
@@ -178,11 +220,13 @@
           ${o.fotos && o.fotos.length ? `<div class="fx-lin"><span>Foto${o.fotos.length > 1 ? "s" : ""}</span><b class="fx-fotos">${o.fotos.map(f => `<i style="background-image:url(${f})"></i>`).join("")}</b></div>` : ""}
           <div class="fx-lin"><span>Entrega</span><b>${esc(o.dados.email)} · até ${esc(o.prazo || "48 horas")}</b></div></div>
         ${extras.length ? `<div class="fx-alerta">Na página de pagamento, <b>marque ${extras.length > 1 ? "os adicionais" : "o adicional"}</b>: ${extras.map(x => `<b>${esc(x.rotulo)}</b> (${brl(x.valor)})`).join(" e ")}. Ele${extras.length > 1 ? "s aparecem" : " aparece"} logo acima do botão de pagar.</div>` : ""}
+        ${sug ? `<div class="fx-alerta">Confira o e-mail: <b>${esc(o.dados.email)}</b>. Não seria <b>${esc(sug)}</b>? O vídeo vai para o e-mail escrito aqui. Se estiver errado, toque em "Voltar e corrigir".</div>` : ""}
+        ${rep ? `<div class="fx-alerta">Você já fez um pedido dessa prova com este e-mail nas últimas 24 horas${rep.id ? ` (pedido <b>${esc(rep.id)}</b>)` : ""}. Se for outro vídeo (outra pessoa ou outro formato), pode seguir normalmente.</div>` : ""}
         <div class="fx-tot"><span>Total</span><b>${brl(tot)}</b></div>
         ${cupom ? `<p class="fx-nota">Cupom <b>${esc(cupom.toUpperCase())}</b> aplicado no pagamento.</p>` : ""}
         <button class="go" id="fx-pagar" type="button">Ir para o pagamento</button>
         <div class="msg" id="fx-msg"></div>
-        <p class="fx-nota">Pix ou cartão, no ambiente seguro da Kiwify, com o seu e-mail já preenchido.<br><b>Use esse mesmo e-mail no pagamento.</b> Assim que o pagamento confirmar, o vídeo entra na fila sozinho.</p>
+        <p class="fx-nota">Pix ou cartão, no ambiente seguro da Kiwify, com o seu e-mail já preenchido.<br><b>Use esse mesmo e-mail no pagamento.</b> Assim que o pagamento confirmar, o vídeo entra na fila sozinho.<br>${SPAM}</p>
         <button class="fx-volta" id="fx-volta" type="button">← Voltar e corrigir algum dado</button>`);
       p.querySelector("#fx-volta").onclick = () => mostraForm(true);
       const bt = p.querySelector("#fx-pagar"), msg = p.querySelector("#fx-msg");
@@ -194,9 +238,10 @@
           if (!j.ok) throw new Error(j.erro || "Não foi possível salvar.");
           if (j.pago && !j.falta) {   // já havia uma compra paga com este e-mail
             painel(`<div class="fx-ok">✓</div><h1 style="text-align:center">Recebemos tudo!</h1>
-              <div class="card"><p class="sub" style="margin:0">Encontramos a sua compra. Pedido <b>${esc(j.id)}</b>. O vídeo chega no e-mail <b>${esc(o.dados.email)}</b> em até ${esc(o.prazo || "48 horas")}.</p></div>`);
-            return;
+              <div class="card"><p class="sub" style="margin:0">Encontramos a sua compra. Pedido <b>${esc(j.id)}</b>. O vídeo chega no e-mail <b>${esc(o.dados.email)}</b> em até ${esc(o.prazo || "48 horas")}.</p></div><p class="fx-nota">${SPAM}</p>`);
+            guardaHist(o.dados, j.id); return;
           }
+          guardaHist(o.dados, j.id);
           try { localStorage.setItem(CHAVE, JSON.stringify({ id: j.id, email: o.dados.email, tipo: o.dados.tipo, t: Date.now(), prazo: o.prazo || "48 horas" })); } catch (e) {}
           limpaRascunho();
           bt.textContent = "Abrindo o pagamento…";
@@ -217,6 +262,7 @@
       const pn = painel(`<div class="fx-ok">✓</div><div class="tag" style="text-align:center">Pagamento recebido</div>
         <h1 style="text-align:center">Pronto! Seu vídeo está a caminho.</h1>
         <div class="card"><p class="sub" style="margin:0">Pedido <b>${esc(p.id)}</b>. Seus dados já estavam salvos, então não precisa preencher nada de novo. O vídeo chega no e-mail <b>${esc(p.email)}</b> em até ${esc(p.prazo)}.</p></div>
+        <p class="fx-nota">${SPAM}</p>
         <p class="fx-nota">Ainda vai pagar ou o pagamento não foi concluído? Volte na aba da Kiwify. Se precisar, fale com a gente pelo @radardecorrida.</p>
         <button class="fx-volta" id="fx-novo" type="button">Montar outro vídeo</button>`);
       pn.querySelector("#fx-novo").onclick = () => { try { localStorage.removeItem(CHAVE); } catch (e) {} mostraForm(true); };

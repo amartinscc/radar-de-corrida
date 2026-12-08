@@ -140,13 +140,14 @@ footer a{color:var(--muted)}
   </form>
   <footer>Radar de Corrida · <a href="https://radardecorrida.com.br">radardecorrida.com.br</a> · @radardecorrida</footer>
 </div>
-<script src="/video/fluxo.js?v=20261208"></script>
+<script src="/video/fluxo.js?v=20261208b"></script>
 <script>
 const ENDPOINT = "https://script.google.com/macros/s/AKfycbychZSJFEiTu4y8ByyrZHega9CYolCV44dKrPU-IDfEoRRG0oDNi9p8k_tqMSN7iMazqA/exec";
 const CORES = ["#D1D6E5", "#F28A5C", "#70D4C2", "#AD9CF5"];
 const DIST = ["5 km", "10 km", "15 km", "21 km", "42 km", "3 km", "Outra"];
 const $ = id => document.getElementById(id);
 const LINHA = new URLSearchParams(location.search).get("versao") === "linha";
+const CONF_PACE = [];
 let tipo = "rua_individual", traj = "atividade", atv = null, mapa = null, acv = null, ACERVO = []; const P = [];
 function seg(id, attr, cb) {
   document.querySelectorAll(`#${id} button`).forEach(b => b.onclick = () => { if (b.disabled) return;
@@ -271,7 +272,12 @@ $("go").onclick = async () => {
     if (ACV) { const km = kmDe((p.dist || DIST[0]) === "Outra" ? p.outra : (p.dist || DIST[0]));
       if (!acv.provas.some(x => Math.abs(kmDe(x) - km) < 0.6)) return aviso(`O mapa confirmado dessa prova cobre ${acv.provas.join(" e ")}. Para ${km} km, toque em "Não é essa prova" e envie o arquivo da atividade ou o print do mapa${q}.`); }
     if (LINHA && (!/^\d{1,2}:\d{2}(:\d{2})?$/.test((p.tempo || "").trim()) || p.tempo.trim().split(":").slice(1).some(x => +x > 59))) return aviso("Informe o tempo líquido no formato 0:54:12" + q + ".");
-    if (!p.cert && !(p.cert_link || "").trim()) return aviso("Envie o print do certificado ou o link do resultado" + q + "."); }
+    if (!p.cert && !(p.cert_link || "").trim()) return aviso("Envie o print do certificado ou o link do resultado" + q + ".");
+    const tt = (p.tempo || "").trim(), km = kmDe((p.dist || DIST[0]) === "Outra" ? p.outra : (p.dist || DIST[0]));
+    if (/^\d{1,2}:\d{2}(:\d{2})?$/.test(tt) && km > 0) {
+      const pt = tt.split(":").map(Number), seg = pt.length === 3 ? pt[0] * 3600 + pt[1] * 60 + pt[2] : pt[0] * 60 + pt[1], pc = seg / km;
+      if ((pc < 150 || pc > 900) && CONF_PACE[i] !== tt + "|" + km) { CONF_PACE[i] = tt + "|" + km;
+        return aviso(`Confere o tempo${q}? ${tt} em ${String(km).replace(".", ",")} km dá um pace de ${Math.floor(pc / 60)}:${String(Math.round(pc % 60)).padStart(2, "0")} por km, o que é bem fora do comum. Se estiver certo mesmo, toque em Continuar de novo.`); } } }
   if (!$("ok").checked) return aviso("Marque a autorização para continuar.");
   const d = { acao: "enviar", tipo: LINHA ? tipo.replace("rua_", "linha_") : tipo, email, nome: $("nome").value.trim(), whatsapp: $("zap").value.trim(), prova: $("prova").value.trim(),
     data_prova: $("data").value, cidade: $("cidade").value.trim(), grupo: $("gnome").value.trim(), trajeto_tipo: ACV ? "acervo" : traj,
