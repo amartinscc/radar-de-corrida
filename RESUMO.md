@@ -304,3 +304,7 @@ Leia este arquivo antes de mexer no radar. Atualize-o sempre que mudar regras, t
 - Robô (PC): `rua/kml_acervo.py` converte o KML do Google My Maps (traçado + hidratação); `rua/acervo/fila.json` guarda as provas à espera de mapa. Fonte boa de mapa oficial: sportflow.com.br/event/<slug>.
 - Acervo em 08/12: FLA RUN, CE Inverno/Verão RJ, CE Verão BH, Brasília, Fortaleza, Porto Alegre, Recife, Salvador, São Paulo, Meia de Sampa.
 - Tarefas: "Radar · Mapas das provas da semana (segunda 06h37)" escolhe 10–20 provas grandes da semana no Radar e busca os mapas; "Radar · Vídeo do percurso" usa `acervo:` direto e processa a fila nas horas livres.
+
+## 08/12/2026 · Enquadramento da foto pelo cliente
+- `RadarFluxo.enquadrar(file)` (video/fluxo.js): tela cheia com a foto, círculo, arrastar, zoom (barra, pinça ou roda). Devolve JPEG 720x720 do que está no círculo; a prévia do formulário é exatamente o que vai no vídeo. Usado nos três formulários (HYROX, grupo de amigos, corrida).
+- Robô (percurso/recorte.py): foto 720x720 = já enquadrada; só confere se há rosto (sem rosto → conferência) e reduz para 600x600, sem recortar de novo. Outras fotos seguem o recorte automático (maior rosto).

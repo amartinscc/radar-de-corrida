@@ -140,7 +140,7 @@ footer a{color:var(--muted)}
   </form>
   <footer>Radar de Corrida · <a href="https://radardecorrida.com.br">radardecorrida.com.br</a> · @radardecorrida</footer>
 </div>
-<script src="/video/fluxo.js"></script>
+<script src="/video/fluxo.js?v=20261208"></script>
 <script>
 const ENDPOINT = "https://script.google.com/macros/s/AKfycbychZSJFEiTu4y8ByyrZHega9CYolCV44dKrPU-IDfEoRRG0oDNi9p8k_tqMSN7iMazqA/exec";
 const CORES = ["#D1D6E5", "#F28A5C", "#70D4C2", "#AD9CF5"];
@@ -197,8 +197,8 @@ function montar() {
     if (el.dataset.k === "dist") el.parentElement.querySelector('[data-k="outra"]').classList.toggle("hide", el.value !== "Outra");
   });
   document.querySelectorAll('#pessoas [data-k="tempo"]').forEach(el => RadarFluxo.tempo(el));
-  document.querySelectorAll("#pessoas [data-f]").forEach(el => el.onchange = async () => { const f = el.files[0]; if (!f) return;
-    P[el.dataset.f].foto = await reduz(f, 1200, 0.9); montar(); });
+  document.querySelectorAll("#pessoas [data-f]").forEach(el => el.onchange = async () => { const f = el.files[0]; el.value = ""; if (!f) return;
+    const b = await RadarFluxo.enquadrar(f); if (!b) return; P[el.dataset.f].foto = b; montar(); });
   document.querySelectorAll("#pessoas [data-c]").forEach(el => el.onchange = async () => { const f = el.files[0]; if (!f) return;
     const i = el.dataset.c; P[i].cert = f.type === "application/pdf" ? await bruto(f) : await reduz(f, 2000, 0.9);
     P[i].certNome = f.name; montar(); });

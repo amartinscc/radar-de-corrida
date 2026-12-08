@@ -60,7 +60,60 @@
     return v;
   }
 
+
+  /* Enquadramento da foto pelo próprio cliente: arrasta e dá zoom até o rosto ficar no círculo.
+     Devolve dataURL JPEG 720x720 (o robô do PC reconhece 720x720 como "já enquadrada" e não recorta de novo)
+     ou null se cancelar. */
+  function enquadrar(file) {
+    return new Promise(async res => {
+      const img = new Image(); img.src = URL.createObjectURL(file);
+      try { await img.decode(); } catch (e) { alert("Esse arquivo não abriu como foto. Escolha uma imagem JPG ou PNG (se a foto for de iPhone, um print dela também funciona)."); return res(null); }
+      if (!document.getElementById("eq-css")) { const st = document.createElement("style"); st.id = "eq-css";
+        st.textContent = `.eq-bg{position:fixed;inset:0;z-index:9999;background:rgba(8,7,10,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;gap:14px;font-family:var(--body,system-ui)}
+.eq-bg h3{margin:0;color:#F4ECF4;font:800 19px var(--display,system-ui);text-align:center}.eq-bg p{margin:0;color:#A99BAB;font-size:13px;text-align:center;line-height:1.45;max-width:340px}
+.eq-cv{touch-action:none;cursor:grab;border-radius:16px;max-width:100%}.eq-bg input.eq-z{width:min(320px,80vw);accent-color:#F28A5C;padding:0;border:0;background:none;height:28px;outline:none}
+.eq-bt{display:flex;gap:10px;width:min(340px,90vw)}.eq-bt button{flex:1;padding:14px;border-radius:999px;font:800 15px var(--display,system-ui);cursor:pointer}
+.eq-ok{background:#F28A5C;color:#1D1220;border:0}.eq-no{background:transparent;color:#F4ECF4;border:1px solid #2C2632}`;
+        document.head.appendChild(st); }
+      const S = Math.min(340, Math.floor(window.innerWidth * 0.86)), R = S * 0.42, DPR = window.devicePixelRatio || 1;
+      const bg = document.createElement("div"); bg.className = "eq-bg";
+      bg.innerHTML = `<h3>Enquadre o seu rosto no círculo</h3><p>Arraste a foto e use o zoom (ou os dois dedos). Deixe o rosto e um pouco dos ombros dentro do círculo: é exatamente o que aparece no vídeo.</p>
+        <canvas class="eq-cv" width="${S * DPR}" height="${S * DPR}" style="width:${S}px;height:${S}px"></canvas>
+        <input class="eq-z" type="range" min="1" max="5" step="0.01" value="1" aria-label="Zoom">
+        <div class="eq-bt"><button type="button" class="eq-no">Cancelar</button><button type="button" class="eq-ok">Usar esta foto</button></div>`;
+      document.body.appendChild(bg); document.body.style.overflow = "hidden";
+      const cv = bg.querySelector("canvas"), g = cv.getContext("2d"), zr = bg.querySelector(".eq-z");
+      const base = (2 * R) / Math.min(img.width, img.height);   // zoom 1 = o lado menor da foto cobre o círculo
+      let z = 1, cx = img.width / 2, cy = img.height / 2;       // centro do círculo, em pixels da foto
+      const esc = () => base * z;
+      function limita() { const h = R / esc(); cx = Math.min(Math.max(cx, h), img.width - h); cy = Math.min(Math.max(cy, h), img.height - h); }
+      function pinta() {
+        limita(); const k = esc(); g.setTransform(DPR, 0, 0, DPR, 0, 0); g.fillStyle = "#100E14"; g.fillRect(0, 0, S, S);
+        g.drawImage(img, S / 2 - cx * k, S / 2 - cy * k, img.width * k, img.height * k);
+        g.fillStyle = "rgba(8,7,10,.62)"; g.beginPath(); g.rect(0, 0, S, S); g.arc(S / 2, S / 2, R, 0, Math.PI * 2, true); g.fill("evenodd");
+        g.strokeStyle = "#F28A5C"; g.lineWidth = 3; g.beginPath(); g.arc(S / 2, S / 2, R, 0, Math.PI * 2); g.stroke();
+      }
+      const pts = new Map(); let d0 = 0, z0 = 1;
+      cv.addEventListener("pointerdown", e => { cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]);
+        if (pts.size === 2) { const [a, b] = [...pts.values()]; d0 = Math.hypot(a[0] - b[0], a[1] - b[1]); z0 = z; } });
+      cv.addEventListener("pointermove", e => { if (!pts.has(e.pointerId)) return; const ant = pts.get(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]);
+        if (pts.size === 1) { cx -= (e.clientX - ant[0]) / esc(); cy -= (e.clientY - ant[1]) / esc(); }
+        else if (pts.size === 2 && d0) { const [a, b] = [...pts.values()]; z = Math.min(5, Math.max(1, z0 * Math.hypot(a[0] - b[0], a[1] - b[1]) / d0)); zr.value = z; }
+        pinta(); });
+      const solta = e => { pts.delete(e.pointerId); if (pts.size < 2) d0 = 0; };
+      cv.addEventListener("pointerup", solta); cv.addEventListener("pointercancel", solta);
+      cv.addEventListener("wheel", e => { e.preventDefault(); z = Math.min(5, Math.max(1, z * (e.deltaY < 0 ? 1.08 : 0.92))); zr.value = z; pinta(); }, { passive: false });
+      zr.oninput = () => { z = +zr.value; pinta(); };
+      function fecha(v) { bg.remove(); document.body.style.overflow = ""; URL.revokeObjectURL(img.src); res(v); }
+      bg.querySelector(".eq-no").onclick = () => fecha(null);
+      bg.querySelector(".eq-ok").onclick = () => { const h = R / esc(), o = document.createElement("canvas"); o.width = o.height = 720;
+        const oc = o.getContext("2d"); oc.imageSmoothingQuality = "high"; oc.drawImage(img, cx - h, cy - h, 2 * h, 2 * h, 0, 0, 720, 720);
+        fecha(o.toDataURL("image/jpeg", 0.9)); };
+      pinta();
+    });
+  }
   window.RadarFluxo = {
+    enquadrar,
     /* o: { estado(): objeto com o que não está em campos com id (fotos, escolhas), aplica(estado, campos) } */
     rascunho(o) {
       let r = null; try { r = JSON.parse(localStorage.getItem(RK) || "null"); } catch (e) {}
