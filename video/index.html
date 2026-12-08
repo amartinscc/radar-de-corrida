@@ -88,24 +88,27 @@ footer a{color:var(--muted)}
       <div id="m-nome">
         <label for="prova">Evento (ano e local)</label>
         <select id="prova"></select>
-        <div class="duas">
-          <div style="flex:1"><label for="dia">Dia da prova</label>
-            <select id="dia"><option value="">Não lembro</option><option value="sabado">Sábado</option><option value="domingo">Domingo</option></select></div>
-          <div style="flex:1"><label for="divisao">Divisão</label><select id="divisao"></select></div>
-        </div>
         <label for="nprova" id="lnprova">Sobrenome (como foi cadastrado no check-in)</label>
         <input id="nprova" placeholder="ex.: Martins">
-        <p class="hint" style="margin-top:6px">Confira a grafia: é por ele que achamos o seu resultado oficial.</p>
         <label for="pnome" id="lpnome">Nome</label>
         <input id="pnome" placeholder="ex.: Ana">
-        <div class="duas">
-          <div style="flex:1"><label for="genero">Gênero</label><select id="genero"></select></div>
-          <div style="flex:1"><label for="categoria">Categoria</label><select id="categoria"></select></div>
+        <div id="bx"></div>
+        <p class="hint" id="bx-dica">Toque em <b>Buscar meu resultado</b> e escolha o seu nome na lista: o vídeo sai exatamente com esse resultado.</p>
+        <div id="hx-extra" class="hide">
+          <div class="duas">
+            <div style="flex:1"><label for="dia">Dia da prova</label>
+              <select id="dia"><option value="">Não lembro</option><option value="sabado">Sábado</option><option value="domingo">Domingo</option></select></div>
+            <div style="flex:1"><label for="divisao">Divisão</label><select id="divisao"></select></div>
+          </div>
+          <div class="duas">
+            <div style="flex:1"><label for="genero">Gênero</label><select id="genero"></select></div>
+            <div style="flex:1"><label for="categoria">Categoria</label><select id="categoria"></select></div>
+          </div>
+          <label for="pais">País</label>
+          <input id="pais" list="paises" value="Brasil" placeholder="ex.: Brasil">
+          <datalist id="paises"></datalist>
+          <p class="hint">Se mesmo assim houver dúvida sobre qual é o resultado, a gente fala com você antes de gerar.</p>
         </div>
-        <label for="pais">País</label>
-        <input id="pais" list="paises" value="Brasil" placeholder="ex.: Brasil">
-        <datalist id="paises"></datalist>
-        <p class="hint">Se mesmo assim houver dúvida sobre qual é o resultado, a gente fala com você antes de gerar.</p>
       </div>
       <div id="m-link" class="hide">
         <label for="link">Link da ficha em results.hyrox.com</label>
@@ -150,6 +153,7 @@ footer a{color:var(--muted)}
   <footer>Radar de Corrida · <a href="https://radardecorrida.com.br">radardecorrida.com.br</a> · <a href="https://instagram.com/radardecorrida">@radardecorrida</a></footer>
 </div>
 
+<script src="/video/busca.js"></script>
 <script src="/video/fluxo.js"></script>
 <script>
 const ENDPOINT = "https://script.google.com/macros/s/AKfycbychZSJFEiTu4y8ByyrZHega9CYolCV44dKrPU-IDfEoRRG0oDNi9p8k_tqMSN7iMazqA/exec";
@@ -220,14 +224,24 @@ function montar() {
   }
   if (em && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) $("email").value = em; }
 montar();
+/* busca do resultado antes da compra */
+let bxEst = { item: null, semLista: false }, bx;
+function bxMudou(e) { bxEst = e; $("hx-extra").classList.toggle("hide", !e.semLista); $("bx-dica").classList.toggle("hide", !!e.item || e.semLista); }
+function bxMontar() { bx = RadarBusca.montar($("bx"), { endpoint: ENDPOINT, estado: bxEst, aoMudar: bxMudou,
+  dados: () => ({ prova: $("prova").value, sobrenome: $("nprova").value, primeiro: $("pnome").value, tipo }) }); bxMudou(bxEst); }
+bxMontar();
+["prova", "nprova", "pnome"].forEach(id => $(id).addEventListener("input", () => { if (bxEst.item) { bxEst = { item: null, semLista: false }; bxMontar(); } }));
+$("prova").addEventListener("change", () => { if (bxEst.item) { bxEst = { item: null, semLista: false }; bxMontar(); } });
+document.querySelectorAll("#tipo button").forEach(b => b.addEventListener("click", () => { bxEst = { item: null, semLista: false }; bxMontar(); }));
 RadarFluxo.rascunho({
-  estado: () => ({ tipo, modo, fotos: fotos.slice(), printB64 }),
+  estado: () => ({ tipo, modo, fotos: fotos.slice(), printB64, bx: bxEst }),
   aplica: e => {
     if (e.tipo) { const b = document.querySelector(`#tipo [data-t="${e.tipo}"]`); if (b) b.click(); }
     if (e.modo) { const b = document.querySelector(`#modo [data-m="${e.modo}"]`); if (b) b.click(); }
     (e.fotos || []).forEach((f, i) => { if (!f || i >= fotos.length) return; fotos[i] = f;
       $("pv" + i).style.backgroundImage = `url(${f})`; $("pv" + i).textContent = ""; $("pk" + i).textContent = "Trocar foto"; });
     if (e.printB64) { printB64 = e.printB64; $("pvprint").style.backgroundImage = `url(${printB64})`; $("pvprint").textContent = ""; $("pkprint").textContent = "Trocar print"; }
+    if (e.bx) { bxEst = e.bx; bxMontar(); }
   } });
 RadarFluxo.retorno(["individual", "dupla", "quarteto"]);
 function aviso(t, ok) { const m = $("msg"); m.className = "msg " + (ok ? "ok" : "err"); m.textContent = t; }
@@ -248,7 +262,7 @@ $("f").onsubmit = async e => {
   }
   const d = { acao: "enviar", tipo, email: $("email").value.trim(), nome: $("nome").value.trim(), whatsapp: $("whats").value.trim(),
     nome_video: tipo === "quarteto" ? $("nequipe").value.trim() : tipo === "dupla" ? membros.map(m => m.nome.split(" ")[0]).join(" & ") : membros[0].nome,
-    link_ficha: modo === "link" ? $("link").value.trim() : "", nome_na_prova: modo === "nome" ? $("nprova").value.trim() : "",
+    link_ficha: modo === "link" ? $("link").value.trim() : (modo === "nome" && bxEst.item ? bxEst.item.link : ""), nome_na_prova: modo === "nome" ? $("nprova").value.trim() : "",
     prova: modo === "nome" ? $("prova").value : "", print: modo === "print" ? printB64 : "",
     busca: modo === "nome" ? { primeiro: $("pnome").value.trim(), dia: $("dia").value, divisao: $("divisao").value, genero: $("genero").value,
       categoria: $("categoria").value, pais: $("pais").value.trim() } : null, membros, estacao_de: tipo === "quarteto" ? estacao_de : null };
@@ -258,13 +272,14 @@ $("f").onsubmit = async e => {
   if (modo === "link" && !d.link_ficha.startsWith("https://results.hyrox.com/")) return aviso("O link precisa ser da ficha em results.hyrox.com.");
   if (modo === "nome" && !d.nome_na_prova) return aviso("Informe o sobrenome cadastrado no check-in.");
   if (modo === "nome" && !d.busca.primeiro) return aviso("Informe o nome.");
-  if (modo === "nome" && !d.busca.genero) return aviso("Selecione o gênero.");
+  if (modo === "nome" && !bxEst.item && !bxEst.semLista) return aviso("Toque em \"Buscar meu resultado\" e escolha o seu nome na lista.");
+  if (modo === "nome" && !bxEst.item && !d.busca.genero) return aviso("Selecione o gênero.");
   if (modo === "print" && !d.print) return aviso("Escolha o print do resultado.");
   if (!$("ok").checked) return aviso("Marque a autorização para seguirmos.");
   const PRECO = { individual: ["pmtKx5e", 29.9, "Individual"], dupla: ["J4j3u6D", 39.9, "Dupla"], quarteto: ["VNjeSQr", 49.9, "Quarteto"] }[tipo];
   RadarFluxo.revisar({ endpoint: ENDPOINT, dados: d, cod: PRECO[0], total: PRECO[1], fotos: membros.map(m => m.foto),
     linhas: [["Vídeo", "HYROX · " + PRECO[2]],
-      ["Resultado", modo === "link" ? "pelo link da ficha" : modo === "print" ? "pelo print" : `${$("prova").selectedOptions[0].textContent} · ${d.busca.primeiro} ${d.nome_na_prova}`],
+      ["Resultado", modo === "link" ? "pelo link da ficha" : modo === "print" ? "pelo print" : bxEst.item ? `${bxEst.item.nome} · ${bxEst.item.divisao}${bxEst.item.tempo ? " · " + bxEst.item.tempo.replace(/^00:/, "") : ""} (confirmado)` : `${$("prova").selectedOptions[0].textContent} · ${d.busca.primeiro} ${d.nome_na_prova}`],
       [tipo === "individual" ? "Nome no vídeo" : "No vídeo", tipo === "individual" ? membros[0].nome : (tipo === "quarteto" ? d.nome_video + ": " : "") + membros.map(m => m.nome).join(", ")]] });
 };
 </script>

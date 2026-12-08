@@ -105,6 +105,7 @@ footer a{color:var(--muted)}
   </form>
   <footer>Radar de Corrida · <a href="https://radardecorrida.com.br">radardecorrida.com.br</a> · <a href="https://instagram.com/radardecorrida">@radardecorrida</a></footer>
 </div>
+<script src="/video/busca.js"></script>
 <script src="/video/fluxo.js"></script>
 <script>
 const ENDPOINT = "https://script.google.com/macros/s/AKfycbychZSJFEiTu4y8ByyrZHega9CYolCV44dKrPU-IDfEoRRG0oDNi9p8k_tqMSN7iMazqA/exec";
@@ -156,20 +157,32 @@ function montar() {
       ${p.modo === "link" ? `<input data-i="${i}" data-k="link" type="url" placeholder="https://results.hyrox.com/season-9/?content=detail&idp=..." value="${esc(p.link)}">`
       : `<div class="duas"><div style="flex:1"><label>${eq ? "Nome desse integrante" : "Nome"}</label><input data-i="${i}" data-k="primeiro" placeholder="ex.: ${EX[i].split(" ")[0]}" value="${esc(p.primeiro)}"></div>
          <div style="flex:1"><label>${eq ? "Sobrenome de um dos integrantes (check-in)" : "Sobrenome (check-in)"}</label><input data-i="${i}" data-k="sobrenome" placeholder="ex.: Martins" value="${esc(p.sobrenome)}"></div></div><p class="hint" style="margin-top:6px">Confira a grafia: é por ele que achamos o resultado oficial.</p>
+        <div data-bx="${i}"></div>
+        <div data-extra="${i}" class="${p.bx && p.bx.semLista ? "" : "hide"}">
         <div class="duas"><div style="flex:1"><label>Gênero</label><select data-i="${i}" data-k="genero">${opt("", "Selecione", p.genero)}${opt("M", "Masculino", p.genero)}${opt("F", "Feminino", p.genero)}${eq ? opt("X", "Misto", p.genero) : ""}</select></div>
          <div style="flex:1"><label>Divisão</label><select data-i="${i}" data-k="divisao">${p.t === "quarteto" ? opt("open", "Team Relay", "open") : opt("open", p.t === "dupla" ? "Doubles" : "Open", p.divisao) + opt("pro", p.t === "dupla" ? "Pro Doubles" : "PRO", p.divisao)}</select></div></div>
         <div class="duas"><div style="flex:1"><label>Categoria</label><select data-i="${i}" data-k="categoria">${opt("", "Não sei", p.categoria)}${(p.t === "quarteto" ? [["U40", "Até 39 (U40)"], ["40+", "40+"]] : FAIXAS.map(f => [f, f])).map(([v, t]) => opt(v, t, p.categoria)).join("")}</select></div>
-         <div style="flex:1"><label>País</label><input data-i="${i}" data-k="pais" list="paises" value="${esc(p.pais || "Brasil")}"></div></div>`}
+         <div style="flex:1"><label>País</label><input data-i="${i}" data-k="pais" list="paises" value="${esc(p.pais || "Brasil")}"></div></div></div>`}
     </div>`; }
   $("pessoas").innerHTML = h; resumo();
-  document.querySelectorAll("#pessoas [data-k]").forEach(el => el.oninput = el.onchange = () => { P[el.dataset.i][el.dataset.k] = el.value; });
+  document.querySelectorAll("#pessoas [data-k]").forEach(el => el.oninput = el.onchange = () => { const i = el.dataset.i; P[i][el.dataset.k] = el.value;
+    if ((el.dataset.k === "primeiro" || el.dataset.k === "sobrenome") && P[i].bx && P[i].bx.item) { P[i].bx = { item: null, semLista: false }; bxSlot(+i); } });
+  document.querySelectorAll("#pessoas [data-bx]").forEach(el => bxSlot(+el.dataset.bx));
   document.querySelectorAll("#pessoas [data-mk]").forEach(el => el.oninput = el.onchange = () => { P[el.dataset.i].mem[+el.dataset.j][el.dataset.mk] = el.value; });
   document.querySelectorAll("#pessoas [data-t2]").forEach(b => b.onclick = () => { const [i, t] = b.dataset.t2.split(":"); const p = P[i];
-    p.t = t; p.divisao = "open"; p.categoria = ""; if (t === "individual" && p.genero === "X") p.genero = ""; montar(); });
+    p.t = t; p.bx = { item: null, semLista: false }; p.divisao = "open"; p.categoria = ""; if (t === "individual" && p.genero === "X") p.genero = ""; montar(); });
   document.querySelectorAll("#pessoas [data-m]").forEach(b => b.onclick = () => { const [i, m] = b.dataset.m.split(":"); P[i].modo = m; montar(); });
   document.querySelectorAll("#pessoas [data-f]").forEach(el => el.onchange = async () => { const f = el.files[0]; if (!f) return; const [i, j] = el.dataset.f.split("_");
     const b = await reduz(f, 1400, 0.88); if (j === "x") P[i].foto = b; else P[i].mem[+j].foto = b; montar(); });
 }
+function bxSlot(i) {
+  const el = document.querySelector(`#pessoas [data-bx="${i}"]`); if (!el) return;
+  const p = P[i]; p.bx = p.bx || { item: null, semLista: false };
+  RadarBusca.montar(el, { endpoint: ENDPOINT, estado: p.bx,
+    dados: () => ({ prova: $("prova").value, sobrenome: p.sobrenome || "", primeiro: p.primeiro || "", tipo: p.t }),
+    aoMudar: e => { p.bx = e; const x = document.querySelector(`#pessoas [data-extra="${i}"]`); if (x) x.classList.toggle("hide", !e.semLista); } });
+}
+$("prova").addEventListener("change", () => { let m = false; P.forEach(p => { if (p && p.bx && p.bx.item) { p.bx = { item: null, semLista: false }; m = true; } }); if (m) montar(); });
 seg("tipo", "t", t => { N = +t; tipo = N === 2 ? "amigos2" : "amigos4"; montar(); });
 { const q = new URLSearchParams(location.search), t0 = q.get("tipo"), em = q.get("email");
   const n0 = { amigos2: "2", amigos4: "3", "2": "2", "3": "3", "4": "4" }[t0 || q.get("n")];
@@ -207,8 +220,10 @@ $("f").onsubmit = async e => { e.preventDefault();
     }
     if (p.modo === "link") { if (!(p.link || "").trim().startsWith("https://results.hyrox.com/")) return aviso("O link precisa ser da ficha em results.hyrox.com" + q + "."); }
     else { if (!(p.primeiro || "").trim() || !(p.sobrenome || "").trim()) return aviso("Informe o nome e o sobrenome do check-in" + q + ".");
-      if (!p.genero) return aviso("Selecione o gênero" + q + "."); }
-    membros.push({ nome, tipo: p.t, integrantes, estacao_de, foto: k ? "" : p.foto, link_ficha: p.modo === "link" ? p.link.trim() : "", nome_na_prova: p.modo === "nome" ? p.sobrenome.trim() : "",
+      const bxi = p.bx || {};
+      if (!bxi.item && !bxi.semLista) return aviso("Toque em \"Buscar meu resultado\" e escolha o nome na lista" + q + ".");
+      if (!bxi.item && !p.genero) return aviso("Selecione o gênero" + q + "."); }
+    membros.push({ nome, tipo: p.t, integrantes, estacao_de, foto: k ? "" : p.foto, link_ficha: p.modo === "link" ? p.link.trim() : (p.bx && p.bx.item ? p.bx.item.link : ""), nome_na_prova: p.modo === "nome" ? p.sobrenome.trim() : "",
       busca: p.modo === "nome" ? { primeiro: p.primeiro.trim(), genero: p.genero, divisao: p.divisao || "open", categoria: p.categoria || "", pais: (p.pais || "Brasil").trim() } : null }); }
   if (!$("ok").checked) return aviso("Marque a autorização para seguirmos.");
   const d = { acao: "enviar", tipo, email, nome: $("nome").value.trim(), whatsapp: $("whats").value.trim(), prova: $("prova").value, dia: $("dia").value,
