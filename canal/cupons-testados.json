@@ -460,6 +460,14 @@
    "cupom": "NATAL10 (Awin, até 01/01)",
    "resultado": "vale no site: preço com cupom na página (ex.: Cloudsurfer 2 R$ 839 → R$ 755,10)",
    "testado_em": "página do produto 08h40 (sem teste de carrinho)"
+  },
+  {
+   "loja": "Mizuno",
+   "cupom": "APP15 / NATAL10 / CORRIDA10 / PRIMEIRACOMPRA / MIZUNO10",
+   "resultado": "APP15 sem efeito; NATAL10, CORRIDA10, PRIMEIRACOMPRA inválidos; MIZUNO10 expirado. Vale só o Pix 5% da loja",
+   "produto": "Tênis Mizuno Neo Vortex preto 41",
+   "valor_total": 329.99,
+   "testado_em": "carrinho VTEX 12h22 (item adicionado e removido)"
   }
  ]
 }
