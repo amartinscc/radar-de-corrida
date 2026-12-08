@@ -28,6 +28,12 @@ input:focus,select:focus{outline:2px solid var(--hot);border-color:transparent}
 .seg button.on{background:var(--ink);color:#1D1220}
 .hint{font-size:12px;color:var(--muted);line-height:1.5;margin-top:8px}
 .hint b{color:var(--ink)}
+.ac-l{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.ac-it{text-align:left;border:1px solid var(--line);background:#100E14;color:var(--ink);border-radius:12px;padding:10px 13px;cursor:pointer;font:500 14px var(--body)}
+.ac-it:hover{border-color:var(--hot)}.ac-it b{display:block;font-size:14.5px}.ac-it span{color:var(--muted);font-size:12px}
+.ac-ok{margin-top:10px;border:1px solid var(--good);border-radius:12px;padding:11px 14px;background:rgba(95,203,148,.08);font-size:13px;color:var(--muted);line-height:1.5}
+.ac-ok>b{color:var(--good);display:block;font-size:14.5px}
+.ac-x{background:none;border:0;color:var(--hot);font:700 13px var(--body);cursor:pointer;padding:0;text-decoration:underline}
 .foto{display:flex;gap:14px;align-items:center;margin-top:6px}
 .foto .prev{width:86px;height:86px;border-radius:50%;border:2px solid var(--hot);background:#100E14 center/cover no-repeat;flex:none;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:11px;text-align:center}
 .pick{display:inline-block;margin:0;padding:12px 20px;border-radius:999px;border:1px solid var(--hot);color:var(--hot);font:700 14px var(--body);cursor:pointer}
@@ -88,14 +94,18 @@ footer a{color:var(--muted)}
   <div class="card">
     <h2>2 · A prova</h2>
     <label for="prova">Nome da prova</label>
-    <input id="prova" maxlength="60" placeholder="Ex.: FLA RUN 2026 · 2ª etapa">
+    <input id="prova" maxlength="60" placeholder="Ex.: FLA RUN 2026 · 2ª etapa" autocomplete="off">
+    <p class="hint" id="ac-dica">Comece a digitar: se a prova já tem mapa confirmado, ela aparece na lista e você não precisa enviar o trajeto.</p>
+    <div id="ac"></div>
     <div class="duas"><div style="flex:1"><label for="data">Data</label><input id="data" type="date"></div>
       <div style="flex:1"><label for="cidade">Cidade</label><input id="cidade" maxlength="40" placeholder="Rio de Janeiro"></div></div>
   </div>
 
   <div class="card" id="cardtraj">
     <h2>3 · O trajeto</h2>
-    <p class="sub">Precisamos de um destes dois:</p>
+    <div id="traj-acv" class="hide"><p class="sub" style="margin:0">O percurso dessa prova já está confirmado no nosso acervo, com o mapa oficial. <b style="color:var(--ink)">Não precisa enviar nada aqui.</b> Entrega em até 48 horas.</p></div>
+    <div id="traj-env">
+    <p class="sub">Não achou a sua prova na lista? Então precisamos de um destes dois:</p>
     <div class="seg" id="traj">
       <button type="button" class="on" data-m="atividade">Sua atividade gravada</button>
       <button type="button" data-m="mapa">Print do mapa oficial</button>
@@ -109,6 +119,8 @@ footer a{color:var(--muted)}
     <div id="m-mapa" class="hide">
       <p class="hint">Um print ou foto do mapa oficial do percurso, que a organização divulga no site ou no Instagram da prova. <b>Entrega em até 72 horas.</b></p>
       <div class="drop"><label class="pick" for="ftmapa" id="pkmapa">Escolher print</label><input id="ftmapa" type="file" class="hide"><span class="nm" id="nmmapa"></span></div>
+    </div>
+    <p class="hint" style="margin-top:14px">Não tem nenhum dos dois? Faça o vídeo em <a id="lk-linha" href="/corrida/enviar/?versao=linha" style="color:var(--hot);font-weight:700">linha do tempo</a>: ele mostra a sua prova quilômetro a quilômetro, sem o mapa.</p>
     </div>
   </div>
 
@@ -135,7 +147,7 @@ const CORES = ["#D1D6E5", "#F28A5C", "#70D4C2", "#AD9CF5"];
 const DIST = ["5 km", "10 km", "15 km", "21 km", "42 km", "3 km", "Outra"];
 const $ = id => document.getElementById(id);
 const LINHA = new URLSearchParams(location.search).get("versao") === "linha";
-let tipo = "rua_individual", traj = "atividade", atv = null, mapa = null; const P = [];
+let tipo = "rua_individual", traj = "atividade", atv = null, mapa = null, acv = null, ACERVO = []; const P = [];
 function seg(id, attr, cb) {
   document.querySelectorAll(`#${id} button`).forEach(b => b.onclick = () => { if (b.disabled) return;
     document.querySelectorAll(`#${id} button`).forEach(x => x.classList.toggle("on", x === b)); cb(b.dataset[attr]); });
@@ -202,16 +214,46 @@ $("n").onchange = montar;
   if (em && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) $("email").value = em; }
 montar();
 RadarFluxo.cidades($("cidade"));
+const norm = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const escH = t => String(t || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const dataBR = d => d ? d.split("-").reverse().join("/") : "";
+const kmDe = t => { const m = String(t || "").replace(",", ".").match(/[\d.]+/); return m ? +m[0] : 0; };
+function acvPinta() {
+  const box = $("ac");
+  if (LINHA) { box.innerHTML = ""; $("ac-dica").classList.add("hide"); return; }
+  $("traj-acv").classList.toggle("hide", !acv); $("traj-env").classList.toggle("hide", !!acv);
+  if (acv) {
+    $("ac-dica").classList.add("hide");
+    box.innerHTML = `<div class="ac-ok"><b>Mapa confirmado ✓</b>${escH(acv.nome)}${acv.data ? " · " + dataBR(acv.data) : ""}${acv.cidade ? " · " + escH(acv.cidade) : ""}<br>Distâncias com mapa: ${escH(acv.provas.join(", "))} · <button type="button" class="ac-x" id="ac-trocar">Não é essa prova</button></div>`;
+    $("ac-trocar").onclick = () => { acv = null; acvPinta(); $("prova").focus(); };
+    return;
+  }
+  $("ac-dica").classList.remove("hide");
+  const q = norm($("prova").value);
+  if (q.length < 3) { box.innerHTML = ""; return; }
+  const ps = q.split(" ").filter(w => w.length > 1);
+  const achados = ACERVO.filter(c => { const alvo = norm([c.nome, ...(c.apelidos || []), c.cidade].join(" ")); return ps.every(w => alvo.includes(w)); }).slice(0, 6);
+  box.innerHTML = achados.length ? `<div class="ac-l">${achados.map((c, i) => `<button type="button" class="ac-it" data-i="${i}"><b>${escH(c.nome)}</b><span>${[dataBR(c.data), c.cidade, c.provas.join(", ")].filter(Boolean).map(escH).join(" · ")} · mapa confirmado</span></button>`).join("")}</div>` : "";
+  box.querySelectorAll(".ac-it").forEach(b => b.onclick = () => { acv = achados[+b.dataset.i];
+    $("prova").value = acv.nome.slice(0, 60); if (acv.data && !$("data").value) $("data").value = acv.data; if (acv.cidade && !$("cidade").value) $("cidade").value = acv.cidade; acvPinta(); });
+}
+$("prova").addEventListener("input", () => { if (acv && $("prova").value !== acv.nome.slice(0, 60)) acv = null; acvPinta(); });
+function lkLinha() { const q = new URLSearchParams({ versao: "linha", tipo: tipo.replace("rua_", "") }); const em = $("email").value.trim(); if (em) q.set("email", em); $("lk-linha").href = "/corrida/enviar/?" + q; }
+$("lk-linha").addEventListener("click", lkLinha); $("lk-linha").addEventListener("touchstart", lkLinha, { passive: true });
+fetch("/video/acervo.json", { cache: "no-cache" }).then(r => r.json()).then(j => { ACERVO = j.corridas || [];
+  if (acv && acv.id) acv = ACERVO.find(c => c.id === acv.id) || null; acvPinta(); }).catch(() => {});
 RadarFluxo.rascunho({
-  estado: () => ({ tipo, traj, atv, mapa, P: P.slice(0, qtd()) }),
+  estado: () => ({ tipo, traj, atv, mapa, acv, P: P.slice(0, qtd()) }),
   aplica: (e, c) => {
     if (e.tipo) { const b = document.querySelector(`#tipo [data-t="${e.tipo}"]`); if (b) b.click(); }
     if (e.traj && !LINHA) { const b = document.querySelector(`#traj [data-m="${e.traj}"]`); if (b) b.click(); }
     if (e.atv && e.atv.b64) { atv = e.atv; $("nmatv").textContent = atv.nome; $("pkatv").textContent = "Trocar arquivo"; }
     if (e.mapa && e.mapa.b64) { mapa = e.mapa; $("nmmapa").textContent = mapa.nome; $("pkmapa").textContent = "Trocar print"; }
+    if (e.acv && e.acv.id) acv = e.acv;
     if (c.n) $("n").value = c.n;
     (e.P || []).forEach((x, i) => { P[i] = x || {}; if (!P[i].cert) P[i].certNome = ""; });
     montar();
+    if (typeof acvPinta === "function") acvPinta();
   } });
 RadarFluxo.retorno(LINHA ? ["linha_individual", "linha_dupla", "linha_grupo"] : ["rua_individual", "rua_dupla", "rua_grupo"]);
 function aviso(t, ok) { const m = $("msg"); m.className = "msg " + (ok ? "ok" : "err"); m.textContent = t; }
@@ -219,29 +261,32 @@ $("go").onclick = async () => {
   const n = qtd(), email = $("email").value.trim();
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return aviso("Confira o seu e-mail.");
   if (!$("prova").value.trim()) return aviso("Informe o nome da prova.");
-  if (!LINHA && traj === "atividade" && !atv && !$("lkatv").value.trim()) return aviso("Envie o arquivo da atividade ou cole o link (ou escolha o print do mapa oficial).");
-  if (!LINHA && traj === "mapa" && !mapa) return aviso("Escolha o print do mapa oficial.");
+  const ACV = !LINHA && acv;
+  if (!LINHA && !ACV && traj === "atividade" && !atv && !$("lkatv").value.trim()) return aviso("Envie o arquivo da atividade ou cole o link (ou escolha o print do mapa oficial). Sem nenhum dos dois, faça o vídeo em linha do tempo.");
+  if (!LINHA && !ACV && traj === "mapa" && !mapa) return aviso("Escolha o print do mapa oficial.");
   for (let i = 0; i < n; i++) { const p = P[i] || {}; const q = n === 1 ? "" : ` (pessoa ${i + 1})`;
     if (!(p.nome || "").trim()) return aviso("Informe o nome no vídeo" + q + ".");
     if (!p.foto) return aviso("Escolha a foto" + q + ".");
     if ((p.dist || DIST[0]) === "Outra" && !(p.outra || "").trim()) return aviso("Informe a distância" + q + ".");
+    if (ACV) { const km = kmDe((p.dist || DIST[0]) === "Outra" ? p.outra : (p.dist || DIST[0]));
+      if (!acv.provas.some(x => Math.abs(kmDe(x) - km) < 0.6)) return aviso(`O mapa confirmado dessa prova cobre ${acv.provas.join(" e ")}. Para ${km} km, toque em "Não é essa prova" e envie o arquivo da atividade ou o print do mapa${q}.`); }
     if (LINHA && (!/^\d{1,2}:\d{2}(:\d{2})?$/.test((p.tempo || "").trim()) || p.tempo.trim().split(":").slice(1).some(x => +x > 59))) return aviso("Informe o tempo líquido no formato 0:54:12" + q + ".");
     if (!p.cert && !(p.cert_link || "").trim()) return aviso("Envie o print do certificado ou o link do resultado" + q + "."); }
   if (!$("ok").checked) return aviso("Marque a autorização para continuar.");
   const d = { acao: "enviar", tipo: LINHA ? tipo.replace("rua_", "linha_") : tipo, email, nome: $("nome").value.trim(), whatsapp: $("zap").value.trim(), prova: $("prova").value.trim(),
-    data_prova: $("data").value, cidade: $("cidade").value.trim(), grupo: $("gnome").value.trim(), trajeto_tipo: traj,
-    trajeto: LINHA ? "" : traj === "atividade" ? (atv ? atv.b64 : "") : mapa.b64, trajeto_nome: LINHA ? "" : traj === "atividade" ? (atv ? atv.nome : "") : mapa.nome,
-    trajeto_link: !LINHA && traj === "atividade" ? $("lkatv").value.trim() : "",
+    data_prova: $("data").value, cidade: $("cidade").value.trim(), grupo: $("gnome").value.trim(), trajeto_tipo: ACV ? "acervo" : traj,
+    trajeto: LINHA || ACV ? "" : traj === "atividade" ? (atv ? atv.b64 : "") : mapa.b64, trajeto_nome: LINHA || ACV ? "" : traj === "atividade" ? (atv ? atv.nome : "") : mapa.nome,
+    trajeto_link: ACV ? "acervo:" + acv.id : !LINHA && traj === "atividade" ? $("lkatv").value.trim() : "",
     membros: Array.from({ length: n }, (_, i) => { const p = P[i]; const dist = (p.dist || DIST[0]) === "Outra" ? p.outra.trim() + " km" : (p.dist || DIST[0]);
       return { nome: p.nome.trim(), insta: (p.insta || "").trim(), dist, foto: p.foto, cert: p.cert || "", cert_nome: p.certNome || "", cert_link: (p.cert_link || "").trim(),
         tempo: (p.tempo || "").trim(), geral: (p.geral || "").trim(), categoria: (p.categoria || "").trim() }; }) };
-  const prazo = LINHA ? "24 horas" : traj === "atividade" ? "48 horas" : "72 horas";
+  const prazo = LINHA ? "24 horas" : ACV || traj === "atividade" ? "48 horas" : "72 horas";
   const k = tipo.replace("rua_", ""), PR = (LINHA ? { individual: ["XbtNciA", 19.9], dupla: ["4mSCvg2", 29.9], grupo: ["lBJoNLE", 39.9] }
     : { individual: ["rfPFxnk", 24.9], dupla: ["t4J6MLF", 34.9], grupo: ["HAsgeqQ", 44.9] })[k];
   RadarFluxo.revisar({ endpoint: ENDPOINT, dados: d, cod: PR[0], total: PR[1], prazo, fotos: d.membros.map(m => m.foto),
     linhas: [["Vídeo", (LINHA ? "Corrida de rua · linha do tempo · " : "Corrida de rua · no mapa · ") + { individual: "Individual", dupla: "Dupla", grupo: "Grupo" }[k]],
       ["Prova", d.prova + (d.data_prova ? " · " + d.data_prova.split("-").reverse().join("/") : "")],
-      ...(LINHA ? [] : [["Trajeto", traj === "atividade" ? (atv ? "arquivo " + atv.nome : "link da atividade") : "print do mapa oficial"]]),
+      ...(LINHA ? [] : [["Trajeto", ACV ? "mapa oficial confirmado no acervo" : traj === "atividade" ? (atv ? "arquivo " + atv.nome : "link da atividade") : "print do mapa oficial"]]),
       ["No vídeo", d.membros.map(m => `${m.nome} (${m.dist})`).join(" · ")]] });
 };
 </script>
