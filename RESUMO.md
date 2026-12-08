@@ -292,3 +292,8 @@ Leia este arquivo antes de mexer no radar. Atualize-o sempre que mudar regras, t
 - O robô do PC (rodar.py, a cada 15 min) avisa a Aline e o Leandro pelo WhatsApp da agência (arquivo em C:\zap-claude\dados\agendados), uma vez por pedido; das 22h às 7h fica para as 7h. Pedidos TESTE não avisam.
 - A tarefa "Radar · Vídeo do percurso (trajetos e conferência)" (08h47, 13h47, 19h47) tenta resolver (ficha HYROX por outras buscas, print, nova tentativa) e devolve à fila com refila; depois de 24 h põe o pedido no quadro da Aline (Cronograma, status "aguardando Aline"), avisa o cliente e manda push ao Leandro.
 - Mapa da corrida (curso_geo.py): se os servidores Overpass falharem, baixa o mesmo mapa pela API oficial do OpenStreetMap (testado 05/12 com a simulação da Lagoa).
+
+## HYROX · busca do resultado antes da compra (08/12/2026)
+- Formulários HYROX (individual/dupla/quarteto) e Grupo de amigos: botão "Buscar meu resultado" (video/busca.js) consulta o back-end (acao `buscar_hyrox`, pública, v10) que lê results.hyrox.com (eventos da prova guardados 6 h; tolera erro de digitação). O cliente toca no próprio nome; o pedido leva o `link_ficha` confirmado e o robô usa exatamente essa ficha.
+- "Não estou na lista" ou site fora do ar: aparecem os campos antigos (gênero, divisão, categoria, país) e vale a busca do robô depois da compra.
+- O back-end precisou da permissão de acesso externo do Google (dada pelo Leandro em janela anônima, 08/12): o Chrome com duas contas logadas quebra a tela de autorização.
