@@ -308,3 +308,8 @@ Leia este arquivo antes de mexer no radar. Atualize-o sempre que mudar regras, t
 ## 08/12/2026 · Enquadramento da foto pelo cliente
 - `RadarFluxo.enquadrar(file)` (video/fluxo.js): tela cheia com a foto, círculo, arrastar, zoom (barra, pinça ou roda). Devolve JPEG 720x720 do que está no círculo; a prévia do formulário é exatamente o que vai no vídeo. Usado nos três formulários (HYROX, grupo de amigos, corrida).
 - Robô (percurso/recorte.py): foto 720x720 = já enquadrada; só confere se há rosto (sem rosto → conferência) e reduz para 600x600, sem recortar de novo. Outras fotos seguem o recorte automático (maior rosto).
+
+## 08/12/2026 · Proteções contra falha
+- Formulários (video/fluxo.js): sugestão de e-mail com erro de domínio (gmial.com → gmail.com) abaixo do campo e na tela de conferência; pedido repetido (mesmo e-mail + prova em 24 h, guardado no aparelho em `radar_hist`) avisa antes de pagar; aviso de spam/Promoções na conferência e na confirmação. Corrida: tempo com pace fora de 2:30–15:00/km pede confirmação (segundo toque passa).
+- Robô do PC: `ficha.py` distingue "prova ainda não publicou resultados" e `robo.py` espera até 48 h antes de mandar para conferência; `rodar.py` não avisa no WhatsApp conferência de pedidos do e-mail radardecorrida@gmail.com (pedido-teste); `percurso/canario.py` cria os pedidos-teste.
+- Tarefas: "Radar · Pedido-teste diário dos vídeos (05h07)" cria HYROX + linha do tempo + mapa com e-mail do Radar e confere a entrega (falha → WhatsApp 07h para Aline e Leandro + push). "Radar · Vídeo do percurso" ganhou a parte D: confere o pedido-teste do mapa, e-mail devolvido (mailer-daemon → WhatsApp do cliente ou quadro da Aline) e pagou sem preencher (aba Kiwify sem pedido → e-mail com o link do formulário).
