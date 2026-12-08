@@ -297,3 +297,10 @@ Leia este arquivo antes de mexer no radar. Atualize-o sempre que mudar regras, t
 - Formulários HYROX (individual/dupla/quarteto) e Grupo de amigos: botão "Buscar meu resultado" (video/busca.js) consulta o back-end (acao `buscar_hyrox`, pública, v10) que lê results.hyrox.com (eventos da prova guardados 6 h; tolera erro de digitação). O cliente toca no próprio nome; o pedido leva o `link_ficha` confirmado e o robô usa exatamente essa ficha.
 - "Não estou na lista" ou site fora do ar: aparecem os campos antigos (gênero, divisão, categoria, país) e vale a busca do robô depois da compra.
 - O back-end precisou da permissão de acesso externo do Google (dada pelo Leandro em janela anônima, 08/12): o Chrome com duas contas logadas quebra a tela de autorização.
+
+## 08/12/2026 · Corrida no mapa: mapa confirmado antes da compra + acervo de mapas
+- Formulário `corrida/enviar`: ao digitar o nome da prova, lista as corridas de `video/acervo.json` (mapa oficial no acervo). Escolhida → "Mapa confirmado ✓", some o passo do trajeto, pedido vai com `trajeto_tipo: "acervo"` e `trajeto_link: "acervo:<chave>"` (o back-end aceita sem mudança). Distância fora do mapa confirmado bloqueia com aviso. Sem a prova na lista → arquivo do app ou print do mapa; sem nenhum dos dois → link para a linha do tempo.
+- `src/acervo_site.py CAMINHO/indice.json` gera `video/acervo.json` (só status aprovado/oficial). As tarefas rodam isso e dão push a cada mapa novo.
+- Robô (PC): `rua/kml_acervo.py` converte o KML do Google My Maps (traçado + hidratação); `rua/acervo/fila.json` guarda as provas à espera de mapa. Fonte boa de mapa oficial: sportflow.com.br/event/<slug>.
+- Acervo em 08/12: FLA RUN, CE Inverno/Verão RJ, CE Verão BH, Brasília, Fortaleza, Porto Alegre, Recife, Salvador, São Paulo, Meia de Sampa.
+- Tarefas: "Radar · Mapas das provas da semana (segunda 06h37)" escolhe 10–20 provas grandes da semana no Radar e busca os mapas; "Radar · Vídeo do percurso" usa `acervo:` direto e processa a fila nas horas livres.
