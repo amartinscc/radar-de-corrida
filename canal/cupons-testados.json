@@ -469,5 +469,29 @@
    "valor_total": 329.99,
    "testado_em": "carrinho VTEX 12h22 (item adicionado e removido)"
   }
+ ],
+ "2026-12-09": [
+  {
+   "loja": "Netshoes",
+   "cupom": "LIVE (lista 'Ofertas da Live', enviada pela Aline 08/12 21h37)",
+   "resultado": "'Cupom inválido' no carrinho",
+   "produto": "Tênis Asics Novablast 6 Masculino tam. 40 (Trilha Sports) e 43 (B2Online)",
+   "valor_total": 799.9,
+   "testado_em": "carrinho 12h20-12h25 (itens adicionados e removidos)"
+  },
+  {
+   "loja": "Decathlon",
+   "cupom": "CORRE15 (selo na página)",
+   "resultado": "vale: -R$ 105,00 no carrinho",
+   "produto": "Tênis Olympikus Corre Supra 2 areia tam. 37 (vendido pela Decathlon)",
+   "valor_total": 594.99,
+   "testado_em": "carrinho 12h32 (item adicionado e removido; Total R$ 594,99 à vista)"
+  },
+  {
+   "loja": "Decathlon",
+   "cupom": "CORRIDA10 (selo na página do Kd900x Ld2 Feminino)",
+   "resultado": "não testado (só tamanhos 35 e 39)",
+   "testado_em": "—"
+  }
  ]
 }
