@@ -140,7 +140,7 @@ footer a{color:var(--muted)}
   </form>
   <footer>Radar de Corrida · <a href="https://radardecorrida.com.br">radardecorrida.com.br</a> · @radardecorrida</footer>
 </div>
-<script src="/video/fluxo.js?v=20261208b"></script>
+<script src="/video/fluxo.js?v=20261209"></script>
 <script>
 const ENDPOINT = "https://script.google.com/macros/s/AKfycbychZSJFEiTu4y8ByyrZHega9CYolCV44dKrPU-IDfEoRRG0oDNi9p8k_tqMSN7iMazqA/exec";
 const CORES = ["#D1D6E5", "#F28A5C", "#70D4C2", "#AD9CF5"];
@@ -182,14 +182,16 @@ function montar() {
       <input data-i="${i}" data-k="outra" class="${P[i].dist === "Outra" ? "" : "hide"}" placeholder="Quantos km? Ex.: 7,5" value="${P[i].outra || ""}" style="margin-top:8px">
       <label>Foto</label><div class="foto"><div class="prev" id="pv${i}" style="${P[i].foto ? `background-image:url(${P[i].foto});font-size:0` : ""}">foto</div>
         <label class="pick" for="ft${i}">${P[i].foto ? "Trocar foto" : "Escolher foto"}</label><input id="ft${i}" data-f="${i}" type="file" class="hide"></div>
-      ${LINHA ? `<label>Tempo líquido (oficial)</label><input data-i="${i}" data-k="tempo" inputmode="numeric" placeholder="Ex.: 0:54:12" value="${P[i].tempo || ""}">
-      <p class="hint" style="margin-top:6px">Digite só os números: os dois-pontos entram sozinhos (005412 vira 0:54:12).</p>
-      <div class="duas"><div style="flex:1"><label>Colocação geral</label><input data-i="${i}" data-k="geral" inputmode="numeric" placeholder="Ex.: 512" value="${P[i].geral || ""}"></div>
-        <div style="flex:1"><label>Na categoria</label><input data-i="${i}" data-k="categoria" inputmode="numeric" placeholder="Ex.: 48" value="${P[i].categoria || ""}"></div></div>
-      <p class="hint">Copie do certificado ou do site de resultados. O vídeo usa exatamente esses números.</p>` : ""}
-      <label>Resultado oficial</label><div class="drop"><label class="pick" for="rc${i}">${P[i].cert ? "Trocar print" : "Print do certificado"}</label>
+      <label>Resultado oficial</label>
+      <p class="hint" style="margin-top:0">${LINHA ? "Digite o tempo líquido (obrigatório). O print do certificado é opcional e ajuda a conferir." : "Envie o print do certificado (ou o link do resultado) <b>ou</b> digite os números abaixo. Um dos dois basta."}</p>
+      <div class="drop"><label class="pick" for="rc${i}">${P[i].cert ? "Trocar print" : "Print do certificado"}</label>
         <input id="rc${i}" data-c="${i}" type="file" accept="image/*,application/pdf" class="hide"><span class="nm">${P[i].certNome || ""}</span></div>
       <p class="ou">ou cole o link do resultado</p><input data-i="${i}" data-k="cert_link" placeholder="https://..." value="${P[i].cert_link || ""}">
+      <label>Tempo líquido ${LINHA ? "(obrigatório)" : "(se não enviou o print)"}</label><input data-i="${i}" data-k="tempo" inputmode="numeric" placeholder="Ex.: 0:54:12" value="${P[i].tempo || ""}">
+      <p class="hint" style="margin-top:6px">Digite só os números: os dois-pontos entram sozinhos (005412 vira 0:54:12).</p>
+      <div class="duas"><div style="flex:1"><label>Colocação geral (opcional)</label><input data-i="${i}" data-k="geral" inputmode="numeric" placeholder="Ex.: 512" value="${P[i].geral || ""}"></div>
+        <div style="flex:1"><label>Na categoria (opcional)</label><input data-i="${i}" data-k="categoria" inputmode="numeric" placeholder="Ex.: 48" value="${P[i].categoria || ""}"></div></div>
+      <p class="hint">Se não souber a colocação, deixe em branco: o vídeo mostra só o que você preencher.</p>
     </div>`;
   }
   $("pessoas").innerHTML = h;
@@ -271,8 +273,10 @@ $("go").onclick = async () => {
     if ((p.dist || DIST[0]) === "Outra" && !(p.outra || "").trim()) return aviso("Informe a distância" + q + ".");
     if (ACV) { const km = kmDe((p.dist || DIST[0]) === "Outra" ? p.outra : (p.dist || DIST[0]));
       if (!acv.provas.some(x => Math.abs(kmDe(x) - km) < 0.6)) return aviso(`O mapa confirmado dessa prova cobre ${acv.provas.join(" e ")}. Para ${km} km, toque em "Não é essa prova" e envie o arquivo da atividade ou o print do mapa${q}.`); }
-    if (LINHA && (!/^\d{1,2}:\d{2}(:\d{2})?$/.test((p.tempo || "").trim()) || p.tempo.trim().split(":").slice(1).some(x => +x > 59))) return aviso("Informe o tempo líquido no formato 0:54:12" + q + ".");
-    if (!p.cert && !(p.cert_link || "").trim()) return aviso("Envie o print do certificado ou o link do resultado" + q + ".");
+    const tv = (p.tempo || "").trim(), tok = /^\d{1,2}:\d{2}(:\d{2})?$/.test(tv) && !tv.split(":").slice(1).some(x => +x > 59);
+    if (LINHA && !tok) return aviso("Informe o tempo líquido no formato 0:54:12" + q + ".");
+    if (tv && !tok) return aviso("Confira o tempo líquido: use o formato 0:54:12" + q + ".");
+    if (!LINHA && !p.cert && !(p.cert_link || "").trim() && !tv) return aviso("Envie o print do certificado (ou o link do resultado) ou digite o tempo líquido" + q + ".");
     const tt = (p.tempo || "").trim(), km = kmDe((p.dist || DIST[0]) === "Outra" ? p.outra : (p.dist || DIST[0]));
     if (/^\d{1,2}:\d{2}(:\d{2})?$/.test(tt) && km > 0) {
       const pt = tt.split(":").map(Number), seg = pt.length === 3 ? pt[0] * 3600 + pt[1] * 60 + pt[2] : pt[0] * 60 + pt[1], pc = seg / km;
@@ -284,7 +288,7 @@ $("go").onclick = async () => {
     trajeto: LINHA || ACV ? "" : traj === "atividade" ? (atv ? atv.b64 : "") : mapa.b64, trajeto_nome: LINHA || ACV ? "" : traj === "atividade" ? (atv ? atv.nome : "") : mapa.nome,
     trajeto_link: ACV ? "acervo:" + acv.id : !LINHA && traj === "atividade" ? $("lkatv").value.trim() : "",
     membros: Array.from({ length: n }, (_, i) => { const p = P[i]; const dist = (p.dist || DIST[0]) === "Outra" ? p.outra.trim() + " km" : (p.dist || DIST[0]);
-      return { nome: p.nome.trim(), insta: (p.insta || "").trim(), dist, foto: p.foto, cert: p.cert || "", cert_nome: p.certNome || "", cert_link: (p.cert_link || "").trim(),
+      return { nome: p.nome.trim(), insta: (p.insta || "").trim(), dist, foto: p.foto, cert: p.cert || "", cert_nome: p.certNome || "", cert_link: (p.cert_link || "").trim() || (p.cert ? "" : "digitado pelo cliente"),
         tempo: (p.tempo || "").trim(), geral: (p.geral || "").trim(), categoria: (p.categoria || "").trim() }; }) };
   const prazo = LINHA ? "24 horas" : ACV || traj === "atividade" ? "48 horas" : "72 horas";
   const k = tipo.replace("rua_", ""), PR = (LINHA ? { individual: ["XbtNciA", 19.9], dupla: ["4mSCvg2", 29.9], grupo: ["lBJoNLE", 39.9] }

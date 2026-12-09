@@ -194,18 +194,29 @@
       if (el.value) el.value = fmt(el.value);
     },
     /* Cidade: sugere os municípios do Brasil enquanto a pessoa digita. */
-    cidades(el) {
-      const dl = document.createElement("datalist"); dl.id = "fx-cidades"; document.body.appendChild(dl); el.setAttribute("list", dl.id);
+    cidades(el) {   // lista própria (o datalist do Android mostrava as cidades mas não deixava tocar)
       el.setAttribute("autocomplete", "off");
+      const box = document.createElement("div"); box.className = "fx-cid";
+      box.style.cssText = "display:none;margin-top:6px;border:1px solid #2C2632;border-radius:12px;overflow:hidden;background:#100E14";
+      el.insertAdjacentElement("afterend", box);
       const sem = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
       let L = null;
       const carrega = () => new Promise(ok => { if (L) return ok(); if (window.RADAR_CIDADES) { L = window.RADAR_CIDADES.split(";").map(x => { const [n, u] = x.split("|"); return [n + " - " + u, sem(n)]; }); return ok(); }
         const s = document.createElement("script"); s.src = "/video/cidades.js"; s.onload = () => { carrega().then(ok); }; s.onerror = () => ok(); document.head.appendChild(s); });
+      const fecha = () => { box.style.display = "none"; box.innerHTML = ""; };
       el.addEventListener("focus", carrega, { once: true });
       el.addEventListener("input", async () => { await carrega(); if (!L) return; const t = sem(el.value.replace(/ - [A-Z]{2}$/, "").trim());
-        if (t.length < 2) { dl.innerHTML = ""; return; }
-        const a = [], b = []; for (const [v, n] of L) { if (n.startsWith(t)) a.push(v); else if (n.includes(" " + t)) b.push(v); if (a.length >= 8) break; }
-        dl.innerHTML = a.concat(b).slice(0, 8).map(v => `<option value="${esc(v)}">`).join(""); });
+        if (t.length < 2) return fecha();
+        const a = [], b = []; for (const [v, n] of L) { if (n.startsWith(t)) a.push(v); else if (n.includes(" " + t)) b.push(v); if (a.length >= 6) break; }
+        const lista = a.concat(b).slice(0, 6);
+        if (!lista.length || (lista.length === 1 && lista[0] === el.value)) return fecha();
+        box.innerHTML = lista.map(v => `<button type="button" data-v="${esc(v)}" style="display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #2C2632;color:#F4ECF4;font:500 15px inherit;padding:12px 14px;cursor:pointer">${esc(v)}</button>`).join("");
+        box.style.display = "block";
+        box.querySelectorAll("button").forEach(bt => {
+          const escolhe = e => { e.preventDefault(); el.value = bt.dataset.v; fecha(); el.dispatchEvent(new Event("change", { bubbles: true })); };
+          bt.addEventListener("pointerdown", escolhe); bt.addEventListener("click", escolhe); });
+      });
+      el.addEventListener("blur", () => setTimeout(fecha, 250));
     },
     cupom: () => cupom,
     revisar(o) {
