@@ -151,7 +151,7 @@
   function guardaHist(d, id) { let h = []; try { h = JSON.parse(localStorage.getItem(HIST) || "[]"); } catch (e) {}
     h = h.filter(x => Date.now() - x.t < 7 * 86400e3); h.push({ t: Date.now(), id, email: String(d.email).toLowerCase(), prova: normP(d.prova) });
     try { localStorage.setItem(HIST, JSON.stringify(h.slice(-20))); } catch (e) {} }
-  const SPAM = `O vídeo chega pelo e-mail <b>radardecorrida@gmail.com</b>. Se não aparecer na caixa de entrada, confira o spam e a aba Promoções.`;
+  const SPAM = `O vídeo chega pelo e-mail <b>radardecorrida@gmail.com</b>. Se não aparecer na caixa de entrada, confira o spam e a aba Promoções. 🎵 Ele vem <b>sem música</b>, de propósito: poste com o som que combina com o seu mood.`;
   window.RadarFluxo = {
     sugereEmail,
     enquadrar,
