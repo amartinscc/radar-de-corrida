@@ -317,3 +317,7 @@ Leia este arquivo antes de mexer no radar. Atualize-o sempre que mudar regras, t
 ## 09/12/2026 · Feedback da Simone (formulário de corrida)
 - Resultado oficial: no mapa basta o print/link do certificado OU o tempo digitado (colocações opcionais); na linha do tempo o tempo é obrigatório e o print é opcional. Sem print e sem link, o pedido vai com cert_link "digitado pelo cliente" (o back-end exige um dos dois). A tarefa do vídeo do percurso usa os números digitados nesse caso.
 - Cidade: lista própria de sugestões (o datalist do Android mostrava mas não deixava tocar).
+
+## 09/12/2026 · Corrida no mapa: modo treino (mesmo produto e preço)
+- `corrida/enviar` ganhou "Foi uma prova / Foi um treino" (também por `?modo=treino`). No treino: título livre em vez do nome da prova, data opcional, sem acervo, sem certificado nem colocação; só o arquivo da atividade (.gpx/.tcx/.fit) é obrigatório. GPX/TCX são lidos no navegador (distância e tempo em movimento) e mostrados ao cliente; distância "Do arquivo" e tempo em branco usam o que foi lido.
+- Pedido vai com `trajeto_tipo: "treino"`, `cert_link: "treino (sem certificado)"` e, se lido, dist/tempo preenchidos. A tarefa "Radar · Vídeo do percurso" monta com o traçado do próprio arquivo, sem colocação e sem publicar no acervo do site.

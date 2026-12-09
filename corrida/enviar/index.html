@@ -92,12 +92,17 @@ footer a{color:var(--muted)}
   </div>
 
   <div class="card">
-    <h2>2 · A prova</h2>
-    <label for="prova">Nome da prova</label>
+    <h2 id="tit2">2 · A prova</h2>
+    <div class="seg" id="modo" style="margin-bottom:14px">
+      <button type="button" class="on" data-o="prova">Foi uma prova</button>
+      <button type="button" data-o="treino">Foi um treino</button>
+    </div>
+    <p class="hint hide" id="treino-dica" style="margin-top:-4px">Longão, treino na orla, volta no parque: qualquer corrida gravada no relógio ou no app. O vídeo mostra o seu percurso de verdade, com a distância e o tempo do arquivo, sem colocação.</p>
+    <label for="prova" id="lb-prova">Nome da prova</label>
     <input id="prova" maxlength="60" placeholder="Ex.: FLA RUN 2026 · 2ª etapa" autocomplete="off">
     <p class="hint" id="ac-dica">Comece a digitar: se a prova já tem mapa confirmado, ela aparece na lista e você não precisa enviar o trajeto.</p>
     <div id="ac"></div>
-    <div class="duas"><div style="flex:1"><label for="data">Data</label><input id="data" type="date"></div>
+    <div class="duas"><div style="flex:1"><label for="data" id="lb-data">Data</label><input id="data" type="date"></div>
       <div style="flex:1"><label for="cidade">Cidade</label><input id="cidade" maxlength="40" placeholder="Rio de Janeiro"></div></div>
   </div>
 
@@ -105,7 +110,7 @@ footer a{color:var(--muted)}
     <h2>3 · O trajeto</h2>
     <div id="traj-acv" class="hide"><p class="sub" style="margin:0">O percurso dessa prova já está confirmado no nosso acervo, com o mapa oficial. <b style="color:var(--ink)">Não precisa enviar nada aqui.</b> Entrega em até 48 horas.</p></div>
     <div id="traj-env">
-    <p class="sub">Não achou a sua prova na lista? Então precisamos de um destes dois:</p>
+    <p class="sub" id="traj-sub">Não achou a sua prova na lista? Então precisamos de um destes dois:</p>
     <div class="seg" id="traj">
       <button type="button" class="on" data-m="atividade">Sua atividade gravada</button>
       <button type="button" data-m="mapa">Print do mapa oficial</button>
@@ -113,20 +118,22 @@ footer a{color:var(--muted)}
     <div id="m-atividade">
       <p class="hint">O arquivo ou o link da corrida gravada no seu relógio ou aplicativo (por exemplo Garmin, Strava, Apple Saúde, Coros, Polar, Samsung Health). Arquivos .gpx, .fit ou .tcx. <b>Entrega em até 48 horas.</b></p>
       <div class="drop"><label class="pick" for="ftatv" id="pkatv">Escolher arquivo</label><input id="ftatv" type="file" class="hide"><span class="nm" id="nmatv"></span></div>
-      <p class="ou">ou cole o link da atividade</p>
-      <input id="lkatv" placeholder="https://...">
+      <p class="hint hide" id="atv-lido" style="color:var(--good)"></p>
+      <p class="hint hide" id="atv-como">Como baixar o arquivo: <b>Strava</b> (no computador): abra a atividade → ⋯ → Exportar GPX. <b>Garmin Connect</b>: abra a atividade → ⚙ → Exportar original (ou GPX). <b>Coros, Polar, Samsung Health</b>: menu da atividade → Exportar/Compartilhar → GPX.</p>
+      <div id="atv-link"><p class="ou">ou cole o link da atividade</p>
+      <input id="lkatv" placeholder="https://..."></div>
     </div>
     <div id="m-mapa" class="hide">
       <p class="hint">Um print ou foto do mapa oficial do percurso, que a organização divulga no site ou no Instagram da prova. <b>Entrega em até 72 horas.</b></p>
       <div class="drop"><label class="pick" for="ftmapa" id="pkmapa">Escolher print</label><input id="ftmapa" type="file" class="hide"><span class="nm" id="nmmapa"></span></div>
     </div>
-    <p class="hint" style="margin-top:14px">Não tem nenhum dos dois? Faça o vídeo em <a id="lk-linha" href="/corrida/enviar/?versao=linha" style="color:var(--hot);font-weight:700">linha do tempo</a>: ele mostra a sua prova quilômetro a quilômetro, sem o mapa.</p>
+    <p class="hint" id="p-linha" style="margin-top:14px">Não tem nenhum dos dois? Faça o vídeo em <a id="lk-linha" href="/corrida/enviar/?versao=linha" style="color:var(--hot);font-weight:700">linha do tempo</a>: ele mostra a sua prova quilômetro a quilômetro, sem o mapa.</p>
     </div>
   </div>
 
   <div class="card">
     <h2 id="tit4">4 · Você na prova</h2>
-    <p class="sub">Para cada pessoa: o nome como deve aparecer no vídeo, a foto, a distância corrida e o resultado oficial (print do certificado ou link do resultado).</p>
+    <p class="sub" id="sub4">Para cada pessoa: o nome como deve aparecer no vídeo, a foto, a distância corrida e o resultado oficial (print do certificado ou link do resultado).</p>
     <div id="grupo" class="hide"><label for="gnome">Nome do grupo no vídeo (opcional)</label><input id="gnome" maxlength="30" placeholder="Ex.: Equipe Martins"></div>
     <div id="pessoas"></div>
   </div>
@@ -148,6 +155,7 @@ const DIST = ["5 km", "10 km", "15 km", "21 km", "42 km", "3 km", "Outra"];
 const $ = id => document.getElementById(id);
 const LINHA = new URLSearchParams(location.search).get("versao") === "linha";
 const CONF_PACE = [];
+let TREINO = false, LIDO = null;
 let tipo = "rua_individual", traj = "atividade", atv = null, mapa = null, acv = null, ACERVO = []; const P = [];
 function seg(id, attr, cb) {
   document.querySelectorAll(`#${id} button`).forEach(b => b.onclick = () => { if (b.disabled) return;
@@ -164,25 +172,66 @@ const bruto = f => new Promise((ok, er) => { const r = new FileReader(); r.onloa
 seg("traj", "m", m => { traj = m; ["atividade", "mapa"].forEach(k => $("m-" + k).classList.toggle("hide", k !== m)); });
 $("ftatv").onchange = async e => { const f = e.target.files[0]; if (!f) return;
   if (f.size > 20e6) { aviso("O arquivo precisa ter até 20 MB."); return; }
-  atv = { b64: await bruto(f), nome: f.name }; $("nmatv").textContent = f.name; $("pkatv").textContent = "Trocar arquivo"; };
+  atv = { b64: await bruto(f), nome: f.name }; $("nmatv").textContent = f.name; $("pkatv").textContent = "Trocar arquivo";
+  LIDO = null; try { if (/\.(gpx|tcx)$/i.test(f.name)) LIDO = leAtividade(await f.text()); } catch (er) {} mostraLido(); };
+// lê distância e tempo em movimento de um GPX/TCX (o .fit é lido na montagem do vídeo)
+function leAtividade(txt) {
+  const doc = new DOMParser().parseFromString(txt, "application/xml"), pts = [];
+  doc.querySelectorAll("trkpt").forEach(t => { const tm = t.querySelector("time"); pts.push([+t.getAttribute("lat"), +t.getAttribute("lon"), tm ? Date.parse(tm.textContent) : NaN]); });
+  if (!pts.length) doc.querySelectorAll("Trackpoint").forEach(t => { const la = t.querySelector("LatitudeDegrees"), lo = t.querySelector("LongitudeDegrees"), tm = t.querySelector("Time");
+    if (la && lo) pts.push([+la.textContent, +lo.textContent, tm ? Date.parse(tm.textContent) : NaN]); });
+  if (pts.length < 2) return null;
+  let d = 0, mov = 0;
+  for (let i = 1; i < pts.length; i++) { const [a, b, t0] = pts[i - 1], [c, e, t1] = pts[i], la = (a + c) / 2 * Math.PI / 180;
+    const m = Math.hypot((c - a) * 111320, (e - b) * 111320 * Math.cos(la)); d += m;
+    const dt = (t1 - t0) / 1000; if (dt > 0 && dt < 120 && m / dt > 0.6) mov += dt; }
+  const tot = (pts[pts.length - 1][2] - pts[0][2]) / 1000;
+  return { km: Math.round(d / 10) / 100, seg: Math.round(mov > 60 ? mov : tot > 0 ? tot : 0) };
+}
+const dd = p => p.dist || (TREINO && !LINHA ? "Do arquivo" : DIST[0]);
+const hms = s => `${Math.floor(s / 3600)}:${String(Math.floor(s % 3600 / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+function mostraLido() { const el = $("atv-lido");
+  if (!TREINO || !atv) { el.classList.add("hide"); return; }
+  el.classList.remove("hide");
+  el.innerHTML = LIDO && LIDO.km && LIDO.seg ? `✓ Lido do arquivo: <b>${String(LIDO.km).replace(".", ",")} km</b> em <b>${hms(LIDO.seg)}</b> (ritmo ${Math.floor(LIDO.seg / LIDO.km / 60)}:${String(Math.floor(LIDO.seg / LIDO.km % 60)).padStart(2, "0")}/km, tempo em movimento). Se quiser outro número, digite abaixo.`
+    : `✓ Arquivo recebido. A distância e o tempo são lidos dele na montagem do vídeo.`; }
+function aplicaModo() {
+  const t = TREINO && !LINHA;
+  $("tit2").textContent = t ? "2 · O treino" : "2 · A prova";
+  $("treino-dica").classList.toggle("hide", !t);
+  $("lb-prova").textContent = t ? "Título do vídeo" : "Nome da prova";
+  $("prova").placeholder = t ? "Ex.: Longão de domingo" : "Ex.: FLA RUN 2026 · 2ª etapa";
+  $("lb-data").textContent = t ? "Data (opcional)" : "Data";
+  if (t) { acv = null; $("ac").innerHTML = ""; $("ac-dica").classList.add("hide"); $("traj-acv").classList.add("hide"); $("traj-env").classList.remove("hide"); }
+  else if (typeof acvPinta === "function") acvPinta();
+  $("traj").classList.toggle("hide", t); $("p-linha").classList.toggle("hide", t); $("atv-link").classList.toggle("hide", t); $("atv-como").classList.toggle("hide", !t);
+  document.querySelector("#m-atividade > .hint").classList.toggle("hide", t);
+  $("traj-sub").textContent = t ? "Envie o arquivo da corrida gravada no seu relógio ou aplicativo (.gpx, .tcx ou .fit). A distância, o tempo e o ritmo saem dele." : "Não achou a sua prova na lista? Então precisamos de um destes dois:";
+  if (t && traj !== "atividade") { const b = document.querySelector('#traj [data-m="atividade"]'); if (b) b.click(); }
+  mostraLido(); montar();
+}
+document.querySelectorAll("#modo button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#modo button").forEach(x => x.classList.toggle("on", x === b)); TREINO = b.dataset.o === "treino"; aplicaModo(); });
 $("ftmapa").onchange = async e => { const f = e.target.files[0]; if (!f) return;
   mapa = { b64: await reduz(f, 2400, 0.9), nome: f.name.replace(/\.[^.]+$/, "") + ".jpg" }; $("nmmapa").textContent = f.name; $("pkmapa").textContent = "Trocar print"; };
 function qtd() { return tipo === "rua_individual" ? 1 : tipo === "rua_dupla" ? 2 : +$("n").value; }
 function montar() {
   const n = qtd();
   $("qtd").classList.toggle("hide", tipo !== "rua_grupo"); $("grupo").classList.toggle("hide", n === 1);
-  $("tit4").textContent = (LINHA ? "3" : "4") + (n === 1 ? " · Você na prova" : " · Quem correu");
+  $("tit4").textContent = (LINHA ? "3" : "4") + (n === 1 ? (TREINO && !LINHA ? " · Você no treino" : " · Você na prova") : " · Quem correu");
+  $("sub4").textContent = TREINO && !LINHA ? "Para cada pessoa: o nome como deve aparecer no vídeo e a foto. Distância e tempo vêm do arquivo; só preencha se quiser outro número." : "Para cada pessoa: o nome como deve aparecer no vídeo, a foto, a distância corrida e o resultado oficial (print do certificado ou link do resultado).";
   let h = "";
   for (let i = 0; i < n; i++) {
     P[i] = P[i] || {};
     h += `<div class="pessoa"><div class="tit"><span class="dot" style="background:${CORES[i]}"></span>${n === 1 ? "Você" : "Pessoa " + (i + 1)}</div>
       <label>Nome no vídeo</label><input data-i="${i}" data-k="nome" maxlength="22" placeholder="Ex.: Ana Martins" value="${P[i].nome || ""}">
       <label>Instagram (opcional)</label><input data-i="${i}" data-k="insta" maxlength="40" placeholder="@seuperfil" value="${P[i].insta || ""}">
-      <label>Distância que correu</label><select data-i="${i}" data-k="dist">${DIST.map(d => `<option ${P[i].dist === d ? "selected" : ""}>${d}</option>`).join("")}</select>
+      <label>Distância que correu</label><select data-i="${i}" data-k="dist">${(TREINO ? ["Do arquivo", ...DIST] : DIST).map(d => `<option ${P[i].dist === d ? "selected" : ""}>${d}</option>`).join("")}</select>
       <input data-i="${i}" data-k="outra" class="${P[i].dist === "Outra" ? "" : "hide"}" placeholder="Quantos km? Ex.: 7,5" value="${P[i].outra || ""}" style="margin-top:8px">
       <label>Foto</label><div class="foto"><div class="prev" id="pv${i}" style="${P[i].foto ? `background-image:url(${P[i].foto});font-size:0` : ""}">foto</div>
         <label class="pick" for="ft${i}">${P[i].foto ? "Trocar foto" : "Escolher foto"}</label><input id="ft${i}" data-f="${i}" type="file" class="hide"></div>
-      <label>Resultado oficial</label>
+      ${TREINO ? `<label>Tempo (opcional)</label><input data-i="${i}" data-k="tempo" inputmode="numeric" placeholder="Em branco = tempo do arquivo" value="${P[i].tempo || ""}">
+      <p class="hint" style="margin-top:6px">Deixe em branco para usar o tempo do arquivo. Se digitar, só os números: 015820 vira 1:58:20.</p>` : `      <label>Resultado oficial</label>
       <p class="hint" style="margin-top:0">${LINHA ? "Digite o tempo líquido (obrigatório). O print do certificado é opcional e ajuda a conferir." : "Envie o print do certificado (ou o link do resultado) <b>ou</b> digite os números abaixo. Um dos dois basta."}</p>
       <div class="drop"><label class="pick" for="rc${i}">${P[i].cert ? "Trocar print" : "Print do certificado"}</label>
         <input id="rc${i}" data-c="${i}" type="file" accept="image/*,application/pdf" class="hide"><span class="nm">${P[i].certNome || ""}</span></div>
@@ -192,6 +241,7 @@ function montar() {
       <div class="duas"><div style="flex:1"><label>Colocação geral (opcional)</label><input data-i="${i}" data-k="geral" inputmode="numeric" placeholder="Ex.: 512" value="${P[i].geral || ""}"></div>
         <div style="flex:1"><label>Na categoria (opcional)</label><input data-i="${i}" data-k="categoria" inputmode="numeric" placeholder="Ex.: 48" value="${P[i].categoria || ""}"></div></div>
       <p class="hint">Se não souber a colocação, deixe em branco: o vídeo mostra só o que você preencher.</p>
+`}
     </div>`;
   }
   $("pessoas").innerHTML = h;
@@ -209,7 +259,8 @@ function montar() {
 seg("tipo", "t", t => { tipo = t; montar(); });
 $("n").onchange = montar;
 { const q = new URLSearchParams(location.search), t0 = q.get("tipo"), em = q.get("email");
-  if (LINHA) { $("cardtraj").classList.add("hide"); document.querySelector(".lead").innerHTML = "Com o seu resultado oficial e a sua foto, montamos o vídeo da sua prova em linha do tempo, quilômetro a quilômetro, até a chegada. Você preenche, confere e <b style=\"color:var(--ink)\">paga só no final</b>.";
+  if (!LINHA && new URLSearchParams(location.search).get("modo") === "treino") setTimeout(() => document.querySelector('#modo [data-o="treino"]').click(), 0);
+  if (LINHA) { $("modo").classList.add("hide"); $("cardtraj").classList.add("hide"); document.querySelector(".lead").innerHTML = "Com o seu resultado oficial e a sua foto, montamos o vídeo da sua prova em linha do tempo, quilômetro a quilômetro, até a chegada. Você preenche, confere e <b style=\"color:var(--ink)\">paga só no final</b>.";
     document.querySelector("header .tag").textContent = "Corrida de rua · linha do tempo"; $("tit4").textContent = "3 · Você na prova"; }
   if (["individual", "dupla", "grupo"].includes(t0)) {
     const b = document.querySelector(`#tipo [data-t="rua_${t0}"]`); if (b) b.click();
@@ -223,7 +274,7 @@ const dataBR = d => d ? d.split("-").reverse().join("/") : "";
 const kmDe = t => { const m = String(t || "").replace(",", ".").match(/[\d.]+/); return m ? +m[0] : 0; };
 function acvPinta() {
   const box = $("ac");
-  if (LINHA) { box.innerHTML = ""; $("ac-dica").classList.add("hide"); return; }
+  if (LINHA || TREINO) { box.innerHTML = ""; $("ac-dica").classList.add("hide"); return; }
   $("traj-acv").classList.toggle("hide", !acv); $("traj-env").classList.toggle("hide", !!acv);
   if (acv) {
     $("ac-dica").classList.add("hide");
@@ -246,13 +297,15 @@ $("lk-linha").addEventListener("click", lkLinha); $("lk-linha").addEventListener
 fetch("/video/acervo.json", { cache: "no-cache" }).then(r => r.json()).then(j => { ACERVO = j.corridas || [];
   if (acv && acv.id) acv = ACERVO.find(c => c.id === acv.id) || null; acvPinta(); }).catch(() => {});
 RadarFluxo.rascunho({
-  estado: () => ({ tipo, traj, atv, mapa, acv, P: P.slice(0, qtd()) }),
+  estado: () => ({ tipo, traj, atv, mapa, acv, TREINO, LIDO, P: P.slice(0, qtd()) }),
   aplica: (e, c) => {
     if (e.tipo) { const b = document.querySelector(`#tipo [data-t="${e.tipo}"]`); if (b) b.click(); }
     if (e.traj && !LINHA) { const b = document.querySelector(`#traj [data-m="${e.traj}"]`); if (b) b.click(); }
     if (e.atv && e.atv.b64) { atv = e.atv; $("nmatv").textContent = atv.nome; $("pkatv").textContent = "Trocar arquivo"; }
     if (e.mapa && e.mapa.b64) { mapa = e.mapa; $("nmmapa").textContent = mapa.nome; $("pkmapa").textContent = "Trocar print"; }
     if (e.acv && e.acv.id) acv = e.acv;
+    if (e.LIDO) LIDO = e.LIDO;
+    if (e.TREINO) { const b = document.querySelector('#modo [data-o="treino"]'); if (b) b.click(); }
     if (c.n) $("n").value = c.n;
     (e.P || []).forEach((x, i) => { P[i] = x || {}; if (!P[i].cert) P[i].certNome = ""; });
     montar();
@@ -263,39 +316,42 @@ function aviso(t, ok) { const m = $("msg"); m.className = "msg " + (ok ? "ok" : 
 $("go").onclick = async () => {
   const n = qtd(), email = $("email").value.trim();
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return aviso("Confira o seu e-mail.");
-  if (!$("prova").value.trim()) return aviso("Informe o nome da prova.");
-  const ACV = !LINHA && acv;
+  const TR = TREINO && !LINHA;
+  if (!$("prova").value.trim()) return aviso(TR ? "Dê um título ao vídeo (ex.: Longão de domingo)." : "Informe o nome da prova.");
+  if (TR && !atv) return aviso("Envie o arquivo da corrida gravada (.gpx, .tcx ou .fit). Veja abaixo do botão como baixar do Strava ou do Garmin.");
+  const ACV = !LINHA && !TR && acv;
   if (!LINHA && !ACV && traj === "atividade" && !atv && !$("lkatv").value.trim()) return aviso("Envie o arquivo da atividade ou cole o link (ou escolha o print do mapa oficial). Sem nenhum dos dois, faça o vídeo em linha do tempo.");
   if (!LINHA && !ACV && traj === "mapa" && !mapa) return aviso("Escolha o print do mapa oficial.");
   for (let i = 0; i < n; i++) { const p = P[i] || {}; const q = n === 1 ? "" : ` (pessoa ${i + 1})`;
     if (!(p.nome || "").trim()) return aviso("Informe o nome no vídeo" + q + ".");
     if (!p.foto) return aviso("Escolha a foto" + q + ".");
-    if ((p.dist || DIST[0]) === "Outra" && !(p.outra || "").trim()) return aviso("Informe a distância" + q + ".");
-    if (ACV) { const km = kmDe((p.dist || DIST[0]) === "Outra" ? p.outra : (p.dist || DIST[0]));
+    if (p.dist === "Outra" && !(p.outra || "").trim()) return aviso("Informe a distância" + q + ".");
+    if (ACV) { const km = kmDe(dd(p) === "Outra" ? p.outra : dd(p));
       if (!acv.provas.some(x => Math.abs(kmDe(x) - km) < 0.6)) return aviso(`O mapa confirmado dessa prova cobre ${acv.provas.join(" e ")}. Para ${km} km, toque em "Não é essa prova" e envie o arquivo da atividade ou o print do mapa${q}.`); }
     const tv = (p.tempo || "").trim(), tok = /^\d{1,2}:\d{2}(:\d{2})?$/.test(tv) && !tv.split(":").slice(1).some(x => +x > 59);
     if (LINHA && !tok) return aviso("Informe o tempo líquido no formato 0:54:12" + q + ".");
     if (tv && !tok) return aviso("Confira o tempo líquido: use o formato 0:54:12" + q + ".");
-    if (!LINHA && !p.cert && !(p.cert_link || "").trim() && !tv) return aviso("Envie o print do certificado (ou o link do resultado) ou digite o tempo líquido" + q + ".");
-    const tt = (p.tempo || "").trim(), km = kmDe((p.dist || DIST[0]) === "Outra" ? p.outra : (p.dist || DIST[0]));
+    if (!LINHA && !TR && !p.cert && !(p.cert_link || "").trim() && !tv) return aviso("Envie o print do certificado (ou o link do resultado) ou digite o tempo líquido" + q + ".");
+    const tt = (p.tempo || "").trim(), km = kmDe(dd(p) === "Outra" ? p.outra : dd(p));
     if (/^\d{1,2}:\d{2}(:\d{2})?$/.test(tt) && km > 0) {
       const pt = tt.split(":").map(Number), seg = pt.length === 3 ? pt[0] * 3600 + pt[1] * 60 + pt[2] : pt[0] * 60 + pt[1], pc = seg / km;
       if ((pc < 150 || pc > 900) && CONF_PACE[i] !== tt + "|" + km) { CONF_PACE[i] = tt + "|" + km;
         return aviso(`Confere o tempo${q}? ${tt} em ${String(km).replace(".", ",")} km dá um pace de ${Math.floor(pc / 60)}:${String(Math.round(pc % 60)).padStart(2, "0")} por km, o que é bem fora do comum. Se estiver certo mesmo, toque em Continuar de novo.`); } } }
   if (!$("ok").checked) return aviso("Marque a autorização para continuar.");
   const d = { acao: "enviar", tipo: LINHA ? tipo.replace("rua_", "linha_") : tipo, email, nome: $("nome").value.trim(), whatsapp: $("zap").value.trim(), prova: $("prova").value.trim(),
-    data_prova: $("data").value, cidade: $("cidade").value.trim(), grupo: $("gnome").value.trim(), trajeto_tipo: ACV ? "acervo" : traj,
+    data_prova: $("data").value, cidade: $("cidade").value.trim(), grupo: $("gnome").value.trim(), trajeto_tipo: TR ? "treino" : ACV ? "acervo" : traj,
     trajeto: LINHA || ACV ? "" : traj === "atividade" ? (atv ? atv.b64 : "") : mapa.b64, trajeto_nome: LINHA || ACV ? "" : traj === "atividade" ? (atv ? atv.nome : "") : mapa.nome,
-    trajeto_link: ACV ? "acervo:" + acv.id : !LINHA && traj === "atividade" ? $("lkatv").value.trim() : "",
-    membros: Array.from({ length: n }, (_, i) => { const p = P[i]; const dist = (p.dist || DIST[0]) === "Outra" ? p.outra.trim() + " km" : (p.dist || DIST[0]);
-      return { nome: p.nome.trim(), insta: (p.insta || "").trim(), dist, foto: p.foto, cert: p.cert || "", cert_nome: p.certNome || "", cert_link: (p.cert_link || "").trim() || (p.cert ? "" : "digitado pelo cliente"),
-        tempo: (p.tempo || "").trim(), geral: (p.geral || "").trim(), categoria: (p.categoria || "").trim() }; }) };
+    trajeto_link: ACV ? "acervo:" + acv.id : !LINHA && !TR && traj === "atividade" ? $("lkatv").value.trim() : "",
+    membros: Array.from({ length: n }, (_, i) => { const p = P[i]; let dist = dd(p) === "Outra" ? p.outra.trim() + " km" : dd(p);
+      if (dist === "Do arquivo") dist = LIDO && LIDO.km ? String(LIDO.km).replace(".", ",") + " km" : "do arquivo";
+      return { nome: p.nome.trim(), insta: (p.insta || "").trim(), dist, foto: p.foto, cert: p.cert || "", cert_nome: p.certNome || "", cert_link: TR ? "treino (sem certificado)" : (p.cert_link || "").trim() || (p.cert ? "" : "digitado pelo cliente"),
+        tempo: (p.tempo || "").trim() || (TR && LIDO && LIDO.seg ? hms(LIDO.seg) : ""), geral: (p.geral || "").trim(), categoria: (p.categoria || "").trim() }; }) };
   const prazo = LINHA ? "24 horas" : ACV || traj === "atividade" ? "48 horas" : "72 horas";
   const k = tipo.replace("rua_", ""), PR = (LINHA ? { individual: ["XbtNciA", 19.9], dupla: ["4mSCvg2", 29.9], grupo: ["lBJoNLE", 39.9] }
     : { individual: ["rfPFxnk", 24.9], dupla: ["t4J6MLF", 34.9], grupo: ["HAsgeqQ", 44.9] })[k];
   RadarFluxo.revisar({ endpoint: ENDPOINT, dados: d, cod: PR[0], total: PR[1], prazo, fotos: d.membros.map(m => m.foto),
-    linhas: [["Vídeo", (LINHA ? "Corrida de rua · linha do tempo · " : "Corrida de rua · no mapa · ") + { individual: "Individual", dupla: "Dupla", grupo: "Grupo" }[k]],
-      ["Prova", d.prova + (d.data_prova ? " · " + d.data_prova.split("-").reverse().join("/") : "")],
+    linhas: [["Vídeo", (LINHA ? "Corrida de rua · linha do tempo · " : TR ? "Corrida no mapa · treino · " : "Corrida de rua · no mapa · ") + { individual: "Individual", dupla: "Dupla", grupo: "Grupo" }[k]],
+      [TR ? "Título" : "Prova", d.prova + (d.data_prova ? " · " + d.data_prova.split("-").reverse().join("/") : "")],
       ...(LINHA ? [] : [["Trajeto", ACV ? "mapa oficial confirmado no acervo" : traj === "atividade" ? (atv ? "arquivo " + atv.nome : "link da atividade") : "print do mapa oficial"]]),
       ["No vídeo", d.membros.map(m => `${m.nome} (${m.dist})`).join(" · ")]] });
 };
