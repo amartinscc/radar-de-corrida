@@ -1,5 +1,5 @@
 {
- "conferido": "2026-12-07",
+ "conferido": "2026-12-10",
  "itens": [
   {
    "loja": "Puma",
@@ -221,18 +221,6 @@
    "de": 1099.99,
    "genero": "Masculino",
    "foto": "https://decathlonstore.vtexassets.com/arquivos/ids/164093170/17326440062226.jpg",
-   "modalidade": "CrossFit"
-  },
-  {
-   "loja": "Decathlon",
-   "nome": "Tênis de Treino Masculino Under Armour Tribase Reps",
-   "marca": "Under Armour",
-   "preco": 229.99,
-   "link": "https://www.decathlon.com.br/tenis-de-treino-masculino-under-armour-tribase-reps-2145570844/p",
-   "categoria": "Tênis",
-   "de": 499.99,
-   "genero": "Masculino",
-   "foto": "https://decathlonstore.vtexassets.com/arquivos/ids/173487968/17104436908628.jpg",
    "modalidade": "CrossFit"
   },
   {
@@ -568,6 +556,18 @@
    "link": "https://www.decathlon.com.br/tenis-under-armour-tribase-cross-2-unissex-2146025702/p",
    "foto": "https://decathlonstore.vtexassets.com/arquivos/ids/182026478/17930207096390.jpg",
    "de": 549.9
+  },
+  {
+   "loja": "Decathlon",
+   "nome": "Tênis Puma Deviate Nitro 4 Masculino",
+   "marca": "Puma",
+   "categoria": "Tênis",
+   "genero": "Masculino",
+   "preco": 1089.91,
+   "link": "https://www.decathlon.com.br/tenis-puma-deviate-nitro-4-masculino-2145949212/p",
+   "foto": "https://decathlonstore.vtexassets.com/arquivos/ids/177893141/17823221352732.jpg",
+   "modalidade": "HYROX",
+   "de": 1553.13
   },
   {
    "loja": "Amazon",
