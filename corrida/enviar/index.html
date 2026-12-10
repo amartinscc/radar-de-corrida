@@ -116,10 +116,20 @@ footer a{color:var(--muted)}
       <button type="button" data-m="mapa">Print do mapa oficial</button>
     </div>
     <div id="m-atividade">
-      <p class="hint">O arquivo ou o link da corrida gravada no seu relógio ou aplicativo (por exemplo Garmin, Strava, Apple Saúde, Coros, Polar, Samsung Health). Arquivos .gpx, .fit ou .tcx. <b>Entrega em até 48 horas.</b></p>
+      <p class="hint">O arquivo ou o link da corrida gravada no seu relógio ou aplicativo (por exemplo Garmin, Strava, Apple Saúde, Coros, Polar, Samsung Health). Arquivos .gpx, .fit, .tcx ou .kml. <b>Entrega em até 48 horas.</b></p>
       <div class="drop"><label class="pick" for="ftatv" id="pkatv">Escolher arquivo</label><input id="ftatv" type="file" class="hide"><span class="nm" id="nmatv"></span></div>
       <p class="hint hide" id="atv-lido" style="color:var(--good)"></p>
-      <p class="hint hide" id="atv-como">Como baixar o arquivo: <b>Strava</b> (no computador): abra a atividade → ⋯ → Exportar GPX. <b>Garmin Connect</b>: abra a atividade → ⚙ → Exportar original (ou GPX). <b>Coros, Polar, Samsung Health</b>: menu da atividade → Exportar/Compartilhar → GPX.</p>
+      <details class="hint" id="atv-como" style="margin-top:8px"><summary style="cursor:pointer;font-weight:700;color:var(--ink)">Como baixar o arquivo do seu relógio ou app</summary>
+      <ul style="margin:8px 0 0;padding-left:18px;line-height:1.55">
+      <li><b>Samsung Health</b>: abra o treino, role até o fim da tela e toque em <i>Exportar como arquivo GPX</i>.</li>
+      <li><b>Huawei Health</b>: abra o treino ao ar livre, toque no ícone de rota (à direita do mapa) → <i>Exportar rota</i> → Salvar.</li>
+      <li><b>Xiaomi / Amazfit</b>: no app <b>Zepp Life</b> ou <b>Zepp</b>, abra o treino e use a opção de exportar o arquivo GPX. No <b>Mi Fitness</b>, ligue a sua conta ao Strava e baixe por lá (último item).</li>
+      <li><b>Apple (iPhone e Apple Watch)</b>: o app Fitness não exporta direto. Instale um app grátis da App Store, como <i>GPX Export</i> ou <i>WorkoutGPX</i>, escolha o treino e exporte.</li>
+      <li><b>Garmin Connect</b>: abra a atividade → ⚙ → <i>Exportar original</i> (ou GPX).</li>
+      <li><b>Coros, Polar, Suunto</b>: menu da atividade → Exportar/Compartilhar → GPX.</li>
+      <li><b>Strava</b> (funciona com qualquer relógio ligado a ele), pelo navegador: abra a atividade → ⋯ → <i>Exportar GPX</i>.</li>
+      </ul>
+      <p style="margin:6px 0 0">Sem arquivo? Pode mandar o print da tela do app com o mapa, mas com o arquivo o desenho do percurso fica bem mais fiel.</p></details>
       <div id="atv-link"><p class="ou">ou cole o link da atividade</p>
       <input id="lkatv" placeholder="https://..."></div>
     </div>
@@ -204,7 +214,7 @@ function aplicaModo() {
   $("lb-data").textContent = t ? "Data (opcional)" : "Data";
   if (t) { acv = null; $("ac").innerHTML = ""; $("ac-dica").classList.add("hide"); $("traj-acv").classList.add("hide"); $("traj-env").classList.remove("hide"); }
   else if (typeof acvPinta === "function") acvPinta();
-  $("traj").classList.toggle("hide", t); $("p-linha").classList.toggle("hide", t); $("atv-link").classList.toggle("hide", t); $("atv-como").classList.toggle("hide", !t);
+  $("traj").classList.toggle("hide", t); $("p-linha").classList.toggle("hide", t); $("atv-link").classList.toggle("hide", t);
   document.querySelector("#m-atividade > .hint").classList.toggle("hide", t);
   $("traj-sub").textContent = t ? "Envie o arquivo da corrida gravada no seu relógio ou aplicativo (.gpx, .tcx ou .fit). A distância, o tempo e o ritmo saem dele." : "Não achou a sua prova na lista? Então precisamos de um destes dois:";
   if (t && traj !== "atividade") { const b = document.querySelector('#traj [data-m="atividade"]'); if (b) b.click(); }
@@ -318,7 +328,7 @@ $("go").onclick = async () => {
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return aviso("Confira o seu e-mail.");
   const TR = TREINO && !LINHA;
   if (!$("prova").value.trim()) return aviso(TR ? "Dê um título ao vídeo (ex.: Longão de domingo)." : "Informe o nome da prova.");
-  if (TR && !atv) return aviso("Envie o arquivo da corrida gravada (.gpx, .tcx ou .fit). Veja abaixo do botão como baixar do Strava ou do Garmin.");
+  if (TR && !atv) return aviso("Envie o arquivo da corrida gravada (.gpx, .tcx ou .fit). Veja abaixo do botão como baixar do seu relógio ou app.");
   const ACV = !LINHA && !TR && acv;
   if (!LINHA && !ACV && traj === "atividade" && !atv && !$("lkatv").value.trim()) return aviso("Envie o arquivo da atividade ou cole o link (ou escolha o print do mapa oficial). Sem nenhum dos dois, faça o vídeo em linha do tempo.");
   if (!LINHA && !ACV && traj === "mapa" && !mapa) return aviso("Escolha o print do mapa oficial.");
