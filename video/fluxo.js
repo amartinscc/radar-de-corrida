@@ -220,6 +220,8 @@
     },
     cupom: () => cupom,
     revisar(o) {
+      const M = window.RadarMetricas, mp = () => ({ produto: /corrida/.test(location.pathname) ? "corrida" : "hyrox", tipo: o.dados && o.dados.tipo, versao: (o.dados && o.dados.versao) || new URLSearchParams(location.search).get("versao") || undefined, total: o.total, cupom: cupom ? 1 : 0 });
+      if (M) M.cap("formulario_envio", mp());
       mostraForm(false);
       const extras = o.extras || [];
       const tot = o.total + extras.reduce((t, x) => t + x.valor, 0);
@@ -256,6 +258,7 @@
           try { localStorage.setItem(CHAVE, JSON.stringify({ id: j.id, email: o.dados.email, tipo: o.dados.tipo, t: Date.now(), prazo: o.prazo || "48 horas" })); } catch (e) {}
           limpaRascunho();
           bt.textContent = "Abrindo o pagamento…";
+          if (M) M.cap("ida_pagamento", mp(), true);
           location.href = checkout(o.cod, o.dados.email, o.dados.nome);
         } catch (x) {
           msg.className = "msg err"; msg.textContent = x.message + " Tente de novo em instantes.";
