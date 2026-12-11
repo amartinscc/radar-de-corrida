@@ -123,5 +123,5 @@ document.querySelectorAll(".pv video").forEach(v=>v.addEventListener("play",()=>
 <script>/* ?cupom=CODIGO: aplica o cupom em todos os botões de compra (testes e parcerias) */
 (function(){var c=new URLSearchParams(location.search).get("cupom");if(!c||!/^[A-Za-z0-9_-]{3,30}$/.test(c))return;
 document.querySelectorAll('a[href*="pay.kiwify.com.br/"],a[href^="/video/"],a[href^="/corrida/enviar/"]').forEach(function(a){var u=new URL(a.href,location.href);u.searchParams.set(a.href.indexOf("kiwify")>0?"coupon":"cupom",c.toUpperCase());a.href=u.toString();});})();</script>
-<script src="/video/metricas.js?v=20261211"></script>
+<script src="/video/metricas.js?v=20261211b"></script>
 </body></html>

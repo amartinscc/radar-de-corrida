@@ -21,7 +21,7 @@ document.addEventListener('click',function(ev){
   if(u.host!==location.host||!FORM.test(u.pathname)||FORM.test(path))return;
   var todos=[].slice.call(document.querySelectorAll('a[href]')).filter(function(x){try{var v=new URL(x.href,location.href);return v.host===location.host&&FORM.test(v.pathname);}catch(e){return false;}});
   var sec=a.closest('[data-pos]')||a.closest('section[id],div[id]');
-  cap('montar_clique',{produto:produto,plano:a.dataset.plano||u.searchParams.get('tipo')||'amigos',versao:u.searchParams.get('versao')||(produto==='corrida'?'mapa':undefined),posicao:(a.dataset.pos||(sec&&sec.dataset&&sec.dataset.pos)||secao(a)),ordem:todos.indexOf(a)+1,texto:(a.textContent||'').trim().slice(0,40),y_pct:Math.round(100*(a.getBoundingClientRect().top+scrollY)/document.documentElement.scrollHeight)},true);
+  cap('montar_clique',{produto:produto,plano:a.dataset.plano||u.searchParams.get('tipo')||'amigos',versao:u.searchParams.get('versao')||(produto==='corrida'?'mapa':undefined),posicao_botao:(a.dataset.pos||(sec&&sec.dataset&&sec.dataset.pos)||secao(a)),ordem:todos.indexOf(a)+1,texto:(a.textContent||'').trim().slice(0,40),y_pct:Math.round(100*(a.getBoundingClientRect().top+scrollY)/document.documentElement.scrollHeight)},true);
 },true);
 /* Formulários: primeiro toque/digitação = início */
 if(FORM.test(path)){
