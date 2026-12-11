@@ -516,5 +516,15 @@
    "resultado": "não testado no carrinho hoje; vale em todo o site pela Awin",
    "produto": "On Running"
   }
+ ],
+ "2026-12-11 12h25": [
+  {
+   "loja": "Netshoes",
+   "cupom": "DATADUPLA (banner 12.12: 12% acima de R$ 99)",
+   "resultado": "'Carrinho não elegível à promoção'",
+   "produto": "Tênis Adidas Latin Run 3.0 tam. 40 + Fila Speedrocker Skyfoam M tam. 39 (vendidos pela Netshoes)",
+   "valor_total": 799.98,
+   "testado_em": "carrinho 12h25, itens adicionados e removidos (carrinho vazio no fim)"
+  }
  ]
 }
