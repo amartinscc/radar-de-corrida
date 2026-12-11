@@ -243,6 +243,12 @@ Leia este arquivo antes de mexer no radar. Atualize-o sempre que mudar regras, t
 - Exemplos: Fernanda (individual) e Simone + Fernanda (dupla), com autorização delas informada pelo Leandro em 03/12; grupo com atletas fictícios.
 - Pedido pago entra como status 'montar_trajeto' e avisa radardecorrida@gmail.com; a montagem do trajeto ainda não é automática.
 
+## Páginas de venda do vídeo do percurso · visual novo (11/12/2026)
+- Reels das páginas trocados pela versão "site 720" do visual novo: corrida/v/reels.mp4 e percurso/v/reels.mp4 (endereço com ?v=20261211). Não voltar os arquivos antigos.
+- Métricas (PostHog) em video/metricas.js, carregado em /corrida/, /percurso/ e nos formulários (/corrida/enviar/, /video/, /video/amigos/): montar_clique (produto, plano, versao, posicao_botao, ordem, y_pct), formulario_inicio, formulario_envio e ida_pagamento (ganchos em video/fluxo.js). Não remover nem renomear.
+- Proposta da página nova em teste (noindex, não divulgar): /corrida/proposta/ e /percurso/proposta/, gerada por ferramentas/gerar_proposta_percurso.py a partir das páginas no ar. Só vira página oficial depois do OK do Leandro e da aprovação da Aline. A garantia "o Radar refaz sem custo" precisa do OK do Leandro.
+- Vídeos de exemplo (v/individual.mp4 etc.) ainda no visual antigo: trocar um a um quando a sessão do robô gerar cada versão aprovada. Vídeo de instrução (como-funciona): só trocar o vídeo dentro do celular, depois do OK do Leandro; nunca gerar nem editar a personagem.
+
 ## /teste (página de testes, noindex, não divulgar)
 - radardecorrida.com.br/teste/ lista os 11 produtos com link de compra já com ?coupon=RADARTESTE.
 - Cupom RADARTESTE em todos os produtos: 83% (79% no Individual com mapa e 74% no Individual linha do tempo, limite da Kiwify). Remover o cupom e a página ao fim dos testes.
