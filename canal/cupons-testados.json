@@ -493,5 +493,28 @@
    "resultado": "não testado (só tamanhos 35 e 39)",
    "testado_em": "—"
   }
+ ],
+ "2026-12-11 08h50": [
+  {
+   "loja": "Decathlon",
+   "cupom": "CORRE15",
+   "resultado": "vale: 15% (R$ 449,99 -> R$ 382,49; desconto R$ 67,50 no carrinho)",
+   "produto": "Tênis Olympikus Corre 5 Vanderlei marrom tam. 41 (vendido e entregue pela Decathlon)",
+   "valor_total": 382.49,
+   "tamanhos": "35 a 44",
+   "testado_em": "carrinho do site 08h50, item adicionado e removido (o carrinho já tinha outro item, que ficou como estava)"
+  },
+  {
+   "loja": "Netshoes/Zattini",
+   "cupom": "BEMVINDO10 / PRIMEIRA10 / TOPZAT (API Rakuten)",
+   "resultado": "não testado: primeira compra / lista específica",
+   "produto": "—"
+  },
+  {
+   "loja": "Lauri Esporte",
+   "cupom": "NATAL10 (API Awin)",
+   "resultado": "não testado no carrinho hoje; vale em todo o site pela Awin",
+   "produto": "On Running"
+  }
  ]
 }

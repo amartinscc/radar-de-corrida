@@ -861,5 +861,27 @@
    "radar": null,
    "resultado": "sem parceira"
   }
+ ],
+ "2026-12-11 08h45": [
+  {
+   "modelo": "Qiaodan TG Leili 2.0",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 719.1,
+    "cupom": "ACASADOATLETA"
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  },
+  {
+   "modelo": "Li-Ning Feidian 6 Challenger",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 539.1,
+    "cupom": "ACASADOATLETA"
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  }
  ]
 }
