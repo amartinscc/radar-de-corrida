@@ -11,3 +11,9 @@ A primeira tela tem de prender a atenção nos 3 primeiros segundos: animação 
   Exemplos: `exemplo-sled-push.json`, `exemplo-wallball.json`. Música própria do Radar (`midia/bomdia/musica.mp3`).
 - Variar as poses: não repetir sempre as mesmas imagens; usar também Reações (R02, R05, R07–R10), Bastidores e CrossFit.
 - As artes da personagem NUNCA vão para este repositório (é público).
+
+## Pancadão no final de TODO vídeo (Regra 15, Leandro, 12/12/2026)
+Todo vídeo da agência (Reels, story em vídeo, vídeos de página e de anúncio) fecha com o pancadão, sem depender de pedido:
+nos últimos ~2 s a logo oficial entra de golpe (escala ~2,2 → 1 em 0,12 s), flash branco que some em ~0,3 s, tremida de ~0,45 s
+e o som de impacto (`python3 src/reels/pancadao.py hit.wav <duração> <segundo da batida>`), com a música baixando ~0,6 s antes.
+Logo Radar de Corrida (`src/instagram/logo-radar.png`) em corrida/geral; Radar HYROX (prata metálico) em HYROX. Sem pancadão, não vai para aprovação.
