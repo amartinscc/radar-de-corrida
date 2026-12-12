@@ -51,7 +51,7 @@ def gera(nome):
     # 8. Sem risco antes das dúvidas
     risco = '''<div class="card risco"><h2>Sem risco</h2><ul class="ok">
 <li><b>Tempo e colocação vêm do resultado oficial</b>: os números do vídeo são os da prova.</li>
-<li><b>Saiu com erro? O Radar refaz sem custo.</b></li>
+<li><b>Algum dado saiu errado por falha nossa? A gente corrige e reenvia sem custo.</b></li>
 <li><b>Feito pelo Radar de Corrida</b>, que acompanha as provas do Brasil todo dia.</li>
 </ul></div>
 
