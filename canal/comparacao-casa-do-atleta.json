@@ -1,184 +1,4 @@
 {
- "2026-12-03 10h05": [
-  {
-   "modelo": "Olympikus Corre 5 (Guaraná / todas as cores)",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 404.92,
-    "cupom": "CYBER10 (Pix; R$ 449,91 no cartão)"
-   },
-   "radar": {
-    "loja": "Mercado Livre",
-    "preco_final": 529.99,
-    "cupom": null,
-    "link": "https://www.mercadolivre.com.br/tenis-olympikus-corre-5-feminino/up/MLBU4566714337"
-   },
-   "resultado": "acima",
-   "obs": "Fut Fanatics não lida com cupom nesta rodada; sem cupom testado"
-  },
-  {
-   "modelo": "Asics Gel-Nimbus 28",
-   "genero": "Feminino",
-   "casa": {
-    "preco": 699.99,
-    "cupom": null
-   },
-   "radar": {
-    "loja": "Netshoes",
-    "preco_final": 799.88,
-    "cupom": null,
-    "link": "https://www.netshoes.com.br/p/tenis-asics-gelnimbus-28-feminino-SG4-01UF-384"
-   },
-   "resultado": "acima"
-  },
-  {
-   "modelo": "New Balance FuelCell Rebel V5",
-   "genero": "Feminino",
-   "casa": {
-    "preco": 566.92,
-    "cupom": "CYBER10 (Pix; R$ 629,91 no cartão)"
-   },
-   "radar": {
-    "loja": "Mercado Livre",
-    "preco_final": 731.49,
-    "cupom": null,
-    "link": "https://www.mercadolivre.com.br/tenis-new-balance-fuelcell-rebel-v5-feminino/up/MLBU3976385806"
-   },
-   "resultado": "acima"
-  },
-  {
-   "modelo": "Asics Gel-Pulse 17",
-   "genero": "Masculino",
-   "casa": {
-    "preco": 269.99,
-    "cupom": "ACASADOATLETA (só 41, 42, 43)"
-   },
-   "radar": {
-    "loja": "Amazon",
-    "preco_final": 284.99,
-    "cupom": null,
-    "link": "https://www.amazon.com.br/dp/B0H9BXP3CP"
-   },
-   "resultado": "acima"
-  },
-  {
-   "modelo": "adidas Adizero Adios Pro 5",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 2199.99,
-    "cupom": null
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  },
-  {
-   "modelo": "Nike Alphafly 4",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 2256.24,
-    "cupom": "PRIMEIRACOMPRA (Pix, só app)"
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  },
-  {
-   "modelo": "Li-Ning Red Hare 9 / Anta Zone 2 / Anta C202 7 / Anta C202 G9 2.0 / Qiaodan Feiying Plaid 2.0 / Dynafish Xiaonian",
-   "genero": "Unissex",
-   "casa": {
-    "preco": null,
-    "cupom": "ACASADOATLETA"
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  }
- ],
- "2026-12-04 08h55": [
-  {
-   "modelo": "Olympikus Corre 5",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 372.52,
-    "cupom": "CYBER10 (Pix; R$ 413,91 cartão)"
-   },
-   "radar": {
-    "loja": "Netshoes",
-    "preco_final": 474.99,
-    "cupom": null,
-    "link": "https://www.netshoes.com.br/p/tenis-olympikus-corre-5-SE7-0803-006"
-   },
-   "resultado": "acima"
-  },
-  {
-   "modelo": "Olympikus Corre Trilha 3",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 364.42,
-    "cupom": "CYBER10 (Pix; R$ 404,91 cartão)"
-   },
-   "radar": {
-    "loja": "Amazon",
-    "preco_final": 398.99,
-    "cupom": null,
-    "link": "https://www.amazon.com.br/dp/B0H6SKH17R"
-   },
-   "resultado": "acima"
-  },
-  {
-   "modelo": "Mizuno Neo Vista 3",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 800.99,
-    "cupom": "ATLETA (Pix)"
-   },
-   "radar": {
-    "loja": "Mizuno",
-    "preco_final": 1399.99,
-    "cupom": null,
-    "link": "https://mizuno.com.br"
-   },
-   "resultado": "acima"
-  },
-  {
-   "modelo": "adidas Adizero Evo SL 2",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 1199.99,
-    "cupom": null
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  },
-  {
-   "modelo": "adidas Adizero Adios Pro 5 New York",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 2199.99,
-    "cupom": null
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  },
-  {
-   "modelo": "Nike Alphafly 4",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 2374.99,
-    "cupom": "Pix"
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  },
-  {
-   "modelo": "Qiaodan Leili 2.0 GT",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 719.1,
-    "cupom": "ACASADOATLETA (Pix)"
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  }
- ],
  "2026-12-05 08h50": [
   {
    "modelo": "adidas Adizero Drive RC",
@@ -879,6 +699,83 @@
    "casa": {
     "preco": 539.1,
     "cupom": "ACASADOATLETA"
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  }
+ ],
+ "2026-12-12 09h40": [
+  {
+   "modelo": "ASICS Megablast",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 1179.0,
+    "cupom": "ATLETA"
+   },
+   "radar": {
+    "loja": "Netshoes",
+    "preco_final": 1380.96,
+    "cupom": null,
+    "link": "https://www.netshoes.com.br/p/tenis-asics-megablast-unissex-SG4-022N-260"
+   },
+   "resultado": "acima"
+  },
+  {
+   "modelo": "New Balance FuelCell Rebel V5",
+   "genero": "Masculino",
+   "casa": {
+    "preco": 554.32,
+    "cupom": "PROMO12"
+   },
+   "radar": {
+    "loja": "Decathlon",
+    "preco_final": 599.99,
+    "cupom": null,
+    "link": "https://www.decathlon.com.br/tenis-new-balance-fuelcell-rebel-v5-2146028126/p"
+   },
+   "resultado": "acima"
+  },
+  {
+   "modelo": "adidas Latin Run 3.0",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 256.39,
+    "cupom": "ACASADOATLETA"
+   },
+   "radar": {
+    "loja": "Netshoes",
+    "preco_final": 299.99,
+    "cupom": null,
+    "link": "https://www.netshoes.com.br/p/tenis-adidas-latin-run-3-0-unissex-FBA-86EX-026"
+   },
+   "resultado": "acima"
+  },
+  {
+   "modelo": "Fila Speedrocker Skyfoam",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 499.99,
+    "cupom": null
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  },
+  {
+   "modelo": "Fila Racer Speedzone TR",
+   "genero": "Masculino",
+   "casa": {
+    "preco": 299.99,
+    "cupom": null
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  },
+  {
+   "modelo": "Li-Ning, Qiaodan, Anta, 361°, Xtep, Irunsvan, Dynafish (11 modelos, cupom SUPERCASA)",
+   "genero": "Unissex",
+   "casa": {
+    "preco": null,
+    "cupom": "SUPERCASA"
    },
    "radar": null,
    "resultado": "sem parceira"
