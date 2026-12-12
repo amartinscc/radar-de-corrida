@@ -51,6 +51,7 @@ main{padding:22px max(5vw,16px);max-width:1280px;margin:0 auto}
 .col h2 .n{margin-left:auto;font:700 13px/1 "Plus Jakarta Sans";background:var(--card);border-radius:999px;padding:5px 10px;color:var(--muted)}
 .col .dica{font-size:13px;color:var(--muted);margin:0 6px 12px}
 .ponto{width:10px;height:10px;border-radius:50%;background:var(--lilac);flex:none}
+[data-c=reprovados] .ponto{background:#D93025}[data-c=reprovados] .cartao{border-left-color:#D93025}.col[data-c=reprovados]{background:light-dark(#FBECEB,#2A1517)}
 [data-c=pendencias] .ponto{background:var(--orange)}[data-c=aprovados] .ponto{background:var(--green)}
 .lista{display:grid;gap:10px}
 .vazio{border:2px dashed var(--line);border-radius:14px;padding:20px 14px;text-align:center;color:var(--muted);font-size:14px}
@@ -81,7 +82,7 @@ label.pend{display:block;margin-top:12px;font-size:13px;font-weight:600;color:li
 textarea{width:100%;margin-top:6px;min-height:84px;resize:vertical;font:16px/1.45 "Plus Jakarta Sans",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--orange);border-radius:10px;padding:10px}
 textarea.erro{box-shadow:0 0 0 3px rgba(255,122,47,.35)}
 .mover{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
-.mover button{flex:1 1 0;min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 13px "Plus Jakarta Sans";cursor:pointer;padding:6px 8px}
+.mover button{flex:1 1 auto;min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 13px "Plus Jakarta Sans";cursor:pointer;padding:6px 8px}
 .mover button[aria-pressed=true]{background:var(--plum);border-color:var(--plum);color:#fff}
 button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--lilac);outline-offset:2px}
 .barra{position:fixed;left:0;right:0;bottom:0;background:var(--plum);color:#F4EEF6;padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:14px;flex-wrap:wrap;z-index:5}
@@ -159,10 +160,11 @@ const COLS = [
   { c: 'aline', nome: 'Para Aline', dica: 'Peças novas esperando sua análise.' },
   { c: 'pendencias', nome: 'Pendências', dica: 'Precisa de ajuste: escreva o que corrigir.' },
   { c: 'aprovados', nome: 'Aprovados', dica: 'Pode seguir como está.' },
+  { c: 'reprovados', nome: 'Reprovados', dica: 'Não vai ao ar. Se quiser, diga o motivo.' },
   { c: 'ajustando', nome: 'Aguardando ajuste', dica: 'A agência está corrigindo. Volta para você quando estiver pronto.', fixa: true }
 ];
 const ZAP = '5521920509729';
-const curto = { aline: 'Para Aline', pendencias: 'Pendência', aprovados: 'Aprovado' };
+const curto = { aline: 'Para Aline', pendencias: 'Pendência', aprovados: 'Aprovado', reprovados: 'Reprovado' };
 const MOVEIS = COLS.filter(k => !k.fixa);
 /* chave: vem no link (#k=...) e fica guardada no aparelho */
 let K = '';
@@ -176,7 +178,7 @@ const msg = (t, ok) => { const a = $('#aviso'); a.hidden = !t; a.textContent = t
 
 function midia(p) {
   const m = p.midia || [];
-  if (!m.length) return '<p class="sem-midia">A mídia desta peça ainda não foi anexada. Peça à agência antes de aprovar.</p>';
+  if (!m.length) return /https?:\/\//.test(p.descricao || '') ? '' : '<p class="sem-midia">A mídia desta peça ainda não foi anexada. Peça à agência antes de aprovar.</p>';
   const v = m.filter(x => x.tipo === 'video'), f = m.filter(x => x.tipo !== 'video');
   return `<div class="midia">
     ${v.map(x => `<iframe src="https://drive.google.com/file/d/${esc(x.id)}/preview" allow="autoplay" loading="lazy" title="Vídeo da peça"></iframe>`).join('')}
@@ -201,7 +203,7 @@ function cartao(p) {
     </div>
     <button class="alca" type="button" data-arrastar="${esc(p.id)}" aria-label="Arrastar" title="Arrastar"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><g fill="currentColor"><circle cx="7" cy="4" r="1.7"/><circle cx="13" cy="4" r="1.7"/><circle cx="7" cy="10" r="1.7"/><circle cx="13" cy="10" r="1.7"/><circle cx="7" cy="16" r="1.7"/><circle cx="13" cy="16" r="1.7"/></g></svg></button></div>
     ${midia(p)}
-    ${p.descricao ? `<p class="desc">${esc(p.descricao)}</p>` : ''}
+    ${p.descricao ? `<p class="desc">${esc(p.descricao).replace(/https?:\/\/[^\s<|]+/g, u => `<a href="${u}" target="_blank" rel="noopener">${u.replace(/^https?:\/\//, '')}</a>`)}</p>` : ''}
     ${p.legenda ? `<details class="leg"><summary>Ver a legenda</summary><p>${esc(p.legenda)}</p></details>` : ''}
     ${c === 'pendencias' ? `<label class="pend" for="p-${esc(p.id)}">O que precisa ser corrigido?</label>
       <textarea id="p-${esc(p.id)}" data-id="${esc(p.id)}" placeholder="Ex.: trocar a música, aumentar a legenda, conferir o preço…">${esc(e.ajuste)}</textarea>
@@ -210,6 +212,8 @@ function cartao(p) {
         <button type="button" data-depois="${esc(p.id)}" data-v="rever" aria-pressed="${e.depois !== 'publicar'}">Quero ver de novo</button>
         <button type="button" data-depois="${esc(p.id)}" data-v="publicar" aria-pressed="${e.depois === 'publicar'}">Pode publicar</button>
       </div>` : ''}
+    ${c === 'reprovados' ? `<label class="pend" for="p-${esc(p.id)}">Motivo (opcional)</label>
+      <textarea id="p-${esc(p.id)}" data-id="${esc(p.id)}" placeholder="Ex.: não combina com o Radar, assunto repetido…">${esc(e.ajuste)}</textarea>` : ''}
     ${c === 'aprovados' ? `<p class="depois">Quando publicar:</p>
       <div class="chave" role="group">
         <button type="button" data-quando="${esc(p.id)}" data-v="programado" aria-pressed="${e.quando !== 'agora'}">No horário programado</button>
@@ -229,7 +233,7 @@ function render() {
   }).join('');
   if (foco) { const t = document.querySelector(`textarea[data-id="${CSS.escape(foco)}"]`); if (t) { t.focus(); t.setSelectionRange(t.value.length, t.value.length); } }
   const n = c => pecas.filter(p => colDe(p) === c).length;
-  $('#resumo').innerHTML = `<b>${n('aprovados')}</b> aprovado(s) · <b>${n('pendencias')}</b> com pendência · <b>${n('aline')}</b> para analisar · <b>${n('ajustando')}</b> em ajuste`;
+  $('#resumo').innerHTML = `<b>${n('aprovados')}</b> aprovado(s) · <b>${n('pendencias')}</b> com pendência · <b>${n('reprovados')}</b> reprovado(s) · <b>${n('aline')}</b> para analisar · <b>${n('ajustando')}</b> em ajuste`;
 }
 function mover(id, para) { estado(id).coluna = para; guardar(); render(); if (para === 'pendencias') setTimeout(() => document.querySelector(`textarea[data-id="${CSS.escape(id)}"]`)?.focus(), 30); }
 
@@ -265,10 +269,11 @@ async function api(acao, corpo) {
 $('#enviar').addEventListener('click', async () => {
   const ap = pecas.filter(p => colDe(p) === 'aprovados');
   const pe = pecas.filter(p => colDe(p) === 'pendencias');
+  const rp = pecas.filter(p => colDe(p) === 'reprovados');
   const falta = pe.filter(p => !estado(p.id).ajuste.trim());
   if (falta.length) { falta.forEach(p => document.querySelector(`textarea[data-id="${CSS.escape(p.id)}"]`)?.classList.add('erro'));
     document.querySelector(`textarea[data-id="${CSS.escape(falta[0].id)}"]`)?.focus(); msg('Falta escrever o que corrigir em ' + (falta.length === 1 ? '1 peça' : falta.length + ' peças') + ' de Pendências.'); return; }
-  if (!ap.length && !pe.length) { msg('Leve ao menos uma peça para Aprovados ou Pendências antes de enviar.'); return; }
+  if (!ap.length && !pe.length && !rp.length) { msg('Leve ao menos uma peça para Aprovados, Pendências ou Reprovados antes de enviar.'); return; }
   const agora = ap.filter(p => estado(p.id).quando === 'agora');
   let txtAgora = '';
   if (agora.length) {
@@ -279,7 +284,7 @@ $('#enviar').addEventListener('click', async () => {
   }
   const b = $('#enviar'); b.disabled = true; b.textContent = 'Enviando…';
   try {
-    const decisoes = [...ap.map(p => ({ id: p.id, decisao: 'aprovado', agora: estado(p.id).quando === 'agora' })), ...pe.map(p => ({ id: p.id, decisao: 'ajuste', ajuste: estado(p.id).ajuste.trim(), depois: estado(p.id).depois }))];
+    const decisoes = [...ap.map(p => ({ id: p.id, decisao: 'aprovado', agora: estado(p.id).quando === 'agora' })), ...pe.map(p => ({ id: p.id, decisao: 'ajuste', ajuste: estado(p.id).ajuste.trim(), depois: estado(p.id).depois })), ...rp.map(p => ({ id: p.id, decisao: 'reprovado', ajuste: estado(p.id).ajuste.trim() }))];
     const r = await api('decisoes', { decisoes });
     if (!r.ok) throw new Error(r.erro || 'erro');
     r.gravados.forEach(id => delete rascunho[id]); guardar();
@@ -290,12 +295,12 @@ $('#enviar').addEventListener('click', async () => {
   b.disabled = false; b.textContent = 'Enviar para a agência';
 });
 
-function nomeStatus(s) { return ({ ideia: 'ideia', producao: 'em produção', aprovacao: 'para você aprovar', ajuste: 'em ajuste', aprovada: 'aprovada', publicada: 'publicada', pausada: 'pausada', 'aguardando Aline': 'aguardando você' })[s] || s; }
+function nomeStatus(s) { return ({ ideia: 'ideia', producao: 'em produção', aprovacao: 'para você aprovar', ajuste: 'em ajuste', aprovada: 'aprovada', publicada: 'publicada', pausada: 'pausada', 'aguardando Aline': 'aguardando você', reprovada: 'reprovada' })[s] || s; }
 async function cronograma() {
   $('#semana').innerHTML = '<div class="aviso">Carregando o cronograma…</div>';
   try {
     const r = await api('cronograma'); if (!r.ok) throw new Error(r.erro);
-    const it = r.itens.filter(x => x['Data'] && !['cancelada', 'concluida'].includes(x['Status'])).sort((a, b) => (a['Data'] + a['Hora']).localeCompare(b['Data'] + b['Hora']));
+    const it = r.itens.filter(x => x['Data'] && !['cancelada', 'concluida', 'reprovada'].includes(x['Status'])).sort((a, b) => (a['Data'] + a['Hora']).localeCompare(b['Data'] + b['Hora']));
     const dias = {}; it.forEach(x => (dias[x['Data']] = dias[x['Data']] || []).push(x));
     $('#semana').innerHTML = Object.keys(dias).slice(0, 16).map(d => `<div class="dia"><h3>${new Date(d + 'T12:00:00').toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: '2-digit' })}</h3>
       ${dias[d].map(x => `<div class="item"><span class="h">${esc(x['Hora'] || '—')}</span><div><div class="t">${esc(x['Título'])}</div><div class="s">${esc(x['Formato'])} · ${esc(x['Pilar'])}</div></div><span class="st ${esc(x['Status'])}">${esc(nomeStatus(x['Status']))}</span></div>`).join('')}</div>`).join('') || '<div class="aviso">Nada programado ainda.</div>';
