@@ -135,18 +135,6 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid va
   <div class="res" id="resumo"></div>
   <button class="btn" id="enviar" type="button">Enviar para a agência</button>
 </div>
-<div class="modal" id="mAgora" role="dialog" aria-modal="true" aria-labelledby="mAgoraT">
-  <div class="caixa">
-    <h2 id="mAgoraT">Mensagem copiada ✓</h2>
-    <p style="margin:0">Cole na conversa com a <b>central no WhatsApp</b> da agência para postar agora:</p>
-    <pre id="txtAgora"></pre>
-    <div class="acoes">
-      <a class="btn" id="zapAgora" href="#" target="_blank" rel="noopener">Abrir o WhatsApp da agência</a>
-      <button class="btn sec" id="copiarAgora" type="button">Copiar de novo</button>
-      <button class="btn sec" id="fecharAgora" type="button">Fechar</button>
-    </div>
-  </div>
-</div>
 <div class="modal" id="zoom" role="dialog" aria-modal="true" aria-label="Foto ampliada">
   <button class="btn fechar" id="zoomFechar" type="button">Fechar</button>
   <img id="zoomImg" alt="">
@@ -163,7 +151,6 @@ const COLS = [
   { c: 'reprovados', nome: 'Reprovados', dica: 'Não vai ao ar. Se quiser, diga o motivo.' },
   { c: 'ajustando', nome: 'Aguardando ajuste', dica: 'A agência está corrigindo. Volta para você quando estiver pronto.', fixa: true }
 ];
-const ZAP = '5521920509729';
 const curto = { aline: 'Para Aline', pendencias: 'Pendência', aprovados: 'Aprovado', reprovados: 'Reprovado' };
 const MOVEIS = COLS.filter(k => !k.fixa);
 /* chave: vem no link (#k=...) e fica guardada no aparelho */
@@ -258,8 +245,6 @@ document.addEventListener('click', e => {
   const a = e.target.closest('[data-aba]'); if (a) aba(a.dataset.aba);
 });
 $('#zoomFechar').addEventListener('click', () => $('#zoom').classList.remove('aberto'));
-$('#fecharAgora').addEventListener('click', () => $('#mAgora').classList.remove('aberto'));
-$('#copiarAgora').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('#txtAgora').textContent); $('#copiarAgora').textContent = 'Copiado ✓'; } catch (e) { $('#copiarAgora').textContent = 'Selecione o texto e copie'; } });
 document.addEventListener('input', e => { const t = e.target.closest('textarea[data-id]'); if (!t) return; t.classList.remove('erro'); estado(t.dataset.id).ajuste = t.value; guardar(); });
 
 async function api(acao, corpo) {
@@ -275,22 +260,14 @@ $('#enviar').addEventListener('click', async () => {
     document.querySelector(`textarea[data-id="${CSS.escape(falta[0].id)}"]`)?.focus(); msg('Falta escrever o que corrigir em ' + (falta.length === 1 ? '1 peça' : falta.length + ' peças') + ' de Pendências.'); return; }
   if (!ap.length && !pe.length && !rp.length) { msg('Leve ao menos uma peça para Aprovados, Pendências ou Reprovados antes de enviar.'); return; }
   const agora = ap.filter(p => estado(p.id).quando === 'agora');
-  let txtAgora = '';
-  if (agora.length) {
-    txtAgora = `🚨 *POSTAR AGORA* (quadro da Aline, ${new Date().toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })})\n` +
-      agora.map(p => `• ${p.formato ? p.formato + ' ' : ''}"${p.titulo}"\n   ID: ${p.id}`).join('\n') +
-      `\nJá aprovado e marcado na planilha com Dono = central. Central: reservar, conferir e publicar agora; depois registrar o link.`;
-    try { await navigator.clipboard.writeText(txtAgora); } catch (err) { /* o botão Copiar de novo resolve */ }
-  }
   const b = $('#enviar'); b.disabled = true; b.textContent = 'Enviando…';
   try {
     const decisoes = [...ap.map(p => ({ id: p.id, decisao: 'aprovado', agora: estado(p.id).quando === 'agora' })), ...pe.map(p => ({ id: p.id, decisao: 'ajuste', ajuste: estado(p.id).ajuste.trim(), depois: estado(p.id).depois })), ...rp.map(p => ({ id: p.id, decisao: 'reprovado', ajuste: estado(p.id).ajuste.trim() }))];
     const r = await api('decisoes', { decisoes });
     if (!r.ok) throw new Error(r.erro || 'erro');
     r.gravados.forEach(id => delete rascunho[id]); guardar();
-    msg(`Recebido pela agência ✓ ${r.gravados.length} decisão(ões) gravada(s) às ${new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}. O Leandro foi avisado por e-mail.`, true);
+    msg(`Recebido pela agência ✓ ${r.gravados.length} decisão(ões) gravada(s) às ${new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}. O Leandro foi avisado por e-mail.${agora.length ? ` 🚨 ${agora.length === 1 ? 'A peça marcada' : 'As ' + agora.length + ' peças marcadas'} "Postar agora" ${agora.length === 1 ? 'entra' : 'entram'} no ar em até 1 hora, sem você precisar mandar nada.` : ''}`, true);
     await carregar(true);
-    if (txtAgora) { $('#txtAgora').textContent = txtAgora; $('#zapAgora').href = `https://wa.me/${ZAP}?text=${encodeURIComponent(txtAgora)}`; $('#mAgora').classList.add('aberto'); }
   } catch (e) { msg('Não consegui enviar agora (' + e.message + '). Suas escolhas continuam salvas neste aparelho: tente de novo em instantes.'); }
   b.disabled = false; b.textContent = 'Enviar para a agência';
 });
