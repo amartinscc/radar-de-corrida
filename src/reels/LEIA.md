@@ -13,7 +13,7 @@ A primeira tela tem de prender a atenção nos 3 primeiros segundos: animação 
 - As artes da personagem NUNCA vão para este repositório (é público).
 
 ## Pancadão no final de TODO vídeo (Regra 15, Leandro, 12/12/2026)
-Todo vídeo da agência (Reels, story em vídeo, vídeos de página e de anúncio) fecha com o pancadão, sem depender de pedido:
-nos últimos ~2 s a logo oficial entra de golpe (escala ~2,2 → 1 em 0,12 s), flash branco que some em ~0,3 s, tremida de ~0,45 s
-e o som de impacto (`python3 src/reels/pancadao.py hit.wav <duração> <segundo da batida>`), com a música baixando ~0,6 s antes.
+Todo vídeo da agência (Reels, story em vídeo, vídeos de página e de anúncio) fecha com o pancadão trazendo a logo do Radar: é a marca dos nossos vídeos. Não depende de pedido.
+O formato NÃO é congelado: pode ser parte da arte (a logo entrando de golpe dentro da última cena) ou uma tela final, como já fizemos; variar para não cansar.
+Sempre: impacto sonoro (`python3 src/reels/pancadao.py hit.wav <duração> <segundo da batida>` ou equivalente, música baixando ~0,6 s antes) + golpe visual na logo (entrada rápida, flash e/ou tremida).
 Logo Radar de Corrida (`src/instagram/logo-radar.png`) em corrida/geral; Radar HYROX (prata metálico) em HYROX. Sem pancadão, não vai para aprovação.
