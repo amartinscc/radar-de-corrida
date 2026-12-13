@@ -607,7 +607,7 @@ textarea.fld{min-height:96px;resize:vertical}
       (erro ? '<div class="aviso ver" role="alert">' + h(erro) + '</div>' : '') + '<div class="acoes"><button class="bt pri" data-a="r-criar">Criar senha</button></div></div></main>';
   };
   TR.carregando = function () { return '<main style="padding:40px"><h1>Abrindo o portal…</h1></main>'; };
-  TR.fora = function () { return '<main style="max-width:480px;margin:40px auto;padding:0 16px"><h1>' + (C.recemCriada ? 'Senha criada' : 'Esta conta ainda não faz parte da equipe') + '</h1>' + (C.recemCriada ? '<div class="aviso vd">Confirme o e-mail pelo link que acabou de chegar em ' + h(NU.email()) + '. Depois, avise a consultoria para liberar o seu acesso ao portal.</div>' : '<div class="aviso amb">O acesso ao portal é liberado pela consultoria para cada pessoa da equipe. Se já foi liberado, toque em Tentar de novo.</div><div class="acoes"><button class="bt pri" data-a="r-tentar">Tentar de novo</button></div>') + '<div class="acoes"><button class="bt" data-a="r-sair">Sair</button><button class="lnk" data-a="r-demo">Ver a demonstração do portal</button></div></main>'; };
+  TR.fora = function () { return '<main style="max-width:480px;margin:40px auto;padding:0 16px"><h1>' + (C.recemCriada ? 'Senha criada' : 'Esta conta ainda não faz parte da equipe') + '</h1>' + (C.recemCriada ? '<div class="aviso vd">Confirme o e-mail pelo link que acabou de chegar em ' + h(NU.email()) + '. Depois, avise a consultoria para liberar o seu acesso ao portal.</div>' : '<div class="aviso amb">O acesso ao portal é liberado pela consultoria para cada pessoa da equipe. Se já foi liberado, toque em Tentar de novo.</div><div class="acoes"><button class="bt pri" data-a="r-tentar">Tentar de novo</button></div>') + (NU.auth && NU.auth.currentUser && !NU.auth.currentUser.emailVerified ? '<div class="card"><b>Não chegou o e-mail de confirmação?</b><span class="sm">Olhe também no spam e em Promoções. O remetente é noreply@radardecorrida-app.firebaseapp.com.</span>' + (C.aviso ? '<div class="aviso vd" role="status">' + h(C.aviso) + '</div>' : '') + '<div class="acoes"><button class="bt" data-a="r-reenviar">Reenviar e-mail de confirmação</button></div></div>' : '') + '<div class="acoes"><button class="bt" data-a="r-sair">Sair</button><button class="lnk" data-a="r-demo">Ver a demonstração do portal</button></div></main>'; };
   TR.central = function () {
     var ag = C.alunos.filter(function (a) { return a.statusPlano === 'aguardando'; }), lib = C.alunos.filter(function (a) { return a.statusPlano === 'liberado'; });
     return pagina('central', '<div class="cab"><div><span class="eye">' + h(agora().data) + '</span><h1>Central de aprovação</h1></div><button class="bt" data-a="r-recarregar">Atualizar</button></div>' + (C.aviso ? feito(h(C.aviso)) : '') + (erro ? '<div class="aviso ver" role="alert">' + h(erro) + '</div>' : '') +
@@ -701,6 +701,9 @@ textarea.fld{min-height:96px;resize:vertical}
     },
     'r-criar-tela': function () { C.fase = 'criar'; desenhar(); },
     'r-voltar-login': function () { C.fase = 'login'; desenhar(); },
+    'r-reenviar': function () {
+      NU.reenviar().then(function () { C.aviso = 'E-mail reenviado para ' + NU.email() + '. Pode levar alguns minutos.'; desenhar(); }, function (x) { C.aviso = /too-many-requests/.test((x && x.code) || '') ? 'Já mandamos vários e-mails agora. Espere alguns minutos e tente de novo.' : 'Não deu certo agora. Tente de novo em instantes.'; desenhar(); });
+    },
     'r-tentar': function () { C.recemCriada = false; entrarReal(); },
     'r-esqueci': function () {
       var e = (document.getElementById('email').value || '').trim().toLowerCase();
