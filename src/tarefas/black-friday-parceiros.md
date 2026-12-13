@@ -1,6 +1,6 @@
 # Tarefa: Vigia de ofertas dos parceiros no Instagram (Black Friday)
 
-> **Regra geral (Leandro, 13/12/2026, vale para toda tarefa agendada):** se houver 2 ou mais navegadores com a extensão do Claude conectados ("Browser 1", "Browser 2"...), escolher SEMPRE o **Browser 1** (`select_browser` com o primeiro da lista), sem perguntar e sem parar a tarefa. A engrenagem não pode parar.
+> **Regra geral (Leandro, 13/12/2026, vale para toda tarefa agendada):** se houver 2 ou mais navegadores com a extensão do Claude conectados ("Browser 1", "Browser 2"...), escolher SEMPRE o **Browser 1** (`select_browser` com o primeiro da lista), sem perguntar e sem parar a tarefa. Se a conta necessária não estiver logada no Browser 1 (ex.: Meta pedindo login), usar o Browser 2 antes de desistir; os nomes "Browser 1/2" podem trocar de ordem entre os dias. A engrenagem não pode parar.
 
 
 Pedido do Leandro em 26/11/2026. Roda 3x por dia (10h07, 15h07, 20h07) até 01/12/2026.

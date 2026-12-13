@@ -1,6 +1,6 @@
 # Tarefa diária: painel de métricas do Radar (00h10)
 
-> **Regra geral (Leandro, 13/12/2026, vale para toda tarefa agendada):** se houver 2 ou mais navegadores com a extensão do Claude conectados ("Browser 1", "Browser 2"...), escolher SEMPRE o **Browser 1** (`select_browser` com o primeiro da lista), sem perguntar e sem parar a tarefa. A engrenagem não pode parar.
+> **Regra geral (Leandro, 13/12/2026, vale para toda tarefa agendada):** se houver 2 ou mais navegadores com a extensão do Claude conectados ("Browser 1", "Browser 2"...), escolher SEMPRE o **Browser 1** (`select_browser` com o primeiro da lista), sem perguntar e sem parar a tarefa. Se a conta necessária não estiver logada no Browser 1 (ex.: Meta pedindo login), usar o Browser 2 antes de desistir; os nomes "Browser 1/2" podem trocar de ordem entre os dias. A engrenagem não pode parar.
 
 
 Atualiza a página privada radardecorrida.com.br/painel/rc-5yecuqq3sbbk9h/ com os dados do PostHog até ontem.

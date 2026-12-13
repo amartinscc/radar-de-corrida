@@ -1,6 +1,6 @@
 # Instruções da tarefa "Achados do Radar (pelo PC)"
 
-> **Regra geral (Leandro, 13/12/2026, vale para toda tarefa agendada):** se houver 2 ou mais navegadores com a extensão do Claude conectados ("Browser 1", "Browser 2"...), escolher SEMPRE o **Browser 1** (`select_browser` com o primeiro da lista), sem perguntar e sem parar a tarefa. A engrenagem não pode parar.
+> **Regra geral (Leandro, 13/12/2026, vale para toda tarefa agendada):** se houver 2 ou mais navegadores com a extensão do Claude conectados ("Browser 1", "Browser 2"...), escolher SEMPRE o **Browser 1** (`select_browser` com o primeiro da lista), sem perguntar e sem parar a tarefa. Se a conta necessária não estiver logada no Browser 1 (ex.: Meta pedindo login), usar o Browser 2 antes de desistir; os nomes "Browser 1/2" podem trocar de ordem entre os dias. A engrenagem não pode parar.
 
 
 Este arquivo é a fonte das regras da tarefa agendada (desde 23/11/2026). O texto da tarefa só traz o token da API da Awin e manda ler e seguir este arquivo. Para mudar regras, edite aqui (e registre no RESUMO.md). Nunca grave o token da Awin neste arquivo nem em nenhum outro do repositório.
