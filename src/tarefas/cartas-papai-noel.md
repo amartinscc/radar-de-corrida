@@ -1,5 +1,8 @@
 # Série "Cartas ao Papai Noel" · dezembro/2026 (ideia do Leandro, 04/12/2026)
 
+> **Regra geral (Leandro, 13/12/2026, vale para toda tarefa agendada):** se houver 2 ou mais navegadores com a extensão do Claude conectados ("Browser 1", "Browser 2"...), escolher SEMPRE o **Browser 1** (`select_browser` com o primeiro da lista), sem perguntar e sem parar a tarefa. A engrenagem não pode parar.
+
+
 SÓ STORIES (regra do Leandro, 04/12/2026 19h55): todo dia, de 06/12 a 24/12 (e 25/12 de agradecimento), um story com a carta da personagem
 pedindo ao Papai Noel um artigo de corrida que ESTÁ EM PROMOÇÃO no Radar hoje, seguido de um story da promoção daquele item. Nada no feed.
 

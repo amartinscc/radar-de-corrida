@@ -1,5 +1,8 @@
 # Tarefa: Canal do WhatsApp do Radar ("Radar de Corrida")
 
+> **Regra geral (Leandro, 13/12/2026, vale para toda tarefa agendada):** se houver 2 ou mais navegadores com a extensão do Claude conectados ("Browser 1", "Browser 2"...), escolher SEMPRE o **Browser 1** (`select_browser` com o primeiro da lista), sem perguntar e sem parar a tarefa. A engrenagem não pode parar.
+
+
 Pedido do Leandro em 26/11/2026. Canal só de envio (sem interação), no número da agência. Quem posta é a central do
 WhatsApp (zap-claude) no PC do Leandro. As ofertas do Canal NÃO entram no site (o site não pode virar vitrine de vendas),
 salvo as que já são achados do site por outro motivo.

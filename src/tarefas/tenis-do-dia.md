@@ -1,5 +1,8 @@
 # Tarefa diária: Tênis do dia (@radardecorrida)
 
+> **Regra geral (Leandro, 13/12/2026, vale para toda tarefa agendada):** se houver 2 ou mais navegadores com a extensão do Claude conectados ("Browser 1", "Browser 2"...), escolher SEMPRE o **Browser 1** (`select_browser` com o primeiro da lista), sem perguntar e sem parar a tarefa. A engrenagem não pode parar.
+
+
 Formato desde 27/11/2026 (decisão do Leandro, "opção B / 1 por dia"): 1 tênis por dia (card "TÊNIS DO DIA" com link de compra) + 1 story final chamando para o Canal de ofertas no WhatsApp. Visual centralizado (padrão de qualquer compartilhamento, Leandro 27/11/2026). Não mudar o visual sem nova aprovação.
 Roda todo dia depois da atualização dos achados (11h37). Sem impulsionamento, nunca.
 

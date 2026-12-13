@@ -1,5 +1,8 @@
 # Tarefa: Vigia de ofertas dos parceiros no Instagram (Black Friday)
 
+> **Regra geral (Leandro, 13/12/2026, vale para toda tarefa agendada):** se houver 2 ou mais navegadores com a extensão do Claude conectados ("Browser 1", "Browser 2"...), escolher SEMPRE o **Browser 1** (`select_browser` com o primeiro da lista), sem perguntar e sem parar a tarefa. A engrenagem não pode parar.
+
+
 Pedido do Leandro em 26/11/2026. Roda 3x por dia (10h07, 15h07, 20h07) até 01/12/2026.
 Objetivo: os parceiros estão postando muitas ofertas no Instagram (feed e stories). Pegar as melhores antes dos concorrentes,
 conferir na loja e publicar como "Achado relâmpago" no @radardecorrida.

@@ -1,5 +1,8 @@
 # Tarefa semanal: Provas do fim de semana no Rio (@radardecorrida)
 
+> **Regra geral (Leandro, 13/12/2026, vale para toda tarefa agendada):** se houver 2 ou mais navegadores com a extensão do Claude conectados ("Browser 1", "Browser 2"...), escolher SEMPRE o **Browser 1** (`select_browser` com o primeiro da lista), sem perguntar e sem parar a tarefa. A engrenagem não pode parar.
+
+
 Decisão do Leandro (27/11/2026): o carrossel "Provas do fim de semana no Rio" sai TODA SEGUNDA-FEIRA no feed do @radardecorrida,
 com as provas de sexta a domingo DAQUELA semana (dá tempo de o seguidor se inscrever). É automático: NÃO passa pela aprovação da Aline.
 Sem impulsionar, sem collab, sem anúncio ("Talvez mais tarde" na oferta de anúncio).
