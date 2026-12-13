@@ -252,7 +252,7 @@ Leia este arquivo antes de mexer no radar. Atualize-o sempre que mudar regras, t
 
 ## /consultoria (app da consultoria para embarcados e portal da Aline) — oculto (noindex), versão de teste
 - Publicado em 13/12/2026 com o OK do Leandro ("No site do Radar"). **App do aluno:** radardecorrida.com.br/consultoria/ (instalável: `manifest.webmanifest`, `sw.js` guarda a página para abrir sem internet; ícones feitos do símbolo da logo oficial). **Portal da Aline:** radardecorrida.com.br/consultoria/portal/.
-- `noindex`, fora do sitemap, `Disallow: /consultoria/` no robots. Não divulgar nem pôr link em lugar nenhum. Versão de teste: dados fictícios, tudo fica no aparelho, nada é enviado; ainda não está ligada ao Firebase (projeto radardecorrida-app).
+- `noindex`, fora do sitemap, `Disallow: /consultoria/` no robots. Não divulgar nem pôr link em lugar nenhum. **Desde 13/12/2026 ligado ao Firebase (projeto radardecorrida-app):** o aluno entra só com convite (registrado pela equipe no portal), cria a senha e confirma o e-mail; cadastro, treinos, check-ins e mensagens vão para o banco; o portal só abre para quem está em /equipe (cadastrado pelo console). O botão "Ver a versão de demonstração" mostra a versão com dados fictícios, que fica só no aparelho.
 - **Nunca editar estes arquivos à mão:** são gerados pelo código do app (fora deste repositório, `build_site.py`). As tarefas do Radar não mexem nesta pasta. O `git add -A` delas é inofensivo aqui.
 - A configuração pública do Firebase (apiKey etc.) pode ficar nas páginas: não é segredo; quem protege os dados são as regras do banco. Nunca pôr chave de conta de serviço, token ou senha neste repositório.
 
