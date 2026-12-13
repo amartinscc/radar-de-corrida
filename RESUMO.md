@@ -250,6 +250,12 @@ Leia este arquivo antes de mexer no radar. Atualize-o sempre que mudar regras, t
 - Proposta da página nova em teste (noindex, não divulgar): /corrida/proposta/ e /percurso/proposta/, gerada por ferramentas/gerar_proposta_percurso.py a partir das páginas no ar. Só vira página oficial depois do OK do Leandro e da aprovação da Aline. Garantia (decidida em 11/12): "Algum dado saiu errado por falha nossa? A gente corrige e reenvia sem custo."
 - Vídeos de exemplo (v/individual.mp4 etc.) ainda no visual antigo: trocar um a um quando a sessão do robô gerar cada versão aprovada. Vídeo de instrução (como-funciona): só trocar o vídeo dentro do celular, depois do OK do Leandro; nunca gerar nem editar a personagem.
 
+## /consultoria (app da consultoria para embarcados e portal da Aline) — oculto (noindex), versão de teste
+- Publicado em 13/12/2026 com o OK do Leandro ("No site do Radar"). **App do aluno:** radardecorrida.com.br/consultoria/ (instalável: `manifest.webmanifest`, `sw.js` guarda a página para abrir sem internet; ícones feitos do símbolo da logo oficial). **Portal da Aline:** radardecorrida.com.br/consultoria/portal/.
+- `noindex`, fora do sitemap, `Disallow: /consultoria/` no robots. Não divulgar nem pôr link em lugar nenhum. Versão de teste: dados fictícios, tudo fica no aparelho, nada é enviado; ainda não está ligada ao Firebase (projeto radardecorrida-app).
+- **Nunca editar estes arquivos à mão:** são gerados pelo código do app (fora deste repositório, `build_site.py`). As tarefas do Radar não mexem nesta pasta. O `git add -A` delas é inofensivo aqui.
+- A configuração pública do Firebase (apiKey etc.) pode ficar nas páginas: não é segredo; quem protege os dados são as regras do banco. Nunca pôr chave de conta de serviço, token ou senha neste repositório.
+
 ## /teste (página de testes, noindex, não divulgar)
 - radardecorrida.com.br/teste/ lista os 11 produtos com link de compra já com ?coupon=RADARTESTE.
 - Cupom RADARTESTE em todos os produtos: 83% (79% no Individual com mapa e 74% no Individual linha do tempo, limite da Kiwify). Remover o cupom e a página ao fim dos testes.
