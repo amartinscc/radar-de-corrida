@@ -1,40 +1,6 @@
 {
- "conferido": "2026-12-07",
+ "conferido": "2026-12-14",
  "eventos": [
-  {
-   "titulo": "RUN'T Festival de Wellness: HYROX Training by Alcateia",
-   "academia": "RUN'T Festival (Alcateia)",
-   "tipo": "Treino aberto",
-   "bairro": "",
-   "cidade": "Salvador",
-   "uf": "BA",
-   "inicio": "2026-12-12",
-   "hora": "",
-   "valor": "",
-   "acesso": "Aberto ao público (inscrição no Sympla)",
-   "link": "https://www.sympla.com.br/evento/run-t-festival-de-wellness/3570428",
-   "fonte": "https://www.sympla.com.br/evento/run-t-festival-de-wellness/3570428",
-   "obs": "Estúdio de experiência HYROX Training dentro do festival, no Centro de Convenções Salvador; vagas com reserva pelo app da RUN'T.",
-   "lat": -12.9838,
-   "lng": -38.433
-  },
-  {
-   "titulo": "Canú Hyrox Experience",
-   "academia": "CrossFit Voice",
-   "tipo": "Treino aberto",
-   "bairro": "Morada de Laranjeiras",
-   "cidade": "Serra",
-   "uf": "ES",
-   "inicio": "2026-12-13",
-   "hora": "",
-   "valor": "Gratuito (levar 1 kg de alimento não perecível)",
-   "acesso": "Aberto ao público (inscrição no Sympla; vagas limitadas)",
-   "link": "https://www.sympla.com.br/evento/canu-hyrox-experience/3657529",
-   "fonte": "https://www.sympla.com.br/evento/canu-hyrox-experience/3657529",
-   "obs": "Treino funcional inspirado no HYROX promovido pela marca Canú; pede look Canú.",
-   "lat": -20.1942,
-   "lng": -40.221
-  },
   {
    "titulo": "Simulado HYROX Santa Romana",
    "academia": "Santa Romana (unidade City América; simulado inspirado no HYROX, não oficial)",
@@ -117,6 +83,23 @@
    "obs": "No Boulevard Shopping Belém.",
    "lat": -1.4462,
    "lng": -48.4871
+  },
+  {
+   "titulo": "VEM | Hyrox + Brunch (aula de HYROX para mulheres)",
+   "academia": "VEM - Vida em Movimento",
+   "tipo": "Aulão",
+   "bairro": "Alto do Ipiranga",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "inicio": "2027-01-30",
+   "hora": "14h às 18h30",
+   "valor": "",
+   "acesso": "Inscrição pela Sympla",
+   "link": "https://www.sympla.com.br/evento/lgc/3678512",
+   "fonte": "https://www.sympla.com.br/evento/lgc/3678512",
+   "obs": "Box fechado só para o grupo, aula guiada de HYROX, brunch e brindes; não precisa de experiência.",
+   "lat": -23.611,
+   "lng": -46.616
   },
   {
    "titulo": "BS PRO HYBRID Recife",
