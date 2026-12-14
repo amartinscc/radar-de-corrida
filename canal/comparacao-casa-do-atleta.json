@@ -1,221 +1,4 @@
 {
- "2026-12-06 08h37": [
-  {
-   "modelo": "Adizero Drive RC",
-   "genero": "Masculino",
-   "casa": {
-    "preco": 599.99,
-    "cupom": null
-   },
-   "radar": {
-    "loja": "Netshoes",
-    "preco_final": 599.99,
-    "cupom": null,
-    "link": "https://www.netshoes.com.br/p/tenis-adidas-adizero-drive-rc-masculino-FBA-86EP-050"
-   },
-   "resultado": "igual"
-  },
-  {
-   "modelo": "Adizero Drive RC",
-   "genero": "Feminino",
-   "casa": {
-    "preco": 599.99,
-    "cupom": null
-   },
-   "radar": {
-    "loja": "Netshoes",
-    "preco_final": 599.99,
-    "cupom": null,
-    "link": "https://www.netshoes.com.br/p/tenis-adidas-adizero-drive-rc-feminino-FBA-2174-234"
-   },
-   "resultado": "igual"
-  },
-  {
-   "modelo": "Adizero Evo SL 2",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 1139.99,
-    "cupom": null
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  },
-  {
-   "modelo": "Adizero Adios Pro 5",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 2199.99,
-    "cupom": null
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  },
-  {
-   "modelo": "Mizuno Neo Vista 3",
-   "genero": "Feminino",
-   "casa": {
-    "preco": 800.99,
-    "cupom": "ATLETA"
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  },
-  {
-   "modelo": "Asics Megablast",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 1251.0,
-    "cupom": "ATLETA"
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  },
-  {
-   "modelo": "Mizuno Wave Sky Prime",
-   "genero": "Feminino",
-   "casa": {
-    "preco": 989.99,
-    "cupom": "ATLETA"
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  },
-  {
-   "modelo": "Nike Alphafly 4",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 2374.99,
-    "cupom": null
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  },
-  {
-   "modelo": "Asics Novablast 6",
-   "genero": "Masculino",
-   "casa": {
-    "preco": 719.91,
-    "cupom": "ACASADOATLETA"
-   },
-   "radar": {
-    "loja": "Mercado Livre",
-    "preco_final": 689.9,
-    "cupom": null,
-    "link": "https://www.mercadolivre.com.br/tenis-asics-masculino-novablast-6-corrida-performance/up/MLBU4699604615"
-   },
-   "resultado": "abaixo"
-  },
-  {
-   "modelo": "Olympikus Corre Max 2",
-   "genero": "Feminino",
-   "casa": {
-    "preco": 364.42,
-    "cupom": "CYBER10"
-   },
-   "radar": null,
-   "resultado": "acima"
-  },
-  {
-   "modelo": "adidas Latin Run 3.0",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 299.99,
-    "cupom": null
-   },
-   "radar": {
-    "loja": "Netshoes",
-    "preco_final": 299.99,
-    "cupom": null,
-    "link": "https://www.netshoes.com.br/p/tenis-adidas-latin-run-3-0-unissex-FBA-86EX-166"
-   },
-   "resultado": "igual"
-  },
-  {
-   "modelo": "Asics Gel-Pulse 17",
-   "genero": "Masculino",
-   "casa": {
-    "preco": 269.99,
-    "cupom": "ACASADOATLETA"
-   },
-   "radar": null,
-   "resultado": "acima"
-  },
-  {
-   "modelo": "Olympikus Corre Trilha 3",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 364.42,
-    "cupom": "CYBER10"
-   },
-   "radar": null,
-   "resultado": "acima"
-  },
-  {
-   "modelo": "Asics Gel-Nimbus 28",
-   "genero": "Feminino",
-   "casa": {
-    "preco": 699.99,
-    "cupom": null
-   },
-   "radar": {
-    "loja": "Netshoes",
-    "preco_final": 699.99,
-    "cupom": null,
-    "link": "https://www.netshoes.com.br/p/tenis-asics-nimbus-28-feminino-SG4-02CN-282"
-   },
-   "resultado": "igual"
-  },
-  {
-   "modelo": "Asics Gel-Nimbus 28",
-   "genero": "Masculino",
-   "casa": {
-    "preco": 699.99,
-    "cupom": null
-   },
-   "radar": {
-    "loja": "Zattini",
-    "preco_final": 699.99,
-    "cupom": null,
-    "link": "https://www.zattini.com.br/p/tenis-asics-gelnimbus-28-masculino-SG4-01UE-054"
-   },
-   "resultado": "igual"
-  },
-  {
-   "modelo": "Nike Metcon 10",
-   "genero": "Feminino",
-   "casa": {
-    "preco": 664.99,
-    "cupom": "PRIMEIRACOMPRA"
-   },
-   "radar": {
-    "loja": "Netshoes",
-    "preco_final": 699.99,
-    "cupom": null,
-    "link": "https://www.netshoes.com.br/p/tenis-nike-metcon-10-feminino-SGL-03HH-006"
-   },
-   "resultado": "igual"
-  },
-  {
-   "modelo": "Anta C202 G9 / Zone 2, Li-Ning Red Hare 9 / Feidian Elite 6, Qiaodan PB 6, Dynafish Xiaonian",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 719.0,
-    "cupom": "ACASADOATLETA"
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  },
-  {
-   "modelo": "Gel Z2 Pitaya 10 un",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 99.99,
-    "cupom": null
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  }
- ],
  "2026-12-08 08h37": [
   {
    "modelo": "Asics Nimbus 28",
@@ -770,6 +553,98 @@
     "link": "https://www.olympikus.com.br/tenis-olympikus-corre-5-unissex-cinza-12185/p"
    },
    "resultado": "acima"
+  }
+ ],
+ "2026-12-14 09h40": [
+  {
+   "modelo": "Li-Ning Red Hare 9",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 746.1,
+    "cupom": "SUPERCASA Pix"
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  },
+  {
+   "modelo": "Anta C202 G9",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 746.1,
+    "cupom": "SUPERCASA Pix"
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  },
+  {
+   "modelo": "Li-Ning Feidian Elite 6",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 1016.1,
+    "cupom": "SUPERCASA Pix"
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  },
+  {
+   "modelo": "Dynafish Xiaonian",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 746.1,
+    "cupom": "SUPERCASA Pix"
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  },
+  {
+   "modelo": "Anta C202 7",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 611.1,
+    "cupom": "SUPERCASA Pix"
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  },
+  {
+   "modelo": "Qiaodan Leili 2.0 GT",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 656.1,
+    "cupom": "SUPERCASA Pix"
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  },
+  {
+   "modelo": "Anta Zone 2",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 656.1,
+    "cupom": "SUPERCASA Pix"
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  },
+  {
+   "modelo": "Irunsvan Heat Carbon",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 359.1,
+    "cupom": "SUPERCASA Pix"
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  },
+  {
+   "modelo": "Fila Racer Speedzone TR",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 299.99,
+    "cupom": "Pix"
+   },
+   "radar": null,
+   "resultado": "sem parceira"
   }
  ]
 }
