@@ -6,3 +6,5 @@ Disallow: /aprovacoes/
 Disallow: /cronograma/
 Disallow: /midia/
 Disallow: /consultoria/
+Disallow: /bruk/
+Disallow: /meu-treino/

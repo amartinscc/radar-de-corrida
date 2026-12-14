@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Meu treino · Consultoria de corrida da Aline Martins</title>
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--fundo:#F6F0F6;--cartao:#fff;--tinta:#1D1220;--apoio:#6B5A6E;--linha:#E7DAE8;--malva:#7A4E7D;--malva2:#5E3A61;--lilas:#DDB9DD;--suave:#EFE3EF;--quente:#B4501F;--ok:#1F5C3F;--okf:#E3F2EA;--dor:#8A3410;--dorf:#FBE4DA;--tit:Urbanist,"Avenir Next",system-ui,sans-serif;--txt:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}html,body{margin:0;background:var(--fundo);color:var(--tinta);font:16px/1.45 var(--txt)}
+h1,h2,p{margin:0}h1,h2{font-family:var(--tit);text-wrap:balance}button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--quente);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.pg{max-width:480px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+.cab{background:var(--tinta);color:#fff;padding:18px 16px 0 20px;display:flex;gap:8px;align-items:flex-end;overflow:hidden}
+.cab .t{flex:1;padding-bottom:20px;display:flex;flex-direction:column;gap:10px}
+.marcas{display:flex;align-items:center;gap:10px}.marcas img{display:block;height:40px;width:auto}.marcas .x{color:var(--lilas);font:700 18px var(--tit)}
+.marcas .bruk{height:40px;border-radius:6px}.marcas .bruk-txt{font:800 20px/1 var(--tit);letter-spacing:.06em;color:#fff;border:1.5px dashed #6B5A6E;border-radius:8px;padding:7px 9px}
+.olho{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--lilas)}
+.cab h1{font-weight:800;font-size:34px;line-height:1.05}.cab p{color:var(--lilas);font-size:15px}
+.pose{flex:none;width:112px;height:168px;overflow:hidden}.pose img{width:112px;height:auto;display:block}
+main{padding:16px 16px 28px;display:flex;flex-direction:column;gap:14px;flex:1}
+.cartao{background:var(--cartao);border:1px solid var(--linha);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.rot{font-size:15px;font-weight:700}.dica{font-size:13px;color:var(--apoio)}
+input[type=text],textarea{width:100%;min-height:50px;border-radius:12px;border:1.5px solid #B28AB1;padding:11px 13px;font-size:17px;background:#fff}textarea{min-height:80px;resize:vertical}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{min-height:48px;padding:0 15px;border-radius:999px;border:1.5px solid #D9C1D9;background:#fff;font-weight:600;font-size:15px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#fff;font-weight:700}
+.cinco{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.cinco .chip{padding:0;font-family:var(--tit);font-weight:800;font-size:18px}
+.escala{display:flex;align-items:center;gap:12px}.escala input{flex:1;height:44px;accent-color:var(--malva);margin:0}.escala output{flex:none;width:44px;text-align:center;font:800 28px var(--tit)}
+.pontas{display:flex;justify-content:space-between;font-size:12px;color:var(--apoio);margin-top:-6px}
+.btn{min-height:56px;border-radius:14px;border:0;background:var(--tinta);color:#fff;font:800 18px var(--tit);cursor:pointer;width:100%}.btn[disabled]{opacity:.5}
+.btn.claro{background:#fff;color:var(--tinta);border:1.5px solid var(--tinta);min-height:48px;font-size:16px;text-decoration:none;display:grid;place-items:center}
+.aviso{border-radius:14px;padding:13px 15px;background:var(--dorf);color:var(--dor);font-weight:600}.erro{color:var(--dor);font-weight:600;font-size:14px}
+.feito{background:var(--okf);border-color:#B9DEC8;flex-direction:row;align-items:flex-end;overflow:hidden;padding-bottom:0}.feito .t{flex:1;display:flex;flex-direction:column;gap:6px;padding-bottom:16px}.feito h2{font-weight:800;font-size:24px;line-height:1.1;color:var(--ok)}
+.feito .pose{width:96px;height:132px}.feito .pose img{width:96px}
+.pe{padding:0 16px 22px;font-size:12px;color:var(--apoio);text-align:center}.dupla{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}details summary{cursor:pointer;min-height:28px}.foto{width:100%;height:auto;display:block;border-radius:16px}.oculto{display:none!important}input[inputmode=tel]{letter-spacing:.02em}
+.sem{display:flex;gap:12px;align-items:flex-start}.sem .d{flex:none;width:52px;text-align:center;border-radius:12px;background:var(--suave);color:var(--malva2);padding:7px 0;font:800 17px/1.1 var(--tit)}.sem .d small{display:block;font:700 11px var(--txt);letter-spacing:.06em;text-transform:uppercase}
+.sem .q{flex:1;display:flex;flex-direction:column;gap:4px}.sem strong{font:800 18px/1.15 var(--tit)}.tag{align-self:flex-start;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--suave);color:var(--malva2)}.tag.ok{background:var(--okf);color:var(--ok)}.tag.hoje{background:var(--tinta);color:#fff}
+.btn.peq{min-height:48px;font-size:16px}.volta{background:none;border:0;color:var(--malva);font-weight:700;font-size:15px;min-height:44px;padding:0;text-align:left;cursor:pointer;text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="pg">
+<header class="cab">
+  <div class="t">
+    <div class="marcas"><img src="../bruk/img/logo-radar.png" alt="Radar de Corrida" width="111" height="40"></div>
+    <span class="olho">Consultoria de corrida</span>
+    <div><h1 id="titulo">Meu treino</h1><p>com Aline Martins · <span id="hoje"></span></p></div>
+  </div>
+  <div class="pose"><img src="../bruk/img/pose-celular.png" alt=""></div>
+</header>
+<main id="tela"><div class="cartao"><p class="dica">Abrindo…</p></div></main>
+<p class="pe">Este link é só seu. Suas respostas vão só para a Aline, para acompanhar a sua consultoria.</p>
+</div>
+<script>
+'use strict';
+const API = 'https://script.google.com/macros/s/AKfycbxW3jyC1gaZHLvB6PXKvGdwA-3D_TEC3r-g0TC3roYygakeO-lmVhScztLWN2YLMg6E/exec', CHAVE = 'bruk-barra';
+const $ = id => document.getElementById(id), tela = $('tela');
+const e = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'], DIA = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'], D3 = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+const agora = new Date(); $('hoje').textContent = DIA[agora.getDay()] + ', ' + agora.getDate() + ' de ' + MES[agora.getMonth()];
+/* o código do link fica depois do #, que não vai para nenhum servidor de página; guardado no aparelho para as próximas visitas */
+let T = (location.hash.match(/t=([\w-]{10,40})/) || [])[1] || '';
+try { if (T) { localStorage.setItem('meu-treino', T); history.replaceState(null, '', location.pathname); } else T = localStorage.getItem('meu-treino') || ''; } catch (x) {}
+window.addEventListener('hashchange', () => { const m = location.hash.match(/t=([\w-]{10,40})/); if (m && m[1] !== T) location.reload(); });
+const R = {}; let J = null, gancho = null;
+async function chama(dados) {
+  const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ chave: CHAVE, t: T }, dados)) });
+  if (!r.ok) throw new Error('rede');
+  const j = await r.json(); if (!j.ok) throw new Error(j.erro || 'falha'); return j;
+}
+const escala = (id, rot, a, b) => '<label class="rot" for="' + id + '">' + rot + '</label><div class="escala"><input type="range" id="' + id + '" min="0" max="10" step="1" value="0"><output id="' + id + '-v" for="' + id + '">0</output></div><div class="pontas"><span>' + a + '</span><span>' + b + '</span></div>';
+const chips = (grupo, ops) => '<div class="chips" role="group">' + ops.map(o => '<button type="button" class="chip" data-g="' + grupo + '" data-v="' + e(o[0]) + '" aria-pressed="false">' + e(o[1]) + '</button>').join('') + '</div>';
+const segundos = t => { const p = String(t).trim().replace(/h/i, ':').split(':').map(x => Number(x.replace(',', '.'))); if (!String(t).trim() || p.length > 3 || p.some(x => !isFinite(x) || x < 0)) return NaN; return Math.round(p.length === 1 ? p[0] * 60 : p.reduce((a, x) => a * 60 + x, 0)); };
+const ritmo = (s, km) => { const r = Math.round(s / km); return Math.floor(r / 60) + ':' + String(r % 60).padStart(2, '0'); };
+const kmTxt = v => String(v).replace('.', ',');
+const dataDe = s => { const p = s.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2], 12); };
+const recado = (titulo, texto, extra) => { tela.innerHTML = '<div class="cartao"><h2 style="font-size:22px">' + e(titulo) + '</h2><p>' + e(texto) + '</p>' + (extra || '') + '</div>'; };
+function campoHtml(f) {
+  const id = 'c-' + f.id, dica = f.dica ? '<p class="dica">' + e(f.dica) + '</p>' : '';
+  if (f.tipo === 'distancia') return '<div class="cartao"><span class="rot">' + e(f.rot) + '</span>' + (f.alvo ? chips(id, [['alvo', 'A distância do treino: ' + kmTxt(f.alvo) + ' km'], ['outra', 'Outra distância']]) : '') + '<input type="text" id="' + id + '"' + (f.alvo ? ' class="oculto"' : '') + ' inputmode="decimal" maxlength="5" placeholder="km, como 6,5" aria-label="Distância em km">' + dica + '</div>';
+  if (f.tipo === 'tempo') return '<div class="cartao"><label class="rot" for="' + id + '">' + e(f.rot) + '</label><input type="text" id="' + id + '" inputmode="text" maxlength="8" placeholder="min:seg, como ' + (f.ritmo || f.km ? '48:30' : '2:05') + '"><p class="dica" id="r-' + f.id + '">' + e(f.dica || (f.obrig ? '' : 'Não marcou? Deixe em branco.')) + '</p></div>';
+  if (f.tipo === 'numero') return '<div class="cartao"><label class="rot" for="' + id + '">' + e(f.rot) + '</label><input type="text" id="' + id + '" inputmode="numeric" maxlength="3" placeholder="' + (f.max ? 'de 0 a ' + f.max : 'número') + '">' + dica + '</div>';
+  if (f.tipo === 'opcao') return '<div class="cartao"><span class="rot">' + e(f.rot) + '</span>' + chips(id, (f.ops || []).map(x => [x, x])) + dica + '</div>';
+  return '<div class="cartao"><label class="rot" for="' + id + '">' + e(f.rot) + '</label><input type="text" id="' + id + '" maxlength="60">' + dica + '</div>';
+}
+function valor(f) {
+  const el = $('c-' + f.id), bruto = el && el.tagName === 'INPUT' ? el.value.trim() : '', marcado = R['c-' + f.id];
+  if (f.tipo === 'distancia') { if (f.alvo && marcado === 'alvo') return f.alvo; if (f.alvo && marcado !== 'outra') return null; return bruto ? Number(bruto.replace(',', '.')) || NaN : null; }
+  if (f.tipo === 'tempo') return bruto ? segundos(bruto) : null;
+  if (f.tipo === 'numero') return bruto === '' ? null : (/^\d+$/.test(bruto) && (!f.max || Number(bruto) <= f.max) ? Number(bruto) : NaN);
+  if (f.tipo === 'opcao') return marcado || null;
+  return bruto || null;
+}
+async function abre() {
+  if (!T) return recado('Link incompleto', 'Abra o link que a Aline mandou para você. Ele é pessoal e guarda o seu acesso neste aparelho.');
+  try { J = await chama({ acao: 'meu' }); } catch (x) { return x.message === 'link' ? recado('Este link não está ativo', 'Fale com a Aline para receber um link novo.') : recado('Sem conexão', 'Não consegui abrir os seus treinos. Confira a internet.', '<button class="btn" type="button" onclick="location.reload()">Tentar de novo</button>'); }
+  lista();
+}
+function lista(aviso) {
+  gancho = null; const s = J.sessoes || [], feitos = s.filter(x => x.feito).length;
+  tela.innerHTML = (aviso || '') + '<div class="cartao"><h2 style="font-size:24px">Olá, ' + e(J.nome) + '</h2><p>' + (s.length ? feitos + ' de ' + s.length + ' treinos registrados nestes dias.' : 'A Aline ainda não liberou os seus próximos treinos.') + '</p></div>'
+    + s.map((x, i) => { const d = dataDe(x.data), hoje = x.data === J.hoje, passou = x.data <= J.hoje;
+      return '<div class="cartao"><div class="sem"><div class="d"><small>' + D3[d.getDay()] + '</small>' + d.getDate() + '</div><div class="q"><span class="tag ' + (x.feito ? 'ok' : hoje ? 'hoje' : '') + '">' + (x.feito === 'nao' ? 'Registrado: não fez' : x.feito ? 'Registrado' : hoje ? 'Hoje' : passou ? 'Falta registrar' : 'Em breve') + '</span><strong>' + e(x.titulo) + '</strong><span>' + e(x.texto) + '</span></div></div>' + (!x.feito && passou ? '<button class="btn peq" type="button" data-i="' + i + '">Registrar este treino</button>' : '') + '</div>'; }).join('');
+  window.scrollTo(0, 0);
+}
+function formulario(i) {
+  const x = J.sessoes[i], d = dataDe(x.data), cps = x.campos || [];
+  Object.keys(R).forEach(k => delete R[k]);
+  tela.innerHTML = '<button class="volta" type="button" id="volta">Voltar para os meus treinos</button><div class="cartao"><span class="rot">' + DIA[d.getDay()] + ', ' + d.getDate() + ' de ' + MES[d.getMonth()] + ' · ' + e(x.titulo) + '</span><p>' + e(x.texto) + '</p></div>'
+    + '<div class="cartao"><span class="rot">Fez este treino?</span>' + chips('fez', [['completo', 'Completo'], ['parte', 'Em parte'], ['nao', 'Não consegui']]) + '</div>'
+    + '<div id="dados" style="display:flex;flex-direction:column;gap:14px">' + cps.map(campoHtml).join('')
+    + '<details class="cartao"><summary class="rot">Usou relógio com batimentos? (opcional)</summary><div class="dupla"><div><label class="dica" for="fcm">Média, em bpm</label><input type="text" id="fcm" inputmode="numeric" maxlength="3" placeholder="150"></div><div><label class="dica" for="fcx">Máxima, em bpm</label><input type="text" id="fcx" inputmode="numeric" maxlength="3" placeholder="172"></div></div></details></div>'
+    + '<div class="cartao">' + escala('esf', 'Qual foi o esforço?', 'Muito leve', 'Máximo') + '</div>'
+    + '<div class="cartao">' + escala('dor', 'Sentiu dor?', 'Sem dor', 'Dor máxima') + '<div id="onde" class="oculto"><label class="rot" for="local">Onde doeu?</label><input type="text" id="local" maxlength="60"></div></div>'
+    + '<div class="cartao"><label class="rot" for="obs">Quer contar algo para a Aline? (opcional)</label><textarea id="obs" maxlength="300"></textarea></div>'
+    + '<p class="erro oculto" id="erro" role="alert"></p><button class="btn" id="vai" type="button">Registrar treino</button>';
+  window.scrollTo(0, 0); $('volta').onclick = () => lista();
+  const conta = () => cps.filter(f => f.tipo === 'tempo' && (f.ritmo || f.km)).forEach(f => { const s = valor(f), k = f.km || valor(cps.find(y => y.id === f.ritmo) || {}); if (s > 0 && k > 0) $('r-' + f.id).textContent = 'Ritmo médio: ' + ritmo(s, k) + ' por km.'; });
+  gancho = (grupo, v) => { if (grupo.indexOf('c-') === 0 && $(grupo)) { $(grupo).classList.toggle('oculto', v !== 'outra'); conta(); } if (grupo === 'fez') $('dados').classList.toggle('oculto', v === 'nao'); if (grupo === 'input') conta(); };
+  $('vai').onclick = async () => {
+    const dor = Number($('dor').value), fez = R.fez !== 'nao', fcm = Number($('fcm').value) || 0, fcx = Number($('fcx').value) || 0, resp = {};
+    if (!R.fez) return falha('Diga se fez o treino.');
+    if (fez) for (const f of cps) {
+      const v = valor(f);
+      if (v !== null && !(v > 0 || (f.tipo === 'numero' && v === 0) || typeof v === 'string')) return falha(f.tipo === 'tempo' ? 'Escreva o tempo como min:seg em "' + f.rot + '".' : 'Confira a resposta de "' + f.rot + '".');
+      if (v === null && f.obrig) return falha('Responda: ' + f.rot);
+      if (v !== null) resp[f.id] = v;
+    }
+    if (fez && !$('esf').dataset.ok) return falha('Arraste a barra do esforço, de 0 a 10.');
+    if ((fcm && (fcm < 40 || fcm > 230)) || (fcx && (fcx < 40 || fcx > 230))) return falha('Confira os batimentos: entre 40 e 230.');
+    const b = $('vai'); b.disabled = true; b.textContent = 'Enviando…';
+    try {
+      await chama({ acao: 'registro', sessao: x.data, fez: R.fez, respostas: resp, fc_media: fez ? fcm : 0, fc_max: fez ? fcx : 0, esforco: Number($('esf').value), dor, local: dor ? $('local').value.trim() : '', obs: $('obs').value.trim() });
+      x.feito = R.fez; const ft = cps.find(f => f.tipo === 'tempo' && (f.ritmo || f.km) && resp[f.id]), k = ft ? (ft.km || resp[ft.ritmo]) : 0;
+      lista((dor >= 5 ? '<div class="aviso">Você marcou dor ' + dor + '. Pare os treinos de impacto e fale com a Aline antes do próximo treino. Dor no peito, tontura forte ou falta de ar fora do normal: procure atendimento.</div>' : '') + '<div class="cartao feito"><div class="t"><h2>Treino registrado!</h2><p>' + (ft && k ? kmTxt(k) + ' km, ritmo de ' + ritmo(resp[ft.id], k) + ' por km. ' : '') + 'A Aline recebe as suas respostas.</p></div><div class="pose"><img src="../bruk/img/pose-joinha.png" alt=""></div></div>');
+    } catch (err) { b.disabled = false; b.textContent = 'Registrar treino'; falha(err.message === 'ja-registrado' ? 'Este treino já foi registrado.' : err.message === 'link' ? 'Este link não está mais ativo. Fale com a Aline.' : 'Não consegui enviar. Confira a internet e toque de novo.'); }
+  };
+}
+function falha(t) { const x = $('erro'); x.textContent = t; x.classList.remove('oculto'); x.scrollIntoView({ block: 'center' }); }
+const limpa = () => { const x = $('erro'); if (x) x.classList.add('oculto'); };
+document.addEventListener('click', ev => {
+  const c = ev.target.closest('.chip'); if (c) { limpa(); R[c.dataset.g] = c.dataset.v; document.querySelectorAll('.chip[data-g="' + c.dataset.g + '"]').forEach(b => b.setAttribute('aria-pressed', String(b === c))); if (gancho) gancho(c.dataset.g, c.dataset.v); return; }
+  const r = ev.target.closest('button[data-i]'); if (r) formulario(Number(r.dataset.i));
+});
+document.addEventListener('input', ev => { const i = ev.target; limpa(); if (gancho) gancho('input', i.id); if (i.type !== 'range') return; i.dataset.ok = '1'; $(i.id + '-v').textContent = i.value; if (i.id === 'dor') $('onde').classList.toggle('oculto', Number(i.value) === 0); });
+abre();
+</script>
+</body>
+</html>
