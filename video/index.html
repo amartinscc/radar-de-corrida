@@ -156,6 +156,7 @@ footer a{color:var(--muted)}
 <script src="/video/busca.js"></script>
 <script src="/video/metricas.js?v=20261211b"></script>
 <script src="/video/fluxo.js?v=20261211"></script>
+<script src="/video/avatar.js?v=20261214"></script>
 <script>
 const ENDPOINT = "https://script.google.com/macros/s/AKfycbychZSJFEiTu4y8ByyrZHega9CYolCV44dKrPU-IDfEoRRG0oDNi9p8k_tqMSN7iMazqA/exec";
 const PROVAS = ["2026 Sao Paulo", "2026 Rio de Janeiro", "2026 Fortaleza", "2025 Sao Paulo", "2025 Rio de Janeiro", "2026 APAC Championship Brisbane", "2026 Abu Dhabi", "2026 Acapulco", "2026 Amsterdam", "2026 Anaheim", "2026 Athens", "2026 Auckland", "2026 Bangkok", "2026 Bangkok 1", "2026 Barcelona", "2026 Beijing", "2026 Beijing I", "2026 Bengaluru", "2026 Berlin", "2026 Bilbao", "2026 Birmingham", "2026 Bologna", "2026 Bordeaux", "2026 Boston", "2026 Brisbane", "2026 Budapest", "2026 Buenos Aires", "2026 Cairo", "2026 Cancun", "2026 Cape Town", "2026 Cape Town 1", "2026 Cardiff", "2026 Chengdu", "2026 Chiba", "2026 Cologne", "2026 Copenhagen", "2026 Dallas", "2026 Delhi", "2026 Denver", "2026 Dubai", "2026 Dublin", "2026 Düsseldorf", "2026 EMEA London Olympia", "2026 Gdansk", "2026 Geneva", "2026 Glasgow", "2026 Guadalajara", "2026 Guangzhou", "2026 Gujarat", "2026 Hamburg", "2026 Hangzhou", "2026 Heerenveen", "2026 Helsinki", "2026 Hong Kong", "2026 Houston", "2026 Incheon", "2026 Istanbul", "2026 Istanbul 1", "2026 Izmir", "2026 Jakarta", "2026 Johannesburg", "2026 Karlsruhe", "2026 Katowice", "2026 Las Vegas", "2026 Lisboa", "2026 London Excel", "2026 London Olympia", "2026 Lyon", "2026 Maastricht", "2026 Malaga", "2026 Manchester", "2026 Mechelen", "2026 Mexico City", "2026 Miami", "2026 Milan", "2026 Monterrey", "2026 Mumbai", "2026 New York", "2026 Nice", "2026 Osaka", "2026 Oslo", "2026 Ottawa", "2026 Paris GP", "2026 Perth", "2026 Phoenix", "2026 Poznan", "2026 Puebla", "2026 Riga", "2026 Rimini", "2026 Rome", "2026 Rotterdam", "2026 Salt Lake City", "2026 Sanya", "2026 Seoul", "2026 Shanghai", "2026 Shenzhen", "2026 Singapore", "2026 St. Gallen", "2026 Stockholm", "2026 Sydney", "2026 Taipei", "2026 Tampa", "2026 Tenerife", "2026 Toronto", "2026 Toulouse", "2026 Turin", "2026 Utrecht", "2026 Valencia", "2026 Vienna", "2026 Warsaw", "2026 Washington DC", "2026 Wuhan", "2025 Abu Dhabi", "2025 Acapulco", "2025 Anaheim", "2025 Atlanta", "2025 Beijing", "2025 Birmingham", "2025 Bordeaux", "2025 Boston", "2025 Cape Town", "2025 Chicago", "2025 Dallas", "2025 Delhi", "2025 Dublin", "2025 Frankfurt", "2025 Gdansk", "2025 Geneva", "2025 Gent", "2025 Hamburg", "2025 Hong Kong", "2025 Johannesburg", "2025 London Excel", "2025 Maastricht", "2025 Madrid", "2025 Melbourne", "2025 Mexico City", "2025 Mumbai", "2025 Oslo", "2025 Paris", "2025 Perth", "2025 Poznan", "2025 Rome", "2025 Seoul", "2025 Shanghai", "2025 Shenzhen", "2025 Singapore", "2025 Singapore Expo", "2025 Stockholm", "2025 Stuttgart", "2025 Sydney", "2025 Toronto", "2025 Utrecht", "2025 Valencia", "2025 Vancouver", "2025 Verona", "2025 Yokohama"];
@@ -197,12 +198,14 @@ function montar() {
     : n === 2 ? "Cada integrante aparece com uma cor. Nome do jeito que vai aparecer no vídeo (até 22 caracteres) e uma foto de frente de cada um."
     : "Cada integrante aparece com uma cor e faz as suas duas estações. Informe nome, foto e as duas estações de cada um.";
   const box = $("pessoas"); box.innerHTML = ""; fotos.length = n; fotos.fill("");
+  AVS.length = 0; for (let i = 0; i < n; i++) AVS.push(RadarAvatar.padrao(i, n, true));
   for (let i = 0; i < n; i++) {
     const el = document.createElement("div"); el.className = n === 1 ? "" : "pessoa";
     el.innerHTML = (n === 1 ? "" : `<div class="tit"><span class="dot" style="background:${CORES[i]}"></span>Integrante ${i + 1}</div>`) +
       `<label for="nv${i}">${n === 1 ? "Como seu nome vai aparecer no vídeo" : "Nome no vídeo"}</label><input id="nv${i}" maxlength="22" placeholder="ex.: ${["Ana Martins", "Bruno Lima", "Carla Souza", "Diego Alves"][i]}">` +
       (tipo === "quarteto" ? `<label>Estações deste integrante</label><div class="duas"><select id="ea${i}"></select><select id="eb${i}"></select></div>` : "") +
-      `<label>Foto</label><div class="foto"><div class="prev" id="pv${i}" style="border-color:${n === 1 ? "var(--hot)" : CORES[i]}">foto</div><label for="ft${i}" class="pick" id="pk${i}">Escolher foto</label><input id="ft${i}" type="file" class="hide"></div>`;
+      `<label>Foto</label><div class="foto"><div class="prev" id="pv${i}" style="border-color:${n === 1 ? "var(--hot)" : CORES[i]}">foto</div><label for="ft${i}" class="pick" id="pk${i}">Escolher foto</label><input id="ft${i}" type="file" class="hide"></div>` +
+      `<div id="avbox${i}"></div>`;
     box.appendChild(el);
     if (tipo === "quarteto") ["ea", "eb"].forEach((k, j) => {
       const s = $(k + i); s.innerHTML = `<option value="">${j ? "2ª" : "1ª"} estação</option>` + EST.map((e, x) => `<option value="${x}">${x + 1} · ${e}</option>`).join("");
@@ -213,6 +216,16 @@ function montar() {
       $("pv" + i).style.backgroundImage = `url(${fotos[i]})`; $("pv" + i).textContent = ""; $("pk" + i).textContent = "Trocar foto";
     };
   }
+  pintaAv();
+}
+const AVS = [];
+function pintaAv() {   // escolha do avatar de cada pessoa (camisa diferente para cada um)
+  AVS.forEach((e, i) => {
+    const usadas = AVS.filter((x, j) => j !== i).map(x => x.cor);
+    $("avbox" + i).innerHTML = RadarAvatar.html(i, e, { hyrox: true, usadas });
+    const dot = $("avbox" + i).parentElement.querySelector(".dot"); if (dot) dot.style.background = RadarAvatar.CORES[e.cor];
+  });
+  RadarAvatar.liga($("pessoas"), k => AVS[k], () => pintaAv());
 }
 { const q = new URLSearchParams(location.search), t0 = q.get("tipo"), em = q.get("email");
   if (["individual", "dupla", "quarteto"].includes(t0)) {
@@ -230,7 +243,7 @@ bxMontar();
 $("prova").addEventListener("change", () => { if (bxEst.item) { bxEst = { item: null, semLista: false }; bxMontar(); } });
 document.querySelectorAll("#tipo button").forEach(b => b.addEventListener("click", () => { bxEst = { item: null, semLista: false }; bxMontar(); }));
 RadarFluxo.rascunho({
-  estado: () => ({ tipo, modo, fotos: fotos.slice(), printB64, bx: bxEst }),
+  estado: () => ({ tipo, modo, fotos: fotos.slice(), printB64, bx: bxEst, avs: AVS.map(x => ({ ...x })) }),
   aplica: e => {
     if (e.tipo) { const b = document.querySelector(`#tipo [data-t="${e.tipo}"]`); if (b) b.click(); }
     if (e.modo) { const b = document.querySelector(`#modo [data-m="${e.modo}"]`); if (b) b.click(); }
@@ -238,6 +251,7 @@ RadarFluxo.rascunho({
       $("pv" + i).style.backgroundImage = `url(${f})`; $("pv" + i).textContent = ""; $("pk" + i).textContent = "Trocar foto"; });
     if (e.printB64) { printB64 = e.printB64; $("pvprint").style.backgroundImage = `url(${printB64})`; $("pvprint").textContent = ""; $("pkprint").textContent = "Trocar print"; }
     if (e.bx) { bxEst = e.bx; bxMontar(); }
+    if (e.avs && e.avs.length === AVS.length) { e.avs.forEach((x, i) => Object.assign(AVS[i], x)); pintaAv(); }
   } });
 RadarFluxo.retorno(["individual", "dupla", "quarteto"]);
 function aviso(t, ok) { const m = $("msg"); m.className = "msg " + (ok ? "ok" : "err"); m.textContent = t; }
@@ -249,12 +263,13 @@ $("f").onsubmit = async e => {
     const nv = $("nv" + i).value.trim();
     if (!nv) return aviso(n === 1 ? "Escreva como o seu nome vai aparecer no vídeo." : `Escreva o nome do integrante ${i + 1}.`);
     if (!fotos[i]) return aviso(n === 1 ? "Escolha uma foto." : `Escolha a foto do integrante ${i + 1}.`);
+    if (!AVS[i].avatar) return aviso(n === 1 ? "Escolha o seu avatar (feminino ou masculino)." : `Escolha o avatar do integrante ${i + 1} (feminino ou masculino).`);
     if (tipo === "quarteto") for (const k of ["ea", "eb"]) {
       const v = $(k + i).value; if (v === "") return aviso(`Escolha as duas estações do integrante ${i + 1}.`);
       if (estacao_de[+v] !== null) return aviso(`A estação ${+v + 1} (${EST[+v]}) foi escolhida duas vezes.`);
       estacao_de[+v] = i;
     }
-    membros.push({ nome: nv, foto: fotos[i] });
+    membros.push({ nome: nv, foto: fotos[i], ...RadarAvatar.valor(AVS[i]) });
   }
   const d = { acao: "enviar", tipo, email: $("email").value.trim(), nome: $("nome").value.trim(), whatsapp: $("whats").value.trim(),
     nome_video: tipo === "quarteto" ? $("nequipe").value.trim() : tipo === "dupla" ? membros.map(m => m.nome.split(" ")[0]).join(" & ") : membros[0].nome,
@@ -276,7 +291,8 @@ $("f").onsubmit = async e => {
   RadarFluxo.revisar({ endpoint: ENDPOINT, dados: d, cod: PRECO[0], total: PRECO[1], fotos: membros.map(m => m.foto),
     linhas: [["Vídeo", "HYROX · " + PRECO[2]],
       ["Resultado", modo === "link" ? "pelo link da ficha" : modo === "print" ? "pelo print" : bxEst.item ? `${bxEst.item.nome} · ${bxEst.item.divisao}${bxEst.item.tempo ? " · " + bxEst.item.tempo.replace(/^00:/, "") : ""} (confirmado)` : `${$("prova").selectedOptions[0].textContent} · ${d.busca.primeiro} ${d.nome_na_prova}`],
-      [tipo === "individual" ? "Nome no vídeo" : "No vídeo", tipo === "individual" ? membros[0].nome : (tipo === "quarteto" ? d.nome_video + ": " : "") + membros.map(m => m.nome).join(", ")]] });
+      [tipo === "individual" ? "Nome no vídeo" : "No vídeo", tipo === "individual" ? membros[0].nome : (tipo === "quarteto" ? d.nome_video + ": " : "") + membros.map(m => m.nome).join(", ")],
+      ["Avatar", membros.map(m => `${n === 1 ? "" : m.nome.split(" ")[0] + ": "}${m.avatar === "F" ? "feminino" : "masculino"}, camisa ${m.cor}, pele ${m.pele === "media" ? "média" : m.pele}`).join(" · ")]] });
 };
 </script>
 </body>
