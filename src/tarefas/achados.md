@@ -5,6 +5,13 @@
 
 Este arquivo é a fonte das regras da tarefa agendada (desde 23/11/2026). O texto da tarefa só traz o token da API da Awin e manda ler e seguir este arquivo. Para mudar regras, edite aqui (e registre no RESUMO.md). Nunca grave o token da Awin neste arquivo nem em nenhum outro do repositório.
 
+## PRIORIDADE FORA DA AWIN (Leandro, 15/12/2026). Prevalece sobre tudo abaixo onde houver conflito
+Motivo: a Awin não registrou nenhuma venda desde 01/11/2026 (92 cliques, zero transações nas 6 lojas; caso 03279575 aberto). Enquanto o caso não for resolvido, o tráfego do Radar vai para as redes que registram: Rakuten (Netshoes, Zattini, New Balance, Fila, Umbro), Amazon e Mercado Livre. Lojas da Awin: Puma, Decathlon, Mizuno, Olympikus, Fut Fanatics e Lauri Esporte.
+- STORIES, ACHADO RELÂMPAGO, TÊNIS DO DIA, CANAL DO WHATSAPP e CARTAS AO PAPAI NOEL: só lojas Rakuten, Amazon e Mercado Livre (e patrocinadoras com cupom da Aline). Loja da Awin só entra se o MESMO modelo e gênero não estiver em nenhuma dessas, nem com preço igual ou menor; nesse caso, anote no relatório "Awin por falta de alternativa".
+- ACHADOS DO SITE: as lojas da Awin continuam no site e nos achados. Mas, quando o mesmo modelo e gênero estiver numa loja da Awin e numa loja Rakuten/Amazon/Mercado Livre, fique com o item da Rakuten/Amazon/Mercado Livre se ele custar até R$ 10 a mais (preço final com cupom). Diferença maior que R$ 10: fica o mais barato, como antes.
+- Busca: antes de usar um tênis das lojas Awin (Mizuno, Olympikus, Puma etc.), procure o mesmo modelo na Netshoes, no Mercado Livre (lojas oficiais) e na Amazon.
+- Fim da regra: quando a Awin resolver o rastreamento e as vendas aparecerem, o Leandro avisa e esta seção sai.
+
 ## ATUALIZAÇÃO DE 28/11/2026 (Leandro) — CUPOM TESTADO, CASA DO ATLETA, CANAL E ALINE DECIDE O STORY. Prevalece sobre tudo abaixo onde houver conflito (inclusive o item ACHADO RELÂMPAGO)
 
 Em TODA rodada, depois de gravar os achados e antes de publicar o site:

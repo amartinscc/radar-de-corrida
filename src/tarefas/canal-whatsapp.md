@@ -3,6 +3,13 @@
 > **Regra geral (Leandro, 13/12/2026, vale para toda tarefa agendada):** se houver 2 ou mais navegadores com a extensão do Claude conectados ("Browser 1", "Browser 2"...), escolher SEMPRE o **Browser 1** (`select_browser` com o primeiro da lista), sem perguntar e sem parar a tarefa. Se a conta necessária não estiver logada no Browser 1 (ex.: Meta pedindo login), usar o Browser 2 antes de desistir; os nomes "Browser 1/2" podem trocar de ordem entre os dias. A engrenagem não pode parar.
 
 
+## PRIORIDADE FORA DA AWIN (Leandro, 15/12/2026). Prevalece sobre tudo abaixo onde houver conflito
+Motivo: a Awin não registrou nenhuma venda desde 01/11/2026 (92 cliques, zero transações nas 6 lojas; caso 03279575 aberto). Enquanto o caso não for resolvido, o tráfego do Radar vai para as redes que registram: Rakuten (Netshoes, Zattini, New Balance, Fila, Umbro), Amazon e Mercado Livre. Lojas da Awin: Puma, Decathlon, Mizuno, Olympikus, Fut Fanatics e Lauri Esporte.
+- STORIES, ACHADO RELÂMPAGO, TÊNIS DO DIA, CANAL DO WHATSAPP e CARTAS AO PAPAI NOEL: só lojas Rakuten, Amazon e Mercado Livre (e patrocinadoras com cupom da Aline). Loja da Awin só entra se o MESMO modelo e gênero não estiver em nenhuma dessas, nem com preço igual ou menor; nesse caso, anote no relatório "Awin por falta de alternativa".
+- ACHADOS DO SITE: as lojas da Awin continuam no site e nos achados. Mas, quando o mesmo modelo e gênero estiver numa loja da Awin e numa loja Rakuten/Amazon/Mercado Livre, fique com o item da Rakuten/Amazon/Mercado Livre se ele custar até R$ 10 a mais (preço final com cupom). Diferença maior que R$ 10: fica o mais barato, como antes.
+- Busca: antes de usar um tênis das lojas Awin (Mizuno, Olympikus, Puma etc.), procure o mesmo modelo na Netshoes, no Mercado Livre (lojas oficiais) e na Amazon.
+- Fim da regra: quando a Awin resolver o rastreamento e as vendas aparecerem, o Leandro avisa e esta seção sai.
+
 Pedido do Leandro em 26/11/2026. Canal só de envio (sem interação), no número da agência. Quem posta é a central do
 WhatsApp (zap-claude) no PC do Leandro. As ofertas do Canal NÃO entram no site (o site não pode virar vitrine de vendas),
 salvo as que já são achados do site por outro motivo.
