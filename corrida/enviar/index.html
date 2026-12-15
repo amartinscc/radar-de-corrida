@@ -148,6 +148,8 @@ footer a{color:var(--muted)}
     <div id="pessoas"></div>
   </div>
 
+  <div class="card" id="evento"></div>
+
   <div class="card">
     <label class="chk"><input id="ok" type="checkbox"><span>Autorizo o uso das fotos e dos dados enviados para montar o vídeo e confirmo que as pessoas da foto concordam. Sei que o ritmo do vídeo segue o tempo oficial da prova.</span></label>
       <p class="lgpd" style="font-size:12.5px;color:var(--muted);margin:8px 0 0 28px">Antes de autorizar, leia como usamos e guardamos os seus dados: <a href="/privacidade/" target="_blank" rel="noopener" style="color:var(--hot);font-weight:700">política de privacidade</a>.</p>
@@ -160,6 +162,7 @@ footer a{color:var(--muted)}
 <script src="/video/metricas.js?v=20261211b"></script>
 <script src="/video/fluxo.js?v=20261211"></script>
 <script src="/video/avatar.js?v=20261214"></script>
+<script src="/video/evento.js?v=20261214"></script>
 <script>
 const ENDPOINT = "https://script.google.com/macros/s/AKfycbychZSJFEiTu4y8ByyrZHega9CYolCV44dKrPU-IDfEoRRG0oDNi9p8k_tqMSN7iMazqA/exec";
 const CORES = ["#D1D6E5", "#F28A5C", "#70D4C2", "#AD9CF5"];
@@ -283,6 +286,7 @@ $("n").onchange = montar;
   }
   if (em && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) $("email").value = em; }
 montar();
+RadarEvento.liga($("evento"), "corrida"); if (LINHA) $("evento").classList.add("hide");
 RadarFluxo.cidades($("cidade"));
 const norm = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 const escH = t => String(t || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -358,6 +362,7 @@ $("go").onclick = async () => {
   const d = { acao: "enviar", tipo: LINHA ? tipo.replace("rua_", "linha_") : tipo, email, nome: $("nome").value.trim(), whatsapp: $("zap").value.trim(), prova: $("prova").value.trim(),
     data_prova: $("data").value, cidade: $("cidade").value.trim(), grupo: $("gnome").value.trim(), trajeto_tipo: TR ? "treino" : ACV ? "acervo" : traj,
     trajeto: LINHA || ACV ? "" : traj === "atividade" ? (atv ? atv.b64 : "") : mapa.b64, trajeto_nome: LINHA || ACV ? "" : traj === "atividade" ? (atv ? atv.nome : "") : mapa.nome,
+    fotos_evento: LINHA ? [] : RadarEvento.valor(),
     trajeto_link: ACV ? "acervo:" + acv.id : !LINHA && !TR && traj === "atividade" ? $("lkatv").value.trim() : "",
     membros: Array.from({ length: n }, (_, i) => { const p = P[i]; let dist = dd(p) === "Outra" ? p.outra.trim() + " km" : dd(p);
       if (dist === "Do arquivo") dist = LIDO && LIDO.km ? String(LIDO.km).replace(".", ",") + " km" : "do arquivo";
@@ -372,7 +377,7 @@ $("go").onclick = async () => {
       [TR ? "Título" : "Prova", d.prova + (d.data_prova ? " · " + d.data_prova.split("-").reverse().join("/") : "")],
       ...(LINHA ? [] : [["Trajeto", ACV ? "mapa oficial confirmado no acervo" : traj === "atividade" ? (atv ? "arquivo " + atv.nome : "link da atividade") : "print do mapa oficial"]]),
       ["No vídeo", d.membros.map(m => `${m.nome} (${m.dist})`).join(" · ")],
-      ...(LINHA ? [] : [["Avatar", d.membros.map(m => `${m.nome.split(" ")[0]}: ${m.avatar === "F" ? "feminino" : "masculino"}, camisa ${m.cor}, pele ${m.pele === "media" ? "média" : m.pele}, cabelo ${m.cabelo}`).join(" · ")]])] });
+      ...(LINHA ? [] : [["Fotos do evento", d.fotos_evento.some(Boolean) ? d.fotos_evento.filter(Boolean).length + " (" + d.fotos_evento.map((f, i) => f ? ["início", "meio", "fim"][i] : "").filter(Boolean).join(", ") + " do vídeo)" : "nenhuma (opcional)"], ["Avatar", d.membros.map(m => `${m.nome.split(" ")[0]}: ${m.avatar === "F" ? "feminino" : "masculino"}, camisa ${m.cor}, pele ${m.pele === "media" ? "média" : m.pele}, cabelo ${m.cabelo}`).join(" · ")]])] });
 };
 </script>
 </body>
