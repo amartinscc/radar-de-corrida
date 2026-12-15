@@ -69,6 +69,7 @@ details.leg{margin-top:8px;font-size:14px}details.leg summary{cursor:pointer;fon
 details.leg p{white-space:pre-line;background:var(--bg);border-radius:10px;padding:10px;margin:6px 0 0}
 .midia{margin-top:12px;display:grid;gap:8px}
 .midia iframe{display:block;width:100%;aspect-ratio:9/16;max-height:72vh;border:0;border-radius:12px;background:#000}
+.midia video{display:block;width:100%;aspect-ratio:9/16;max-height:72vh;border:0;border-radius:12px;background:#000;object-fit:contain}
 .fotos{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
 .fotos button{flex:0 0 78%;scroll-snap-align:start;padding:0;border:0;border-radius:12px;overflow:hidden;background:#000;cursor:zoom-in}
 .fotos button:only-child{flex-basis:100%}
@@ -91,7 +92,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid va
 .btn[disabled]{opacity:.6;cursor:wait}
 .btn.sec{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 .fantasma{position:fixed;pointer-events:none;z-index:20;width:min(320px,80vw);transform:rotate(2deg);box-shadow:0 18px 40px -10px rgba(29,18,32,.5)}
-.fantasma iframe{display:none}
+.fantasma iframe,.fantasma video{display:none}
 .modal{position:fixed;inset:0;background:rgba(20,12,23,.6);display:none;place-items:center;padding:16px;z-index:30}
 .modal.aberto{display:grid}
 #zoom{background:rgba(10,6,12,.92)}#zoom img{max-width:100%;max-height:86vh;border-radius:12px;display:block}
@@ -168,7 +169,7 @@ function midia(p) {
   if (!m.length) return /https?:\/\//.test(p.descricao || '') ? '' : '<p class="sem-midia">A mídia desta peça ainda não foi anexada. Peça à agência antes de aprovar.</p>';
   const v = m.filter(x => x.tipo === 'video'), f = m.filter(x => x.tipo !== 'video');
   return `<div class="midia">
-    ${v.map(x => `<iframe src="https://drive.google.com/file/d/${esc(x.id)}/preview" allow="autoplay" loading="lazy" title="Vídeo da peça"></iframe>`).join('')}
+    ${v.map(x => `<video class="vid" controls playsinline preload="metadata" poster="m/${esc(x.id)}.jpg" src="m/${esc(x.id)}.mp4" data-drive="${esc(x.id)}"></video>`).join('')}
     ${f.length ? `<div class="fotos">${f.map(x => `<button type="button" data-zoom="${esc(x.id)}" aria-label="Ampliar"><img src="https://drive.google.com/thumbnail?id=${esc(x.id)}&sz=w1600" alt="${esc(p.titulo)}" loading="lazy"></button>`).join('')}</div>` : ''}
   </div>`;
 }
@@ -244,6 +245,9 @@ document.addEventListener('click', e => {
   const z = e.target.closest('[data-zoom]'); if (z) { $('#zoomImg').src = `https://drive.google.com/thumbnail?id=${z.dataset.zoom}&sz=w2400`; $('#zoom').classList.add('aberto'); }
   const a = e.target.closest('[data-aba]'); if (a) aba(a.dataset.aba);
 });
+/* vídeo: cópia no site (aprovacoes/m/<id>.mp4, abre clara e toca no cartão); se ainda não existir, usa o player do Drive */
+document.addEventListener('error', e => { const v = e.target; if (v.tagName !== 'VIDEO' || !v.dataset.drive || v.dataset.caiu) return; v.dataset.caiu = '1';
+  const f = document.createElement('iframe'); f.src = `https://drive.google.com/file/d/${v.dataset.drive}/preview`; f.allow = 'autoplay'; f.title = 'Vídeo da peça'; v.replaceWith(f); }, true);
 $('#zoomFechar').addEventListener('click', () => $('#zoom').classList.remove('aberto'));
 document.addEventListener('input', e => { const t = e.target.closest('textarea[data-id]'); if (!t) return; t.classList.remove('erro'); estado(t.dataset.id).ajuste = t.value; guardar(); });
 
