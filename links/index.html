@@ -130,7 +130,7 @@ details summary::after{content:" ▾";color:var(--muted)}
   // Códigos de afiliada da Aline (os mesmos de src/template.html e src/paginas.py)
   const AFIL = {
     amazonTag: 'amartins0b-20',
-    rakutenId: '7KhHq5G3aIo', netshoesMid: '43984', zattiniMid: '43985',
+    rakutenId: '7KhHq5G3aIo', netshoesMid: '43984', zattiniMid: '43985', newbalanceMid: '50290', umbroMid: '47611', filaMid: '47612',
     mlWord: 'amartins', mlTool: '42642259',
     awinAff: '3132864', pumaMid: '32675', decathlonMid: '19296', mizunoMid: '51271', olympikusMid: '17698', futfanaticsMid: '17893', lauriMid: '118977'
   };
@@ -139,6 +139,9 @@ details summary::after{content:" ▾";color:var(--muted)}
     ['Netshoes', 'https://click.linksynergy.com/fs-bin/click?id=7KhHq5G3aIo&offerid=951620&type=3&subid=0'],
     ['Mercado Livre', 'https://meli.la/2HAaDz4'],
     ['Zattini', rakuten(AFIL.zattiniMid, 'https://www.zattini.com.br/')],
+    ['New Balance', rakuten(AFIL.newbalanceMid, 'https://www.newbalance.com.br/')],
+    ['Umbro', rakuten(AFIL.umbroMid, 'https://www.umbro.com.br/')],
+    ['Fila', rakuten(AFIL.filaMid, 'https://www.fila.com.br/')],
     ['Puma', awin(AFIL.pumaMid, 'https://br.puma.com/')],
     ['Decathlon', awin(AFIL.decathlonMid, 'https://www.decathlon.com.br/')],
     ['Mizuno', awin(AFIL.mizunoMid, 'https://mizuno.com.br/')],
@@ -146,7 +149,7 @@ details summary::after{content:" ▾";color:var(--muted)}
     ['Fut Fanatics', awin(AFIL.futfanaticsMid, 'https://www.futfanatics.com.br/')],
     ['Lauri Esporte', awin(AFIL.lauriMid, 'https://www.lauriesporte.com.br/')]
   ];
-  const LOJAS = ['Amazon','Netshoes','Mercado Livre','Zattini','Puma','Decathlon','Mizuno','Olympikus','Fut Fanatics','Lauri Esporte'];
+  const LOJAS = ['Amazon','Netshoes','Mercado Livre','Zattini','New Balance','Umbro','Fila','Puma','Decathlon','Mizuno','Olympikus','Fut Fanatics','Lauri Esporte'];
 
   function rakuten(mid, url){ return 'https://click.linksynergy.com/deeplink?id=' + AFIL.rakutenId + '&mid=' + mid + '&murl=' + encodeURIComponent(url); }
   function awin(mid, url){ return 'https://www.awin1.com/cread.php?awinmid=' + mid + '&awinaffid=' + AFIL.awinAff + '&ued=' + encodeURIComponent(url) + '&platform=ma&clickref=instagram-aline&clickref2=gerador-links'; }  // clickref: origem nos relatórios da Awin
@@ -156,7 +159,7 @@ details summary::after{content:" ▾";color:var(--muted)}
   function achaUrl(txt){
     txt = (txt || '').trim();
     let m = txt.match(/https?:\/\/[^\s<>"']+/i);
-    if(!m){ m = txt.match(/(?:www\.|[a-z0-9-]+\.)?(?:amazon\.com\.br|netshoes\.com\.br|zattini\.com\.br|mercadolivre\.com\.br|puma\.com|decathlon\.com\.br|mizuno\.com\.br|olympikus\.com\.br|futfanatics\.com\.br|lauriesporte\.com\.br|a\.co|amzn\.to|meli\.la)\/[^\s<>"']*/i); if(m) return 'https://' + m[0].replace(/[).,;!]+$/, ''); }
+    if(!m){ m = txt.match(/(?:www\.|[a-z0-9-]+\.)?(?:amazon\.com\.br|netshoes\.com\.br|zattini\.com\.br|newbalance\.com\.br|umbro\.com\.br|fila\.com\.br|mercadolivre\.com\.br|puma\.com|decathlon\.com\.br|mizuno\.com\.br|olympikus\.com\.br|futfanatics\.com\.br|lauriesporte\.com\.br|a\.co|amzn\.to|meli\.la)\/[^\s<>"']*/i); if(m) return 'https://' + m[0].replace(/[).,;!]+$/, ''); }
     return m ? m[0].replace(/[).,;!]+$/, '') : '';
   }
 
@@ -212,6 +215,18 @@ details summary::after{content:" ▾";color:var(--muted)}
     if(is(h, 'zattini.com.br')){
       const y = limpa(x); if(h.startsWith('m.')) y.hostname = 'www.zattini.com.br';
       return {loja: 'Zattini', link: rakuten(AFIL.zattiniMid, y.toString()), limpo: y.hostname + y.pathname};
+    }
+    if(is(h, 'newbalance.com.br')){
+      const y = limpa(x);
+      return {loja: 'New Balance', link: rakuten(AFIL.newbalanceMid, y.toString()), limpo: y.hostname + y.pathname};
+    }
+    if(is(h, 'umbro.com.br')){
+      const y = limpa(x);
+      return {loja: 'Umbro', link: rakuten(AFIL.umbroMid, y.toString()), limpo: y.hostname + y.pathname};
+    }
+    if(is(h, 'fila.com.br')){
+      const y = limpa(x);
+      return {loja: 'Fila', link: rakuten(AFIL.filaMid, y.toString()), limpo: y.hostname + y.pathname};
     }
     if(is(h, 'puma.com')){
       if(!/(^|\.)br\.puma\.com$/.test(h) && h !== 'puma.com.br') return {loja: 'Puma', erro: 'Esse link é da Puma de fora do Brasil. Use um produto do site br.puma.com.'};

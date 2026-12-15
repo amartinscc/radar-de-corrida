@@ -43,6 +43,11 @@ AFIL_RAKUTEN_ID = '7KhHq5G3aIo'  # token de publisher da Aline na Rakuten
 AFIL_NETSHOES_MID = '43984'  # MID da Netshoes (Netshoes WL) na Rakuten
 AFIL_PUMA = 'https://www.awin1.com/cread.php?awinmid=32675&awinaffid=3132864&ued={URL}&platform=ma'  # Puma na Awin (mesmo do template)
 AFIL_ZATTINI = 'https://click.linksynergy.com/deeplink?id=7KhHq5G3aIo&mid=43985&murl={URL}'  # Zattini WL na Rakuten (MID 43985), mesmo do template
+AFIL_RAKUTEN_LOJAS = {  # demais lojas da Rakuten (desde 15/12/2026): domínio -> MID, mesmo do template
+    'newbalance.com.br': '50290',  # New Balance BR
+    'umbro.com.br': '47611',  # Umbro BR
+    'fila.com.br': '47612',  # Fila BR
+}
 AFIL_DECATHLON = 'https://www.awin1.com/cread.php?awinmid=19296&awinaffid=3132864&ued={URL}&platform=ma'  # Decathlon na Awin (MID 19296), mesmo do template
 AFIL_MIZUNO = 'https://www.awin1.com/cread.php?awinmid=51271&awinaffid=3132864&ued={URL}&platform=ma'  # Mizuno na Awin (MID 51271), mesmo do template
 AFIL_OLYMPIKUS = 'https://www.awin1.com/cread.php?awinmid=17698&awinaffid=3132864&ued={URL}&platform=ma'  # Olympikus na Awin (MID 17698), mesmo do template
@@ -83,6 +88,9 @@ def _afil(u):
             return AFIL_FUTFANATICS.replace('{URL}', quote(u, safe=''))
         if re.search(r'(^|\.)zattini\.com\.br$', x.hostname or '') and AFIL_ZATTINI:
             return AFIL_ZATTINI.replace('{URL}', quote(u, safe=''))
+        for dom, mid in AFIL_RAKUTEN_LOJAS.items():
+            if re.search(r'(^|\.)' + re.escape(dom) + '$', x.hostname or ''):
+                return 'https://click.linksynergy.com/deeplink?id=' + AFIL_RAKUTEN_ID + '&mid=' + mid + '&murl=' + quote(u, safe='')
         if re.search(r'(^|\.)netshoes\.com\.br$', x.hostname or '') and AFIL_NETSHOES_MID:
             return 'https://click.linksynergy.com/deeplink?id=' + AFIL_RAKUTEN_ID + '&mid=' + AFIL_NETSHOES_MID + '&murl=' + quote(u, safe='')
         if re.search(r'(^|\.)mercadolivre\.com\.br$', x.hostname or '') and AFIL_ML_WORD:
