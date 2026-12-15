@@ -2157,7 +2157,7 @@ __DATA__
       marcas.filter(m => m.categoria === cat).forEach(m => {
         const sl = slugMarca(m.nome), ofs = ofertasDe(m.nome);
         const b = document.createElement('div'); b.className = 'pb'; b.id = 'parceiro-' + sl; b.dataset.s = sl;
-        const camp = m.selo || (ofs.length ? 'Black' : '');
+        const camp = m.selo || (ofs.length ? (ofs.some(o => /black/i.test(o.titulo || '')) ? 'Black' : 'Oferta') : '');  // fim da Black (15/12/2026): oferta comum da Awin vira 'Oferta'
         if(camp) b.classList.add('camp');
         const a = document.createElement('a'); a.className = 'pbl'; a.target = '_blank'; a.rel = 'noopener sponsored';
         const lk = (ofs[0] && ofs[0].link) || m.link;  // com campanha da Awin, vai direto para a página da campanha
