@@ -240,14 +240,14 @@ function montar() {
     P[i] = P[i] || {};
     if (!P[i].av) P[i].av = RadarAvatar.padrao(i, n, false);
     const usadas = Array.from({ length: n }, (_, j) => j !== i && P[j] && P[j].av ? P[j].av.cor : null).filter(Boolean);
-    h += `<div class="pessoa"><div class="tit"><span class="dot" style="background:${LINHA ? CORES[i] : RadarAvatar.CORES[P[i].av.cor]}"></span>${n === 1 ? "Você" : "Pessoa " + (i + 1)}</div>
+    h += `<div class="pessoa"><div class="tit"><span class="dot" style="background:${RadarAvatar.CORES[P[i].av.cor]}"></span>${n === 1 ? "Você" : "Pessoa " + (i + 1)}</div>
       <label>Nome no vídeo</label><input data-i="${i}" data-k="nome" maxlength="22" placeholder="Ex.: Ana Martins" value="${P[i].nome || ""}">
       <label>Instagram (opcional)</label><input data-i="${i}" data-k="insta" maxlength="40" placeholder="@seuperfil" value="${P[i].insta || ""}">
       <label>Distância que correu</label><select data-i="${i}" data-k="dist">${(TREINO ? ["Do arquivo", ...DIST] : DIST).map(d => `<option ${P[i].dist === d ? "selected" : ""}>${d}</option>`).join("")}</select>
       <input data-i="${i}" data-k="outra" class="${P[i].dist === "Outra" ? "" : "hide"}" placeholder="Quantos km? Ex.: 7,5" value="${P[i].outra || ""}" style="margin-top:8px">
       <label>Foto</label><div class="foto"><div class="prev" id="pv${i}" style="${P[i].foto ? `background-image:url(${P[i].foto});font-size:0` : ""}">foto</div>
         <label class="pick" for="ft${i}">${P[i].foto ? "Trocar foto" : "Escolher foto"}</label><input id="ft${i}" data-f="${i}" type="file" class="hide"></div>
-      ${LINHA ? "" : RadarAvatar.html(i, P[i].av, { usadas })}
+      ${RadarAvatar.html(i, P[i].av, { usadas })}
       ${TREINO ? `<label>Tempo (opcional)</label><input data-i="${i}" data-k="tempo" inputmode="numeric" placeholder="Em branco = tempo do arquivo" value="${P[i].tempo || ""}">
       <p class="hint" style="margin-top:6px">Deixe em branco para usar o tempo do arquivo. Se digitar, só os números: 015820 vira 1:58:20.</p>` : `      <label>Resultado oficial</label>
       <p class="hint" style="margin-top:0">${LINHA ? "Digite o tempo líquido (obrigatório). O print do certificado é opcional e ajuda a conferir." : "Envie o print do certificado (ou o link do resultado) <b>ou</b> digite os números abaixo. Um dos dois basta."}</p>
@@ -345,7 +345,7 @@ $("go").onclick = async () => {
   for (let i = 0; i < n; i++) { const p = P[i] || {}; const q = n === 1 ? "" : ` (pessoa ${i + 1})`;
     if (!(p.nome || "").trim()) return aviso("Informe o nome no vídeo" + q + ".");
     if (!p.foto) return aviso("Escolha a foto" + q + ".");
-    if (!LINHA && !(p.av && p.av.avatar)) return aviso("Escolha o avatar (feminino ou masculino)" + q + ".");
+    if (!(p.av && p.av.avatar)) return aviso("Escolha o avatar (feminino ou masculino)" + q + ".");
     if (p.dist === "Outra" && !(p.outra || "").trim()) return aviso("Informe a distância" + q + ".");
     if (ACV) { const km = kmDe(dd(p) === "Outra" ? p.outra : dd(p));
       if (!acv.provas.some(x => Math.abs(kmDe(x) - km) < 0.6)) return aviso(`O mapa confirmado dessa prova cobre ${acv.provas.join(" e ")}. Para ${km} km, toque em "Não é essa prova" e envie o arquivo da atividade ou o print do mapa${q}.`); }
@@ -368,7 +368,7 @@ $("go").onclick = async () => {
       if (dist === "Do arquivo") dist = LIDO && LIDO.km ? String(LIDO.km).replace(".", ",") + " km" : "do arquivo";
       return { nome: p.nome.trim(), insta: (p.insta || "").trim(), dist, foto: p.foto, cert: p.cert || "", cert_nome: p.certNome || "", cert_link: TR ? "treino (sem certificado)" : (p.cert_link || "").trim() || (p.cert ? "" : "digitado pelo cliente"),
         tempo: (p.tempo || "").trim() || (TR && LIDO && LIDO.seg ? hms(LIDO.seg) : ""), geral: (p.geral || "").trim(), categoria: (p.categoria || "").trim(),
-        ...(LINHA ? {} : RadarAvatar.valor(p.av)) }; }) };
+        ...RadarAvatar.valor(p.av) }; }) };
   const prazo = LINHA ? "24 horas" : ACV || traj === "atividade" ? "48 horas" : "72 horas";
   const k = tipo.replace("rua_", ""), PR = (LINHA ? { individual: ["XbtNciA", 19.9], dupla: ["4mSCvg2", 29.9], grupo: ["lBJoNLE", 39.9] }
     : { individual: ["rfPFxnk", 24.9], dupla: ["t4J6MLF", 34.9], grupo: ["HAsgeqQ", 44.9] })[k];
@@ -377,7 +377,7 @@ $("go").onclick = async () => {
       [TR ? "Título" : "Prova", d.prova + (d.data_prova ? " · " + d.data_prova.split("-").reverse().join("/") : "")],
       ...(LINHA ? [] : [["Trajeto", ACV ? "mapa oficial confirmado no acervo" : traj === "atividade" ? (atv ? "arquivo " + atv.nome : "link da atividade") : "print do mapa oficial"]]),
       ["No vídeo", d.membros.map(m => `${m.nome} (${m.dist})`).join(" · ")],
-      ...(LINHA ? [] : [["Fotos do evento", d.fotos_evento.some(Boolean) ? d.fotos_evento.filter(Boolean).length + " (" + d.fotos_evento.map((f, i) => f ? ["início", "meio", "fim"][i] : "").filter(Boolean).join(", ") + " do vídeo)" : "nenhuma (opcional)"], ["Avatar", d.membros.map(m => `${m.nome.split(" ")[0]}: ${m.avatar === "F" ? "feminino" : "masculino"}, camisa ${m.cor}, pele ${m.pele === "media" ? "média" : m.pele}, cabelo ${m.cabelo}`).join(" · ")]])] });
+      ...(LINHA ? [] : [["Fotos do evento", d.fotos_evento.some(Boolean) ? d.fotos_evento.filter(Boolean).length + " (" + d.fotos_evento.map((f, i) => f ? ["início", "meio", "fim"][i] : "").filter(Boolean).join(", ") + " do vídeo)" : "nenhuma (opcional)"]]), ["Avatar", d.membros.map(m => `${m.nome.split(" ")[0]}: ${m.avatar === "F" ? "feminino" : "masculino"}, camisa ${m.cor}, pele ${m.pele === "media" ? "média" : m.pele}, cabelo ${m.cabelo}`).join(" · ")]] });
 };
 </script>
 </body>
