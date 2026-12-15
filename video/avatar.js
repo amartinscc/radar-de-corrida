@@ -10,8 +10,8 @@
   /* tons de pele sem rótulos (clara/média/escura): só "Tom 1" a "Tom 6" — inclusão, 15/12/2026 */
   const PELE = { tom1: "#FBE5D6", tom2: "#F2C6A5", tom3: "#DDA87B", tom4: "#B5784B", tom5: "#7C4A2D", tom6: "#452617" };
   const NOMES_PELE = { tom1: "Tom 1", tom2: "Tom 2", tom3: "Tom 3", tom4: "Tom 4", tom5: "Tom 5", tom6: "Tom 6" };
-  const CABELO = { preto: "#1B1A1D", castanho: "#5A3418", loiro: "#D9A94E", ruivo: "#A9461E" };
-  const NOMES_CAB = { preto: "Preto", castanho: "Castanho", loiro: "Loiro", ruivo: "Ruivo" };
+  const CABELO = { preto: "#1B1A1D", castanho: "#5A3418", loiro: "#D9A94E", ruivo: "#A9461E", branco: "#ECEDEF", grisalho: "#A9ABB0" };
+  const NOMES_CAB = { preto: "Preto", castanho: "Castanho", loiro: "Loiro", ruivo: "Ruivo", branco: "Branco", grisalho: "Grisalho" };
   const ORDEM_RUA = ["violeta", "laranja", "azul", "verde", "rosa", "preta"];
   const ORDEM_HYROX = ["laranja", "azul", "verde", "rosa", "violeta"];
   const css = `.av{display:flex;gap:14px;align-items:flex-start;margin-top:6px}
