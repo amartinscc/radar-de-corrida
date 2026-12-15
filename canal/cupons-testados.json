@@ -526,5 +526,25 @@
    "valor_total": 799.98,
    "testado_em": "carrinho 12h25, itens adicionados e removidos (carrinho vazio no fim)"
   }
+ ],
+ "2026-12-15 09h40": [
+  {
+   "loja": "Decathlon",
+   "cupom": "CORRE15 / CORRIDA10 / 10OFFNOPIX",
+   "resultado": "não testado: a API do carrinho da Decathlon não respondeu (404); simulação pública indica 10OFFNOPIX expirado",
+   "produto": "Tênis Olympikus Corre 5 Vanderlei"
+  },
+  {
+   "loja": "Lauri Esporte",
+   "cupom": "NATAL10 (API Awin, até 01/01/2027)",
+   "resultado": "não testado no carrinho hoje; vale em todo o site pela Awin",
+   "produto": "On Running"
+  },
+  {
+   "loja": "Netshoes/Zattini",
+   "cupom": "BEMVINDO10 / PRIMEIRA10 / TOPZAT (API Rakuten)",
+   "resultado": "não testado: primeira compra / lista específica",
+   "produto": "—"
+  }
  ]
 }

@@ -646,5 +646,79 @@
    "radar": null,
    "resultado": "sem parceira"
   }
+ ],
+ "2026-12-15 09h40": [
+  {
+   "modelo": "adidas Adizero Evo SL 2",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 1139.99,
+    "cupom": "Pix"
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  },
+  {
+   "modelo": "ASICS Megablast",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 1179.0,
+    "cupom": "ATLETA Pix"
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  },
+  {
+   "modelo": "Fila Racer Speedzone TR",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 299.99,
+    "cupom": "Pix"
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  },
+  {
+   "modelo": "New Balance FuelCell Rebel V5",
+   "genero": "Feminino",
+   "casa": {
+    "preco": 554.32,
+    "cupom": "PROMO12 Pix"
+   },
+   "radar": {
+    "loja": "Mercado Livre",
+    "preco_final": 673.08,
+    "cupom": null,
+    "link": "https://www.mercadolivre.com.br/tenis-new-balance-de-corrida-fuelcell-rebel-v5-feminino/up/MLBU3974554702"
+   },
+   "resultado": "acima"
+  },
+  {
+   "modelo": "New Balance FuelCell Rebel V5",
+   "genero": "Masculino",
+   "casa": {
+    "preco": 554.32,
+    "cupom": "PROMO12 Pix"
+   },
+   "radar": null,
+   "resultado": "sem parceira",
+   "obs": "anúncio masculino não localizado nas parceiras hoje"
+  },
+  {
+   "modelo": "Olympikus Corre 5",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 429.99,
+    "cupom": "Pix (vendido pela Centauro)"
+   },
+   "radar": {
+    "loja": "Decathlon",
+    "preco_final": 449.99,
+    "cupom": null,
+    "link": "https://www.decathlon.com.br/tenis-unissex-de-corrida-olympikus-corre-5-vanderlei-bronze-9026080-olk/p"
+   },
+   "resultado": "acima",
+   "obs": "Corre 5 Vanderlei; CORRE15 não testado (carrinho da Decathlon não respondeu)"
+  }
  ]
 }
