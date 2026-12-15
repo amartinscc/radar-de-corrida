@@ -3,7 +3,7 @@
         RadarAvatar.liga(raiz, () => lista de escolhas, (chave, escolha) => {...})
         RadarAvatar.padrao(i, n, hyrox)  -> escolha inicial da pessoa i
         RadarAvatar.valor(escolha)       -> {avatar, cor, pele, cabelo} para mandar no pedido
-   Regras: camisa diferente para cada pessoa do mesmo vídeo; no HYROX não há camisa preta e o cabelo é sempre preto. */
+   Regras: camisa diferente para cada pessoa do mesmo vídeo; no HYROX não há camisa preta (cabelo liberado no HYROX em 15/12/2026). */
 (function () {
   const CORES = { violeta: "#5B2EE0", laranja: "#FF5A1F", azul: "#2F6BFF", verde: "#12B76A", rosa: "#F0338F", preta: "#26262A" };
   const NOMES_COR = { violeta: "Violeta", laranja: "Laranja", azul: "Azul", verde: "Verde", rosa: "Rosa", preta: "Preta" };
@@ -29,7 +29,7 @@
 
   function img(e, hyrox) {
     if (!e.avatar) return "";
-    return `/video/av/${e.avatar}-${e.cor}-${PELE[e.pele] ? e.pele : "tom4"}-${hyrox ? "preto" : e.cabelo}.webp`;
+    return `/video/av/${e.avatar}-${e.cor}-${PELE[e.pele] ? e.pele : "tom4"}-${CABELO[e.cabelo] ? e.cabelo : "preto"}.webp`;
   }
   function padrao(i, n, hyrox) {
     const cor = hyrox ? (n === 1 ? "violeta" : ORDEM_HYROX[i % ORDEM_HYROX.length]) : ORDEM_RUA[i % ORDEM_RUA.length];
@@ -48,7 +48,7 @@
           <button type="button" class="sx${e.avatar === "M" ? " on" : ""}" data-av="${chave}" data-g="avatar" data-v="M">Masculino</button></div>
         <div class="lin"><span class="r">Camisa</span>${cores.map(c => bola("cor", c, CORES[c], NOMES_COR[c], e.cor === c, c !== e.cor && usadas.indexOf(c) >= 0)).join("")}<span class="nm">${NOMES_COR[e.cor] || ""}</span></div>
         <div class="lin"><span class="r">Tom de pele</span>${Object.keys(PELE).map(c => bola("pele", c, PELE[c], NOMES_PELE[c], e.pele === c)).join("")}<span class="nm">${NOMES_PELE[e.pele] || ""}</span></div>
-        ${hy ? "" : `<div class="lin"><span class="r">Cabelo</span>${Object.keys(CABELO).map(c => bola("cabelo", c, CABELO[c], NOMES_CAB[c], e.cabelo === c)).join("")}<span class="nm">${NOMES_CAB[e.cabelo] || ""}</span></div>`}
+        <div class="lin"><span class="r">Cabelo</span>${Object.keys(CABELO).map(c => bola("cabelo", c, CABELO[c], NOMES_CAB[c], e.cabelo === c)).join("")}<span class="nm">${NOMES_CAB[e.cabelo] || ""}</span></div>
       </div></div>`;
   }
   /* raiz: onde estão os blocos; pega(chave) -> objeto da escolha; muda(chave) -> redesenhar */
