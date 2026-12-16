@@ -1,191 +1,4 @@
 {
- "2026-12-08 08h37": [
-  {
-   "modelo": "Asics Nimbus 28",
-   "genero": "Masculino",
-   "casa": {
-    "preco": 699.99,
-    "cupom": null
-   },
-   "radar": {
-    "loja": "Netshoes",
-    "preco_final": 699.99,
-    "cupom": null,
-    "link": "https://www.netshoes.com.br/p/tenis-asics-gelnimbus-28-masculino-SG4-01UE-004"
-   },
-   "resultado": "igual"
-  },
-  {
-   "modelo": "Asics Nimbus 28",
-   "genero": "Feminino",
-   "casa": {
-    "preco": 699.99,
-    "cupom": null
-   },
-   "radar": {
-    "loja": "Netshoes",
-    "preco_final": 699.99,
-    "cupom": null,
-    "link": "https://www.netshoes.com.br/p/tenis-asics-nimbus-28-feminino-SG4-02CN-282"
-   },
-   "resultado": "igual"
-  },
-  {
-   "modelo": "Nike Winflo 12",
-   "genero": "Masculino/Feminino",
-   "casa": {
-    "preco": 499.99,
-    "cupom": null
-   },
-   "radar": {
-    "loja": "Netshoes",
-    "preco_final": 499.99,
-    "cupom": null,
-    "link": "https://www.netshoes.com.br/p/tenis-nike-air-winflo-12-masculino-SGL-056O-026"
-   },
-   "resultado": "igual"
-  },
-  {
-   "modelo": "adidas Latin Run 3.0",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 299.99,
-    "cupom": null
-   },
-   "radar": {
-    "loja": "Netshoes",
-    "preco_final": 299.99,
-    "cupom": null,
-    "link": "https://www.netshoes.com.br/p/tenis-adidas-latin-run-3-0-unissex-FBA-86EX-106"
-   },
-   "resultado": "igual"
-  },
-  {
-   "modelo": "Olympikus Corre 5",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 413.91,
-    "cupom": null
-   },
-   "radar": {
-    "loja": "Netshoes",
-    "preco_final": 473.94,
-    "cupom": null,
-    "link": "https://www.netshoes.com.br/p/tenis-olympikus-corre-5-SE7-0803-006"
-   },
-   "resultado": "acima"
-  },
-  {
-   "modelo": "Asics Novablast 6",
-   "genero": "Masculino/Feminino",
-   "casa": {
-    "preco": 679.14,
-    "cupom": "PRESENTE15"
-   },
-   "radar": {
-    "loja": "Netshoes",
-    "preco_final": 769.0,
-    "cupom": null,
-    "link": "https://www.netshoes.com.br/p/tenis-asics-novablast-6-masculino-SG4-02CQ-076"
-   },
-   "resultado": "acima"
-  },
-  {
-   "modelo": "Asics Superblast 3",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 1232.49,
-    "cupom": "PRESENTE15"
-   },
-   "radar": {
-    "loja": "Netshoes",
-    "preco_final": 1529.91,
-    "cupom": null,
-    "link": "https://www.netshoes.com.br/p/tenis-asics-superblast-3-unissex-SG4-02M9-026"
-   },
-   "resultado": "acima"
-  },
-  {
-   "modelo": "Asics Megablast",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 1158.82,
-    "cupom": "ATLETA"
-   },
-   "radar": {
-    "loja": "Netshoes",
-    "preco_final": 1380.96,
-    "cupom": null,
-    "link": "https://www.netshoes.com.br/p/tenis-asics-megablast-unissex-SG4-022N-260"
-   },
-   "resultado": "acima"
-  },
-  {
-   "modelo": "Mizuno Neo Vista 3",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 741.97,
-    "cupom": "ATLETA"
-   },
-   "radar": {
-    "loja": "Netshoes",
-    "preco_final": 1168.9,
-    "cupom": null,
-    "link": "https://www.netshoes.com.br/p/tenis-mizuno-neo-vista-3-unissex-branco-39-SIC-017N-014"
-   },
-   "resultado": "acima"
-  },
-  {
-   "modelo": "adidas Adizero Evo SL 2",
-   "genero": "Masculino/Feminino",
-   "casa": {
-    "preco": 1139.99,
-    "cupom": null
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  },
-  {
-   "modelo": "Fila Racer Speedzone TR",
-   "genero": "Masculino",
-   "casa": {
-    "preco": 314.93,
-    "cupom": null
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  },
-  {
-   "modelo": "Puma Fast-R Nitro Elite 3 Ekiden",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 2199.9,
-    "cupom": null
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  },
-  {
-   "modelo": "Nike Alphafly 4",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 2374.99,
-    "cupom": null
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  },
-  {
-   "modelo": "Xtep Shadow Wing 4 / Qiaodan Feiying Plaid 2.0 / Li-Ning Feidian Elite 6 / Anta C202 G9",
-   "genero": "—",
-   "casa": {
-    "preco": null,
-    "cupom": "ACASADOATLETA"
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  }
- ],
  "2026-12-09 08h37": [
   {
    "modelo": "Asics Sonicblast",
@@ -719,6 +532,88 @@
    },
    "resultado": "acima",
    "obs": "Corre 5 Vanderlei; CORRE15 não testado (carrinho da Decathlon não respondeu)"
+  }
+ ],
+ "2026-12-16 08h55": [
+  {
+   "modelo": "Nike Pegasus 42",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 664.99,
+    "cupom": "PRIMEIRACOMPRA (primeira compra no app)"
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  },
+  {
+   "modelo": "Fila Racer Speedzone TR",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 299.99,
+    "cupom": null
+   },
+   "radar": {
+    "loja": "Fila",
+    "preco_final": 399.99,
+    "cupom": null,
+    "link": "https://www.fila.com.br/tenis-fila-racer-speedzone-tr-masculino-1408726/p"
+   },
+   "resultado": "acima"
+  },
+  {
+   "modelo": "Olympikus Corre Turbo",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 485.92,
+    "cupom": "SEASON10"
+   },
+   "radar": {
+    "loja": "Olympikus",
+    "preco_final": 599.99,
+    "cupom": null,
+    "link": "https://www.olympikus.com.br/tenis-olympikus-corre-turbo-43790399-3-030/p"
+   },
+   "resultado": "acima"
+  },
+  {
+   "modelo": "Fila Speedrocker Skyfoam",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 499.99,
+    "cupom": null
+   },
+   "radar": {
+    "loja": "Fila",
+    "preco_final": 699.99,
+    "cupom": null,
+    "link": "https://www.fila.com.br/tenis-fila-speedrocker-skyfoam-masculino-1360741/p"
+   },
+   "resultado": "acima"
+  },
+  {
+   "modelo": "Olympikus Corre 5",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 429.99,
+    "cupom": null
+   },
+   "radar": {
+    "loja": "Olympikus",
+    "preco_final": 499.99,
+    "cupom": null,
+    "link": "https://www.olympikus.com.br/tenis-olympikus-corre-5-unissex-preto-e-preto-12187/p"
+   },
+   "resultado": "acima"
+  },
+  {
+   "modelo": "Irunsvan Heat Carbon",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 422.1,
+    "cupom": "ACASADOATLETA"
+   },
+   "radar": null,
+   "resultado": "sem parceira"
   }
  ]
 }
