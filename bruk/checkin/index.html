@@ -33,10 +33,10 @@ input[type=text],textarea{width:100%;min-height:50px;border-radius:12px;border:1
 .pontas{display:flex;justify-content:space-between;font-size:12px;color:var(--apoio);margin-top:-6px}
 .btn{min-height:56px;border-radius:14px;border:0;background:var(--tinta);color:#fff;font:800 18px var(--tit);cursor:pointer;width:100%}.btn[disabled]{opacity:.5}
 .btn.claro{background:#fff;color:var(--tinta);border:1.5px solid var(--tinta);min-height:48px;font-size:16px;text-decoration:none;display:grid;place-items:center}
-.aviso{border-radius:14px;padding:13px 15px;background:var(--dorf);color:var(--dor);font-weight:600}.erro{color:var(--dor);font-weight:600;font-size:14px}
+.erro{color:var(--dor);font-weight:600;font-size:14px}
 .feito{background:var(--okf);border-color:#B9DEC8;flex-direction:row;align-items:flex-end;overflow:hidden;padding-bottom:0}.feito .t{flex:1;display:flex;flex-direction:column;gap:6px;padding-bottom:16px}.feito h2{font-weight:800;font-size:24px;line-height:1.1;color:var(--ok)}
 .feito .pose{width:96px;height:132px}.feito .pose img{width:96px}
-.pe{padding:0 16px 22px;font-size:12px;color:var(--apoio);text-align:center}.dupla{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}details summary{cursor:pointer;min-height:28px}.foto{width:100%;height:auto;display:block;border-radius:16px}.oculto{display:none!important}input[inputmode=tel]{letter-spacing:.02em}
+.pe{padding:0 16px 22px;font-size:12px;color:var(--apoio);text-align:center}.pe.cuidado{padding-bottom:10px;font-size:13px;font-weight:600;color:var(--tinta)}.dupla{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}details summary{cursor:pointer;min-height:28px}.foto{width:100%;height:auto;display:block;border-radius:16px}.oculto{display:none!important}input[inputmode=tel]{letter-spacing:.02em}
 </style>
 </head>
 <body>
@@ -50,6 +50,7 @@ input[type=text],textarea{width:100%;min-height:50px;border-radius:12px;border:1
   <div class="pose"><img src="../img/pose-celular.png" alt=""></div>
 </header>
 <main id="tela"><div class="cartao"><p class="dica">Abrindo…</p></div></main>
+<p class="pe cuidado">Dor no peito, tontura forte ou falta de ar fora do normal: pare e procure atendimento.</p>
 <p class="pe">Suas respostas e o seu WhatsApp vão só para a Aline, para acompanhar o seu treino neste programa da Bruk.</p>
 </div>
 <script>
@@ -72,37 +73,35 @@ async function chama(dados) {
 }
 const escala = (id, rot, a, b) => '<label class="rot" for="' + id + '">' + rot + '</label><div class="escala"><input type="range" id="' + id + '" min="0" max="10" step="1" value="0"><output id="' + id + '-v" for="' + id + '">0</output></div><div class="pontas"><span>' + a + '</span><span>' + b + '</span></div>';
 const chips = (grupo, ops, classe) => '<div class="' + (classe || 'chips') + '" role="group">' + ops.map(o => '<button type="button" class="chip" data-g="' + grupo + '" data-v="' + e(o[0]) + '" aria-pressed="false">' + e(o[1]) + '</button>').join('') + '</div>';
-const alerta = dor => dor >= 5 ? '<div class="aviso">Você marcou dor ' + dor + '. Fale com a Aline agora, antes de ' + (SAIDA ? 'ir embora' : 'começar') + '. Dor no peito, tontura forte ou falta de ar fora do normal: pare e procure atendimento.</div>' : '';
-function pronto(titulo, texto, dor, extra) {
-  tela.innerHTML = alerta(dor) + '<div class="cartao feito"><div class="t"><h2>' + e(titulo) + '</h2><p>' + e(texto) + '</p></div><div class="pose"><img src="../img/pose-joinha.png" alt=""></div></div>' + (extra || '');
+function pronto(titulo, texto, extra) {
+  tela.innerHTML = '<div class="cartao feito"><div class="t"><h2>' + e(titulo) + '</h2><p>' + e(texto) + '</p></div><div class="pose"><img src="../img/pose-joinha.png" alt=""></div></div>' + (extra || '');
   window.scrollTo(0, 0);
 }
 const recado = (titulo, texto, extra) => { tela.innerHTML = '<div class="cartao"><h2 style="font-size:22px">' + e(titulo) + '</h2><p>' + e(texto) + '</p>' + (extra || '') + '</div>'; };
 const semRede = () => recado('Sem conexão', 'Não consegui abrir a lista de hoje. Confira a internet.', '<button class="btn" type="button" onclick="location.reload()">Tentar de novo</button>');
 async function entrada() {
   const g = guarda.ler();
-  if (g.dia === diaLocal && g.id) { pronto('Check-in feito, ' + g.nome.split(' ')[0] + '!', 'Bom treino. Depois da aula, aponte a câmera para o QR code de check-out.', 0, '<a class="btn claro" href="../checkout/">Fazer o check-out</a><button class="btn claro" id="outro" type="button">Check-in de outra pessoa</button>'); $('outro').onclick = () => { guarda.por({ dia: '', id: '' }); entrada(); }; return; }
+  if (g.dia === diaLocal && g.id) { pronto('Check-in feito, ' + g.nome.split(' ')[0] + '!', 'Bom treino. Depois da aula, aponte a câmera para o QR code de check-out.', '<a class="btn claro" href="../checkout/">Fazer o check-out</a><button class="btn claro" id="outro" type="button">Check-in de outra pessoa</button>'); $('outro').onclick = () => { guarda.por({ dia: '', id: '' }); entrada(); }; return; }
   let j; try { j = await chama(); } catch (x) { return semRede(); }
   if (!j.aberto) return recado('Check-in fechado agora', j.aviso || 'O check-in abre pouco antes de cada aula.');
   const lista = j.alunos || [];
   tela.innerHTML = '<div class="cartao"><span class="rot">Quem é você?</span>' + chips('quem', lista.map(x => [x.id, x.nome]).concat([['novo', 'Não estou na lista']])) + '<div id="cad" class="oculto" style="display:flex;flex-direction:column;gap:10px"><p class="dica">Primeira aula? Faça o seu cadastro. A Aline aprova e, nas próximas aulas, o seu nome já aparece na lista.</p><label class="rot" for="nome">Nome e sobrenome</label><input type="text" id="nome" autocomplete="name" maxlength="60"><label class="rot" for="zap">WhatsApp, com DDD</label><input type="text" id="zap" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(21) 90000-0000"><p class="dica">A Aline usa o seu WhatsApp só para mandar o retorno dos seus treinos.</p></div><p class="dica">Dia e hora entram sozinhos.</p></div>'
     + '<div class="cartao"><span class="rot">Como você dormiu?</span>' + chips('sono', [['bem', 'Dormi bem'], ['medio', 'Mais ou menos'], ['mal', 'Dormi mal']]) + '</div>'
     + '<div class="cartao"><span class="rot">Como está o cansaço hoje?</span>' + chips('cansaco', [1, 2, 3, 4, 5].map(n => [n, n]), 'cinco') + '<div class="pontas"><span>Descansado</span><span id="cans-v"></span><span>Exausto</span></div></div>'
-    + '<div class="cartao">' + escala('dor', 'Alguma dor agora?', 'Sem dor', 'Dor máxima') + '<div id="onde" class="oculto"><label class="rot" for="local">Onde dói?</label><input type="text" id="local" maxlength="60"></div></div>'
     + '<p class="erro oculto" id="erro" role="alert"></p><button class="btn" id="vai" type="button">Fazer check-in</button>';
   $('cad').classList.add('oculto');
   if (g.aluno && lista.some(x => x.id === g.aluno)) marca('quem', g.aluno); else if (!lista.length) marca('quem', 'novo');
   $('vai').onclick = async () => {
-    const dor = Number($('dor').value), novo = R.quem === 'novo', nome = $('nome').value.trim().replace(/\s+/g, ' '), zap = $('zap').value.replace(/\D/g, '');
+    const novo = R.quem === 'novo', nome = $('nome').value.trim().replace(/\s+/g, ' '), zap = $('zap').value.replace(/\D/g, '');
     if (!R.quem) return falha('Toque no seu nome ou em "Não estou na lista".');
     if (novo && nome.split(' ').length < 2) return falha('Escreva nome e sobrenome.');
     if (novo && (zap.length < 10 || zap.length > 13)) return falha('Escreva o WhatsApp com DDD.');
     if (!R.sono || !R.cansaco) return falha('Responda como dormiu e como está o cansaço.');
     trava(true);
     try {
-      const j2 = await chama(Object.assign({ acao: 'checkin', sono: R.sono, cansaco: R.cansaco, dor, local: dor ? $('local').value.trim() : '' }, novo ? { novo: { nome, whatsapp: zap } } : { aluno: R.quem }));
+      const j2 = await chama(Object.assign({ acao: 'checkin', sono: R.sono, cansaco: R.cansaco }, novo ? { novo: { nome, whatsapp: zap } } : { aluno: R.quem }));
       guarda.por({ nome: j2.nome, id: j2.id, aluno: j2.aluno, dia: diaLocal });
-      pronto('Check-in feito, ' + j2.nome.split(' ')[0] + '!', 'Registrado às ' + j2.hora + '. Bom treino! Depois da aula, aponte a câmera para o QR code de check-out.' + (novo ? ' Seu cadastro foi para a Aline aprovar.' : ''), dor);
+      pronto('Check-in feito, ' + j2.nome.split(' ')[0] + '!', 'Registrado às ' + j2.hora + '. Bom treino! Depois da aula, aponte a câmera para o QR code de check-out.' + (novo ? ' Seu cadastro foi para a Aline aprovar.' : ''));
     } catch (x) { trava(false); falha(x.message === 'fechado' ? 'O check-in fechou. Fale com a Aline.' : 'Não consegui enviar. Confira a internet e toque de novo.'); }
   };
 }
@@ -139,7 +138,6 @@ async function saida() {
     + '<div id="dados" style="display:flex;flex-direction:column;gap:14px"><div id="campos" style="display:flex;flex-direction:column;gap:14px"></div>'
     + '<details class="cartao"><summary class="rot">Usou relógio com batimentos? (opcional)</summary><div class="dupla"><div><label class="dica" for="fcm">Média, em bpm</label><input type="text" id="fcm" inputmode="numeric" maxlength="3" placeholder="150"></div><div><label class="dica" for="fcx">Máxima, em bpm</label><input type="text" id="fcx" inputmode="numeric" maxlength="3" placeholder="172"></div></div></details></div>'
     + '<div class="cartao">' + escala('esf', 'Qual foi o esforço?', 'Muito leve', 'Máximo') + '</div>'
-    + '<div class="cartao">' + escala('dor', 'Sentiu dor no treino?', 'Sem dor', 'Dor máxima') + '<div id="onde" class="oculto"><label class="rot" for="local">Onde doeu?</label><input type="text" id="local" maxlength="60"></div></div>'
     + '<div class="cartao"><label class="rot" for="obs">Quer contar algo para a Aline? (opcional)</label><textarea id="obs" maxlength="300"></textarea></div>'
     + '<p class="erro oculto" id="erro" role="alert"></p><button class="btn" id="vai" type="button">Fazer check-out</button>';
   const eu = () => lista.find(x => x.id === R.quem) || {}, nivel = () => eu().nivel || Number(R.nivel) || 0;
@@ -162,7 +160,7 @@ async function saida() {
   };
   if (g.dia === diaLocal && lista.some(x => x.id === g.id)) marca('quem', g.id);
   $('vai').onclick = async () => {
-    const dor = Number($('dor').value), fez = R.fez !== 'nao', fcm = Number($('fcm').value) || 0, fcx = Number($('fcx').value) || 0, resp = {};
+    const fez = R.fez !== 'nao', fcm = Number($('fcm').value) || 0, fcx = Number($('fcx').value) || 0, resp = {};
     if (!R.quem) return falha('Toque no seu nome.');
     if (!R.fez) return falha('Diga se fez o treino.');
     if (fez && temPlano && !nivel()) return falha('Toque no grupo em que você treinou.');
@@ -176,9 +174,9 @@ async function saida() {
     if ((fcm && (fcm < 40 || fcm > 230)) || (fcx && (fcx < 40 || fcx > 230))) return falha('Confira os batimentos: entre 40 e 230.');
     trava(true);
     try {
-      await chama({ acao: 'checkout', checkin: R.quem, fez: R.fez, nivel: nivel(), respostas: resp, fc_media: fez ? fcm : 0, fc_max: fez ? fcx : 0, esforco: Number($('esf').value), dor, local: dor ? $('local').value.trim() : '', obs: $('obs').value.trim() });
+      await chama({ acao: 'checkout', checkin: R.quem, fez: R.fez, nivel: nivel(), respostas: resp, fc_media: fez ? fcm : 0, fc_max: fez ? fcx : 0, esforco: Number($('esf').value), obs: $('obs').value.trim() });
       const n = eu().nome || '', ft = campos().find(f => f.tipo === 'tempo' && (f.ritmo || f.km) && resp[f.id]), d = ft ? (ft.km || resp[ft.ritmo]) : 0;
-      pronto('Treino registrado' + (n ? ', ' + n.split(' ')[0] : '') + '!', (ft && d ? kmTxt(d) + ' km, ritmo de ' + ritmo(resp[ft.id], d) + ' por km. ' : '') + 'A Aline recebe as suas respostas. Até a próxima aula.', dor, '<img class="foto" src="../img/bruk-entardecer.jpg" alt="Fachada da Bruk Barra ao entardecer" width="1080" height="1018">');
+      pronto('Treino registrado' + (n ? ', ' + n.split(' ')[0] : '') + '!', (ft && d ? kmTxt(d) + ' km, ritmo de ' + ritmo(resp[ft.id], d) + ' por km. ' : '') + 'A Aline recebe as suas respostas. Até a próxima aula.', '<img class="foto" src="../img/bruk-entardecer.jpg" alt="Fachada da Bruk Barra ao entardecer" width="1080" height="1018">');
     } catch (x) { trava(false); falha(x.message === 'ja-saiu' ? 'Esse nome já fez o check-out hoje.' : x.message === 'fechado' ? 'O check-out fechou. Fale com a Aline.' : 'Não consegui enviar. Confira a internet e toque de novo.'); }
   };
 }
@@ -187,7 +185,7 @@ function trava(s) { const b = $('vai'); b.disabled = s; b.textContent = s ? 'Env
 function marca(g, v) { R[g] = g === 'cansaco' ? Number(v) : v; document.querySelectorAll('.chip[data-g="' + g + '"]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === String(v)))); if (g === 'cansaco') $('cans-v').textContent = CANS[R.cansaco]; if (g === 'quem' && $('cad')) $('cad').classList.toggle('oculto', v !== 'novo'); if (gancho) gancho(g, v); }
 const limpa = () => { const x = $('erro'); if (x) x.classList.add('oculto'); };
 document.addEventListener('click', ev => { const b = ev.target.closest('.chip'); if (b) { limpa(); marca(b.dataset.g, b.dataset.v); } });
-document.addEventListener('input', ev => { const i = ev.target; limpa(); if (gancho) gancho('input', i.id); if (i.type !== 'range') return; i.dataset.ok = '1'; $(i.id + '-v').textContent = i.value; if (i.id === 'dor') $('onde').classList.toggle('oculto', Number(i.value) === 0); });
+document.addEventListener('input', ev => { const i = ev.target; limpa(); if (gancho) gancho('input', i.id); if (i.type !== 'range') return; i.dataset.ok = '1'; $(i.id + '-v').textContent = i.value; });
 (SAIDA ? saida : entrada)();
 </script>
 </body>
