@@ -1,5 +1,5 @@
 {
- "conferido": "2026-12-14",
+ "conferido": "2026-12-17",
  "itens": [
   {
    "loja": "Puma",
@@ -295,17 +295,6 @@
   },
   {
    "loja": "Decathlon",
-   "nome": "Top Feminino de Treino MS Adidas Bordô",
-   "marca": "Adidas",
-   "preco": 149.99,
-   "link": "https://www.decathlon.com.br/top-feminino-para-treino-ms-bordo-9032572-adidas/p",
-   "categoria": "Roupas",
-   "de": 179.99,
-   "genero": "Feminino",
-   "foto": "https://decathlonstore.vtexassets.com/arquivos/ids/179984048/top-feminino-para-treino-ms-adidas-bordo-p1.jpg"
-  },
-  {
-   "loja": "Decathlon",
    "nome": "Top Feminino de Treino com Suporte Elevado Domyos Preto",
    "marca": "Domyos",
    "preco": 149.99,
@@ -494,7 +483,7 @@
    "categoria": "Tênis",
    "genero": "Feminino",
    "modalidade": "CrossFit",
-   "preco": 349.99,
+   "preco": 359.99,
    "de": 499.99,
    "link": "https://www.decathlon.com.br/tenis-de-treino-feminino-under-armour-tribase-reps-2145433048/p",
    "foto": "https://decathlonstore.vtexassets.com/arquivos/ids/172578957/16916271213740.jpg"
@@ -521,17 +510,6 @@
    "de": 189.99,
    "link": "https://www.decathlon.com.br/top-de-treino-feminino-under-armour-crossback-mid-print-2145659794/p",
    "foto": "https://decathlonstore.vtexassets.com/arquivos/ids/170003908/17581383068445.jpg"
-  },
-  {
-   "loja": "Decathlon",
-   "nome": "Tênis de Treino Under Armour Tribase Cross 2 SE Feminino",
-   "marca": "Under Armour",
-   "categoria": "Tênis",
-   "genero": "Feminino",
-   "preco": 599.99,
-   "link": "https://www.decathlon.com.br/tenis-de-treino-under-armour-tribase-cross-2-se-feminino-2145964869/p",
-   "foto": "https://decathlonstore.vtexassets.com/arquivos/ids/178505382/17835857201561.jpg",
-   "modalidade": "CrossFit"
   },
   {
    "loja": "Decathlon",
@@ -563,7 +541,7 @@
    "marca": "Puma",
    "categoria": "Tênis",
    "genero": "Masculino",
-   "preco": 1077.9,
+   "preco": 1080.9,
    "link": "https://www.decathlon.com.br/tenis-puma-deviate-nitro-4-masculino-2145949212/p",
    "foto": "https://decathlonstore.vtexassets.com/arquivos/ids/177893141/17823221352732.jpg",
    "modalidade": "HYROX",
@@ -592,6 +570,29 @@
    "foto": "https://m.media-amazon.com/images/I/71ms3LAzjQL._AC_SL1500_.jpg",
    "modalidade": "HYROX",
    "desde": "2026-12-07"
+  },
+  {
+   "loja": "Decathlon",
+   "nome": "Tênis Puma Velocity Nitro 5",
+   "marca": "Puma",
+   "categoria": "Tênis",
+   "genero": "Unissex",
+   "preco": 686.9,
+   "de": 986.83,
+   "link": "https://www.decathlon.com.br/tenis-puma-velocity-nitro-5-2146069351/p",
+   "foto": "https://decathlonstore.vtexassets.com/arquivos/ids/183241384/17963321745457.jpg",
+   "modalidade": "HYROX"
+  },
+  {
+   "loja": "Decathlon",
+   "nome": "Top Flex Compression Olympikus Feminino",
+   "marca": "Olympikus",
+   "categoria": "Roupas",
+   "genero": "Feminino",
+   "preco": 69.99,
+   "de": 179.99,
+   "link": "https://www.decathlon.com.br/top-flex-compression-olympikus-feminino-2145619352/p",
+   "foto": "https://decathlonstore.vtexassets.com/arquivos/ids/170044542/17581443799169.jpg"
   }
  ]
 }
