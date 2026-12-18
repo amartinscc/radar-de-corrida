@@ -546,5 +546,59 @@
    "resultado": "não testado: primeira compra / lista específica",
    "produto": "—"
   }
+ ],
+ "2026-12-18 08h37": [
+  {
+   "loja": "Netshoes",
+   "cupom": "GANHE30 (banner: R$ 30 acima de R$ 349)",
+   "resultado": "'Carrinho não elegível à promoção'",
+   "produto": "Reebok Nano Unknwn M tam. 41 e Mizuno Wave Rider 29 M tam. 42 (vendidos pela Netshoes)",
+   "testado_em": "carrinho, itens adicionados e removidos"
+  },
+  {
+   "loja": "Netshoes",
+   "cupom": "15TREINO (15% em lista de treino, até 31/12)",
+   "resultado": "'Carrinho não elegível à promoção'",
+   "produto": "Reebok Nano Unknwn M tam. 41",
+   "testado_em": "carrinho, item adicionado e removido"
+  },
+  {
+   "loja": "Netshoes",
+   "cupom": "(sem cupom)",
+   "resultado": "R$ 284,99 no Pix / R$ 299,99",
+   "produto": "Mizuno Neo Pryzma tam. 41",
+   "valor_total": 284.99,
+   "tamanhos": "39 a 43",
+   "testado_em": "carrinho, item adicionado e removido"
+  },
+  {
+   "loja": "Netshoes",
+   "cupom": "(sem cupom)",
+   "resultado": "ATENÇÃO: o preço muda por tamanho e vendedor. R$ 389,99 só no 41 (1 unidade); 39, 40, 42, 43 e 44 são da Reebok a R$ 599,99",
+   "produto": "Reebok Nano Unknwn M preto",
+   "testado_em": "carrinho (40, 41 e 42), itens removidos"
+  },
+  {
+   "loja": "Decathlon",
+   "cupom": "CORRE15",
+   "resultado": "'Cupom aplicado' no carrinho (15%: R$ 449,99 -> R$ 382,49, mesmo valor do teste de 17/12)",
+   "produto": "Olympikus Corre 5 Vanderlei tam. 41",
+   "valor_total": 382.49,
+   "tamanhos": "35 a 44",
+   "testado_em": "carrinho, item adicionado e removido"
+  },
+  {
+   "loja": "Fila",
+   "cupom": "MAXXI20",
+   "resultado": "vale: R$ 549,99 -> R$ 439,99 (não vale para o KR7)",
+   "produto": "Float Maxxi 2 Pro F e M",
+   "valor_total": 439.99,
+   "testado_em": "simulação de carrinho VTEX"
+  },
+  {
+   "loja": "Lauri Esporte",
+   "cupom": "NATAL10",
+   "resultado": "não testado no carrinho (sem preco_final)"
+  }
  ]
 }

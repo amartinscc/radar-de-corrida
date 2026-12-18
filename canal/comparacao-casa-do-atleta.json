@@ -1,171 +1,4 @@
 {
- "2026-12-09 08h37": [
-  {
-   "modelo": "Asics Sonicblast",
-   "genero": "Masculino",
-   "casa": {
-    "preco": 599.99,
-    "cupom": null
-   },
-   "radar": {
-    "loja": "Decathlon",
-    "preco_final": 599.99,
-    "cupom": null,
-    "link": "https://www.decathlon.com.br/tenis-asics-sonicblast---masculino---verde-preto-2145997394/p"
-   },
-   "resultado": "igual"
-  },
-  {
-   "modelo": "Olympikus Corre 5",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 499.99,
-    "cupom": null
-   },
-   "radar": {
-    "loja": "Decathlon",
-    "preco_final": 449.99,
-    "cupom": null,
-    "link": "https://www.decathlon.com.br/tenis-unissex-de-corrida-olympikus-corre-5-vanderlei-bronze-9026080-olk/p"
-   },
-   "resultado": "abaixo"
-  },
-  {
-   "modelo": "Olympikus Corre Turbo",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 479.99,
-    "cupom": null
-   },
-   "radar": {
-    "loja": "Netshoes",
-    "preco_final": 479.99,
-    "cupom": null,
-    "link": "https://www.netshoes.com.br/p/tenis-olympikus-corre-turbo-SE7-07ZZ-451"
-   },
-   "resultado": "igual"
-  },
-  {
-   "modelo": "adidas Latin Run 3.0",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 299.99,
-    "cupom": null
-   },
-   "radar": {
-    "loja": "Netshoes",
-    "preco_final": 329.99,
-    "cupom": null,
-    "link": "https://www.netshoes.com.br/p/tenis-adidas-latin-run-3-0-unissex-FBA-86EX-106"
-   },
-   "resultado": "acima"
-  },
-  {
-   "modelo": "Asics Novablast 6",
-   "genero": "Masculino",
-   "casa": {
-    "preco": 679.14,
-    "cupom": "PRESENTE15"
-   },
-   "radar": {
-    "loja": "Netshoes",
-    "preco_final": 769.0,
-    "cupom": null,
-    "link": "https://www.netshoes.com.br/busca?q=novablast%206"
-   },
-   "resultado": "acima"
-  },
-  {
-   "modelo": "Asics Superblast 3",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 1274.99,
-    "cupom": "PRESENTE15"
-   },
-   "radar": {
-    "loja": "Netshoes",
-    "preco_final": 1699.9,
-    "cupom": null,
-    "link": "https://www.netshoes.com.br/busca?q=superblast%203"
-   },
-   "resultado": "acima"
-  },
-  {
-   "modelo": "Mizuno Neo Vista 3",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 741.97,
-    "cupom": "ATLETA"
-   },
-   "radar": {
-    "loja": "Decathlon",
-    "preco_final": 1119.99,
-    "cupom": null,
-    "link": "https://www.decathlon.com.br/tenis-mizuno-neo-vista-3-2145996658/p"
-   },
-   "resultado": "acima"
-  },
-  {
-   "modelo": "New Balance FuelCell Rebel V5",
-   "genero": "Masculino",
-   "casa": {
-    "preco": 629.91,
-    "cupom": "SEASON10"
-   },
-   "radar": {
-    "loja": "Netshoes",
-    "preco_final": 699.99,
-    "cupom": null,
-    "link": "https://www.netshoes.com.br/busca?q=rebel%20v5"
-   },
-   "resultado": "acima"
-  },
-  {
-   "modelo": "Nike Vomero Plus",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 1039.99,
-    "cupom": "NIKE20"
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  },
-  {
-   "modelo": "Asics Sonicblast 2",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 1137.27,
-    "cupom": "ATLETA"
-   },
-   "radar": {
-    "loja": "Decathlon",
-    "preco_final": 1499.99,
-    "cupom": null,
-    "link": "https://www.decathlon.com.br/sonicblast-2---azul-amarelo-2145997400/p"
-   },
-   "resultado": "acima"
-  },
-  {
-   "modelo": "Fila Racer Speedzone 2",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 499.99,
-    "cupom": null
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  },
-  {
-   "modelo": "adidas Y-3 Adizero Adios Pro 5",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 2499.99,
-    "cupom": null
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  }
- ],
  "2026-12-11 08h45": [
   {
    "modelo": "Qiaodan TG Leili 2.0",
@@ -614,6 +447,113 @@
    },
    "radar": null,
    "resultado": "sem parceira"
+  }
+ ],
+ "2026-12-18 08h50": [
+  {
+   "modelo": "New Balance FuelCell Rebel V5",
+   "genero": "Feminino/Masculino",
+   "casa": {
+    "preco": 554.32,
+    "cupom": "TOPFUT (Pix; R$ 615,91 no cartão)"
+   },
+   "radar": {
+    "loja": "Mercado Livre",
+    "preco_final": 652.0,
+    "cupom": null,
+    "link": "https://www.mercadolivre.com.br/tenis-new-balance-de-corrida-fuelcell-rebel-v5-feminino/up/MLBU3962269869"
+   },
+   "resultado": "acima"
+  },
+  {
+   "modelo": "Fila Speedrocker Skyfoam",
+   "genero": "Feminino",
+   "casa": {
+    "preco": 499.99,
+    "cupom": null
+   },
+   "radar": {
+    "loja": "Zattini",
+    "preco_final": 499.99,
+    "cupom": null,
+    "link": "https://www.zattini.com.br/p/tenis-fila-speedrocker-skyfoam-feminino-SFK-07EB-784"
+   },
+   "resultado": "igual",
+   "obs": "igual só no Pix (R$ 526,31 no cartão); loja bloqueou a reconferência, não foi ao Canal"
+  },
+  {
+   "modelo": "Fila Racer Speedzone TR",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 299.99,
+    "cupom": "Pix"
+   },
+   "radar": {
+    "loja": "Fila",
+    "preco_final": 399.99,
+    "cupom": null,
+    "link": "https://www.fila.com.br/tenis-fila-racer-speedzone-tr-masculino-1408726/p"
+   },
+   "resultado": "acima",
+   "obs": "preço da Fila é o de 16/12"
+  },
+  {
+   "modelo": "Asics Gel-Nimbus 28",
+   "genero": "Masculino",
+   "casa": {
+    "preco": 679.99,
+    "cupom": "PRESENTE15"
+   },
+   "radar": {
+    "loja": "Netshoes",
+    "preco_final": 699.99,
+    "cupom": null,
+    "link": "https://www.netshoes.com.br/p/tenis-asics-gelnimbus-28-masculino-SG4-01UE-004"
+   },
+   "resultado": "acima"
+  },
+  {
+   "modelo": "Asics Magic Speed 5",
+   "genero": "Masculino",
+   "casa": {
+    "preco": 701.99,
+    "cupom": "ATLETA (Pix; R$ 797,72 no cartão)"
+   },
+   "radar": null,
+   "resultado": "sem parceira",
+   "obs": "não localizado nas parceiras nesta rodada"
+  },
+  {
+   "modelo": "Olympikus Corre 5 Vanderlei",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 382.49,
+    "cupom": "CORRE15"
+   },
+   "radar": {
+    "loja": "Decathlon",
+    "preco_final": 382.49,
+    "cupom": "CORRE15",
+    "link": "https://www.decathlon.com.br/tenis-unissex-de-corrida-olympikus-corre-5-vanderlei-bronze-9026080-olk/p"
+   },
+   "resultado": "igual",
+   "obs": "já foi ao Canal em 17/12"
+  },
+  {
+   "modelo": "Olympikus Corre Turbo",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 424.99,
+    "cupom": "CORRE15"
+   },
+   "radar": {
+    "loja": "Decathlon",
+    "preco_final": 499.99,
+    "cupom": null,
+    "link": "https://www.decathlon.com.br/tenis-adulto-de-corrida-corre-turbo-preto-9026071-olympikus/p"
+   },
+   "resultado": "sem parceira",
+   "obs": "na Decathlon só o preto tam. 39; verde-limão não localizado"
   }
  ]
 }
