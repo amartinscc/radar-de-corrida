@@ -352,3 +352,8 @@ Leia este arquivo antes de mexer no radar. Atualize-o sempre que mudar regras, t
 - Formulários (/corrida/enviar no mapa, /video, /video/amigos) pedem, por pessoa, o avatar: Feminino/Masculino (obrigatório), camisa (violeta, laranja, azul, verde, rosa, preta; no HYROX sem preta), pele (clara, média, escura) e cabelo (preto, castanho, loiro, ruivo; só na corrida). Componente: `video/avatar.js`; miniaturas em `video/av/{F|M}-{cor}-{pele}-{cabelo}.webp`. Duas pessoas do mesmo vídeo nunca têm a mesma camisa (a cor já escolhida fica bloqueada; o robô também corrige). A linha do tempo não usa avatar.
 - Back-end v11 (Apps Script, mesmo endereço): função `av_()` guarda avatar/cor/pele/cabelo de cada membro e integrante e devolve ao robô.
 - Robô do PC: `robo/avatares/avatar.py` (recorte do fundo verde com cache), `rua/rua_v4.py` (corrida no mapa, 1 a 4 pessoas, distâncias iguais ou diferentes) e `percurso/hyrox_v3.py` (HYROX individual, dupla, quarteto e grupo de amigos de 2 a 4 inscrições). Entram quando `robo/visual.txt` = `v3`; se falharem, o robô volta sozinho ao v2.
+
+## 18/12/2026 · Contato com o cliente e prazo de 24 h (aprovado pelo Leandro)
+- Prazo único em todas as páginas e formulários do vídeo: entrega em até 24 horas (antes 48 h / 72 h com print do mapa). `corrida/enviar` usa sempre "24 horas"; padrão do `video/fluxo.js` também (v=20261218a).
+- Textos e regras de contato: `src/tarefas/contato-cliente-video.md`. Automáticos (casos 1, 2, 3, 4 e 9) saem sozinhos pelo e-mail do Radar com push ao Leandro; casos 5, 6, 7, 8 e 10 só com o OK dele. E-mail primeiro, WhatsApp da agência como reforço (24 h sem resposta ou e-mail devolvido).
+- Reembolso em até 7 dias é obrigatório (CDC art. 49 / Kiwify): oferecer refazer, nunca negar.

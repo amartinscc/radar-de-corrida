@@ -108,7 +108,7 @@ footer a{color:var(--muted)}
 
   <div class="card" id="cardtraj">
     <h2>3 · O trajeto</h2>
-    <div id="traj-acv" class="hide"><p class="sub" style="margin:0">O percurso dessa prova já está confirmado no nosso acervo, com o mapa oficial. <b style="color:var(--ink)">Não precisa enviar nada aqui.</b> Entrega em até 48 horas.</p></div>
+    <div id="traj-acv" class="hide"><p class="sub" style="margin:0">O percurso dessa prova já está confirmado no nosso acervo, com o mapa oficial. <b style="color:var(--ink)">Não precisa enviar nada aqui.</b> Entrega em até 24 horas.</p></div>
     <div id="traj-env">
     <p class="sub" id="traj-sub">Não achou a sua prova na lista? Então precisamos de um destes dois:</p>
     <div class="seg" id="traj">
@@ -116,7 +116,7 @@ footer a{color:var(--muted)}
       <button type="button" data-m="mapa">Print do mapa oficial</button>
     </div>
     <div id="m-atividade">
-      <p class="hint">O arquivo ou o link da corrida gravada no seu relógio ou aplicativo (por exemplo Garmin, Strava, Apple Saúde, Coros, Polar, Samsung Health). Arquivos .gpx, .fit, .tcx ou .kml. <b>Entrega em até 48 horas.</b></p>
+      <p class="hint">O arquivo ou o link da corrida gravada no seu relógio ou aplicativo (por exemplo Garmin, Strava, Apple Saúde, Coros, Polar, Samsung Health). Arquivos .gpx, .fit, .tcx ou .kml. <b>Entrega em até 24 horas.</b></p>
       <div class="drop"><label class="pick" for="ftatv" id="pkatv">Escolher arquivo</label><input id="ftatv" type="file" class="hide"><span class="nm" id="nmatv"></span></div>
       <p class="hint hide" id="atv-lido" style="color:var(--good)"></p>
       <details class="hint" id="atv-como" style="margin-top:8px"><summary style="cursor:pointer;font-weight:700;color:var(--ink)">Como baixar o arquivo do seu relógio ou app</summary>
@@ -134,7 +134,7 @@ footer a{color:var(--muted)}
       <input id="lkatv" placeholder="https://..."></div>
     </div>
     <div id="m-mapa" class="hide">
-      <p class="hint">Um print ou foto do mapa oficial do percurso, que a organização divulga no site ou no Instagram da prova. <b>Entrega em até 72 horas.</b></p>
+      <p class="hint">Um print ou foto do mapa oficial do percurso, que a organização divulga no site ou no Instagram da prova. <b>Entrega em até 24 horas.</b></p>
       <div class="drop"><label class="pick" for="ftmapa" id="pkmapa">Escolher print</label><input id="ftmapa" type="file" class="hide"><span class="nm" id="nmmapa"></span></div>
     </div>
     <p class="hint" id="p-linha" style="margin-top:14px">Não tem nenhum dos dois? Faça o vídeo em <a id="lk-linha" href="/corrida/enviar/?versao=linha" style="color:var(--hot);font-weight:700">linha do tempo</a>: ele mostra a sua prova quilômetro a quilômetro, sem o mapa.</p>
@@ -160,7 +160,7 @@ footer a{color:var(--muted)}
   <footer>Radar de Corrida · <a href="https://radardecorrida.com.br">radardecorrida.com.br</a> · @radardecorrida</footer>
 </div>
 <script src="/video/metricas.js?v=20261211b"></script>
-<script src="/video/fluxo.js?v=20261211"></script>
+<script src="/video/fluxo.js?v=20261218a"></script>
 <script src="/video/avatar.js?v=20261215c"></script>
 <script src="/video/evento.js?v=20261214"></script>
 <script>
@@ -369,7 +369,7 @@ $("go").onclick = async () => {
       return { nome: p.nome.trim(), insta: (p.insta || "").trim(), dist, foto: p.foto, cert: p.cert || "", cert_nome: p.certNome || "", cert_link: TR ? "treino (sem certificado)" : (p.cert_link || "").trim() || (p.cert ? "" : "digitado pelo cliente"),
         tempo: (p.tempo || "").trim() || (TR && LIDO && LIDO.seg ? hms(LIDO.seg) : ""), geral: (p.geral || "").trim(), categoria: (p.categoria || "").trim(),
         ...RadarAvatar.valor(p.av) }; }) };
-  const prazo = LINHA ? "24 horas" : ACV || traj === "atividade" ? "48 horas" : "72 horas";
+  const prazo = "24 horas";
   const k = tipo.replace("rua_", ""), PR = (LINHA ? { individual: ["XbtNciA", 19.9], dupla: ["4mSCvg2", 29.9], grupo: ["lBJoNLE", 39.9] }
     : { individual: ["rfPFxnk", 24.9], dupla: ["t4J6MLF", 34.9], grupo: ["HAsgeqQ", 44.9] })[k];
   RadarFluxo.revisar({ endpoint: ENDPOINT, dados: d, cod: PR[0], total: PR[1], prazo, fotos: d.membros.map(m => m.foto),
