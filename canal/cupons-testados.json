@@ -600,5 +600,30 @@
    "cupom": "NATAL10",
    "resultado": "não testado no carrinho (sem preco_final)"
   }
+ ],
+ "2026-12-18 12h29": [
+  {
+   "loja": "Netshoes",
+   "cupom": "GANHE30 (R$ 30 acima de R$ 349)",
+   "resultado": "VALE: R$ 379,99 -> R$ 349,99 (R$ 332,49 no Pix)",
+   "produto": "Tênis Mizuno Wave Endeavor 3 Feminino tam. 38 (vendido pela Netshoes, selo SELEÇÃO)",
+   "valor_total": 332.49,
+   "testado_em": "carrinho, item adicionado e removido"
+  },
+  {
+   "loja": "Netshoes",
+   "cupom": "GANHE30 e 15TREINO",
+   "resultado": "'Carrinho não elegível à promoção'",
+   "produto": "Tênis Mizuno Neo Lumina Trail Feminino tam. 37",
+   "valor_total": 399.99,
+   "testado_em": "carrinho, item adicionado e removido"
+  },
+  {
+   "loja": "Netshoes",
+   "cupom": "15TREINO",
+   "resultado": "'Carrinho não elegível à promoção'",
+   "produto": "Wave Endeavor 3 Feminino tam. 38 e Neo Vortex tam. 41",
+   "testado_em": "carrinho, itens adicionados e removidos"
+  }
  ]
 }
