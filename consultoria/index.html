@@ -15,7 +15,8 @@
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 :root{--tinta:#1D1220;--fundo:#F6F0F6;--roxo:#7A4E7D;--roxo-esc:#5E3A61;--lilas:#EFE3EF;--borda:#E7DAE8;--mudo:#6B5A6E;--laranja:#B4501F;--verde:#1F5C3F;--verde-f:#E3F2EA;--ambar:#7A4700;--ambar-f:#FFF0DC;--verm:#8A3410;--verm-f:#FBE4DA;--claro:#F4ECF4;--rosa:#DDB9DD}
 *{box-sizing:border-box}
-html,body{margin:0;background:#E9DFEA}
+html,body{margin:0;background:#E9DFEA;overflow-x:hidden}
+img,canvas,video{max-width:100%}
 body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--tinta);font-size:14px;line-height:1.4;-webkit-text-size-adjust:100%}
 #app{max-width:430px;min-height:100vh;min-height:100dvh;margin:0 auto;background:var(--fundo);display:flex;flex-direction:column}
 a{color:var(--roxo)}a:hover{color:var(--roxo-esc)}
@@ -45,7 +46,7 @@ h1,h2{font-family:Urbanist,system-ui,sans-serif;font-weight:800;margin:0}
 .chip:disabled{opacity:.5;cursor:default}
 .eq{flex:1}
 .card{background:#fff;border:1px solid var(--borda);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
-.fld{width:100%;min-height:44px;border-radius:12px;border:1px solid #B9A6BB;background:#fff;padding:8px 12px;font:inherit;font-size:14px;color:var(--tinta)}
+.fld{width:100%;min-height:44px;border-radius:12px;border:1px solid #B9A6BB;background:#fff;padding:8px 12px;font:inherit;font-size:16px;color:var(--tinta)}
 textarea.fld{min-height:64px;resize:vertical}
 .ck{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:4px 0;font-size:13px;line-height:1.35;background:none;border:0;text-align:left;cursor:pointer;width:100%}
 .box{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--roxo);display:flex;align-items:center;justify-content:center;color:#fff}
@@ -935,7 +936,8 @@ textarea.fld{min-height:64px;resize:vertical}
       '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px"><div class="card"><span class="eye">XP do ciclo</span><h2 style="font-size:30px;line-height:1">' + x.total + '</h2><span class="sm">' + (x.total >= 80 ? 'meta 80 atingida' : (estado.checkins[chaveCiclo()] ? 'meta 80 · check-in já registrado' : 'meta 80 · o check-in vale mais 10')) + '</span></div>' +
       '<div class="card"><span class="eye">Sequências</span><h2 style="font-size:30px;line-height:1">' + q.dias + '</h2><span class="sm">' + (q.dias === 1 ? 'dia seguido' : 'dias seguidos') + ' · ' + q.treinos + (q.treinos === 1 ? ' treino' : ' treinos') + ' do plano</span></div></div>' +
       '<div class="card" style="gap:8px"><span class="eye">Foto do treino</span>' + (fotoPronta ? '<img src="' + fotoPronta + '" alt="Foto do treino com moldura" style="width:100%;border-radius:12px">' : '<span style="font-size:13px">Monte a foto com a moldura do Radar e a sua frase.</span>') +
-      '<button class="sec" data-a="ir" data-r="foto">' + (fotoPronta ? 'Tirar outra' : 'Tirar a foto') + '</button><span class="sm">Marque @radardecorrida e ganhe pontos de divulgação.</span></div><div class="pe">' + cta('Voltar ao início', 'ir', 'data-r="hoje"') + '</div></main>';
+      (fotoPronta ? '<div style="display:flex;gap:8px"><button class="sec" style="flex:1" data-a="foto-compartilhar">Compartilhar</button><button class="sec" style="flex:1" data-a="foto-baixar">Salvar na galeria</button></div>' + (estado.avisoFoto ? '<span class="sm" role="status">' + h(estado.avisoFoto) + '</span>' : '') : '') +
+      '<button class="sec" data-a="ir" data-r="foto">' + (fotoPronta ? 'Montar outra' : 'Tirar a foto') + '</button><span class="sm">Marque @radardecorrida e ganhe pontos de divulgação.</span></div><div class="pe">' + cta('Voltar ao início', 'ir', 'data-r="hoje"') + '</div></main>';
   };
   T.checkin = function () {
     var c = estado.rascCheckin;
@@ -1191,8 +1193,8 @@ textarea.fld{min-height:64px;resize:vertical}
     setTimeout(atualizaPrevia, 0);
     return topoVolta('fim', nomeTreino(s0.treino, s0.modo === 'reentrada') + (s0.treino === 'Curta' ? ' feita' : ' feito'), 'Foto do treino') + '<main class="corpo">' +
       '<img id="previa-foto" alt="Prévia da foto do treino com moldura" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;background:#33243A">' +
-      '<label class="sec" style="display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative">' + (fotoDados ? 'Trocar a foto' : 'Escolher a foto') + '<input id="foto-arquivo" type="file" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0"></label>' +
-      (fotoDados ? '' : '<span class="sm">Nesta versão de teste a câmera não abre: escolha uma foto da galeria.</span>') +
+      '<div style="display:flex;gap:8px"><label class="sec" style="display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;flex:1">' + (fotoDados ? 'Tirar outra' : 'Tirar foto') + '<input id="foto-arquivo" type="file" accept="image/*" capture="environment" style="position:absolute;width:1px;height:1px;opacity:0"></label>' +
+      '<label class="sec" style="display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;flex:1">Da galeria<input id="foto-galeria" type="file" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0"></label></div>' +
       grupo('Frase', '<div class="row" style="gap:8px">' + rot.map(function (r, i) { return '<button class="chip" data-a="foto-frase" data-i="' + i + '" aria-pressed="' + (f.f === i) + '">' + h(r) + '</button>'; }).join('') + '</div>') +
       (f.f === 3 ? '<div class="gr"><label class="lb" for="foto-minha">Sua frase, até 24 letras</label><input class="fld" id="foto-minha" maxlength="24" value="' + h(f.minha) + '"><span class="sm" id="foto-conta">' + f.minha.length + ' de 24</span>' +
         '<span class="sm" id="foto-aviso" role="status" style="color:#9B2C2C">' + (f.minha && !v.ok && v.motivo === 'palavra' ? 'Essa frase não pode ir na foto. Escolha outra.' : '') + '</span></div>' : '') +
@@ -1200,7 +1202,7 @@ textarea.fld{min-height:64px;resize:vertical}
       grupo('Mostrar na foto', '<div class="row" style="gap:8px">' + tg('num', 'Números do treino') + tg('pers', 'Personagem') + '</div>') +
       '<div class="card" style="gap:6px"><span class="eye">Pontos de divulgação</span><span style="font-size:13px">No story, cole a menção <b>@radardecorrida</b>. Só a menção feita no Instagram soma ponto.</span><span class="sm">Perfil fechado? Siga o @radardecorrida, senão a menção não chega.</span>' +
       '<button class="sec" data-a="copiar-mencao">Copiar a menção</button>' + (estado.copiado ? '<span class="sm" role="status">' + h(estado.copiado) + '</span>' : '') + '</div>' +
-      '<span class="sm">Para salvar: toque e segure a foto acima. Salvar na galeria e compartilhar direto entram quando o app for publicado no endereço do Radar.</span>' +
+      '<span class="sm">Depois de tocar em "Usar esta foto", você compartilha direto no Instagram ou salva na galeria.</span>' +
       '<div class="pe">' + cta('Usar esta foto', 'foto-ok') + '<button class="lnk" style="align-self:center" data-a="ir" data-r="fim">Agora não</button></div></main>';
   };
 
@@ -1301,6 +1303,19 @@ textarea.fld{min-height:64px;resize:vertical}
       var e = (document.getElementById('email').value || '').trim().toLowerCase(); tmpEmail = e;
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) { erro = 'Digite o seu e-mail acima e toque de novo em "Esqueci a senha".'; return desenhar(); }
       NU.esqueci(e).then(function () { erro = 'Se este e-mail tiver conta, chega um link para trocar a senha.'; desenhar(); }, function () { erro = 'Se este e-mail tiver conta, chega um link para trocar a senha.'; desenhar(); });
+    },
+    'foto-baixar': function () {
+      if (!fotoPronta) return;
+      var a = document.createElement('a'); a.href = fotoPronta; a.download = 'treino-radar-' + iso() + '.jpg'; document.body.appendChild(a); a.click(); a.remove();
+      estado.avisoFoto = 'Se não salvou, toque e segure a foto e escolha "Salvar imagem".'; desenhar();
+    },
+    'foto-compartilhar': function () {
+      if (!fotoPronta) return;
+      fetch(fotoPronta).then(function (r) { return r.blob(); }).then(function (b) {
+        var arq = new File([b], 'treino-radar.jpg', { type: b.type || 'image/jpeg' });
+        if (navigator.canShare && navigator.canShare({ files: [arq] })) return navigator.share({ files: [arq], text: '@radardecorrida' });
+        estado.avisoFoto = 'Este navegador não compartilha direto. Use "Salvar na galeria" e poste pelo Instagram.'; desenhar();
+      }).catch(function (x) { if (!x || x.name !== 'AbortError') { estado.avisoFoto = 'Não deu para compartilhar agora. Use "Salvar na galeria".'; desenhar(); } });
     },
     'salvar-nome': function () {
       var nm = String(estado.conta.nome || '').replace(/\s+/g, ' ').trim();
@@ -1552,12 +1567,17 @@ textarea.fld{min-height:64px;resize:vertical}
     ev.preventDefault();
     A[el.dataset.a](el);
   });
+  raiz.addEventListener('change', function (ev) {
+    if (ev.target.id !== 'foto-arquivo' && ev.target.id !== 'foto-galeria') return;
+    var fl = ev.target.files && ev.target.files[0];
+    if (fl && /^image\//.test(fl.type)) { var rd = new FileReader(); rd.onload = function () { if (fotoDados !== String(rd.result)) { fotoDados = String(rd.result); desenhar(); } }; rd.readAsDataURL(fl); }
+  });
   raiz.addEventListener('input', function (ev) {
     var k = ev.target.getAttribute('data-campo');
     if (k) { poe(k, ev.target.value); salvar(); }
     if (ev.target.id === 'msg-texto') { estado.rascMsg = ev.target.value.slice(0, 600); salvar(); return; }
     if (ev.target.id === 'foto-minha') { estado.foto.minha = ev.target.value.slice(0, 24); salvar(); var ct = document.getElementById('foto-conta'); if (ct) ct.textContent = estado.foto.minha.length + ' de 24'; var av = document.getElementById('foto-aviso'), vv = R.fraseValida(estado.foto.minha); if (av) av.textContent = estado.foto.minha && !vv.ok && vv.motivo === 'palavra' ? 'Essa frase não pode ir na foto. Escolha outra.' : ''; atualizaPrevia(); return; }
-    if (ev.target.id === 'foto-arquivo') {
+    if (ev.target.id === 'foto-arquivo' || ev.target.id === 'foto-galeria') {
       var fl = ev.target.files && ev.target.files[0];
       if (fl && /^image\//.test(fl.type)) { var rd = new FileReader(); rd.onload = function () { fotoDados = String(rd.result); desenhar(); }; rd.readAsDataURL(fl); }
       return;
