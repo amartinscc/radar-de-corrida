@@ -682,5 +682,29 @@
    "cupom": "NATAL10",
    "resultado": "não testado no carrinho (sem preco_final)"
   }
+ ],
+ "2026-12-19 12h28": [
+  {
+   "loja": "Netshoes",
+   "cupom": "GANHE30",
+   "resultado": "'Carrinho não elegível à promoção'",
+   "produto": "Mizuno Wave Skyway tam. 41, Asics Gel-Nimbus 28 Feminino tam. 36 e Asics Dynablast 5 Feminino (vendidos pela Netshoes)",
+   "testado_em": "carrinho, itens adicionados e removidos"
+  },
+  {
+   "loja": "Netshoes",
+   "cupom": "15TREINO",
+   "resultado": "'Carrinho não elegível à promoção'",
+   "produto": "New Balance Fresh Foam 680v9 Feminino tam. 37",
+   "valor_total": 299.99,
+   "testado_em": "carrinho, item adicionado e removido"
+  },
+  {
+   "loja": "Fila",
+   "cupom": "FILA10, MAXXI20, NATAL10 e NATAL20",
+   "resultado": "sem desconto no KR7 Pro Speed Tech de R$ 399,99; FILA10 vale no de R$ 599,99 (R$ 539,99)",
+   "produto": "KR7 Pro Speed Tech",
+   "testado_em": "simulação de carrinho VTEX"
+  }
  ]
 }
