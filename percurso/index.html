@@ -40,7 +40,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;line-height:1.6;margi
 .sec{font-family:Urbanist,sans-serif;font-size:22px;margin:30px 0 4px}.sub{color:var(--muted);font-size:14px;margin:0 0 14px;line-height:1.5}
 .prod{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px;display:grid;grid-template-columns:132px 1fr;gap:16px;align-items:center}
 .pv{aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line)}
-.prod h3{font-family:Urbanist,sans-serif;font-size:20px;margin:0 0 2px}.prod .pr{font-family:Outfit,sans-serif;font-size:30px;margin:4px 0 6px}.prod .pr sup{font-size:13px;margin-right:3px}
+.prod h3{font-family:Urbanist,sans-serif;font-size:20px;margin:0 0 2px}.prod .pr{font-family:Outfit,sans-serif;font-size:30px;margin:4px 0 6px}.prod .pr sup{font-size:13px;margin-right:3px}.pr .antes{display:block;font:500 13px "Plus Jakarta Sans",sans-serif;color:var(--muted);text-decoration:line-through;margin-bottom:-2px}.lanc{display:inline-block;background:#B4501F;color:#fff;font:800 10px "Plus Jakarta Sans",sans-serif;letter-spacing:1.5px;text-transform:uppercase;border-radius:20px;padding:3px 9px;margin-bottom:6px}
 .prod p{color:var(--muted);font-size:13px;line-height:1.45;margin:0 0 10px}
 .prod a.btn{margin-top:4px;padding:13px;font-size:15px;text-decoration:none}
 .eg{font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-top:6px;text-align:center}
@@ -69,17 +69,17 @@ footer{text-align:center;color:var(--muted);font-size:11px;line-height:1.6;margi
 <h2 class="sec">Escolha o seu vídeo</h2>
 <p class="sub">Toque no vídeo para ver um exemplo completo. Você preenche os dados primeiro e paga só no final.</p>
 <div class="prod"><div><div class="pv"><video src="v/individual.mp4" poster="v/individual.jpg" controls playsinline preload="none"></video></div><div class="eg">Exemplo: Aline · HYROX Rio 2026</div></div>
-<div><h3>Individual</h3><div class="pr"><sup>R$</sup>29,90</div><p>Você, sua foto e o seu tempo oficial, das 8 corridas às 8 estações.</p><a class="btn" href="/video/?tipo=individual&inicio=1" data-plano="individual">Montar meu vídeo</a></div></div>
+<div><h3>Individual</h3><div class="pr"><s class="antes">R$ 29,90</s><sup>R$</sup>19,90</div><p>Você, sua foto e o seu tempo oficial, das 8 corridas às 8 estações.</p><a class="btn" href="/video/?tipo=individual&inicio=1" data-plano="individual">Montar meu vídeo</a></div></div>
 <div class="prod"><div><div class="pv"><video src="v/dupla.mp4" poster="v/dupla.jpg" controls playsinline preload="none"></video></div><div class="eg">Exemplo com atletas fictícios</div></div>
-<div><h3>Dupla</h3><div class="pr"><sup>R$</sup>39,90</div><p>Uma cor e um nome para cada um. Vocês correm juntos e revezam nas estações.</p><a class="btn" href="/video/?tipo=dupla&inicio=1" data-plano="dupla">Montar o vídeo da dupla</a></div></div>
+<div><h3>Dupla</h3><div class="pr"><s class="antes">R$ 39,90</s><sup>R$</sup>29,90</div><p>Uma cor e um nome para cada um. Vocês correm juntos e revezam nas estações.</p><a class="btn" href="/video/?tipo=dupla&inicio=1" data-plano="dupla">Montar o vídeo da dupla</a></div></div>
 <div class="prod"><div><div class="pv"><video src="v/quarteto.mp4" poster="v/quarteto.jpg" controls playsinline preload="none"></video></div><div class="eg">Exemplo com atletas fictícios</div></div>
-<div><h3>Quarteto</h3><div class="pr"><sup>R$</sup>49,90</div><p>Cada integrante na sua cor, nas suas corridas e nas suas duas estações.</p><a class="btn" href="/video/?tipo=quarteto&inicio=1" data-plano="quarteto">Montar o vídeo do quarteto</a></div></div>
+<div><h3>Quarteto</h3><div class="pr"><s class="antes">R$ 49,90</s><sup>R$</sup>39,90</div><p>Cada integrante na sua cor, nas suas corridas e nas suas duas estações.</p><a class="btn" href="/video/?tipo=quarteto&inicio=1" data-plano="quarteto">Montar o vídeo do quarteto</a></div></div>
 
 
 <h2 class="sec">Grupo de amigos</h2>
 <p class="sub">A turma fez o mesmo HYROX? Um vídeo só, com a prova de todos na mesma tela: cada um na sua cor, com os seus tempos oficiais, trecho a trecho. No final, o placar da turma e todo mundo comemorando junto.</p>
 <div class="prod"><div><div class="pv"><video src="v/amigos4ind.mp4" poster="v/amigos4ind.jpg" controls playsinline preload="none"></video></div><div class="eg">Exemplo fictício: 4 amigos</div></div>
-<div><h3>2 amigos</h3><div class="pr"><sup>R$</sup>39,90</div><h3 style="margin-top:10px">3 ou 4 amigos</h3><div class="pr"><sup>R$</sup>49,90</div><a class="btn" href="/video/amigos/?inicio=1" data-plano="amigos">Montar o vídeo da turma</a></div></div>
+<div><h3>2 amigos</h3><div class="pr"><s class="antes">R$ 39,90</s><sup>R$</sup>29,90</div><h3 style="margin-top:10px">3 ou 4 amigos</h3><div class="pr"><s class="antes">R$ 49,90</s><sup>R$</sup>39,90</div><a class="btn" href="/video/amigos/?inicio=1" data-plano="amigos">Montar o vídeo da turma</a></div></div>
 <div class="extra">Alguém da turma correu em <b>dupla ou quarteto</b>? Também entra, com a foto e a cor de cada integrante: <b>+R$ 5</b> por dupla e <b>+R$ 10</b> por quarteto. Pode ser a turma toda em dupla ou em quarteto. <a href="v/amigos4.mp4" target="_blank" rel="noopener">Ver exemplo</a></div>
 <div class="extra"><b>Correu mais de uma bateria no mesmo evento?</b> Individual no sábado e dupla no domingo, por exemplo. Use o Grupo de amigos e coloque <b>cada bateria numa vaga</b>, com o nome do jeito que quiser ("Aline · Individual", "Aline · Dupla"). Todas as suas provas no mesmo vídeo.</div>
 

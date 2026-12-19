@@ -73,7 +73,7 @@ footer a{color:var(--muted)}
         <button type="button" data-t="3">3</button>
         <button type="button" data-t="4">4</button>
       </div>
-      <p class="hint" id="preco">2 no vídeo: R$ 39,90 · 3 ou 4: R$ 49,90. Uma dupla ou um quarteto conta como 1 (pode ser todo mundo em dupla ou em quarteto): cada dupla soma R$ 5 e cada quarteto R$ 10.</p>
+      <p class="hint" id="preco">2 no vídeo: R$ 29,90 · 3 ou 4: R$ 39,90. Uma dupla ou um quarteto conta como 1 (pode ser todo mundo em dupla ou em quarteto): cada dupla soma R$ 5 e cada quarteto R$ 10.</p>
       <label for="email">Seu e-mail</label>
       <input id="email" type="email" autocomplete="email" required>
       <p class="hint">É para esse e-mail que mandamos o vídeo. Ele já vai preenchido no pagamento.</p>
@@ -139,7 +139,7 @@ const KQ = t => t === "dupla" ? 2 : t === "quarteto" ? 4 : 0;
 const brl = v => "R$ " + v.toFixed(2).replace(".", ",");
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 function conta() { const sl = P.slice(0, qtd()); const d = sl.filter(p => p.t === "dupla").length, q = sl.filter(p => p.t === "quarteto").length; return { d, q, u: d + 2 * q }; }
-function resumo() { const { d, q, u } = conta(), base = tipo === "amigos2" ? 39.9 : 49.9;
+function resumo() { const { d, q, u } = conta(), base = tipo === "amigos2" ? 29.9 : 39.9;
   $("resumo").innerHTML = `Valor deste vídeo: <b>${brl(base + 5 * u)}</b>` + (u ? ` (${[d ? `${d} dupla${d > 1 ? "s" : ""} +${brl(5 * d)}` : "", q ? `${q} quarteto${q > 1 ? "s" : ""} +${brl(10 * q)}` : ""].filter(Boolean).join(", ")})` : "") + "."; }
 function opt(v, t, cur) { return `<option value="${v}" ${cur === v ? "selected" : ""}>${t}</option>`; }
 function pessoasAv() {   // todas as pessoas do vídeo, na ordem, com a escolha do avatar de cada uma
@@ -254,7 +254,7 @@ $("f").onsubmit = async e => { e.preventDefault();
   if (!$("ok").checked) return aviso("Marque a autorização para seguirmos.");
   const d = { acao: "enviar", tipo, email, nome: $("nome").value.trim(), whatsapp: $("whats").value.trim(), prova: $("prova").value, dia: $("dia").value,
     nome_video: $("gnome").value.trim(), membros, fotos_evento: RadarEvento.valor() };
-  const { d: nd, q: nq, u } = conta(), base = tipo === "amigos2" ? 39.9 : 49.9;
+  const { d: nd, q: nq, u } = conta(), base = tipo === "amigos2" ? 29.9 : 39.9;
   RadarFluxo.revisar({ endpoint: ENDPOINT, dados: d, cod: OFERTA[tipo][u], total: base + 5 * u,
     fotos: membros.flatMap(m => m.integrantes ? m.integrantes.map(x => x.foto) : [m.foto]),
     linhas: [["Vídeo", "HYROX · Grupo de amigos"], ["Fotos do evento", d.fotos_evento.some(Boolean) ? d.fotos_evento.filter(Boolean).length + " (" + d.fotos_evento.map((f, i) => f ? ["início", "meio", "fim"][i] : "").filter(Boolean).join(", ") + " do vídeo)" : "nenhuma (opcional)"], ["Evento", $("prova").selectedOptions[0].textContent],

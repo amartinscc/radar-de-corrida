@@ -40,7 +40,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;line-height:1.6;margi
 .sec{font-family:Urbanist,sans-serif;font-size:22px;margin:30px 0 4px}.sub{color:var(--muted);font-size:14px;margin:0 0 14px;line-height:1.5}
 .prod{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px;display:grid;grid-template-columns:132px 1fr;gap:16px;align-items:center}
 .pv{aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line)}
-.prod h3{font-family:Urbanist,sans-serif;font-size:20px;margin:0 0 2px}.prod .pr{font-family:Outfit,sans-serif;font-size:30px;margin:4px 0 6px}.prod .pr sup{font-size:13px;margin-right:3px}
+.prod h3{font-family:Urbanist,sans-serif;font-size:20px;margin:0 0 2px}.prod .pr{font-family:Outfit,sans-serif;font-size:30px;margin:4px 0 6px}.prod .pr sup{font-size:13px;margin-right:3px}.pr .antes{display:block;font:500 13px "Plus Jakarta Sans",sans-serif;color:var(--muted);text-decoration:line-through;margin-bottom:-2px}.lanc{display:inline-block;background:#B4501F;color:#fff;font:800 10px "Plus Jakarta Sans",sans-serif;letter-spacing:1.5px;text-transform:uppercase;border-radius:20px;padding:3px 9px;margin-bottom:6px}
 .prod p{color:var(--muted);font-size:13px;line-height:1.45;margin:0 0 10px}
 .prod a.btn{margin-top:4px;padding:13px;font-size:15px;text-decoration:none}
 .eg{font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-top:6px;text-align:center}
@@ -69,22 +69,22 @@ footer{text-align:center;color:var(--muted);font-size:11px;line-height:1.6;margi
 <h2 class="sec">Versão no mapa da prova</h2>
 <p class="sub">Toque no vídeo para ver um exemplo completo. Você preenche os dados primeiro e paga só no final.</p>
 <div class="prod"><div><div class="pv"><video src="v/individual.mp4" poster="v/individual.jpg" controls playsinline preload="none"></video></div><div class="eg">Fernanda · FLA RUN 10 km</div></div>
-<div><h3>Individual</h3><div class="pr"><sup>R$</sup>24,90</div><p>Você, sua foto e o seu tempo oficial, do primeiro ao último quilômetro.</p><a class="btn" href="/corrida/enviar/?tipo=individual&amp;inicio=1" data-plano="individual">Montar meu vídeo</a></div></div>
+<div><h3>Individual</h3><div class="pr"><s class="antes">R$ 24,90</s><sup>R$</sup>14,90</div><p>Você, sua foto e o seu tempo oficial, do primeiro ao último quilômetro.</p><a class="btn" href="/corrida/enviar/?tipo=individual&amp;inicio=1" data-plano="individual">Montar meu vídeo</a></div></div>
 <div class="prod"><div><div class="pv"><video src="v/dupla.mp4" poster="v/dupla.jpg" controls playsinline preload="none"></video></div><div class="eg">Simone 5 km e Fernanda 10 km</div></div>
-<div><h3>Dupla</h3><div class="pr"><sup>R$</sup>34,90</div><p>Os dois no mesmo mapa, cada um na sua cor. Vale até se cada um correu uma distância.</p><a class="btn" href="/corrida/enviar/?tipo=dupla&amp;inicio=1" data-plano="dupla">Montar o vídeo da dupla</a></div></div>
+<div><h3>Dupla</h3><div class="pr"><s class="antes">R$ 34,90</s><sup>R$</sup>24,90</div><p>Os dois no mesmo mapa, cada um na sua cor. Vale até se cada um correu uma distância.</p><a class="btn" href="/corrida/enviar/?tipo=dupla&amp;inicio=1" data-plano="dupla">Montar o vídeo da dupla</a></div></div>
 <div class="prod"><div><div class="pv"><video src="v/grupo.mp4" poster="v/grupo.jpg" controls playsinline preload="none"></video></div><div class="eg">Exemplo com atletas fictícios</div></div>
-<div><h3>Grupo até 4</h3><div class="pr"><sup>R$</sup>44,90</div><p>A turma inteira correndo junta no mapa, com o placar final de todos.</p><a class="btn" href="/corrida/enviar/?tipo=grupo&amp;inicio=1" data-plano="grupo">Montar o vídeo do grupo</a></div></div>
+<div><h3>Grupo até 4</h3><div class="pr"><s class="antes">R$ 44,90</s><sup>R$</sup>34,90</div><p>A turma inteira correndo junta no mapa, com o placar final de todos.</p><a class="btn" href="/corrida/enviar/?tipo=grupo&amp;inicio=1" data-plano="grupo">Montar o vídeo do grupo</a></div></div>
 <div class="extra"><b>Não foi prova? Também dá.</b> Longão, treino na orla, volta no parque: qualquer corrida gravada no relógio ou no app. É só enviar o arquivo da atividade (.gpx, .tcx ou .fit): a distância, o tempo e o ritmo saem dele, e o vídeo mostra o seu percurso de verdade, com o título que você quiser. Mesmos preços da versão no mapa. No formulário, toque em <b>"Foi um treino"</b>.</div>
 
 
 <h2 class="sec">Versão linha do tempo</h2>
 <p class="sub">Sem mapa: você correndo quilômetro a quilômetro, com cronômetro e placas de km. Serve para qualquer prova e chega mais rápido, em até 24 horas.</p>
 <div class="prod"><div><div class="pv"><video src="v/linha-individual.mp4" poster="v/linha-individual.jpg" controls playsinline preload="none"></video></div><div class="eg">Exemplo com atleta fictícia</div></div>
-<div><h3>Individual</h3><div class="pr"><sup>R$</sup>19,90</div><p>Você, sua foto e o seu tempo oficial, quilômetro a quilômetro.</p><a class="btn" href="/corrida/enviar/?tipo=individual&amp;versao=linha&amp;inicio=1" data-plano="linha-individual">Montar meu vídeo</a></div></div>
+<div><h3>Individual</h3><div class="pr"><s class="antes">R$ 19,90</s><sup>R$</sup>9,90</div><p>Você, sua foto e o seu tempo oficial, quilômetro a quilômetro.</p><a class="btn" href="/corrida/enviar/?tipo=individual&amp;versao=linha&amp;inicio=1" data-plano="linha-individual">Montar meu vídeo</a></div></div>
 <div class="prod"><div><div class="pv"><video src="v/linha-dupla.mp4" poster="v/linha-dupla.jpg" controls playsinline preload="none"></video></div><div class="eg">Simone 5 km e Fernanda 10 km</div></div>
-<div><h3>Dupla</h3><div class="pr"><sup>R$</sup>29,90</div><p>Os dois na mesma tela, cada um na sua cor, mesmo em distâncias diferentes. No final, comemoram juntos.</p><a class="btn" href="/corrida/enviar/?tipo=dupla&amp;versao=linha&amp;inicio=1" data-plano="linha-dupla">Montar o vídeo da dupla</a></div></div>
+<div><h3>Dupla</h3><div class="pr"><s class="antes">R$ 29,90</s><sup>R$</sup>16,90</div><p>Os dois na mesma tela, cada um na sua cor, mesmo em distâncias diferentes. No final, comemoram juntos.</p><a class="btn" href="/corrida/enviar/?tipo=dupla&amp;versao=linha&amp;inicio=1" data-plano="linha-dupla">Montar o vídeo da dupla</a></div></div>
 <div class="prod"><div><div class="pv"><video src="v/linha-grupo.mp4" poster="v/linha-grupo.jpg" controls playsinline preload="none"></video></div><div class="eg">Exemplo com atletas fictícios</div></div>
-<div><h3>Grupo até 4</h3><div class="pr"><sup>R$</sup>39,90</div><p>A turma toda na mesma tela, cada um na sua cor, com o placar final de todos.</p><a class="btn" href="/corrida/enviar/?tipo=grupo&amp;versao=linha&amp;inicio=1" data-plano="linha-grupo">Montar o vídeo do grupo</a></div></div>
+<div><h3>Grupo até 4</h3><div class="pr"><s class="antes">R$ 39,90</s><sup>R$</sup>24,90</div><p>A turma toda na mesma tela, cada um na sua cor, com o placar final de todos.</p><a class="btn" href="/corrida/enviar/?tipo=grupo&amp;versao=linha&amp;inicio=1" data-plano="linha-grupo">Montar o vídeo do grupo</a></div></div>
 
 <div class="card"><h2>O que vem no seu vídeo</h2><ul class="ok">
 <li><b>O trajeto oficial da prova</b>, com largada, retorno e placas de quilômetro</li>

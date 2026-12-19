@@ -38,7 +38,7 @@ if KIND == "corrida":
              (D, 9.0, "Sozinho, em dupla", "ou com a turma."),
              (G, 10.0, "Cada um com", "a sua camisa."),
              (I, 21.2, "Com o seu", "tempo oficial.")]
-    PRECO, URL, SUB = "24,90", "radardecorrida.com.br/corrida", "corrida de rua · no mapa da prova"
+    PRECO, URL, SUB = "9,90", "radardecorrida.com.br/corrida", "corrida de rua · no mapa da prova"
 else:
     I, D, Q, A = f"{EX}/hx-ind.mp4", f"{EX}/hx-dupla.mp4", f"{EX}/hx-quarteto.mp4", f"{EX}/hx-amigos.mp4"
     GCLIP = GCLIP or f"{EX}/gancho-hyrox-tunel.mp4"; GT0 = 0.0 if GT0 is None else GT0
@@ -48,7 +48,7 @@ else:
              (D, 14.0, "Dupla, quarteto", "ou a turma toda."),
              (A, 25.0, "Os amigos", "na mesma tela."),
              (I, 44.5, "Até a área", "de chegada.")]
-    PRECO, URL, SUB = "29,90", "radardecorrida.com.br/percurso", "HYROX · individual, dupla, quarteto e amigos"
+    PRECO, URL, SUB = "19,90", "radardecorrida.com.br/percurso", "HYROX · individual, dupla, quarteto e amigos"
 TG, TC, TCTA = 3.0, 2.5, 4.0
 DUR = TG + TC * len(CENAS) + (0 if SEM_CTA else TCTA)
 _L = ([('F','violeta','clara','loiro'),('M','laranja','media','castanho'),('F','rosa','escura','preto'),('M','azul','clara','ruivo'),('F','verde','media','castanho'),('M','preta','escura','preto')] if KIND == "corrida" else
@@ -133,7 +133,7 @@ def cta(t):
     al = int(255 * a(1.3)); bw = 900
     d.rounded_rectangle(((W - bw) // 2, 1360, (W + bw) // 2, 1480), 60, fill=OR + (al,))
     d.text((W // 2, 1420), URL, font=pj(40, 800), fill=BG + (al,), anchor="mm")
-    d.text((W // 2, 1560), "Link na bio · entrega em até 48 h", font=pj(34, 600), fill=MUT + (al,), anchor="mm")
+    d.text((W // 2, 1560), "Link na bio · entrega em até 24 h", font=pj(34, 600), fill=MUT + (al,), anchor="mm")
     return im
 
 def quadro(t):

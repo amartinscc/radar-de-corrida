@@ -18,7 +18,7 @@ Leia este arquivo antes de mexer no radar. Atualize-o sempre que mudar regras, t
 - **Relâmpago → Canal (27/11/2026, Leandro):** TODO achado relâmpago (tarefa de Achados e Vigia Black Friday) vai também para o Canal do WhatsApp, na mesma rodada, logo depois do story; a tarefa do Canal posta primeiro os relâmpagos dos últimos 2 dias que ainda não estão em canal/postados.json. Preço sempre reconferido.
 - **Central do WhatsApp e imagens no Canal (27/11/2026):** a biblioteca Baileys 7.0.0-rc14 não entregava imagem em Canal (servidor recusava com smax-invalid 479, mas a central respondia ok). Corrigido no PC (caminho /newsletter/newsletter-image no upload + atributo mediatype na mensagem); backup em C:\zap-claude\backup-baileys-20261127. Se reinstalar/atualizar o node_modules da central, a correção some: reaplicar. Reiniciar a central: C:\zap-claude\REINICIAR-CENTRAL.bat. Teto diário do Canal: C:\zap-claude\dados\canal-limite.json (lido a cada post, sem reiniciar; padrão 10; 25 na Black Friday, 27/11 a 01/12/2026). Posts antes de 27/11 15h30 não chegaram ao Canal.
 
-- **Vídeo do seu percurso HYROX (Kiwify, desde 02/12/2026, Leandro):** `video/index.html` é a página onde quem comprou na Kiwify (Individual R$29,90, Dupla R$39,90, Quarteto R$49,90) manda foto e resultado. Envia para o Apps Script "Radar · Vídeo percurso · Sistema" (conta radardecorrida@gmail.com), que confere a compra pelo e-mail (webhook da Kiwify) e põe na fila; o robô no PC do Leandro gera e entrega por e-mail. Página `noindex`, fora do sitemap. **Página de venda:** `percurso/index.html` (noindex, fora do sitemap, ainda sem link em nenhum lugar até a aprovação do Leandro e da Aline), com o Reels no topo e um vídeo de exemplo por formato em `percurso/v/` (Individual = resultado oficial da Aline no HYROX Rio 2026, com a foto dela; Dupla e Quarteto = atletas fictícios) e os botões para os checkouts da Kiwify (pmtKx5e, J4j3u6D, VNjeSQr). Nunca usar vídeo de cliente real sem autorização por escrito. Nunca pôr chave do robô ou token da Kiwify neste repositório (só a URL pública do formulário fica na página).
+- **Vídeo do seu percurso HYROX (Kiwify, desde 02/12/2026, Leandro):** `video/index.html` é a página onde quem comprou na Kiwify (Individual R$19,90, Dupla R$29,90, Quarteto R$39,90 desde 19/12/2026; antes 29,90/39,90/49,90) manda foto e resultado. Envia para o Apps Script "Radar · Vídeo percurso · Sistema" (conta radardecorrida@gmail.com), que confere a compra pelo e-mail (webhook da Kiwify) e põe na fila; o robô no PC do Leandro gera e entrega por e-mail. Página `noindex`, fora do sitemap. **Página de venda:** `percurso/index.html` (noindex, fora do sitemap, ainda sem link em nenhum lugar até a aprovação do Leandro e da Aline), com o Reels no topo e um vídeo de exemplo por formato em `percurso/v/` (Individual = resultado oficial da Aline no HYROX Rio 2026, com a foto dela; Dupla e Quarteto = atletas fictícios) e os botões para os checkouts da Kiwify (pmtKx5e, J4j3u6D, VNjeSQr). Nunca usar vídeo de cliente real sem autorização por escrito. Nunca pôr chave do robô ou token da Kiwify neste repositório (só a URL pública do formulário fica na página).
 
 ## O que é
 - Site público **radardecorrida.com.br** da Aline Martins Carvalho das Chagas (@amartinscc), personal trainer e corredora, esposa do Leandro Simas.
@@ -253,8 +253,8 @@ Leia este arquivo antes de mexer no radar. Atualize-o sempre que mudar regras, t
 
 ## /corrida (vídeo do percurso · corrida de rua) — oculta (noindex), em aprovação
 - Página de venda: radardecorrida.com.br/corrida/ · envio de dados: /corrida/enviar/?tipo=individual|dupla|grupo
-- Linha do tempo (sem mapa, gerada pelo robô): Individual R$19,90 pay.kiwify.com.br/XbtNciA · Dupla R$29,90 4mSCvg2 · Grupo R$39,90 lBJoNLE; formulário /corrida/enviar/?tipo=...&versao=linha. Nomes dos produtos contêm "Linha do tempo" (o backend usa isso).
-- Kiwify (mapa): Individual R$24,90 pay.kiwify.com.br/rfPFxnk · Dupla R$34,90 t4J6MLF · Grupo até 4 R$44,90 HAsgeqQ
+- Linha do tempo (sem mapa, gerada pelo robô): Individual R$9,90 pay.kiwify.com.br/XbtNciA · Dupla R$16,90 4mSCvg2 · Grupo R$24,90 lBJoNLE (desde 19/12/2026); formulário /corrida/enviar/?tipo=...&versao=linha. Nomes dos produtos contêm "Linha do tempo" (o backend usa isso).
+- Kiwify (mapa): Individual R$14,90 pay.kiwify.com.br/rfPFxnk · Dupla R$24,90 t4J6MLF · Grupo até 4 R$34,90 HAsgeqQ (desde 19/12/2026)
 - Os nomes dos produtos contêm "Corrida de rua" (o backend usa isso para identificar o tipo). Não renomear.
 - Exemplos: Fernanda (individual) e Simone + Fernanda (dupla), com autorização delas informada pelo Leandro em 03/12; grupo com atletas fictícios.
 - Pedido pago entra como status 'montar_trajeto' e avisa radardecorrida@gmail.com; a montagem do trajeto ainda não é automática.
@@ -279,7 +279,7 @@ Leia este arquivo antes de mexer no radar. Atualize-o sempre que mudar regras, t
 - Cupom RADARTESTE em todos os produtos: 83% (79% no Individual com mapa e 74% no Individual linha do tempo, limite da Kiwify). Remover o cupom e a página ao fim dos testes.
 
 ## HYROX · Grupo de amigos (modelo prédio) — aprovado 03/12
-- Mesmo evento; cada andar é uma pessoa (individual), uma dupla ou um quarteto (até 2 duplas e 2 quartetos). Kiwify: 2 pessoas R$39,90 pay.kiwify.com.br/jAG4qI1 · 3 ou 4 pessoas R$49,90 BrnzGgE.
+- Mesmo evento; cada andar é uma pessoa (individual), uma dupla ou um quarteto (até 2 duplas e 2 quartetos). Kiwify: 2 pessoas R$29,90 pay.kiwify.com.br/jAG4qI1 · 3 ou 4 pessoas R$39,90 BrnzGgE (desde 19/12/2026).
 - Formulário: /video/amigos/?tipo=amigos2|amigos4. Backend tipos amigos2/amigos4 (nome do produto contém "Grupo de amigos"; "3 ou 4" = amigos4). Não renomear.
 - Robô do PC: processar.py --tipo amigos busca a ficha de cada andar (ficha.py --tipo individual|dupla|quarteto), confere o tipo e o mesmo evento e gera hyrox_predio.py.
 - Andares mistos (03/12): adicional pago por order bump nos dois produtos. Produtos (sem cupom, sem página de obrigado): 1 andar de dupla R$5 TYhUBFq · 2 andares de dupla R$10 MiLCGCE · 1 andar de quarteto R$10 Ove5ECd · 2 andares de quarteto R$20 USK5oHB. Nome contém "Adicional" (backend classifica como 'adicional'; não renomear).
@@ -296,7 +296,7 @@ Leia este arquivo antes de mexer no radar. Atualize-o sempre que mudar regras, t
 
 ## Grupo de amigos v2 (03/12 noite)
 - Cada participante: individual, dupla ou quarteto, sem limite (pode ser todo mundo em dupla ou em quarteto). Dupla/quarteto pedem os mesmos dados do produto Dupla/Quarteto: nome e foto de cada integrante, nome da equipe e estações de cada um (quarteto), resultado pelo check-in (gênero com Misto, divisão, categoria) ou link.
-- Preço pela oferta da Kiwify (sem order bump): 2 pessoas jAG4qI1 39,90 · +5 9yX60Lq · +10 ViBAX0S · +15 030b5o9 · +20 DruV54Q; 3 ou 4 BrnzGgE 49,90 · +5 fGoQE6X · +10 QtHjTtt · +15 NEoFPzF · +20 BUaVrf0 · +25 EKYGHBC · +30 ugUgCtS · +35 TajqYDm · +40 BRqM2mg. Extra = 5 × duplas + 10 × quartetos. O backend (v7) lê o checkout_link do webhook (OFERTA_EXTRA).
+- Preço pela oferta da Kiwify (sem order bump): 2 pessoas jAG4qI1 29,90 · +5 9yX60Lq · +10 ViBAX0S · +15 030b5o9 · +20 DruV54Q; 3 ou 4 BrnzGgE 39,90 · +5 fGoQE6X · +10 QtHjTtt · +15 NEoFPzF · +20 BUaVrf0 · +25 EKYGHBC · +30 ugUgCtS · +35 TajqYDm · +40 BRqM2mg. Extra = 5 × duplas + 10 × quartetos. O backend (v7) lê o checkout_link do webhook (OFERTA_EXTRA).
 - Robô: foto de cada integrante (rosto por integrante), estacao_de do quarteto define quem corre/faz cada estação; no topo do vídeo aparece a foto de quem está no trecho; no placar, a foto de todos.
 
 ## Corrida no mapa automatizada (04/12)
@@ -371,3 +371,9 @@ Leia este arquivo antes de mexer no radar. Atualize-o sempre que mudar regras, t
 - Prazo único em todas as páginas e formulários do vídeo: entrega em até 24 horas (antes 48 h / 72 h com print do mapa). `corrida/enviar` usa sempre "24 horas"; padrão do `video/fluxo.js` também (v=20261218a).
 - Textos e regras de contato: `src/tarefas/contato-cliente-video.md`. Automáticos (casos 1, 2, 3, 4 e 9) saem sozinhos pelo e-mail do Radar com push ao Leandro; casos 5, 6, 7, 8 e 10 só com o OK dele. E-mail primeiro, WhatsApp da agência como reforço (24 h sem resposta ou e-mail devolvido).
 - Reembolso em até 7 dias é obrigatório (CDC art. 49 / Kiwify): oferecer refazer, nunca negar.
+
+## Preços de lançamento (19/12/2026, decisão do Leandro: ganhar na quantidade)
+- Corrida linha do tempo 9,90 / 16,90 / 24,90 · Corrida no mapa 14,90 / 24,90 / 34,90 · HYROX 19,90 / 29,90 / 39,90 · HYROX amigos 29,90 (2) / 39,90 (3 ou 4), extras +5 por dupla e +10 por quarteto.
+- Mudados na Kiwify (preço do produto e das ofertas, sem renomear) e no site (preço antigo riscado + selo "Preço de lançamento" nas páginas proposta).
+- Regra do Leandro: anúncio e página sempre dizem "a partir de" com o MENOR preço (corrida R$ 9,90; HYROX R$ 19,90).
+- Taxa Kiwify: 8,99% + R$ 2,49 por venda, sobre o valor final. Líquido: 9,90 → R$ 6,52.
