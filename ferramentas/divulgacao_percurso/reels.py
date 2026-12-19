@@ -53,7 +53,8 @@ TG, TC, TCTA = 3.0, 2.5, 4.0
 DUR = TG + TC * len(CENAS) + (0 if SEM_CTA else TCTA)
 _L = ([('F','violeta','clara','loiro'),('M','laranja','media','castanho'),('F','rosa','escura','preto'),('M','azul','clara','ruivo'),('F','verde','media','castanho'),('M','preta','escura','preto')] if KIND == "corrida" else
       [('F','laranja','media','preto'),('M','azul','escura','preto'),('F','verde','clara','preto'),('M','rosa','media','preto'),('F','violeta','escura','preto'),('M','laranja','clara','preto')])
-AVS = [Image.open(f"{SITE}/video/av/{a}-{b}-{c}-{d}.webp").convert("RGBA") for a, b, c, d in _L]
+TOM = {"clara": "tom1", "media": "tom3", "escura": "tom5"}   # tons renomeados para tom1..tom6 (18/12/2026)
+AVS = [Image.open(f"{SITE}/video/av/{a}-{b}-{TOM.get(c, c)}-{d}.webp").convert("RGBA") for a, b, c, d in _L]
 
 CW = 700; CH = int(CW * 1920 / 1080); CY = 470
 mask = Image.new("L", (CW, CH), 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, CW - 1, CH - 1), 44, fill=255)
@@ -74,6 +75,8 @@ def gancho(t):
     ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); od = ImageDraw.Draw(ov)
     if not claro:
         for y in range(0, 900): od.line((0, y, W, y), fill=(12, 10, 28, int(215 * (1 - y / 900) ** 1.3)))
+    if os.environ.get("TAPA_TOPO"):   # clipe que já tem texto queimado no alto (ex.: topo.mp4 das páginas proposta): cobre o alto
+        for y in range(0, 870): od.line((0, y, W, y), fill=BG + (255 if y < 790 else int(255 * (870 - y) / 80),))
     im.alpha_composite(ov); d = ImageDraw.Draw(im)
     k = ease(t / 0.35); s = 1.25 - 0.25 * k
     f = fo(int(118 * s))
