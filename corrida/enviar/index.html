@@ -395,5 +395,6 @@ $("go").onclick = async () => {
       ...([["Fotos do evento", d.fotos_evento.some(Boolean) ? d.fotos_evento.filter(Boolean).length + " (" + d.fotos_evento.map((f, i) => f ? ["início", "meio", "fim"][i] : "").filter(Boolean).join(", ") + " do vídeo)" : "nenhuma (opcional)"]]), ["Avatar", d.membros.map(m => `${m.nome.split(" ")[0]}: ${m.avatar === "F" ? "feminino" : "masculino"}, camisa ${m.cor}, pele ${RadarAvatar.NOMES_PELE[m.pele] || "Tom 4"}, cabelo ${m.cabelo}`).join(" · ")]] });
 };
 </script>
+<script src="/video/escolher-arquivo.js?v=20261219a" defer></script>
 </body>
 </html>
