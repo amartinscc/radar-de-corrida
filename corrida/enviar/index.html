@@ -28,7 +28,11 @@ input:focus,select:focus{outline:2px solid var(--hot);border-color:transparent}
 .seg button.on{background:var(--ink);color:#1D1220}
 .hint{font-size:12px;color:var(--muted);line-height:1.5;margin-top:8px}
 .hint b{color:var(--ink)}
-.ac-l{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.ac-tit{margin:0 0 4px;font-size:13px;color:var(--muted);line-height:1.5;border:1px dashed var(--line);border-radius:12px;padding:10px 13px}.ac-tit b{display:block;color:var(--ink);font-size:15px}
+.ac-cab{margin-top:10px;font-size:12px;color:var(--muted);font-weight:600}
+.ac-l{margin-top:6px;display:flex;flex-direction:column;gap:6px;max-height:300px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border:1px solid var(--line);border-radius:14px;padding:6px;scrollbar-width:thin;scrollbar-color:var(--hot) transparent}
+.ac-l::-webkit-scrollbar{width:6px}.ac-l::-webkit-scrollbar-thumb{background:var(--hot);border-radius:6px}
+.ac-nada{margin-top:10px;font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:12px;padding:10px 13px;line-height:1.5}
 .ac-it{text-align:left;border:1px solid var(--line);background:#100E14;color:var(--ink);border-radius:12px;padding:10px 13px;cursor:pointer;font:500 14px var(--body)}
 .ac-it:hover{border-color:var(--hot)}.ac-it b{display:block;font-size:14.5px}.ac-it span{color:var(--muted);font-size:12px}
 .ac-ok{margin-top:10px;border:1px solid var(--good);border-radius:12px;padding:11px 14px;background:rgba(95,203,148,.08);font-size:13px;color:var(--muted);line-height:1.5}
@@ -98,12 +102,14 @@ footer a{color:var(--muted)}
       <button type="button" data-o="treino">Foi um treino</button>
     </div>
     <p class="hint hide" id="treino-dica" style="margin-top:-4px">Longão, treino na orla, volta no parque: qualquer corrida gravada no relógio ou no app. O vídeo mostra o seu percurso de verdade, com a distância e o tempo do arquivo, sem colocação.</p>
+    <p class="ac-tit" id="ac-tit"><b>Confira se já temos o mapa da sua prova</b>Escolha a cidade e veja a lista das provas com mapa confirmado.</p>
+    <label for="cidade">Cidade da prova</label>
+    <input id="cidade" maxlength="40" placeholder="Ex.: Rio de Janeiro">
     <label for="prova" id="lb-prova">Nome da prova</label>
     <input id="prova" maxlength="60" placeholder="Ex.: FLA RUN 2026 · 2ª etapa" autocomplete="off">
-    <p class="hint" id="ac-dica">Comece a digitar: se a prova já tem mapa confirmado, ela aparece na lista e você não precisa enviar o trajeto.</p>
+    <p class="hint" id="ac-dica">Toque na sua prova na lista. Se ela não estiver lá, escreva o nome e siga: no passo 3 você manda o trajeto.</p>
     <div id="ac"></div>
-    <div class="duas"><div style="flex:1"><label for="data" id="lb-data">Data</label><input id="data" type="date"></div>
-      <div style="flex:1"><label for="cidade">Cidade</label><input id="cidade" maxlength="40" placeholder="Rio de Janeiro"></div></div>
+    <label for="data" id="lb-data">Data</label><input id="data" type="date">
   </div>
 
   <div class="card" id="cardtraj">
@@ -214,6 +220,7 @@ function aplicaModo() {
   const t = TREINO && !LINHA;
   $("tit2").textContent = t ? "2 · O treino" : "2 · A prova";
   $("treino-dica").classList.toggle("hide", !t);
+  $("ac-tit").classList.toggle("hide", t || LINHA);
   $("lb-prova").textContent = t ? "Título do vídeo" : "Nome da prova";
   $("prova").placeholder = t ? "Ex.: Longão de domingo" : "Ex.: FLA RUN 2026 · 2ª etapa";
   $("lb-data").textContent = t ? "Data (opcional)" : "Data";
@@ -279,7 +286,7 @@ seg("tipo", "t", t => { tipo = t; montar(); });
 $("n").onchange = montar;
 { const q = new URLSearchParams(location.search), t0 = q.get("tipo"), em = q.get("email");
   if (!LINHA && new URLSearchParams(location.search).get("modo") === "treino") setTimeout(() => document.querySelector('#modo [data-o="treino"]').click(), 0);
-  if (LINHA) { $("modo").classList.add("hide"); $("cardtraj").classList.add("hide"); document.querySelector(".lead").innerHTML = "Com o seu resultado oficial e a sua foto, montamos o vídeo da sua prova em linha do tempo, quilômetro a quilômetro, até a chegada. Você preenche, confere e <b style=\"color:var(--ink)\">paga só no final</b>.";
+  if (LINHA) { $("ac-tit").classList.add("hide"); $("modo").classList.add("hide"); $("cardtraj").classList.add("hide"); document.querySelector(".lead").innerHTML = "Com o seu resultado oficial e a sua foto, montamos o vídeo da sua prova em linha do tempo, quilômetro a quilômetro, até a chegada. Você preenche, confere e <b style=\"color:var(--ink)\">paga só no final</b>.";
     document.querySelector("header .tag").textContent = "Corrida de rua · linha do tempo"; $("tit4").textContent = "3 · Você na prova"; }
   if (["individual", "dupla", "grupo"].includes(t0)) {
     const b = document.querySelector(`#tipo [data-t="rua_${t0}"]`); if (b) b.click();
@@ -303,15 +310,23 @@ function acvPinta() {
     return;
   }
   $("ac-dica").classList.remove("hide");
-  const q = norm($("prova").value);
-  if (q.length < 3) { box.innerHTML = ""; return; }
-  const ps = q.split(" ").filter(w => w.length > 1);
-  const achados = ACERVO.filter(c => { const alvo = norm([c.nome, ...(c.apelidos || []), c.cidade].join(" ")); return ps.every(w => alvo.includes(w)); }).slice(0, 6);
-  box.innerHTML = achados.length ? `<div class="ac-l">${achados.map((c, i) => `<button type="button" class="ac-it" data-i="${i}"><b>${escH(c.nome)}</b><span>${[dataBR(c.data), c.cidade, c.provas.join(", ")].filter(Boolean).map(escH).join(" · ")} · mapa confirmado</span></button>`).join("")}</div>` : "";
+  /* Desde 19/12/2026 (pedido do Leandro): cidade primeiro; lista completa com rolagem, sem limite de itens. */
+  const cidTxt = $("cidade").value.replace(/ - [A-Z]{2}$/, "").trim(), cq = norm(cidTxt);
+  const q = norm($("prova").value), ps = q.split(" ").filter(w => w.length > 1);
+  if (!cq && q.length < 2) { box.innerHTML = ""; return; }
+  const bate = c => { const alvo = norm([c.nome, ...(c.apelidos || []), c.cidade].join(" ")); return ps.every(w => alvo.includes(w)); };
+  const naCidade = c => !cq || norm(c.cidade) === cq || norm(c.cidade).startsWith(cq);
+  const ordena = l => l.slice().sort((a, b) => String(b.data || "").localeCompare(String(a.data || "")));
+  let achados = ordena(ACERVO.filter(c => naCidade(c) && bate(c))), cab;
+  if (achados.length) cab = cq ? `${achados.length} prova${achados.length > 1 ? "s" : ""} com mapa em ${escH(cidTxt)}${q ? " com esse nome" : ""}` : `${achados.length} prova${achados.length > 1 ? "s" : ""} com mapa`;
+  else if (cq && q.length >= 2 && (achados = ordena(ACERVO.filter(bate))).length) cab = `Nenhuma em ${escH(cidTxt)} com esse nome. Em outras cidades:`;
+  if (!achados.length) { box.innerHTML = `<div class="ac-nada">${cq ? `Ainda não temos mapa de prova${q ? " com esse nome" : ""} em <b>${escH(cidTxt)}</b>.` : "Ainda não temos o mapa dessa prova."} Sem problema: escreva o nome da prova e siga. No passo 3 você manda o arquivo do relógio ou o print do mapa.</div>`; return; }
+  box.innerHTML = `<div class="ac-cab">${cab}</div><div class="ac-l">${achados.map((c, i) => `<button type="button" class="ac-it" data-i="${i}"><b>${escH(c.nome)}</b><span>${[dataBR(c.data), c.cidade, c.provas.join(", ")].filter(Boolean).map(escH).join(" · ")} · mapa confirmado</span></button>`).join("")}</div>`;
   box.querySelectorAll(".ac-it").forEach(b => b.onclick = () => { acv = achados[+b.dataset.i];
-    $("prova").value = acv.nome.slice(0, 60); if (acv.data && !$("data").value) $("data").value = acv.data; if (acv.cidade && !$("cidade").value) $("cidade").value = acv.cidade; acvPinta(); });
+    $("prova").value = acv.nome.slice(0, 60); if (acv.data && !$("data").value) $("data").value = acv.data; if (acv.cidade && norm(acv.cidade) !== norm($("cidade").value.replace(/ - [A-Z]{2}$/, ""))) $("cidade").value = acv.cidade + (acv.uf ? " - " + acv.uf : ""); acvPinta(); });
 }
 $("prova").addEventListener("input", () => { if (acv && $("prova").value !== acv.nome.slice(0, 60)) acv = null; acvPinta(); });
+["input", "change"].forEach(ev => $("cidade").addEventListener(ev, () => { if (!acv) acvPinta(); }));
 function lkLinha() { const q = new URLSearchParams({ versao: "linha", tipo: tipo.replace("rua_", "") }); const em = $("email").value.trim(); if (em) q.set("email", em); $("lk-linha").href = "/corrida/enviar/?" + q; }
 $("lk-linha").addEventListener("click", lkLinha); $("lk-linha").addEventListener("touchstart", lkLinha, { passive: true });
 fetch("/video/acervo.json", { cache: "no-cache" }).then(r => r.json()).then(j => { ACERVO = j.corridas || [];
