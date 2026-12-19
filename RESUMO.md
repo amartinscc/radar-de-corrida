@@ -377,3 +377,10 @@ Leia este arquivo antes de mexer no radar. Atualize-o sempre que mudar regras, t
 - Mudados na Kiwify (preço do produto e das ofertas, sem renomear) e no site (preço antigo riscado + selo "Preço de lançamento" nas páginas proposta).
 - Regra do Leandro: anúncio diz "a partir de" com o MENOR preço (corrida R$ 9,90; HYROX R$ 19,90). Na página, o cartão do topo mostra o preço do plano que o botão monta (corrida: Individual no mapa R$ 14,90; HYROX: Individual R$ 19,90), e a corrida/proposta tem no início um aviso pequeno "Linha do tempo, sem mapa: R$ 9,90" com botão "Ver" que leva à seção #linha (Leandro, 19/12/2026).
 - Taxa Kiwify: 8,99% + R$ 2,49 por venda, sobre o valor final. Líquido: 9,90 → R$ 6,52.
+
+## Pixel da Meta (19/12/2026)
+- Conjunto de dados "Radar de Corrida · Site", ID 3007672509597005, no portfólio empresarial "Radar de Corrida" (business_id 3217118888498289). O ID é público (vai no código).
+- Código em video/metricas.js (carregado nas páginas /corrida, /percurso, propostas e formulários): aviso de cookies (localStorage radar_cookies = ok|nao); só com OK carrega o pixel. Eventos: PageView, ViewContent (páginas de venda), Lead (formulario_inicio), InitiateCheckout (ida_pagamento, com valor). Purchase vem da Kiwify (campo Pixel em cada produto).
+- Domínio radardecorrida.com.br adicionado no portfólio; metatag facebook-domain-verification no <head> do index.html (não remover).
+- Política em /privacidade/#cookies.
+- A conta de anúncios 10200749268372808 é pessoal (fora do portfólio): para usar públicos do pixel ela precisa ser conectada ao conjunto de dados.
