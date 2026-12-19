@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2b1d2d">
+<title>Painel dos anúncios · Radar de Corrida</title>
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#F6F0F6;--card:#fff;--ink:#2b1d2d;--muted:#7a6a7c;--malva:#7A4E7D;--lil:#B28AB1;--hot:#B4501F;--line:#eadfea;--ok:#2f7d4f;--warn:#b07a12}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Plus Jakarta Sans",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:Urbanist,sans-serif;margin:0;letter-spacing:-.01em}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+.topo{background:linear-gradient(135deg,#2b1d2d,#7A4E7D);color:#fff;padding:18px 16px 16px;border-radius:0 0 22px 22px}
+.topo .in{max-width:760px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.topo small{display:block;color:#e8d6e8;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.topo h1{font-size:24px;margin-top:2px}
+.topo .at{font-size:12px;color:#e8d6e8;text-align:right}
+.bt{border:0;border-radius:999px;background:var(--hot);color:#fff;font:700 14px "Plus Jakarta Sans";padding:10px 16px;cursor:pointer}
+.bt.sec{background:#ffffff22;color:#fff;padding:7px 12px;font-size:12px;margin-top:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px;box-shadow:0 2px 10px #7a4e7d12}
+.tit{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.tit h2{font-size:18px}
+.sub{color:var(--muted);font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kpi{background:var(--bg);border-radius:14px;padding:10px}
+.kpi b{display:block;font:800 22px Urbanist,sans-serif}
+.kpi span{font-size:12px;color:var(--muted)}
+.kpi.dest{background:#fdf1ea}.kpi.dest b{color:var(--hot)}
+.pill{font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.p-programado{background:#efe6ef;color:var(--malva)}.p-no_ar{background:#e3f3ea;color:var(--ok)}.p-encerrado{background:#eee;color:#666}
+.barra{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:6px 0 2px}.barra i{display:block;height:100%;background:var(--hot);border-radius:9px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 16px;margin-top:10px}
+.lin{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+.lin span{color:var(--muted)}.lin b{text-align:right}
+.funil{margin-top:12px}
+.f{display:flex;align-items:center;gap:8px;font-size:13px;margin:5px 0}
+.f span{width:150px;color:var(--muted);flex:none}
+.f div{flex:1;height:18px;background:var(--bg);border-radius:6px;overflow:hidden}
+.f div i{display:block;height:100%;background:var(--lil);border-radius:6px;min-width:2px}
+.f b{width:34px;text-align:right}
+.nota{font-size:12px;color:var(--muted);margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:8px 4px;border-top:1px solid var(--line);vertical-align:top}
+td.v{text-align:right;white-space:nowrap;font-weight:700}
+.tag{font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;background:#efe6ef;color:var(--malva);margin-left:4px}
+.tag.t{background:#fff4dc;color:var(--warn)}.tag.c{background:#fde4e4;color:#a33}
+.dias{display:flex;align-items:flex-end;gap:6px;height:110px;margin-top:8px}
+.dias div{flex:1;text-align:center;font-size:11px;color:var(--muted);display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.dias i{display:block;background:var(--malva);border-radius:6px 6px 2px 2px;margin:2px 4px 0;min-height:2px}
+.dias b{color:var(--ink);font-size:12px}
+#login{max-width:380px;margin:60px auto;text-align:center}
+#login input{width:100%;font:16px "Plus Jakarta Sans";padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin:14px 0 10px}
+#login label{font-size:13px;color:var(--muted);display:flex;gap:6px;justify-content:center;align-items:center;margin-bottom:14px}
+.err{color:#a33;font-size:13px;min-height:18px}
+.vazio{color:var(--muted);font-size:14px;padding:6px 0}
+@media(max-width:420px){.kpi b{font-size:19px}.grid{grid-template-columns:1fr}.f span{width:128px}}
+</style>
+</head>
+<body>
+<div class="topo"><div class="in"><div><small>Radar de Corrida</small><h1>Painel dos anúncios</h1></div>
+<div class="at" id="at"></div></div></div>
+<div class="wrap">
+  <div id="login" class="card">
+    <h2>Acesso restrito</h2>
+    <p class="sub">Digite a senha do painel.</p>
+    <form id="f"><input id="s" type="password" autocomplete="current-password" placeholder="Senha">
+    <label><input id="lem" type="checkbox" checked style="width:auto;margin:0"> Lembrar neste aparelho</label>
+    <button class="bt" type="submit" style="width:100%">Entrar</button></form>
+    <div class="err" id="err"></div>
+  </div>
+  <div id="app" hidden></div>
+</div>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const brl=v=>v==null?"—":"R$ "+Number(v).toFixed(2).replace(".",",").replace(/\B(?=(\d{3})+(?!\d))/g,".");
+const num=v=>v==null||v===""?"—":Number(v).toLocaleString("pt-BR");
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const CH="radar-painel-anuncios";
+let senha="";
+async function abrir(sen){
+  const r=await fetch("dados.json?t="+Date.now(),{cache:"no-store"});
+  if(!r.ok)throw new Error("Não consegui baixar os dados ("+r.status+").");
+  const j=await r.json();
+  const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(sen),"PBKDF2",false,["deriveKey"]);
+  const k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(j.sal),iterations:j.it,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+  let pt;
+  try{pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(j.iv)},k,b64(j.dados));}
+  catch(e){const x=new Error("Senha incorreta.");x.senha=true;throw x;}
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+function hm(s){return s.slice(8,10)+"/"+s.slice(5,7)+" "+s.slice(11,16);}
+const SIT={programado:"Programado",no_ar:"No ar agora",encerrado:"Encerrado"};
+function campanha(c){
+  const m=c.meta||{},f=c.funil||{};
+  const g=m.gasto||0,pct=c.verba?Math.min(100,100*g/c.verba):0;
+  const topo=Math.max(f.visitas||0,1);
+  const fl=[["Visitaram a página",f.visitas],["Tocaram em Montar",f.montar],["Começaram o pedido",f.formulario],["Enviaram os dados",f.enviou],["Foram pagar",f.pagamento],["Compraram",c.vendas+c.vendas_provaveis]];
+  return `<div class="card"><div class="tit"><div><h2>${esc(c.nome)}</h2><div class="sub">${esc(c.cidade)}${c.raio_km?" · raio de "+c.raio_km+" km":""} · ${hm(c.inicio)} às ${c.fim.slice(11,16)}</div></div><span class="pill p-${c.situacao}">${SIT[c.situacao]||c.situacao}</span></div>
+  <div class="sub">Gasto ${brl(g)} de ${brl(c.verba)}${m.status?" · Meta: "+esc(m.status):""}</div><div class="barra"><i style="width:${pct}%"></i></div>
+  <div class="kpis" style="margin-top:10px"><div class="kpi"><b>${num(m.cliques_link)}</b><span>cliques no link</span></div><div class="kpi"><b>${num(f.visitas)}</b><span>visitas no site</span></div><div class="kpi dest"><b>${c.vendas+c.vendas_provaveis}</b><span>vendas</span></div></div>
+  <div class="grid">
+   <div class="lin"><span>Impressões</span><b>${num(m.impressoes)}</b></div>
+   <div class="lin"><span>Pessoas alcançadas</span><b>${num(m.alcance)}</b></div>
+   <div class="lin"><span>Custo por clique</span><b>${brl(m.cpc)}</b></div>
+   <div class="lin"><span>Taxa de clique</span><b>${m.ctr==null?"—":String(m.ctr).replace(".",",")+"%"}</b></div>
+   <div class="lin"><span>Custo por visita</span><b>${brl(c.custo_por_visita)}</b></div>
+   <div class="lin"><span>Custo por venda</span><b>${brl(c.custo_por_venda)}</b></div>
+   <div class="lin"><span>Vendido</span><b>${brl(c.valor)}</b></div>
+   <div class="lin"><span>Você recebe</span><b>${brl(c.liquido)}</b></div>
+  </div>
+  <div class="funil">${fl.map(x=>`<div class="f"><span>${x[0]}</span><div><i style="width:${100*(x[1]||0)/topo}%"></i></div><b>${num(x[1]||0)}</b></div>`).join("")}</div>
+  ${c.vendas_provaveis?`<div class="nota">${c.vendas_provaveis} venda(s) da mesma prova sem a marca do anúncio, contadas como prováveis.</div>`:""}
+  ${m.atualizado?`<div class="nota">Números da Meta de ${esc(m.atualizado)} (atrasam até 1 h).</div>`:`<div class="nota">Números da Meta ainda não lidos.</div>`}
+  </div>`;
+}
+function desenha(d){
+  $("#at").innerHTML="Atualizado<br><b>"+esc(d.atualizado)+"</b><br><button class='bt sec' id='rec'>Recarregar</button>";
+  $("#rec").onclick=carregar;
+  const h=d.hoje||{},fh=h.funil||{};
+  const mx=Math.max(1,...d.dias.map(x=>x.vendas));
+  const vend=(d.ultimas_vendas||[]);
+  $("#app").innerHTML=`
+  <div class="card"><div class="tit"><h2>Hoje</h2><span class="sub">todas as origens</span></div>
+   <div class="kpis"><div class="kpi dest"><b>${h.vendas||0}</b><span>vendas</span></div><div class="kpi"><b>${brl(h.valor)}</b><span>vendido</span></div><div class="kpi"><b>${brl(h.gasto_anuncios)}</b><span>gasto em anúncios</span></div></div>
+   <div class="grid"><div class="lin"><span>Visitas nas páginas do vídeo</span><b>${num(fh.visitas)}</b></div><div class="lin"><span>Começaram o pedido</span><b>${num(fh.formulario)}</b></div><div class="lin"><span>Foram pagar</span><b>${num(fh.pagamento)}</b></div><div class="lin"><span>Você recebe</span><b>${brl(h.liquido)}</b></div></div>
+  </div>
+  ${(d.campanhas||[]).slice().sort((a,b)=>({no_ar:0,programado:1,encerrado:2}[a.situacao]-{no_ar:0,programado:1,encerrado:2}[b.situacao])||(a.situacao==="encerrado"?b.inicio.localeCompare(a.inicio):a.inicio.localeCompare(b.inicio))).map(campanha).join("")}
+  <div class="card"><div class="tit"><h2>Últimos 7 dias</h2><span class="sub">vendas por dia</span></div>
+   <div class="dias">${d.dias.map(x=>`<div><b>${x.vendas}</b><i style="height:${70*x.vendas/mx}px"></i>${esc(x.dia)}</div>`).join("")}</div></div>
+  <div class="card"><div class="tit"><h2>Últimas vendas</h2></div>
+   ${vend.length?`<table>${vend.map(v=>`<tr><td>${esc(v.hora)}<br><span class="sub">${esc(v.pagamento)}</span></td><td>${esc(v.produto)}${v.teste?'<span class="tag t">cupom de teste</span>':""}${v.cancelada?'<span class="tag c">reembolsada</span>':""}${v.origem?'<span class="tag">anúncio</span>':""}<br><span class="sub">${esc(v.prova)}</span></td><td class="v">${brl(v.valor)}</td></tr>`).join("")}</table>`:'<div class="vazio">Nenhuma venda nos últimos 7 dias.</div>'}
+   <div class="nota">Sem nome nem contato dos clientes: esses dados ficam só na planilha de pedidos.</div></div>`;
+}
+async function carregar(){
+  try{const d=await abrir(senha);desenha(d);$("#login").hidden=true;$("#app").hidden=false;}
+  catch(e){if(e.senha){try{localStorage.removeItem(CH);}catch(x){}$("#app").hidden=true;$("#login").hidden=false;}$("#err").textContent=e.message;}
+}
+$("#f").onsubmit=async ev=>{ev.preventDefault();senha=$("#s").value.trim();$("#err").textContent="Abrindo…";
+  await carregar();
+  if(!$("#app").hidden){$("#err").textContent="";try{if($("#lem").checked)localStorage.setItem(CH,senha);}catch(x){}}};
+try{const s=localStorage.getItem(CH);if(s){senha=s;carregar();}}catch(e){}
+setInterval(()=>{if(senha&&!document.hidden)carregar();},5*60*1000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&senha)carregar();});
+})();
+</script>
+</body>
+</html>

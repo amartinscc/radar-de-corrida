@@ -9,7 +9,9 @@ posthog.init('phc_zsQnmLquCtXeJS3KPduebmDL5uGw4Qd5XLUnYRgL7dzk',{api_host:'https
 var path=location.pathname;
 var produto=/\/corrida\//.test(path)?'corrida':'hyrox';
 var q=new URLSearchParams(location.search);
-var origem={utm_source:q.get('utm_source')||undefined,utm_campaign:q.get('utm_campaign')||undefined,ref:document.referrer?new URL(document.referrer).hostname:undefined};
+/* Origem do anúncio: guardada na aba (sessionStorage) para valer também no formulário e na Kiwify (desde 19/12/2026) */
+var utm={};try{if(q.get('utm_source')||q.get('utm_campaign')){utm={utm_source:q.get('utm_source')||'',utm_medium:q.get('utm_medium')||'',utm_campaign:q.get('utm_campaign')||''};sessionStorage.setItem('radar_utm',JSON.stringify(utm));}else{utm=JSON.parse(sessionStorage.getItem('radar_utm')||'{}');}}catch(e){utm={};}
+var origem={utm_source:q.get('utm_source')||utm.utm_source||undefined,utm_campaign:q.get('utm_campaign')||utm.utm_campaign||undefined,ref:document.referrer?new URL(document.referrer).hostname:undefined};
 function cap(n,p,beacon){try{var o={};for(var k in origem)if(origem[k])o[k]=origem[k];for(var k2 in p)o[k2]=p[k2];o.pagina=path;posthog.capture(n,o,beacon?{transport:'sendBeacon'}:undefined);}catch(e){}}
 window.RadarMetricas={cap:cap,produto:produto};
 /* Páginas de venda: toque em qualquer botão "Montar" (link para formulário) */

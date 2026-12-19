@@ -14,6 +14,10 @@
     if (email) u.searchParams.set("email", email);
     if (nome) u.searchParams.set("name", nome);
     if (cupom) u.searchParams.set("coupon", cupom.toUpperCase());
+    try {   // origem do anúncio (gravada pelo video/metricas.js) vai para a Kiwify: TrackingParameters da venda
+      const m = JSON.parse(sessionStorage.getItem("radar_utm") || "{}");
+      ["utm_source", "utm_medium", "utm_campaign"].forEach(k => { if (m[k] && /^[A-Za-z0-9_.-]{1,60}$/.test(m[k])) u.searchParams.set(k, m[k]); });
+    } catch (e) {}
     return u.toString();
   }
   function css() {
