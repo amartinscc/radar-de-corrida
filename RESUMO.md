@@ -383,4 +383,6 @@ Leia este arquivo antes de mexer no radar. Atualize-o sempre que mudar regras, t
 - Código em video/metricas.js (carregado nas páginas /corrida, /percurso, propostas e formulários): aviso de cookies (localStorage radar_cookies = ok|nao); só com OK carrega o pixel. Eventos: PageView, ViewContent (páginas de venda), Lead (formulario_inicio), InitiateCheckout (ida_pagamento, com valor). Purchase vem da Kiwify (campo Pixel em cada produto).
 - Domínio radardecorrida.com.br adicionado no portfólio; metatag facebook-domain-verification no <head> do index.html (não remover).
 - Política em /privacidade/#cookies.
-- A conta de anúncios 10200749268372808 é pessoal (fora do portfólio): para usar públicos do pixel ela precisa ser conectada ao conjunto de dados.
+- Kiwify: Pixel ID 3007672509597005 nos 11 produtos (aba Configurações > Pixels de conversão; salvar pelo botão 'Salvar produto' de BAIXO, o de cima não grava essa aba). Purchase ao gerar Pix/boleto: desligado (só compra aprovada).
+- Domínio radardecorrida.com.br: verificado em 19/12/2026.
+- PENDENTE: a conta de anúncios 10200749268372808 é pessoal (fora do portfólio). Para usar públicos do pixel ela precisa entrar no portfólio Radar de Corrida (transferência permanente) — aguardando OK do Leandro.
