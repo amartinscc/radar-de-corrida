@@ -15,7 +15,10 @@
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 :root{--tinta:#1D1220;--fundo:#F6F0F6;--roxo:#7A4E7D;--roxo-esc:#5E3A61;--lilas:#EFE3EF;--borda:#E7DAE8;--mudo:#6B5A6E;--laranja:#B4501F;--verde:#1F5C3F;--verde-f:#E3F2EA;--ambar:#7A4700;--ambar-f:#FFF0DC;--verm:#8A3410;--verm-f:#FBE4DA;--claro:#F4ECF4;--rosa:#DDB9DD}
 *{box-sizing:border-box}
-html,body{margin:0;background:#E9DFEA;overflow-x:hidden}
+html,body{margin:0;background:#E9DFEA;max-width:100%;overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+.fixo{position:sticky;top:0;z-index:5;background:var(--fundo);box-shadow:0 3px 8px rgba(51,36,58,.10)}
+.passos-fixos{margin:0;padding:8px 20px 10px 38px;font-size:13px;line-height:1.35;display:flex;flex-direction:column;gap:2px;max-height:32vh;overflow-y:auto}
 img,canvas,video{max-width:100%}
 body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--tinta);font-size:14px;line-height:1.4;-webkit-text-size-adjust:100%}
 #app{max-width:430px;min-height:100vh;min-height:100dvh;margin:0 auto;background:var(--fundo);display:flex;flex-direction:column}
@@ -46,7 +49,7 @@ h1,h2{font-family:Urbanist,system-ui,sans-serif;font-weight:800;margin:0}
 .chip:disabled{opacity:.5;cursor:default}
 .eq{flex:1}
 .card{background:#fff;border:1px solid var(--borda);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
-.fld{width:100%;min-height:44px;border-radius:12px;border:1px solid #B9A6BB;background:#fff;padding:8px 12px;font:inherit;font-size:16px;color:var(--tinta)}
+.fld{width:100%;min-height:44px;border-radius:12px;border:1px solid #B9A6BB;background:#fff;padding:8px 12px;font:inherit;font-size:14px;color:var(--tinta)}
 textarea.fld{min-height:64px;resize:vertical}
 .ck{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:4px 0;font-size:13px;line-height:1.35;background:none;border:0;text-align:left;cursor:pointer;width:100%}
 .box{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--roxo);display:flex;align-items:center;justify-content:center;color:#fff}
@@ -913,9 +916,9 @@ textarea.fld{min-height:64px;resize:vertical}
     var ult = D.ULTIMA_CARGA[it.cod], acao = R.acaoDor(r.dor), circ = s.circuito, pl = D.TREINOS[s.treino];
     var rirs = ['0', '1', '2', '3', '4+'].map(function (t, i) { return '<button class="chip" data-a="rir" data-v="' + i + '" aria-pressed="' + (r.rir === i) + '" aria-label="Reserva ' + t + '">' + t + '</button>'; }).join('');
     var dores = ''; for (var d = 0; d <= 10; d++) dores += '<button class="chip ' + (d >= 5 ? 'ver' : d >= 3 ? 'amb' : '') + '" data-a="dor" data-v="' + d + '" aria-pressed="' + (r.dor === d) + '" aria-label="Dor ' + d + '">' + d + '</button>';
-    return topoVolta('treino', (circ ? 'Volta ' + s.volta + ' de ' + pl.voltas + ' · ' : '') + 'Exercício ' + (s.i + 1) + ' de ' + ativos.length, h(ex.nome)) + '<main class="corpo" style="gap:10px">' +
+    return '<div class="fixo">' + topoVolta('treino', (circ ? 'Volta ' + s.volta + ' de ' + pl.voltas + ' · ' : '') + 'Exercício ' + (s.i + 1) + ' de ' + ativos.length, h(ex.nome)) +
+      '<ol class="passos-fixos">' + ex.passos.map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ol></div><main class="corpo" style="gap:10px">' +
       '<div class="anim"><b>' + ex.cod + '</b><span style="font-size:12px;font-weight:600">Espaço reservado para a animação</span></div>' +
-      '<ol style="margin:0;padding-left:20px;font-size:13px;display:flex;flex-direction:column;gap:2px">' + ex.passos.map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ol>' +
       (ex.dica ? '<div class="aviso lil">Dica: ' + ex.dica + '</div>' : '') + (it.troca ? '<div class="aviso amb">Troca de hoje: no lugar de ' + h(D.BANCO[it.de].nome) + '.</div>' : '') +
       '<div class="card" style="gap:10px"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="font-size:18px">' + (circ ? 'Volta ' + s.volta + ' de ' + pl.voltas : 'Série ' + k + ' de ' + it.series) + '</h2><span class="sm">Alvo: ' + (it.segundos ? it.reps[1] + ' s' : faixa(it.reps)) + ' · sobrando ' + faixa(it.rir) + '</span></div>' +
       (ex.temCarga ? '<div class="passo"><span id="lb-c" style="font-size:13px;font-weight:600">' + (ex.carga === 'halter' ? 'Carga por halter' : 'Carga') + '</span><div role="group" aria-labelledby="lb-c" style="display:flex;align-items:center;gap:12px"><button class="sq" data-a="passo" data-k="carga" data-n="-1" aria-label="Menos carga">−</button><span class="num">' + r.carga + ' kg</span><button class="sq" data-a="passo" data-k="carga" data-n="1" aria-label="Mais carga">+</button></div></div>' +
