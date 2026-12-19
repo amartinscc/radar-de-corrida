@@ -625,5 +625,62 @@
    "produto": "Wave Endeavor 3 Feminino tam. 38 e Neo Vortex tam. 41",
    "testado_em": "carrinho, itens adicionados e removidos"
   }
+ ],
+ "2026-12-19 08h47": [
+  {
+   "loja": "Netshoes",
+   "cupom": "GANHE30 (R$ 30 acima de R$ 349)",
+   "resultado": "VALE: R$ 599,99 -> R$ 569,99 no cartão; R$ 541,49 no Pix",
+   "produto": "Tênis Asics Sonicblast Feminino tam. 37 (vendido e entregue pela Asics na Netshoes)",
+   "valor_total": 541.49,
+   "tamanhos": "34 a 39",
+   "testado_em": "carrinho, item adicionado e removido"
+  },
+  {
+   "loja": "Decathlon",
+   "cupom": "CORRE15",
+   "resultado": "vale: 15% (R$ 449,99 -> R$ 382,49)",
+   "produto": "Olympikus Corre 5 Vanderlei tam. 41",
+   "valor_total": 382.49,
+   "tamanhos": "35 a 44",
+   "testado_em": "carrinho, item adicionado e removido"
+  },
+  {
+   "loja": "Decathlon",
+   "cupom": "CORRE15",
+   "resultado": "vale: 15% (R$ 499,99 -> R$ 424,99)",
+   "produto": "Olympikus Corre Turbo branco tam. 37",
+   "valor_total": 424.99,
+   "tamanhos": "36, 37, 38, 39 e 41",
+   "testado_em": "carrinho, item adicionado e removido"
+  },
+  {
+   "loja": "Fila",
+   "cupom": "MAXXI20",
+   "resultado": "vale: R$ 549,99 -> R$ 439,99",
+   "produto": "Float Maxxi 2 Pro",
+   "valor_total": 439.99,
+   "testado_em": "simulação de carrinho VTEX"
+  },
+  {
+   "loja": "Fila",
+   "cupom": "FILA10",
+   "resultado": "não vale: sem desconto no Float Maxxi 2 Pro e no KR7 Pro Speed Tech",
+   "produto": "KR7 Pro Speed Tech Masculino",
+   "testado_em": "simulação de carrinho VTEX"
+  },
+  {
+   "loja": "New Balance",
+   "cupom": "(sem cupom)",
+   "resultado": "R$ 999,99 confirmado nos tamanhos 40, 41, 42 e 43",
+   "produto": "FuelCell SuperComp Elite V5 Masculino",
+   "valor_total": 999.99,
+   "testado_em": "simulação de carrinho VTEX"
+  },
+  {
+   "loja": "Lauri Esporte",
+   "cupom": "NATAL10",
+   "resultado": "não testado no carrinho (sem preco_final)"
+  }
  ]
 }

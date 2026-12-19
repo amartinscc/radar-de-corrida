@@ -555,5 +555,23 @@
    "resultado": "sem parceira",
    "obs": "na Decathlon só o preto tam. 39; verde-limão não localizado"
   }
+ ],
+ "2026-12-19 08h40": [
+  {
+   "modelo": "Adidas Adizero Dropset Pro (cor Polka)",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 1299.99,
+    "cupom": null
+   },
+   "radar": {
+    "loja": "Netshoes",
+    "preco_final": 1079.99,
+    "cupom": null,
+    "link": "https://www.netshoes.com.br/p/tenis-adidas-adizero-dropset-pro-trainer-masculino-FBA-86LS-028"
+   },
+   "resultado": "abaixo",
+   "obs": "outra cor do mesmo modelo; R$ 1.079,99 no Pix na Netshoes, preço cheio R$ 1.199,99, sem desconto de tabela: não foi ao Canal. A Casa do Atleta só tinha 1 story no ar às 8h40."
+  }
  ]
 }
