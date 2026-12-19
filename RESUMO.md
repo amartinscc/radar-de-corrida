@@ -385,4 +385,6 @@ Leia este arquivo antes de mexer no radar. Atualize-o sempre que mudar regras, t
 - Política em /privacidade/#cookies.
 - Kiwify: Pixel ID 3007672509597005 nos 11 produtos (aba Configurações > Pixels de conversão; salvar pelo botão 'Salvar produto' de BAIXO, o de cima não grava essa aba). Purchase ao gerar Pix/boleto: desligado (só compra aprovada).
 - Domínio radardecorrida.com.br: verificado em 19/12/2026.
-- PENDENTE: a conta de anúncios 10200749268372808 é pessoal (fora do portfólio). Para usar públicos do pixel ela precisa entrar no portfólio Radar de Corrida (transferência permanente) — aguardando OK do Leandro.
+- Conta de anúncios 10200749268372808 transferida para o portfólio Radar de Corrida em 19/12/2026 (OK do Leandro; permanente) e conectada ao conjunto de dados.
+- Público criado: "Site · visitou vídeo do percurso (14 dias)". Quando a primeira compra (Purchase) e o primeiro InitiateCheckout chegarem, criar "Compradores · vídeo do percurso (180 dias)" e "Foi ao pagamento e não comprou (7 dias)" e passar a excluir compradores dos anúncios.
+- Regra da agência: todo anúncio novo do vídeo do percurso leva URL com utm e, a partir de agora, pode usar esses públicos (remarketing) e excluir compradores.
