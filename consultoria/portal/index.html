@@ -105,7 +105,7 @@ textarea.fld{min-height:96px;resize:vertical}
       .then(function () { return Promise.all([script(base + 'firebase-auth-compat.js'), script(base + 'firebase-firestore-compat.js')]); })
       .then(function () {
         raiz.firebase.initializeApp(raiz.FIREBASE_CONFIG);
-        N.auth = raiz.firebase.auth(); N.db = raiz.firebase.firestore();
+        N.auth = raiz.firebase.auth(); N.db = raiz.firebase.firestore(); try { N.db.settings({ ignoreUndefinedProperties: true, merge: true }); } catch (e) { /* já configurado */ }
         N.auth.languageCode = 'pt';
         if (raiz.FIREBASE_EMULADOR) { N.auth.useEmulator('http://127.0.0.1:9099', { disableWarnings: true }); N.db.useEmulator('127.0.0.1', 8085); }
         else { try { N.db.enablePersistence({ synchronizeTabs: true }).catch(function () { /* outro aparelho ou modo privado: segue sem guardar */ }); } catch (e) { /* idem */ } }
@@ -140,7 +140,8 @@ textarea.fld{min-height:96px;resize:vertical}
   N.ouvirAluno = function (cb) { return N.db.doc('alunos/' + uid()).onSnapshot(function (d) { cb(d.exists ? d.data() : null); }, function () {}); };
   N.registrar = function (tipo, dados) {
     var id = uid(); if (!id) return Promise.resolve();
-    return N.db.collection('alunos/' + id + '/registros').add({ uid: id, tipo: tipo, dados: dados, criadoEm: ts() });
+    var limpo = JSON.parse(JSON.stringify(dados || {})); delete limpo.sinc;
+    return N.db.collection('alunos/' + id + '/registros').add({ uid: id, tipo: tipo, dados: limpo, criadoEm: ts() });
   };
   N.enviarMensagem = function (texto, triagem) {
     var ref = N.db.collection('alunos/' + uid() + '/mensagens').doc();

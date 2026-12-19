@@ -135,7 +135,7 @@ textarea.fld{min-height:64px;resize:vertical}
       .then(function () { return Promise.all([script(base + 'firebase-auth-compat.js'), script(base + 'firebase-firestore-compat.js')]); })
       .then(function () {
         raiz.firebase.initializeApp(raiz.FIREBASE_CONFIG);
-        N.auth = raiz.firebase.auth(); N.db = raiz.firebase.firestore();
+        N.auth = raiz.firebase.auth(); N.db = raiz.firebase.firestore(); try { N.db.settings({ ignoreUndefinedProperties: true, merge: true }); } catch (e) { /* já configurado */ }
         N.auth.languageCode = 'pt';
         if (raiz.FIREBASE_EMULADOR) { N.auth.useEmulator('http://127.0.0.1:9099', { disableWarnings: true }); N.db.useEmulator('127.0.0.1', 8085); }
         else { try { N.db.enablePersistence({ synchronizeTabs: true }).catch(function () { /* outro aparelho ou modo privado: segue sem guardar */ }); } catch (e) { /* idem */ } }
@@ -170,7 +170,8 @@ textarea.fld{min-height:64px;resize:vertical}
   N.ouvirAluno = function (cb) { return N.db.doc('alunos/' + uid()).onSnapshot(function (d) { cb(d.exists ? d.data() : null); }, function () {}); };
   N.registrar = function (tipo, dados) {
     var id = uid(); if (!id) return Promise.resolve();
-    return N.db.collection('alunos/' + id + '/registros').add({ uid: id, tipo: tipo, dados: dados, criadoEm: ts() });
+    var limpo = JSON.parse(JSON.stringify(dados || {})); delete limpo.sinc;
+    return N.db.collection('alunos/' + id + '/registros').add({ uid: id, tipo: tipo, dados: limpo, criadoEm: ts() });
   };
   N.enviarMensagem = function (texto, triagem) {
     var ref = N.db.collection('alunos/' + uid() + '/mensagens').doc();
@@ -714,7 +715,7 @@ textarea.fld{min-height:64px;resize:vertical}
       '<div class="pe">' + cta('Já confirmei', 'c-verifiquei') + '<button class="sec" data-a="c-reenviar">Reenviar o e-mail</button><button class="lnk" style="align-self:center" data-a="c-sair">Sair</button></div></main>';
   };
   T.semconvite = function () {
-    return selo() + '<header class="topo"><span class="eye">Consultoria de treino</span><h1>Não achamos o seu convite</h1></header><main class="corpo"><div class="aviso amb" role="status" style="font-size:13px">O e-mail ' + h(NU.email()) + ' ainda não tem convite. A consultoria envia o convite depois da contratação. Se você já contratou, confira se usou o mesmo e-mail.</div>' +
+    return selo() + '<header class="topo"><span class="eye">Consultoria de treino</span><h1>Não achamos o seu convite</h1></header><main class="corpo"><div class="aviso amb" role="status" style="font-size:13px">O e-mail ' + h(NU.email()) + ' ainda não foi liberado. Depois da contratação, a consultoria libera o seu e-mail no sistema (não chega nenhum e-mail de convite). Se você já contratou, confira se usou o mesmo e-mail que informou à consultoria, ou fale com ela.</div>' +
       '<div class="pe">' + cta('Tentar de novo', 'c-verifiquei') + '<button class="lnk" style="align-self:center" data-a="c-sair">Sair</button></div></main>';
   };
   T.carregando = function () { return selo() + '<header class="topo"><span class="eye">Consultoria de treino</span><h1>Abrindo a sua conta…</h1></header><main class="corpo"><span class="sm">Um instante.</span></main>'; };
@@ -740,7 +741,7 @@ textarea.fld{min-height:64px;resize:vertical}
   };
   T.termo = function () {
     var t = estado.entrada.termo;
-    return topoEtapa(1, 'Idade e termo', 'Antes de começar', 'idade') + '<main class="corpo"><span class="sm" style="font-size:13px">Duas autorizações obrigatórias e duas opcionais.</span>' +
+    return topoEtapa(1, 'Idade e termo', 'Antes de começar', 'idade') + '<main class="corpo">' + grupo('Seu nome completo', campo('conta.nome', 'text', 'autocomplete="name" placeholder="Como no seu documento" maxlength="80"')) + '<span class="sm" style="font-size:13px">Duas autorizações obrigatórias e duas opcionais.</span>' +
       '<div class="card"><span class="lb">Termo de consentimento</span><span style="font-size:13px">Consultoria a distância com Aline, CREF 000000‑G/RJ. Você segue as orientações de execução, para o treino diante de dor no peito, falta de ar ou tontura, e avisa sobre mudanças de saúde.</span>' + caixa('entrada.termo.termo', 'Li e concordo com o termo') + '</div>' +
       '<div class="card"><span class="lb">Dados de saúde e de treino</span><span style="font-size:13px">Servem para montar e ajustar o seu plano e para os alertas de segurança. Têm acesso a Aline, a equipe de apoio da consultoria e os serviços de tecnologia que guardam e analisam os dados. Nunca são vendidos nem usados em publicidade.</span>' + caixa('entrada.termo.dados', 'Autorizo o uso dos meus dados de saúde') + '</div>' +
       '<div><span class="eye">Opcionais</span>' + caixa('entrada.termo.imagem', 'Uso da minha imagem nas fotos de treino que eu compartilhar') + caixa('entrada.termo.melhoria', 'Dados sem o meu nome para melhorar os planos') + '</div>' +
@@ -816,7 +817,7 @@ textarea.fld{min-height:64px;resize:vertical}
 
   /* ---------- telas do treino ---------- */
   T.hoje = function () {
-    var s = sit(), x = xpAtual(), q = sequencias(), feito = feitoHoje(), desc = descansoHoje(), nome = h(estado.conta.nome), cab, meio;
+    var s = sit(), x = xpAtual(), q = sequencias(), feito = feitoHoje(), desc = descansoHoje(), nome = h(String(estado.conta.nome || '').trim().split(' ')[0] || 'Aluno'), cab, meio;
     if (s.aBordo) cab = ['A bordo · dia ' + s.dia + ' de ' + s.total, 'Ciclo ' + s.ciclo + ' de ' + s.ciclos + ' a bordo · dia ' + s.diaDoCiclo + ' de 7'];
     else cab = ['Em terra', s.diasParaEmbarque ? 'Embarque em ' + s.diasParaEmbarque + ' dias' : (s.livre ? 'Dias livres depois do desembarque' : s.reentrada ? 'Semana de reentrada · dia ' + s.diaDaReentrada + ' de 7' : 'Plano de terra')];
     var ctx = contexto(), simular = '<button class="lnk" data-a="sim" data-d="bordo">Versão de teste: pôr o embarque para hoje</button><button class="lnk" data-a="sim" data-d="r1">Versão de teste: reentrada, dia 1</button><button class="lnk" data-a="sim" data-d="r3">Versão de teste: reentrada, dia 3</button>';
@@ -1052,10 +1053,11 @@ textarea.fld{min-height:64px;resize:vertical}
   };
 
   T.perfil = function () {
-    var c = estado.conta, nome = h(c.nome), ini = (c.nome || '?').slice(0, 2).toUpperCase(), nb = locaisDe('bordo').length, nt = locaisDe('terra').length;
+    var c = estado.conta, pn = String(c.nome || '').trim().split(' '), nome = h(c.nome || 'Aluno'), ini = ((pn[0] || '?').charAt(0) + (pn.length > 1 ? pn[pn.length - 1].charAt(0) : (pn[0] || '').charAt(1))).toUpperCase(), nb = locaisDe('bordo').length, nt = locaisDe('terra').length;
     if (!c.codigo) { var al = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', cod = ''; for (var i = 0; i < 4; i++) cod += al.charAt(Math.floor(Math.random() * al.length)); c.codigo = (c.nome || 'ALUNO').normalize('NFD').replace(/[^A-Za-z]/g, '').toUpperCase().slice(0, 8) + '-' + cod; }
     function item(rot, sub, rota) { return '<button class="rw" style="width:100%;text-align:left;cursor:pointer" data-a="ir" data-r="' + rota + '"><div style="display:flex;flex-direction:column;gap:2px;flex:1"><span class="nm">' + rot + '</span><span class="ds">' + sub + '</span></div><span aria-hidden="true">›</span></button>'; }
     return selo() + '<header class="topo" style="flex-direction:row;align-items:center;gap:14px"><span class="letra" style="width:56px;height:56px;font-size:20px">' + h(ini) + '</span><div><h1>' + nome + '</h1><span class="sub">Aluno desde ' + br(c.desde || iso()) + '</span></div></header><main class="corpo">' +
+      grupo('Seu nome completo', campo('conta.nome', 'text', 'autocomplete="name" maxlength="80"') + (conta() ? '<button class="sec" data-a="salvar-nome">Salvar nome</button>' : '') + (estado.avisoNome ? '<span class="sm" role="status">' + h(estado.avisoNome) + '</span>' : '')) +
       grupo('Seu Instagram', campo('conta.instagram', 'text', 'placeholder="@seu.perfil" autocomplete="off"') + '<span class="sm">É por este @ que a equipe confirma as suas menções.</span>') +
       '<div class="card" style="gap:8px"><span class="eye">Pontos de divulgação</span><span class="sm">Menções ao @radardecorrida confirmadas pela equipe.</span><div style="display:flex;gap:8px"><div class="stat"><b>5%</b><span>1º degrau</span></div><div class="stat"><b>10%</b><span>2º degrau</span></div><div class="stat"><b>15%</b><span>máximo</span></div></div><span style="font-size:13px">0 menções confirmadas. Quantas menções valem cada degrau ainda vai ser definido.</span></div>' +
       '<div class="card" style="gap:8px"><span class="eye">Indique e ganhe 50%</span><span style="font-size:13px">Quando a pessoa indicada fechar a consultoria, você ganha 50% de desconto no mês seguinte, depois do prazo de arrependimento de 7 dias.</span><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><b style="font-size:18px;letter-spacing:1px">' + h(c.codigo) + '</b><button class="sec" style="width:auto;padding:0 16px" data-a="copiar">Copiar código</button></div>' + (estado.copiado ? '<span class="sm" role="status">' + h(estado.copiado) + '</span>' : '') + '</div>' +
@@ -1264,7 +1266,7 @@ textarea.fld{min-height:64px;resize:vertical}
     var exs = {};
     ativos.forEach(function (i) { if (!i.registros.length) return; exs[i.cod] = { carga: Math.max.apply(null, i.registros.map(function (g) { return g.carga || 0; })), reps: Math.max.apply(null, i.registros.map(function (g) { return g.reps || 0; })), segundos: i.segundos }; });
     estado.historico.push({ exs: exs, onde: s.cond.emTerra ? 'terra' : 'bordo', embarque: estado.escala.embarque, data: iso(), treino: s.treino, modo: s.modo, total: nota.total, letra: nota.letra, partes: nota.partes, series: nota.series, minutos: s.fim.minutos, cond: { operacao: s.cond.operacao, balanco: s.cond.balanco } });
-    if (conta()) NU.registrar('treino', estado.historico[estado.historico.length - 1]);
+    sinc('treino', estado.historico[estado.historico.length - 1]);
     ir('fim');
   }
 
@@ -1300,14 +1302,19 @@ textarea.fld{min-height:64px;resize:vertical}
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) { erro = 'Digite o seu e-mail acima e toque de novo em "Esqueci a senha".'; return desenhar(); }
       NU.esqueci(e).then(function () { erro = 'Se este e-mail tiver conta, chega um link para trocar a senha.'; desenhar(); }, function () { erro = 'Se este e-mail tiver conta, chega um link para trocar a senha.'; desenhar(); });
     },
+    'salvar-nome': function () {
+      var nm = String(estado.conta.nome || '').replace(/\s+/g, ' ').trim();
+      if (nm.split(' ').length < 2 || nm.length < 5) { estado.avisoNome = 'Digite nome e sobrenome.'; return desenhar(); }
+      estado.conta.nome = nm; salvar();
+      NU.atualizarAluno({ nome: nm }).then(function () { estado.avisoNome = 'Nome salvo.'; desenhar(); }, function () { estado.avisoNome = 'Não deu para salvar agora. Tente de novo.'; desenhar(); });
+    },
     'c-verifiquei': function () { pendente = 'carregando'; desenhar(); posLogin(); },
     'c-reenviar': function () { NU.reenviar().then(function () { estado.avisoReenvio = 'E-mail reenviado.'; desenhar(); }, function (x) { erro = errFb(x); desenhar(); }); },
     'c-sair': function () { NU.sair().then(function () { pendente = null; estado = novo(); salvar(); window.location.reload(); }); },
     entrar: function () {
       var e = (document.getElementById('email').value || '').trim(); tmpEmail = e;
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) { erro = 'Digite um e-mail válido.'; return desenhar(); }
-      var nome = e.split('@')[0].replace(/[._\-0-9]+/g, ' ').trim().split(' ')[0] || 'Aluno';
-      estado.conta = { email: e, nome: nome.charAt(0).toUpperCase() + nome.slice(1), desde: iso(), instagram: '' };
+      estado.conta = { email: e, nome: '', desde: iso(), instagram: '' };
       ir('idade');
     },
     'idade-ok': function () {
@@ -1318,7 +1325,14 @@ textarea.fld{min-height:64px;resize:vertical}
     },
     sair: function () { estado = novo(); menor = false; ir('entrar'); },
     zerar: function () { estado = novo(); ir('entrar'); },
-    avanca: function (el) { if (el.dataset.para === 'prontidao') estado.entrada.termoData = iso(); avancar(el.dataset.para); },
+    avanca: function (el) {
+      if (el.dataset.para === 'prontidao') {
+        var nm = String((estado.conta && estado.conta.nome) || '').replace(/\s+/g, ' ').trim();
+        if (nm.split(' ').length < 2 || nm.length < 5) { erro = 'Digite o seu nome completo (nome e sobrenome).'; return desenhar(); }
+        estado.conta.nome = nm; estado.entrada.termoData = iso();
+      }
+      avancar(el.dataset.para);
+    },
     pront: function (el) { estado.entrada.prontidao[+el.dataset.i] = el.dataset.v === '1'; desenhar(); },
     atestado: function () { estado.entrada.atestado = true; desenhar(); },
     'rotina-ok': function () {
@@ -1339,7 +1353,7 @@ textarea.fld{min-height:64px;resize:vertical}
     },
     liberar: function () { estado.plano.status = 'teste'; desenhar(); },
     'dor-dia': function (el) { estado.cond.dor = +el.dataset.v; desenhar(); },
-    descanso: function (el) { estado.descansos = estado.descansos.filter(function (x) { return x.data !== iso(); }); var d0 = { data: iso(), motivo: el.dataset.m, cond: { operacao: estado.cond.operacao, balanco: estado.cond.balanco, dor: estado.cond.dor } }; estado.descansos.push(d0); if (conta()) NU.registrar('descanso', d0); ir('hoje'); },
+    descanso: function (el) { estado.descansos = estado.descansos.filter(function (x) { return x.data !== iso(); }); var d0 = { data: iso(), motivo: el.dataset.m, cond: { operacao: estado.cond.operacao, balanco: estado.cond.balanco, dor: estado.cond.dor } }; estado.descansos.push(d0); sinc('descanso', d0); ir('hoje'); },
     montar: function (el) { estado.descansos = estado.descansos.filter(function (x) { return x.data !== iso(); }); montar(el.dataset.t); ir('treino'); },
     comecar: function () { var s = estado.sessao; if (!s.itens.some(function (i) { return !i.saiu; })) return ir('hoje'); s.inicio = Date.now(); s.i = 0; s.volta = 1; rascunho(); ir('exercicio'); },
     passo: function (el) {
@@ -1439,7 +1453,7 @@ textarea.fld{min-height:64px;resize:vertical}
       if (ta) c.texto = ta.value.slice(0, 500);
       if (!c.sono || !c.cansaco || c.dor == null || !c.curtiu) { erro = 'Responda sono, cansaço, dor e quanto curtiu.'; return desenhar(); }
       estado.checkins[chaveCiclo()] = { data: iso(), sono: c.sono, cansaco: +c.cansaco, dor: +c.dor, onde: c.onde.slice(), curtiu: +c.curtiu, texto: c.texto || '' };
-      if (conta()) NU.registrar('checkin', Object.assign({ ciclo: chaveCiclo() }, estado.checkins[chaveCiclo()]));
+      sinc('checkin', estado.checkins[chaveCiclo()], { ciclo: chaveCiclo() });
       estado.rascCheckin = null; ir('hoje');
     }
   };
@@ -1490,8 +1504,7 @@ textarea.fld{min-height:64px;resize:vertical}
           var u = NU.auth.currentUser;
           if (!estado.conta || estado.conta.uid !== u.uid) {
             estado = novo();
-            var nm = (a && a.nome) || NU.email().split('@')[0].replace(/[._\-0-9]+/g, ' ').trim().split(' ')[0] || 'Aluno';
-            estado.conta = { uid: u.uid, email: NU.email(), nome: nm.charAt(0).toUpperCase() + nm.slice(1), desde: iso(), instagram: '' };
+            estado.conta = { uid: u.uid, email: NU.email(), nome: (a && a.nome) || '', desde: iso(), instagram: '' };
           }
           if (a) { estado.entrada.etapa = 'ok'; estado.plano.status = a.statusPlano === 'liberado' ? 'teste' : 'aguardando'; if (a.escala) estado.escala = a.escala; }
           pendente = null; ouvir(); ir(a ? 'hoje' : 'idade');
@@ -1499,10 +1512,21 @@ textarea.fld{min-height:64px;resize:vertical}
       });
     }).catch(function (x) { pendente = null; erro = errFb(x); ir('entrar'); });
   }
+  function sinc(tipo, obj, extra) {
+    if (!obj || !conta() || !NU.auth || !NU.auth.currentUser) return;
+    NU.registrar(tipo, Object.assign({}, extra || {}, obj)).then(function () { obj.sinc = true; salvar(); }, function () { /* tenta de novo na próxima abertura */ });
+  }
+  function reenviarPendentes() {
+    (estado.historico || []).forEach(function (x) { if (!x.sinc) sinc('treino', x); });
+    (estado.descansos || []).forEach(function (x) { if (!x.sinc) sinc('descanso', x); });
+    Object.keys(estado.checkins || {}).forEach(function (k) { var c = estado.checkins[k]; if (c && typeof c === 'object' && !c.sinc) sinc('checkin', c, { ciclo: k }); });
+  }
   function ouvir() {
     if (ouvindo || !conta() || !NU.auth.currentUser) return; ouvindo = true;
+    reenviarPendentes();
     NU.ouvirAluno(function (a) {
       if (!a) return;
+      if (a.nome && estado.conta && estado.conta.nome !== a.nome) { estado.conta.nome = a.nome; salvar(); desenhar(); }
       var st = a.statusPlano === 'liberado' ? 'teste' : 'aguardando';
       if (estado.entrada.etapa === 'ok' && estado.plano.status !== st) { estado.plano.status = st; desenhar(); }
     });
