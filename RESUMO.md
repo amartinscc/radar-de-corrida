@@ -375,5 +375,5 @@ Leia este arquivo antes de mexer no radar. Atualize-o sempre que mudar regras, t
 ## Preços de lançamento (19/12/2026, decisão do Leandro: ganhar na quantidade)
 - Corrida linha do tempo 9,90 / 16,90 / 24,90 · Corrida no mapa 14,90 / 24,90 / 34,90 · HYROX 19,90 / 29,90 / 39,90 · HYROX amigos 29,90 (2) / 39,90 (3 ou 4), extras +5 por dupla e +10 por quarteto.
 - Mudados na Kiwify (preço do produto e das ofertas, sem renomear) e no site (preço antigo riscado + selo "Preço de lançamento" nas páginas proposta).
-- Regra do Leandro: anúncio e página sempre dizem "a partir de" com o MENOR preço (corrida R$ 9,90; HYROX R$ 19,90).
+- Regra do Leandro: anúncio diz "a partir de" com o MENOR preço (corrida R$ 9,90; HYROX R$ 19,90). Na página, o cartão do topo mostra o preço do plano que o botão monta (corrida: Individual no mapa R$ 14,90; HYROX: Individual R$ 19,90), e a corrida/proposta tem no início um aviso pequeno "Linha do tempo, sem mapa: R$ 9,90" com botão "Ver" que leva à seção #linha (Leandro, 19/12/2026).
 - Taxa Kiwify: 8,99% + R$ 2,49 por venda, sobre o valor final. Líquido: 9,90 → R$ 6,52.
