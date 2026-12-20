@@ -2496,7 +2496,7 @@ __DATA__
     const gy = H*(kFmt==='story' ? .42 : .3); g = c.createLinearGradient(0,gy,0,H); g.addColorStop(0,'rgba(29,18,32,0)'); g.addColorStop(.45,'rgba(29,18,32,.72)'); g.addColorStop(1,'rgba(29,18,32,.95)'); c.fillStyle = g; c.fillRect(0,gy,W,H-gy);
     const cx = W/2; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
     // selo do topo
-    c.font = '800 28px ' + B; const sel = (kM && kM.selo_kit) || 'PARCEIRA DO RADAR DE CORRIDA';  // selo_kit: texto da pílula do kit (ex.: NOVO PARCEIRO DO RADAR) const sw = c.measureText(sel).width + 96;
+    c.font = '800 28px ' + B; const sel = (kM && kM.selo_kit) || 'PARCEIRA DO RADAR DE CORRIDA'; const sw = c.measureText(sel).width + 96;
     c.fillStyle = 'rgba(255,255,255,.94)'; rr(c, cx-sw/2, top, sw, 64, 32); c.fill();
     c.fillStyle = '#B28AB1'; c.beginPath(); c.arc(cx-sw/2+38, top+32, 9, 0, Math.PI*2); c.fill();
     c.strokeStyle = '#B28AB1'; c.lineWidth = 3; c.beginPath(); c.arc(cx-sw/2+38, top+32, 16, 0, Math.PI*2); c.stroke();
