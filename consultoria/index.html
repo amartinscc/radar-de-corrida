@@ -140,7 +140,7 @@ textarea.fld{min-height:64px;resize:vertical}
     N._pronto = script(base + 'firebase-app-compat.js')
       .then(function () { return Promise.all([script(base + 'firebase-auth-compat.js'), script(base + 'firebase-firestore-compat.js')]); })
       .then(function () {
-        raiz.firebase.initializeApp(raiz.FIREBASE_CONFIG);
+        if (!raiz.firebase.apps.length) raiz.firebase.initializeApp(raiz.FIREBASE_CONFIG);
         N.auth = raiz.firebase.auth(); N.db = raiz.firebase.firestore(); try { N.db.settings({ ignoreUndefinedProperties: true, merge: true }); } catch (e) { /* já configurado */ }
         N.auth.languageCode = 'pt';
         if (raiz.FIREBASE_EMULADOR) { N.auth.useEmulator('http://127.0.0.1:9099', { disableWarnings: true }); N.db.useEmulator('127.0.0.1', 8085); }
@@ -1593,12 +1593,23 @@ textarea.fld{min-height:64px;resize:vertical}
   window.addEventListener('hashchange', desenhar);
   estado = carregar();
   if (conta()) {
-    pendente = 'carregando'; desenhar();
-    NU.iniciar().then(function () {
-      if (NU.auth.currentUser && estado.conta && estado.conta.uid === NU.auth.currentUser.uid && estado.entrada.etapa === 'ok') { pendente = null; ouvir(); desenhar(); }
-      else if (NU.auth.currentUser) posLogin();
-      else { pendente = null; estado.conta = null; desenhar(); }
-    }, function () { NUVEM = false; pendente = null; desenhar(); });
+    // Aluno já conhecido neste aparelho: abre na hora com o que está guardado e liga o banco por trás (internet de bordo pode ser lenta).
+    var conhecido = estado.conta && estado.conta.uid && estado.entrada.etapa === 'ok';
+    if (conhecido) { pendente = null; desenhar(); } else { pendente = 'carregando'; desenhar(); }
+    var demora = conhecido ? null : setTimeout(function () { if (pendente === 'carregando') { pendente = null; erro = 'A conexão está lenta. Confira a internet e toque em Entrar de novo.'; ir('entrar'); } }, 20000);
+    var ligar = function (tentativa) {
+      NU.iniciar().then(function () {
+        if (demora) clearTimeout(demora);
+        if (NU.auth.currentUser && conhecido && estado.conta.uid === NU.auth.currentUser.uid) { ouvir(); desenhar(); }
+        else if (NU.auth.currentUser) posLogin();
+        else if (conhecido) { estado.conta = null; salvar(); desenhar(); }
+        else { pendente = null; estado.conta = null; desenhar(); }
+      }, function () {
+        if (conhecido) { NU._pronto = null; if (tentativa < 20) setTimeout(function () { ligar(tentativa + 1); }, 15000); return; }
+        if (demora) clearTimeout(demora); pendente = null; erro = 'Sem conexão com o servidor agora. Confira a internet e tente de novo.'; ir('entrar');
+      });
+    };
+    ligar(0);
   } else desenhar();
 })();
 
