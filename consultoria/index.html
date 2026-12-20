@@ -15,7 +15,9 @@
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 :root{--tinta:#1D1220;--fundo:#F6F0F6;--roxo:#7A4E7D;--roxo-esc:#5E3A61;--lilas:#EFE3EF;--borda:#E7DAE8;--mudo:#6B5A6E;--laranja:#B4501F;--verde:#1F5C3F;--verde-f:#E3F2EA;--ambar:#7A4700;--ambar-f:#FFF0DC;--verm:#8A3410;--verm-f:#FBE4DA;--claro:#F4ECF4;--rosa:#DDB9DD}
 *{box-sizing:border-box}
-html,body{margin:0;background:#E9DFEA;max-width:100%;overflow-x:hidden}
+html,body{margin:0;background:#E9DFEA;width:100%;max-width:100%;overflow-x:hidden;overscroll-behavior-x:none;touch-action:pan-y pinch-zoom}
+#app{overflow-x:hidden}
+*{min-width:0}
 @supports (overflow:clip){html,body{overflow-x:clip}}
 .fixo{position:sticky;top:0;z-index:5;background:var(--fundo);box-shadow:0 3px 8px rgba(51,36,58,.10)}
 .passos-fixos{margin:0;padding:8px 20px 10px 38px;font-size:13px;line-height:1.35;display:flex;flex-direction:column;gap:2px;max-height:32vh;overflow-y:auto}
