@@ -750,5 +750,39 @@
    "cupom": "NATAL10",
    "resultado": "não testado no carrinho (sem preco_final)"
   }
+ ],
+ "2026-12-20 12h30": [
+  {
+   "loja": "Fut Fanatics",
+   "cupom": "TOPFUT",
+   "resultado": "VALE: 12% (R$ 399,90 -> R$ 351,91 no cartão; R$ 316,72 no Pix)",
+   "produto": "Olympikus Corre 5 Cinza e Bege M tam. 40",
+   "valor_total": 316.72,
+   "testado_em": "carrinho, item adicionado e removido"
+  },
+  {
+   "loja": "Netshoes",
+   "cupom": "15TREINO",
+   "resultado": "'Carrinho não elegível à promoção'",
+   "produto": "Mizuno Wave Dynasty 5 Feminino tam. 37",
+   "valor_total": 265.99,
+   "testado_em": "carrinho, item adicionado e removido"
+  },
+  {
+   "loja": "Netshoes",
+   "cupom": "GANHE30",
+   "resultado": "'Carrinho não elegível à promoção'",
+   "produto": "Puma Electrify NITRO 5 Feminino tam. 37",
+   "valor_total": 408.49,
+   "testado_em": "carrinho, item adicionado e removido"
+  },
+  {
+   "loja": "Fila",
+   "cupom": "FILA10",
+   "resultado": "VALE: R$ 299,99 -> R$ 269,99 (MAXXI20, NATAL10 e NATAL20 sem desconto)",
+   "produto": "Float Flux Feminino",
+   "valor_total": 269.99,
+   "testado_em": "simulação de carrinho VTEX"
+  }
  ]
 }
