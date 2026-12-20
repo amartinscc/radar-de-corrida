@@ -706,5 +706,49 @@
    "produto": "KR7 Pro Speed Tech",
    "testado_em": "simulação de carrinho VTEX"
   }
+ ],
+ "2026-12-20 08h55": [
+  {
+   "loja": "Netshoes",
+   "cupom": "15TREINO e GANHE30",
+   "resultado": "'Carrinho não elegível à promoção'",
+   "produto": "Mizuno Wave Dynasty 5 Masculino tam. 41",
+   "valor_total": 265.99,
+   "testado_em": "carrinho (R$ 279,99 no cartão, R$ 265,99 no Pix), item adicionado e removido"
+  },
+  {
+   "loja": "Netshoes",
+   "cupom": "GANHE30",
+   "resultado": "'Carrinho não elegível à promoção'",
+   "produto": "Asics Trabuco Terra 3 Feminino tam. 37",
+   "valor_total": 408.49,
+   "testado_em": "carrinho (R$ 429,99 no cartão, R$ 408,49 no Pix), item adicionado e removido"
+  },
+  {
+   "loja": "Fila",
+   "cupom": "MAXXI20",
+   "resultado": "vale: R$ 549,99 -> R$ 439,99",
+   "produto": "Float Maxxi 2 Pro Feminino e Masculino",
+   "valor_total": 439.99,
+   "testado_em": "simulação de carrinho VTEX"
+  },
+  {
+   "loja": "Fila",
+   "cupom": "FILA10",
+   "resultado": "não vale: sem desconto",
+   "produto": "Float Maxxi 2 Pro Feminino",
+   "testado_em": "simulação de carrinho VTEX"
+  },
+  {
+   "loja": "Decathlon",
+   "cupom": "CORRE15",
+   "resultado": "não testado no carrinho hoje (a simulação da API não aplica o preço do lojista); sem preco_final",
+   "produto": "Olympikus Corre 5 Vanderlei"
+  },
+  {
+   "loja": "Lauri Esporte",
+   "cupom": "NATAL10",
+   "resultado": "não testado no carrinho (sem preco_final)"
+  }
  ]
 }
