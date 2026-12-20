@@ -385,8 +385,9 @@ $("go").onclick = async () => {
         tempo: (p.tempo || "").trim() || (TR && LIDO && LIDO.seg ? hms(LIDO.seg) : ""), geral: (p.geral || "").trim(), categoria: (p.categoria || "").trim(),
         ...RadarAvatar.valor(p.av) }; }) };
   const prazo = "24 horas";
+  const PROMO = Date.now() < Date.parse("2026-12-22T23:59:59-03:00");   // oferta pós-prova R$ 9,90 (Kiwify XrkgUgH) até 22/12 23:59
   const k = tipo.replace("rua_", ""), PR = (LINHA ? { individual: ["XbtNciA", 9.9], dupla: ["4mSCvg2", 16.9], grupo: ["lBJoNLE", 24.9] }
-    : { individual: ["rfPFxnk", 14.9], dupla: ["t4J6MLF", 24.9], grupo: ["HAsgeqQ", 34.9] })[k];
+    : { individual: PROMO ? ["XrkgUgH", 9.9] : ["rfPFxnk", 14.9], dupla: ["t4J6MLF", 24.9], grupo: ["HAsgeqQ", 34.9] })[k];
   RadarFluxo.revisar({ endpoint: ENDPOINT, dados: d, cod: PR[0], total: PR[1], prazo, fotos: d.membros.map(m => m.foto),
     linhas: [["Vídeo", (LINHA ? "Corrida de rua · linha do tempo · " : TR ? "Corrida no mapa · treino · " : "Corrida de rua · no mapa · ") + { individual: "Individual", dupla: "Dupla", grupo: "Grupo" }[k]],
       [TR ? "Título" : "Prova", d.prova + (d.data_prova ? " · " + d.data_prova.split("-").reverse().join("/") : "")],
@@ -396,5 +397,7 @@ $("go").onclick = async () => {
 };
 </script>
 <script src="/video/escolher-arquivo.js?v=20261219a" defer></script>
+<script>/* Por enquanto só o individual: esconde a escolha Dupla/Grupo (links antigos com tipo=dupla/grupo continuam funcionando). */
+(function(){var t=new URLSearchParams(location.search).get("tipo")||"";if(/dupla|grupo/.test(t))return;var s=document.getElementById("tipo");if(!s)return;s.style.display="none";var h=s.previousElementSibling;if(h&&h.tagName==="H2")h.textContent="1 · Seus dados";})();</script>
 </body>
 </html>
