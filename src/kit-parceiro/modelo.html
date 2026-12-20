@@ -1,0 +1,32 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:U;src:url(../fontes/Urbanist-var.ttf)}@font-face{font-family:J;src:url(../fontes/PlusJakartaSans-var.ttf)}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:var(--h);overflow:hidden;background:#1D1220;font-family:J;color:#F6F0F6;position:relative}
+.bg{position:absolute;inset:0;background:radial-gradient(90% 55% at 25% 30%,#7A4E7D 0%,#3a2340 55%,#1D1220 100%)}
+.rings{position:absolute;left:270px;top:calc(var(--top)*.5);transform:translate(-50%,-50%);width:1400px;height:1400px;border-radius:50%;
+ background:repeating-radial-gradient(circle,rgba(178,138,177,.14) 0 2px,transparent 2px 110px)}
+.dir{position:absolute;top:0;right:0;width:600px;height:var(--top);overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent 0,#000 22%),linear-gradient(0deg,transparent 0,#000 14%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.dir .f{position:absolute;inset:0;background:url(../../hero.jpg) var(--fx) 15%/cover;filter:grayscale(1) contrast(1.15) brightness(.95);opacity:.55;mix-blend-mode:luminosity}
+.dir .t{position:absolute;inset:0;background:rgba(122,78,125,.35)}
+.esq{position:absolute;top:0;left:0;width:540px;height:var(--top);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--g)}
+.chip{background:#1D1220;border-radius:999px;padding:calc(var(--lh)*.14) calc(var(--lh)*.4);box-shadow:0 0 0 3px rgba(178,138,177,.45),0 12px 30px rgba(0,0,0,.35)}
+.chip img{height:var(--lh);display:block}
+.pill{display:flex;align-items:center;gap:12px;background:#B4501F;color:#fff;font:800 var(--ps) J;letter-spacing:.05em;padding:14px 26px;border-radius:999px;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.pill i{width:14px;height:14px;border-radius:50%;background:#fff}
+.logo{width:var(--lw);height:var(--lw);border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;
+ box-shadow:0 0 0 12px rgba(178,138,177,.55),0 0 0 26px rgba(178,138,177,.18),0 30px 80px rgba(0,0,0,.5)}
+.logo img{width:78%}
+.bx{position:absolute;left:0;right:0;bottom:0;height:calc(var(--h) - var(--top));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:var(--bt) 60px var(--bb);
+ border-top:3px solid rgba(178,138,177,.35);background:linear-gradient(#1D1220,#24152a)}
+.bx h1{font:800 var(--hs)/1.02 U;color:#fff}
+.bx p{font:600 var(--psub) J;color:#E9D6E8;margin-top:16px}
+.bx .loc{font:600 var(--pl) J;color:#B28AB1;margin-top:10px}
+.bx .ft{font:600 var(--pf) J;color:rgba(246,240,246,.85);margin-top:var(--fg)}
+.bx .ft b{color:#F7B58F;font-weight:700}
+</style></head><body>
+<div class="bg"></div><div class="rings"></div>
+<div class="dir"><div class="f"></div><div class="t"></div></div>
+<div class="esq"><span class="chip"><img src="logo-horizontal.png"></span><div class="pill"><i></i>__SELO__</div><div class="logo"><img src="__LOGO__"></div></div>
+<div class="bx"><h1>__NOME__</h1><p>__FRASE__</p><div class="loc">__LOCAL__</div>
+<div class="ft">Veja na aba <b>Parceiros</b> · radardecorrida.com.br<br>@radardecorrida · @amartinscc</div></div>
+</body></html>
