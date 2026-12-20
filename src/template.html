@@ -2152,7 +2152,7 @@ __DATA__
   (function(){
     const grid = document.getElementById('pt-grid'); if(!grid) return;
     const cats = [...new Set(marcas.map(m => m.categoria))].sort((a, b) => (a === 'Lojas parceiras' ? -1 : b === 'Lojas parceiras' ? 1 : 0));
-    const TIT = {'Lojas parceiras': 'Lojas parceiras', 'Roupas': 'Moda fitness', 'Nutrição': 'Nutrição e suplementos', 'Recuperação': 'Recuperação e bem-estar'};
+    const TIT = {'Lojas parceiras': 'Lojas parceiras', 'Roupas': 'Moda fitness', 'Nutrição': 'Nutrição e suplementos', 'Recuperação': 'Recuperação e bem-estar', 'Hospedagem': 'Hospedagem'};
     cats.forEach(cat => {
       const sec = document.createElement('section'); sec.className = 'pgrp';
       const h = document.createElement('h3'); h.textContent = TIT[cat] || cat; sec.appendChild(h);
