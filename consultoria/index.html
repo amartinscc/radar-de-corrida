@@ -144,7 +144,7 @@ textarea.fld{min-height:64px;resize:vertical}
         N.auth = raiz.firebase.auth(); N.db = raiz.firebase.firestore(); try { N.db.settings({ ignoreUndefinedProperties: true, merge: true }); } catch (e) { /* já configurado */ }
         N.auth.languageCode = 'pt';
         if (raiz.FIREBASE_EMULADOR) { N.auth.useEmulator('http://127.0.0.1:9099', { disableWarnings: true }); N.db.useEmulator('127.0.0.1', 8085); }
-        else { try { N.db.enablePersistence({ synchronizeTabs: true }).catch(function () { /* outro aparelho ou modo privado: segue sem guardar */ }); } catch (e) { /* idem */ } }
+        /* Sem cache do banco no aparelho: no iPhone ele pode travar as consultas. O app já guarda o que precisa e reenvia o que ficar pendente. */
         N.ativo = true;
         return new Promise(function (ok) { var parar = N.auth.onAuthStateChanged(function (u) { N.user = u; parar(); ok(N); }); });
       });
@@ -1294,7 +1294,7 @@ textarea.fld{min-height:64px;resize:vertical}
       var e = (document.getElementById('email').value || '').trim().toLowerCase(), sn = document.getElementById('senha').value || ''; tmpEmail = e;
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e) || !sn) { erro = 'Digite o e-mail e a senha.'; return desenhar(); }
       pendente = 'carregando'; desenhar();
-      NU.entrar(e, sn).then(posLogin, function (x) { pendente = null; erro = errFb(x); desenhar(); });
+      NU.iniciar().then(function () { return comPrazo(NU.entrar(e, sn), 25000, 'login'); }).then(posLogin, function (x) { pendente = null; erro = /^prazo\//.test((x && x.code) || '') ? 'A conexão com o servidor está lenta agora (login). Tente de novo daqui a pouco.' : errFb(x); desenhar(); });
     },
     'c-criar': function () {
       var e = (document.getElementById('email').value || '').trim().toLowerCase(), a = document.getElementById('senha').value || '', b = document.getElementById('senha2').value || ''; tmpEmail = e;
@@ -1515,12 +1515,15 @@ textarea.fld{min-height:64px;resize:vertical}
   }
 
   /* ---------- conta da consultoria (Firebase) ---------- */
+  function comPrazo(pr, ms, etapa) {
+    return Promise.race([pr, new Promise(function (_, nao) { setTimeout(function () { var e = new Error('prazo'); e.code = 'prazo/' + etapa; nao(e); }, ms); })]);
+  }
   function posLogin() {
-    return NU.verificado().then(function (ok) {
+    return comPrazo(NU.verificado(), 20000, 'verificacao').then(function (ok) {
       if (!ok) { pendente = 'verificar'; return ir('verificar'); }
-      return NU.temConvite().then(function (tem) {
+      return comPrazo(NU.temConvite(), 20000, 'convite').then(function (tem) {
         if (!tem) { pendente = 'semconvite'; return ir('semconvite'); }
-        return NU.aluno().then(function (a) {
+        return comPrazo(NU.aluno(), 20000, 'cadastro').then(function (a) {
           var u = NU.auth.currentUser;
           if (!estado.conta || estado.conta.uid !== u.uid) {
             estado = novo();
@@ -1530,7 +1533,7 @@ textarea.fld{min-height:64px;resize:vertical}
           pendente = null; ouvir(); ir(a ? 'hoje' : 'idade');
         });
       });
-    }).catch(function (x) { pendente = null; erro = errFb(x); ir('entrar'); });
+    }).catch(function (x) { pendente = null; erro = /^prazo\//.test((x && x.code) || '') ? 'A conexão com o servidor está lenta agora (' + x.code.slice(6) + '). Toque em Entrar de novo daqui a pouco.' : errFb(x); ir('entrar'); });
   }
   function sinc(tipo, obj, extra) {
     if (!obj || !conta() || !NU.auth || !NU.auth.currentUser) return;

@@ -108,7 +108,7 @@ textarea.fld{min-height:96px;resize:vertical}
         N.auth = raiz.firebase.auth(); N.db = raiz.firebase.firestore(); try { N.db.settings({ ignoreUndefinedProperties: true, merge: true }); } catch (e) { /* já configurado */ }
         N.auth.languageCode = 'pt';
         if (raiz.FIREBASE_EMULADOR) { N.auth.useEmulator('http://127.0.0.1:9099', { disableWarnings: true }); N.db.useEmulator('127.0.0.1', 8085); }
-        else { try { N.db.enablePersistence({ synchronizeTabs: true }).catch(function () { /* outro aparelho ou modo privado: segue sem guardar */ }); } catch (e) { /* idem */ } }
+        /* Sem cache do banco no aparelho: no iPhone ele pode travar as consultas. O app já guarda o que precisa e reenvia o que ficar pendente. */
         N.ativo = true;
         return new Promise(function (ok) { var parar = N.auth.onAuthStateChanged(function (u) { N.user = u; parar(); ok(N); }); });
       });
