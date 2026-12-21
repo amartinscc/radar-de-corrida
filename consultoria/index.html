@@ -93,6 +93,9 @@ textarea.fld{min-height:64px;resize:vertical}
 .q .chip{padding:6px 8px}
 :focus-visible{outline:3px solid #B28AB1;outline-offset:2px}
 
+.tab{position:relative}
+.selo-n{position:absolute;top:2px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#B4501F;color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center;box-sizing:border-box}
+
 </style>
 </head>
 <body>
@@ -680,12 +683,21 @@ textarea.fld{min-height:64px;resize:vertical}
   }
   function cta(texto, acao, extra) { return '<button class="cta" data-a="' + acao + '" ' + (extra || '') + '>' + texto + '</button>'; }
   function msgErro() { return erro ? '<div class="aviso ver" role="alert">' + h(erro) + '</div>' : ''; }
+  function naoLidas() {
+    var vistas = estado.vistas || [];
+    return (estado.alineIds || []).filter(function (id) { return vistas.indexOf(id) < 0; }).length;
+  }
+  function marcaLidas() {
+    var n = naoLidas(); estado.vistas = (estado.alineIds || []).slice(); if (n) salvar();
+    try { if (navigator.clearAppBadge) navigator.clearAppBadge(); } catch (e) { /* sem selo no ícone */ }
+  }
   function nav(ativa) {
     var abas = [['Hoje', 'hoje', '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"></path>'], ['Ciclo', 'ciclo', '<circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l3 2"></path>'],
       ['Evolução', 'evolucao', '<path d="M4 20h16"></path><path d="M5 15l4-4 3 3 6-7"></path>'], ['Mensagens', 'mensagens', '<path d="M4 5h16v11H9l-5 4z"></path>'],
       ['Perfil', 'perfil', '<circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.900 7 5.500"></path>']];
     return '<nav class="nav" aria-label="Principal">' + abas.map(function (a) {
-      return '<a class="tab" href="#' + a[1] + '"' + (a[0] === ativa ? ' aria-current="page"' : '') + '><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + a[2] + '</svg>' + a[0] + '</a>';
+      var nl = a[1] === 'mensagens' ? naoLidas() : 0;
+      return '<a class="tab" href="#' + a[1] + '"' + (a[0] === ativa ? ' aria-current="page"' : '') + (nl ? ' aria-label="Mensagens, ' + nl + ' nova' + (nl > 1 ? 's' : '') + '"' : '') + '>' + (nl ? '<span class="selo-n" aria-hidden="true">' + nl + '</span>' : '') + '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + a[2] + '</svg>' + a[0] + '</a>';
     }).join('') + '</nav>';
   }
 
@@ -1133,6 +1145,7 @@ textarea.fld{min-height:64px;resize:vertical}
   };
   var SEGURANCA = 'Dor no peito, falta de ar ou desmaio: pare e procure a enfermaria ou o responsável de bordo.';
   T.mensagens = function () {
+    marcaLidas();
     var k = chaveCiclo(), pend = sit().aBordo && estado.plano.status === 'teste' && sit().diaDoCiclo >= 5 && !estado.checkins[k];
     var fila = estado.mensagens.filter(function (m) { return m.estado === 'fila'; }).length;
     var lista = estado.mensagens.map(function (m, i) {
@@ -1566,8 +1579,14 @@ textarea.fld{min-height:64px;resize:vertical}
           estado: r0 ? 'respondida' : tr.tipo === 'urgente' ? 'alerta' : tr.tipo === 'frequente' ? 'biblioteca' : 'fila', resposta: r0 ? r0.texto : '' });
       });
       soltas.forEach(function (d) { msgs.push({ nid: d.id, texto: '', de: 'aline', estado: 'respondida', resposta: d.texto }); });
-      estado.mensagens = msgs; salvar();
-      if (destino(rota()) === 'mensagens') desenhar();
+      estado.mensagens = msgs;
+      estado.alineIds = lista.filter(function (d) { return d.de === 'aline'; }).map(function (d) { return d.id; });
+      if (location.hash.replace('#', '') === 'mensagens') marcaLidas();
+      try { var nl0 = naoLidas(); if (nl0 && navigator.setAppBadge) navigator.setAppBadge(nl0); else if (!nl0 && navigator.clearAppBadge) navigator.clearAppBadge(); } catch (e) { /* idem */ }
+      salvar();
+      var digitando = document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+      if (destino(rota()) === 'mensagens' || (naoLidas() !== ouvir.nlAntes && !digitando)) desenhar();
+      ouvir.nlAntes = naoLidas();
     });
   }
 
