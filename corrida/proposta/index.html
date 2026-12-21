@@ -134,10 +134,10 @@ body{padding-bottom:84px}
 <footer>Radar de Corrida · radardecorrida.com.br · @radardecorrida<br>Pagamento e garantia Kiwify · Pix ou cartão<br>Produto independente, sem vínculo com a organização das provas.</footer>
 </div>
 <script>/* Preço: R$ 9,90 até 22/12/2026 23:59 (oferta pós-prova na Kiwify); depois R$ 14,90 automaticamente. */
-(function(){var promo=Date.now()<Date.parse("2026-12-22T23:59:59-03:00");
+(function(){var promo=true;   /* preço de lançamento R$ 9,90 SEM data de fim (Leandro, 20/12/2026): só ele anuncia o fim */
 document.querySelectorAll("[data-preco]").forEach(function(e){e.innerHTML=promo?'<s class="antes">R$ 14,90</s><sup>R$</sup>9,90':'<s class="antes">R$ 24,90</s><sup>R$</sup>14,90';});
 document.querySelectorAll("[data-preco-curto]").forEach(function(e){e.innerHTML=promo?'<sup>R$</sup>9,90':'<sup>R$</sup>14,90';});
-document.querySelectorAll("[data-promo-ate]").forEach(function(e){e.textContent=promo?"Esse preço vale até terça, 22/12":"";});
+document.querySelectorAll("[data-promo-ate]").forEach(function(e){e.textContent="";});
 var q=new URLSearchParams(location.search),c=(q.get("utm_campaign")||"")+"";
 try{if(!c){var m=JSON.parse(sessionStorage.getItem("radar_utm")||"{}");c=m.utm_campaign||"";}}catch(x){}
 if(/^(posprova|remarketing|onda)/i.test(c)){var t=document.getElementById("h-tit"),g=document.getElementById("h-tag");

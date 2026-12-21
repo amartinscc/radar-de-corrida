@@ -385,7 +385,7 @@ $("go").onclick = async () => {
         tempo: (p.tempo || "").trim() || (TR && LIDO && LIDO.seg ? hms(LIDO.seg) : ""), geral: (p.geral || "").trim(), categoria: (p.categoria || "").trim(),
         ...RadarAvatar.valor(p.av) }; }) };
   const prazo = "24 horas";
-  const PROMO = Date.now() < Date.parse("2026-12-22T23:59:59-03:00");   // oferta pós-prova R$ 9,90 (Kiwify XrkgUgH) até 22/12 23:59
+  const PROMO = true;   // preço de lançamento R$ 9,90 (Kiwify XrkgUgH) SEM data de fim (Leandro, 20/12/2026): só ele anuncia o fim
   const k = tipo.replace("rua_", ""), PR = (LINHA ? { individual: ["XbtNciA", 9.9], dupla: ["4mSCvg2", 16.9], grupo: ["lBJoNLE", 24.9] }
     : { individual: PROMO ? ["XrkgUgH", 9.9] : ["rfPFxnk", 14.9], dupla: ["t4J6MLF", 24.9], grupo: ["HAsgeqQ", 34.9] })[k];
   RadarFluxo.revisar({ endpoint: ENDPOINT, dados: d, cod: PR[0], total: PR[1], prazo, fotos: d.membros.map(m => m.foto),

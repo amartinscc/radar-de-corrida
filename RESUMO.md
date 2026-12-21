@@ -392,3 +392,5 @@ Leia este arquivo antes de mexer no radar. Atualize-o sempre que mudar regras, t
 - Conta de anúncios 10200749268372808 transferida para o portfólio Radar de Corrida em 19/12/2026 (OK do Leandro; permanente) e conectada ao conjunto de dados.
 - Público criado: "Site · visitou vídeo do percurso (14 dias)". Quando a primeira compra (Purchase) e o primeiro InitiateCheckout chegarem, criar "Compradores · vídeo do percurso (180 dias)" e "Foi ao pagamento e não comprou (7 dias)" e passar a excluir compradores dos anúncios.
 - Regra da agência: todo anúncio novo do vídeo do percurso leva URL com utm e, a partir de agora, pode usar esses públicos (remarketing) e excluir compradores.
+
+- **Corrida individual a R$ 9,90 SEM data de fim (Leandro, 20/12/2026 23h54):** a regra antiga "até 22/12" caiu. `PROMO = true` em corrida/enviar e `promo = true` em corrida/proposta (checkout XrkgUgH, oferta da Kiwify). Só o Leandro anuncia o fim; aí volta para rfPFxnk (R$ 14,90). Não usar "até terça" nem data em anúncios, Reels ou legendas.
