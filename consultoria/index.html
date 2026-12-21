@@ -76,6 +76,9 @@ textarea.fld{min-height:64px;resize:vertical}
 .ds{font-size:12px;color:var(--mudo)}
 .tr{font-size:11px;font-weight:700;color:var(--ambar);background:var(--ambar-f);border-radius:6px;padding:2px 6px;align-self:flex-start}
 .anim{height:116px;border-radius:16px;background:var(--lilas);border:1.5px dashed #B28AB1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--roxo-esc)}
+.anim.vid{height:auto;padding:0;overflow:hidden;background:#C4C4C2;border:0;position:relative;display:block}
+.anim.vid video{display:block;width:100%;aspect-ratio:720/324;object-fit:cover;background:#C4C4C2}
+.anim .prov{position:absolute;right:8px;bottom:6px;font-size:11px;font-weight:700;color:#fff;background:rgba(29,18,32,.72);padding:2px 8px;border-radius:999px}
 .anim b{font-family:Urbanist,system-ui,sans-serif;font-weight:800;font-size:34px}
 .passo{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .sq{width:44px;height:44px;border-radius:12px;border:1px solid var(--borda);background:#fff;font-size:20px;font-weight:700;cursor:pointer}
@@ -591,6 +594,10 @@ textarea.fld{min-height:64px;resize:vertical}
   var ETAPAS = ['idade', 'termo', 'prontidao', 'objetivo', 'saude', 'rotina', 'modalidades', 'preferencias'];
   var memoria = null, pendente = null, ouvindo = false, fotoDados = '', fotoPronta = '', estado, erro = '', tmpEmail = '', ultima = '', menor = false;
 
+  /* Demonstrações provisórias (só para a fase de testes): vídeos do acervo 3D por código de exercício. Mapa em anim/MAPA-provisorio.txt. Saem antes do beta. */
+  var ANIM_PROV = {};
+  ['AG-02', 'EM-02', 'PU-09', 'DQ-04', 'EM-14', 'EL-01', 'PU-14', 'EL-03', 'EM-16', 'EL-04', 'PU-05', 'PU-07', 'AG-06', 'EL-05', 'EM-03', 'EL-06', 'PP-05', 'EL-10'].forEach(function (c) { ANIM_PROV[c] = 1; });
+
   /* ---------- utilidades ---------- */
   function simDias() { return estado && +estado.simDias || 0; }
   function iso(d) { d = d || new Date(Date.now() + simDias() * 864e5); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
@@ -942,7 +949,8 @@ textarea.fld{min-height:64px;resize:vertical}
     var dores = ''; for (var d = 0; d <= 10; d++) dores += '<button class="chip ' + (d >= 5 ? 'ver' : d >= 3 ? 'amb' : '') + '" data-a="dor" data-v="' + d + '" aria-pressed="' + (r.dor === d) + '" aria-label="Dor ' + d + '">' + d + '</button>';
     return '<div class="fixo">' + topoVolta('treino', (circ ? 'Volta ' + s.volta + ' de ' + pl.voltas + ' · ' : '') + 'Exercício ' + (s.i + 1) + ' de ' + ativos.length, h(ex.nome)) +
       '<ol class="passos-fixos">' + ex.passos.map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ol></div><main class="corpo" style="gap:10px">' +
-      '<div class="anim"><b>' + ex.cod + '</b><span style="font-size:12px;font-weight:600">Espaço reservado para a animação</span></div>' +
+      (ANIM_PROV[ex.cod] ? '<div class="anim vid"><video src="anim/' + ex.cod + '.mp4" autoplay muted loop playsinline preload="auto" aria-label="Demonstração do movimento"></video><span class="prov">Demonstração provisória</span></div>'
+        : '<div class="anim"><b>' + ex.cod + '</b><span style="font-size:12px;font-weight:600">Espaço reservado para a animação</span></div>') +
       (ex.dica ? '<div class="aviso lil">Dica: ' + ex.dica + '</div>' : '') + (it.troca ? '<div class="aviso amb">Troca de hoje: no lugar de ' + h(D.BANCO[it.de].nome) + '.</div>' : '') +
       '<div class="card" style="gap:10px"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="font-size:18px">' + (circ ? 'Volta ' + s.volta + ' de ' + pl.voltas : 'Série ' + k + ' de ' + it.series) + '</h2><span class="sm">Alvo: ' + (it.segundos ? it.reps[1] + ' s' : faixa(it.reps)) + ' · sobrando ' + faixa(it.rir) + '</span></div>' +
       (ex.temCarga ? '<div class="passo"><span id="lb-c" style="font-size:13px;font-weight:600">' + (ex.carga === 'halter' ? 'Carga por halter' : 'Carga') + '</span><div role="group" aria-labelledby="lb-c" style="display:flex;align-items:center;gap:12px"><button class="sq" data-a="passo" data-k="carga" data-n="-1" aria-label="Menos carga">−</button><span class="num">' + r.carga + ' kg</span><button class="sq" data-a="passo" data-k="carga" data-n="1" aria-label="Mais carga">+</button></div></div>' +
@@ -1538,8 +1546,10 @@ textarea.fld{min-height:64px;resize:vertical}
     var r = destino(rota());
     if (r !== rota()) { try { window.history.replaceState(null, '', '#' + r); } catch (e) { /* segue com o endereço antigo */ } }
     salvar();
-    var rolAntes = raiz.scrollTop;
+    var rolAntes = raiz.scrollTop, vidAntes = raiz.querySelector('.anim.vid video');
     raiz.innerHTML = T[r]();
+    var vidNova = raiz.querySelector('.anim.vid video');
+    if (vidAntes && vidNova && vidAntes.getAttribute('src') === vidNova.getAttribute('src')) { vidNova.parentNode.replaceChild(vidAntes, vidNova); try { var pp = vidAntes.play(); if (pp && pp.catch) pp.catch(function () {}); } catch (e) { /* segue */ } }
     raiz.setAttribute('data-tela', r);
     erro = '';
     if (r !== ultima) { window.scrollTo(0, 0); raiz.scrollTop = 0; } else if (rolAntes) raiz.scrollTop = rolAntes;
