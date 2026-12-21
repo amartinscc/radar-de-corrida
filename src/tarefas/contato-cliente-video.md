@@ -9,6 +9,7 @@ Vale para TODAS as tarefas e scripts que falam com quem comprou o vídeo (corrid
 - Assinatura: "Equipe Radar de Corrida". Português simples, cordial, sem jargão técnico.
 - Os campos entre colchetes são preenchidos com os dados do pedido. Não mude o resto do texto.
 - Pedido-teste (e-mail radardecorrida@gmail.com) nunca gera contato.
+- **Pedido em inglês ou espanhol (desde 21/12/2026):** a aba Pedidos tem a coluna `idioma` (`en` ou `es`; vazio = português) e `pendentes`/`pendentes_conferir` devolvem `idioma`. Para esses pedidos, TODO contato vai no idioma do cliente: traduza o texto do caso fielmente (mesmo conteúdo, mesmo tom), assinatura "Radar de Corrida Team" (en) ou "Equipo Radar de Corrida" (es). Links de formulário nesses idiomas: radardecorrida.com.br/en/video/?tipo=individual|dupla|quarteto&inicio=1 e /es/video/?... Compras na aba Kiwify cujo produto é "HYROX Race Video · ..." (inglês) ou "Video del recorrido HYROX · ..." (espanhol) também usam esse idioma e esses links no caso 9. Só existe HYROX (individual, dupla/doubles/dobles, quarteto/relay/relevos) em inglês e espanhol; grupo de amigos e corrida seguem só em português.
 - Todo contato enviado: linha no Diário da planilha "Agência Radar · Operação" ("contato-cliente", id do pedido, caso nº) e `marcar_avisado`.
 - Um mesmo caso não é enviado duas vezes ao mesmo pedido (conferir a coluna `avisado` / o Diário).
 

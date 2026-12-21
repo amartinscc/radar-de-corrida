@@ -270,6 +270,7 @@ P = [
 (r"^masculino, camisa (\w+), pele (.*), cabelo (\w+)$", "male, $1 shirt, $2, $3 hair", "masculino, camiseta $1, $2, pelo $3"),
 (r"^(\d) \((.*) do vídeo\)$", "$1 ($2 of the video)", "$1 ($2 del video)"),
 (r"^em até (.*)\.$", "within $1.", "en hasta $1."),
+(r"^(.+@.+) · até (\d+) horas$", "$1 · within $2 hours", "$1 · en hasta $2 horas"),
 (r"^(.+@.+) · até (.*)$", "$1 · within $2", "$1 · en hasta $2"),
 (r"^nesse evento(.*)\. Confira o evento e a grafia e busque de novo\.$", "in this event$1. Check the event and the spelling and search again.", "en este evento$1. Revisa el evento y la ortografía y busca de nuevo."),
 (r"^(\d+) horas$", "$1 hours", "$1 horas"),
@@ -280,3 +281,9 @@ P = [
 (r"^até (.*)$", "within $1", "en hasta $1"),
 (r"^· até (.*)$", "· within $1", "· en hasta $1"),
 ]
+
+# palavras do resumo do avatar (aplicadas depois dos padrões que têm "camisa")
+W = {"en": {"violeta": "violet", "laranja": "orange", "azul": "blue", "verde": "green", "rosa": "pink", "preta": "black", "preto": "black",
+            "castanho": "brown", "loiro": "blond", "ruivo": "red", "branco": "white", "grisalho": "gray", "Tom": "tone"},
+     "es": {"violeta": "violeta", "laranja": "naranja", "azul": "azul", "verde": "verde", "rosa": "rosa", "preta": "negra", "preto": "negro",
+            "castanho": "castaño", "loiro": "rubio", "ruivo": "pelirrojo", "branco": "blanco", "grisalho": "canoso", "Tom": "tono"}}

@@ -5,10 +5,12 @@ Rodar de novo sempre que mudar uma das páginas em português: python3 src/intl.
 Preços e checkouts de cada idioma: IDIOMAS abaixo (produtos em USD na Kiwify, com conversão automática de moeda)."""
 import json, os, re, sys
 AQ = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.dirname(AQ)
-sys.path.insert(0, AQ); from intl_dic import D, P
+sys.path.insert(0, AQ); from intl_dic import D, P, W
 
 IDIOMAS = {
     "en": {"precos": {"individual": ["7noGJqU", 9.9], "dupla": ["MSvZA1y", 14.9], "quarteto": ["DsaRIFX", 19.9]}, "html": "en"},
+    # espanhol mais barato (América Latina; Kiwify exige mínimo de US$ 5,00) — Leandro, 21/12/2026
+    "es": {"precos": {"individual": ["H7TJExo", 5.0], "dupla": ["z6ME5P2", 7.9], "quarteto": ["ZyYLhev", 9.9]}, "html": "es"},
 }
 ES = os.environ.get("ES_PRECOS")   # ex.: "COD1:4.9,COD2:7.9,COD3:9.9" (individual, dobles, relevos)
 if ES:
@@ -22,18 +24,19 @@ dic = {"en": {}, "es": {}}
 for pt, en, es in D:
     k = " ".join(pt.split()); dic["en"][k] = en; dic["es"][k] = es
 pad = {"en": [[a, b] for a, b, c in P], "es": [[a, c] for a, b, c in P]}
+wds = W
 js = r"""/* Tradução das páginas do vídeo do percurso (inglês e espanhol). GERADO por src/intl.py: não editar à mão. */
 (function () {
   var L = (window.RADAR_LANG || document.documentElement.lang || "pt").slice(0, 2);
   if (L !== "en" && L !== "es") return;
   window.RADAR_MOEDA = "USD";
-  var DIC = __DIC__, PAD = __PAD__;
+  var DIC = __DIC__, PAD = __PAD__, WDS = __WDS__;
   var D = DIC[L], P = PAD[L].map(function (p) { return [new RegExp(p[0]), p[1]]; });
   function norm(s) { return String(s).replace(/\s+/g, " ").trim(); }
   function tr(s) {
     var k = norm(s); if (!k) return null;
     if (Object.prototype.hasOwnProperty.call(D, k)) return D[k];
-    for (var i = 0; i < P.length; i++) if (P[i][0].test(k)) return k.replace(P[i][0], P[i][1]);
+    for (var i = 0; i < P.length; i++) if (P[i][0].test(k)) { var r = k.replace(P[i][0], P[i][1]); if (/camisa/.test(k)) r = r.replace(/[A-Za-zÀ-ú]+/g, function (w) { return WDS[L][w] || w; }); return r; }
     return null;
   }
   function txt(n) {
@@ -61,7 +64,7 @@ js = r"""/* Tradução das páginas do vídeo do percurso (inglês e espanhol). 
   };
 })();
 """
-js = js.replace("__DIC__", json.dumps(dic, ensure_ascii=False)).replace("__PAD__", json.dumps(pad, ensure_ascii=False))
+js = js.replace("__DIC__", json.dumps(dic, ensure_ascii=False)).replace("__PAD__", json.dumps(pad, ensure_ascii=False)).replace("__WDS__", json.dumps(wds, ensure_ascii=False))
 open(os.path.join(RAIZ, "video", "i18n.js"), "w", encoding="utf-8").write(js)
 
 def cabeca(h, lang):
@@ -73,6 +76,8 @@ for lang, cfg in IDIOMAS.items():
     # ---------- página de venda ----------
     h = open(os.path.join(RAIZ, "percurso", "proposta", "index.html"), encoding="utf-8").read()
     h = cabeca(h, lang)
+    if lang == "es":   # Espanha recebe a versão em inglês (regra do Leandro, 21/12/2026): o preço menor do espanhol é para a América Latina
+        h = h.replace("<head>", '<head><script>try{if(/^(Europe\\/Madrid|Atlantic\\/Canary|Africa\\/Ceuta)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone))location.replace("/en/"+location.search+location.hash);}catch(e){}</script>', 1)
     for ex in ("individual", "dupla", "quarteto"):   # vídeos de exemplo gerados no idioma (percurso/v/av-<tipo>-<idioma>.mp4)
         h = h.replace(f'src="../v/av-{ex}.mp4" poster="../v/av-{ex}.jpg"', f'src="/percurso/v/av-{ex}-{lang}.mp4" poster="/percurso/v/av-{ex}-{lang}.jpg"')
     h = h.replace('<video src="topo.mp4" poster="topo.jpg"', f'<video src="/percurso/v/av-individual-{lang}.mp4" poster="/percurso/v/av-individual-{lang}.jpg"')
