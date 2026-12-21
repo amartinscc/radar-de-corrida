@@ -1,5 +1,5 @@
 {
- "conferido": "2026-12-17",
+ "conferido": "2026-12-21",
  "itens": [
   {
    "loja": "Puma",
@@ -450,20 +450,6 @@
   },
   {
    "loja": "Decathlon",
-   "nome": "Tênis Masculino de Corrida Deviate Nitro 4 Puma Amarelo",
-   "marca": "Puma",
-   "categoria": "Tênis",
-   "genero": "Masculino",
-   "modalidade": "HYROX",
-   "preco": 1499.99,
-   "link": "https://www.decathlon.com.br/tenis-masculino-de-corrida-deviate-nitro-4-amarelo-8999926-puma/p",
-   "foto": "https://decathlonstore.vtexassets.com/arquivos/ids/175017232/tenis-de-corrida-puma-deviate-nitro-4-amarelo.jpg",
-   "motivos": [
-    "mais_vendido"
-   ]
-  },
-  {
-   "loja": "Decathlon",
    "nome": "Tênis Feminino de Corrida Deviate Nitro Elite 4 Azul Puma",
    "marca": "Puma",
    "categoria": "Tênis",
@@ -541,11 +527,11 @@
    "marca": "Puma",
    "categoria": "Tênis",
    "genero": "Masculino",
-   "preco": 1080.9,
+   "preco": 1069.9,
    "link": "https://www.decathlon.com.br/tenis-puma-deviate-nitro-4-masculino-2145949212/p",
    "foto": "https://decathlonstore.vtexassets.com/arquivos/ids/177893141/17823221352732.jpg",
    "modalidade": "HYROX",
-   "de": 1553.13
+   "de": 1537.25
   },
   {
    "loja": "Amazon",
@@ -593,6 +579,17 @@
    "de": 179.99,
    "link": "https://www.decathlon.com.br/top-flex-compression-olympikus-feminino-2145619352/p",
    "foto": "https://decathlonstore.vtexassets.com/arquivos/ids/170044542/17581443799169.jpg"
+  },
+  {
+   "loja": "Decathlon",
+   "nome": "Tênis Reebok Nano X4 Feminino",
+   "marca": "Reebok",
+   "categoria": "Tênis",
+   "genero": "Feminino",
+   "preco": 899.67,
+   "link": "https://www.decathlon.com.br/tenis-reebok-nano-x4-feminino-100074179-wnanpt-2145693215/p",
+   "foto": "https://decathlonstore.vtexassets.com/arquivos/ids/161294509/17249618144895.jpg",
+   "modalidade": "CrossFit"
   }
  ]
 }
