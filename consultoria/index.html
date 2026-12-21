@@ -592,7 +592,8 @@ textarea.fld{min-height:64px;resize:vertical}
   var memoria = null, pendente = null, ouvindo = false, fotoDados = '', fotoPronta = '', estado, erro = '', tmpEmail = '', ultima = '', menor = false;
 
   /* ---------- utilidades ---------- */
-  function iso(d) { d = d || new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function simDias() { return estado && +estado.simDias || 0; }
+  function iso(d) { d = d || new Date(Date.now() + simDias() * 864e5); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function maisDias(i, n) { var p = i.split('-'); return iso(new Date(+p[0], +p[1] - 1, +p[2] + n)); }
   function br(i) { var p = i.split('-'); return p[2] + '/' + p[1]; }
   function h(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -663,7 +664,7 @@ textarea.fld{min-height:64px;resize:vertical}
   /* ---------- pedaços de tela ---------- */
   var SETA = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg>';
   var CHECK = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg>';
-  function selo() { return conta() ? '<div class="teste" role="note">Fase de testes da consultoria</div>' : '<div class="teste" role="note">' + (NUVEM ? 'Demonstração' : 'Versão de teste') + ' · dados fictícios · nada é enviado</div>'; }
+  function selo() { return conta() ? '<div class="teste" role="note">Fase de testes da consultoria' + (simDias() ? ' · dia simulado ' + br(iso()) : '') + '</div>' : '<div class="teste" role="note">' + (NUVEM ? 'Demonstração' : 'Versão de teste') + ' · dados fictícios · nada é enviado</div>'; }
 
   function marca(alt) { return LOGO ? '<img class="logo" src="' + LOGO + '" alt="Radar de Corrida" style="height:' + alt + 'px">' : '<span class="marca">Radar de Corrida</span>'; }
   function chips(itens, atual, k, cls) {
@@ -874,8 +875,16 @@ textarea.fld{min-height:64px;resize:vertical}
       '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px"><div class="card"><span class="eye">XP do ciclo</span><div style="display:flex;align-items:baseline;gap:6px"><h2 style="font-size:30px;line-height:1">' + x.total + '</h2><span class="sm">meta 80</span></div><div class="prog"><i style="width:' + Math.min(100, x.total) + '%"></i></div><span class="sm">' + (x.total >= 80 ? 'Meta atingida' : 'Faltam ' + (80 - x.total) + ' para a meta') + '</span></div>' +
       '<div class="card"><span class="eye">Sequências</span><div style="display:flex;align-items:baseline;gap:6px"><h2 style="font-size:30px;line-height:1">' + q.dias + '</h2><span class="sm">dias seguidos</span></div><span class="sm">' + q.treinos + (q.treinos === 1 ? ' treino do plano' : ' treinos do plano') + '</span></div></div>' +
       '<div class="card" style="gap:8px"><span class="eye">Escala</span><div class="prog" style="height:10px"><i style="width:' + pct + '%;height:10px;background:#1D1220"></i></div><div class="sm" style="display:flex;justify-content:space-between"><span>Embarque ' + br(estado.escala.embarque) + '</span><span>Desembarque ' + br(estado.escala.desembarque) + '</span></div></div>' +
-      '<div style="display:flex;flex-direction:column;align-items:center;gap:6px">' + (conta() ? '<button class="lnk" data-a="c-sair">Sair da conta</button>' : simular + '<button class="lnk" data-a="zerar">Versão de teste: recomeçar do zero</button>') + '</div></main>' + nav('Hoje');
+      painelTeste() + '<div style="display:flex;flex-direction:column;align-items:center;gap:6px">' + (conta() ? '<button class="lnk" data-a="c-sair">Sair da conta</button>' : simular + '<button class="lnk" data-a="zerar">Versão de teste: recomeçar do zero</button>') + '</div></main>' + nav('Hoje');
   };
+  function painelTeste() {
+    if (conta() && !estado.testador) return '';
+    var n = simDias();
+    return '<div class="card" style="gap:8px;border:2px dashed #B4501F"><span class="eye">Modo de teste · relógio simulado</span>' +
+      '<span class="sm">' + (n ? 'Dia simulado: <b>' + br(iso()) + '</b> (' + n + (n === 1 ? ' dia' : ' dias') + ' à frente). Os registros vão marcados como simulados.' : 'Usando a data de hoje.') + '</span>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="sec" style="flex:1" data-a="sim-dia" data-n="1">Avançar 1 dia</button><button class="sec" style="flex:1" data-a="sim-dia" data-n="7">Avançar 7 dias</button>' +
+      (n ? '<button class="lnk" style="flex-basis:100%" data-a="sim-dia" data-n="0">Voltar para hoje</button>' : '') + '</div></div>';
+  }
   T.antes = function () {
     var ctx = contexto(), bordo = ctx.onde === 'bordo', c = condRegras(estado.cond), temBal = bordo && c.operacao !== 'atracado', vira = R.diaVira(c), msgs = [], botao;
     var tipo = R.tipoSessao(c, curtaUsada());
@@ -1396,6 +1405,7 @@ textarea.fld{min-height:64px;resize:vertical}
     'dor-dia': function (el) { estado.cond.dor = +el.dataset.v; desenhar(); },
     descanso: function (el) { estado.descansos = estado.descansos.filter(function (x) { return x.data !== iso(); }); var d0 = { data: iso(), motivo: el.dataset.m, cond: { operacao: estado.cond.operacao, balanco: estado.cond.balanco, dor: estado.cond.dor } }; estado.descansos.push(d0); sinc('descanso', d0); ir('hoje'); },
     montar: function (el) { estado.descansos = estado.descansos.filter(function (x) { return x.data !== iso(); }); montar(el.dataset.t); ir('treino'); },
+    'sim-dia': function (el) { if (conta() && !estado.testador) return; var k = +el.dataset.n; estado.simDias = k ? simDias() + k : 0; estado.sessao = null; salvar(); ir('hoje'); },
     comecar: function () { var s = estado.sessao; if (!s.itens.some(function (i) { return !i.saiu; })) return ir('hoje'); s.inicio = Date.now(); s.i = 0; s.volta = 1; rascunho(); ir('exercicio'); },
     passo: function (el) {
       var r = estado.sessao.rasc, n = +el.dataset.n;
@@ -1559,7 +1569,7 @@ textarea.fld{min-height:64px;resize:vertical}
   }
   function sinc(tipo, obj, extra) {
     if (!obj || !conta() || !NU.auth || !NU.auth.currentUser) return;
-    NU.registrar(tipo, Object.assign({}, extra || {}, obj)).then(function () { obj.sinc = true; salvar(); }, function () { /* tenta de novo na próxima abertura */ });
+    NU.registrar(tipo, Object.assign({}, extra || {}, obj, simDias() ? { simulado: true } : {})).then(function () { obj.sinc = true; salvar(); }, function () { /* tenta de novo na próxima abertura */ });
   }
   function reenviarPendentes() {
     (estado.historico || []).forEach(function (x) { if (!x.sinc) sinc('treino', x); });
@@ -1572,6 +1582,7 @@ textarea.fld{min-height:64px;resize:vertical}
     NU.ouvirAluno(function (a) {
       if (!a) return;
       if (a.nome && estado.conta && estado.conta.nome !== a.nome) { estado.conta.nome = a.nome; salvar(); desenhar(); }
+      if (!!a.testador !== !!estado.testador) { estado.testador = !!a.testador; if (!estado.testador) estado.simDias = 0; salvar(); desenhar(); }
       var st = a.statusPlano === 'liberado' ? 'teste' : 'aguardando';
       if (estado.entrada.etapa === 'ok' && estado.plano.status !== st) { estado.plano.status = st; desenhar(); }
     });
