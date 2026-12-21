@@ -291,7 +291,7 @@ $("f").onsubmit = async e => {
   if (modo === "nome" && !bxEst.item && !d.busca.genero) return aviso("Selecione o gênero.");
   if (modo === "print" && !d.print) return aviso("Escolha o print do resultado.");
   if (!$("ok").checked) return aviso("Marque a autorização para seguirmos.");
-  const PRECO = { individual: ["pmtKx5e", 19.9, "Individual"], dupla: ["J4j3u6D", 29.9, "Dupla"], quarteto: ["VNjeSQr", 39.9, "Quarteto"] }[tipo];
+  const PRECO = { individual: ["pmtKx5e", 9.9, "Individual"], dupla: ["J4j3u6D", 14.9, "Dupla"], quarteto: ["VNjeSQr", 19.9, "Quarteto"] }[tipo];
   RadarFluxo.revisar({ endpoint: ENDPOINT, dados: d, cod: PRECO[0], total: PRECO[1], fotos: membros.map(m => m.foto),
     linhas: [["Vídeo", "HYROX · " + PRECO[2]], ["Fotos do evento", d.fotos_evento.some(Boolean) ? d.fotos_evento.filter(Boolean).length + " (" + d.fotos_evento.map((f, i) => f ? ["início", "meio", "fim"][i] : "").filter(Boolean).join(", ") + " do vídeo)" : "nenhuma (opcional)"],
       ["Resultado", modo === "link" ? "pelo link da ficha" : modo === "print" ? "pelo print" : bxEst.item ? `${bxEst.item.nome} · ${bxEst.item.divisao}${bxEst.item.tempo ? " · " + bxEst.item.tempo.replace(/^00:/, "") : ""} (confirmado)` : `${$("prova").selectedOptions[0].textContent} · ${d.busca.primeiro} ${d.nome_na_prova}`],
