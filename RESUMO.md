@@ -394,3 +394,10 @@ Leia este arquivo antes de mexer no radar. Atualize-o sempre que mudar regras, t
 - Regra da agência: todo anúncio novo do vídeo do percurso leva URL com utm e, a partir de agora, pode usar esses públicos (remarketing) e excluir compradores.
 
 - **Corrida individual a R$ 9,90 SEM data de fim (Leandro, 20/12/2026 23h54):** a regra antiga "até 22/12" caiu. `PROMO = true` em corrida/enviar e `promo = true` em corrida/proposta (checkout XrkgUgH, oferta da Kiwify). Só o Leandro anuncia o fim; aí volta para rfPFxnk (R$ 14,90). Não usar "até terça" nem data em anúncios, Reels ou legendas.
+
+## Vídeo do percurso HYROX em inglês e espanhol (desde 21/12/2026, Leandro)
+- Páginas: `/en/` (venda) e `/en/video/` (formulário); `/es/` e `/es/video/` quando os produtos em espanhol existirem. GERADAS por `python3 src/intl.py` a partir de `percurso/proposta/index.html` e `video/index.html` (rodar de novo sempre que mudar uma delas). Não editar `en/` e `es/` à mão.
+- Tradução em tempo real: `video/i18n.js` (gerado pelo mesmo script a partir do dicionário `src/intl_dic.py`: textos exatos + padrões). Texto novo em português nas páginas ou nos scripts do formulário (fluxo.js, busca.js, avatar.js, evento.js, escolher-arquivo.js, metricas.js) precisa entrar no dicionário, senão aparece em português para o cliente de fora.
+- O i18n.js acrescenta `idioma: "en"|"es"` no envio do pedido; o Apps Script (v16, 21/12/2026) grava a coluna `idioma`, manda o e-mail de entrega no idioma e devolve `idioma` ao robô, que passa `RADAR_IDIOMA` ao `hyrox_v3.py` (textos do vídeo em `percurso/idioma.py` no PC). Sem idioma = português, como sempre.
+- Kiwify (produtos em USD, com "Conversão automática de moedas": o checkout mostra o valor na moeda do país do cliente): inglês Individual US$ 9,90 (checkout 7noGJqU), Doubles US$ 14,90 (MSvZA1y), Relay US$ 19,90 (DsaRIFX). Página de obrigado de cada um: `/en/video/?tipo=individual|dupla|quarteto`. Pixel da Meta 3007672509597005.
+- Grupo de amigos: só em português por enquanto. Vídeos de exemplo: `percurso/v/av-<tipo>-<idioma>.mp4` (atletas fictícios, gerados com RADAR_IDIOMA).

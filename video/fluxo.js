@@ -8,7 +8,7 @@
   try { if (cupom) sessionStorage.setItem("radar_cupom", cupom); else cupom = sessionStorage.getItem("radar_cupom") || ""; } catch (e) {}
   if (!/^[A-Za-z0-9_-]{3,30}$/.test(cupom)) cupom = "";
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const brl = v => "R$ " + v.toFixed(2).replace(".", ",");
+  const brl = v => window.RADAR_MOEDA === "USD" ? "US$ " + v.toFixed(2) : "R$ " + v.toFixed(2).replace(".", ",");   // inglês/espanhol em dólar (21/12/2026)
   function checkout(cod, email, nome) {
     const u = new URL("https://pay.kiwify.com.br/" + cod);
     if (email) u.searchParams.set("email", email);
