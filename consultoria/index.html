@@ -1311,8 +1311,15 @@ textarea.fld{min-height:64px;resize:vertical}
     },
     'foto-baixar': function () {
       if (!fotoPronta) return;
-      var a = document.createElement('a'); a.href = fotoPronta; a.download = 'treino-radar-' + iso() + '.jpg'; document.body.appendChild(a); a.click(); a.remove();
-      estado.avisoFoto = 'Se não salvou, toque e segure a foto e escolha "Salvar imagem".'; desenhar();
+      var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var baixar = function () { var a = document.createElement('a'); a.href = fotoPronta; a.download = 'treino-radar-' + iso() + '.jpg'; document.body.appendChild(a); a.click(); a.remove(); estado.avisoFoto = 'Se não salvou, toque e segure a foto e escolha "Salvar imagem".'; desenhar(); };
+      if (!ios) return baixar();
+      // No iPhone, só a folha de compartilhar tem "Salvar imagem" (vai para Fotos); o download vai para Arquivos.
+      fetch(fotoPronta).then(function (r) { return r.blob(); }).then(function (b) {
+        var arq = new File([b], 'treino-radar.jpg', { type: b.type || 'image/jpeg' });
+        if (navigator.canShare && navigator.canShare({ files: [arq] })) { estado.avisoFoto = 'Na lista que abriu, toque em "Salvar imagem" para ir para a galeria (Fotos).'; desenhar(); return navigator.share({ files: [arq] }); }
+        baixar();
+      }).catch(function (x) { if (!x || x.name !== 'AbortError') baixar(); });
     },
     'foto-compartilhar': function () {
       if (!fotoPronta) return;
