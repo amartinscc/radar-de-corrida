@@ -20,6 +20,11 @@ button,a,label,.chip,input,select,textarea{touch-action:manipulation}
 img,canvas,video{max-width:100%}
 body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--tinta);font-size:14px;line-height:1.4;-webkit-text-size-adjust:100%}
 #app{max-width:430px;min-height:100vh;min-height:100dvh;margin:0 auto;background:var(--fundo);display:flex;flex-direction:column}
+/* Moldura de app: a página não rola, só o miolo (main). Assim a barra do navegador do iPhone não aparece/some e o menu de abas fica sempre no rodapé. */
+html,body{height:100%;overflow:hidden}
+#app{height:100vh;height:100dvh;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}
+#app>*{flex-shrink:0}
+#app>main{flex:1 0 auto}
 a{color:var(--roxo)}a:hover{color:var(--roxo-esc)}
 button{font:inherit;color:inherit}
 h1,h2{font-family:Urbanist,system-ui,sans-serif;font-weight:800;margin:0}
@@ -82,7 +87,7 @@ textarea.fld{min-height:64px;resize:vertical}
 .stat span{font-size:11px;color:var(--mudo)}
 .prog{height:8px;border-radius:999px;background:var(--lilas)}
 .prog i{display:block;height:8px;border-radius:999px;background:var(--roxo)}
-.nav{background:#fff;border-top:1px solid var(--borda);display:flex;padding:6px 4px 8px;position:sticky;bottom:0}
+.nav{background:#fff;border-top:1px solid var(--borda);display:flex;padding:6px 4px calc(8px + env(safe-area-inset-bottom));position:sticky;bottom:0;z-index:6}
 .tab{flex:1;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600;color:var(--mudo);text-decoration:none}
 .tab[aria-current=page]{color:var(--roxo);font-weight:700}
 .letra{flex:none;width:72px;height:72px;border-radius:50%;background:var(--roxo);color:#fff;display:flex;align-items:center;justify-content:center;font-family:Urbanist,system-ui,sans-serif;font-weight:800;font-size:40px}
@@ -1523,10 +1528,11 @@ textarea.fld{min-height:64px;resize:vertical}
     var r = destino(rota());
     if (r !== rota()) { try { window.history.replaceState(null, '', '#' + r); } catch (e) { /* segue com o endereço antigo */ } }
     salvar();
+    var rolAntes = raiz.scrollTop;
     raiz.innerHTML = T[r]();
     raiz.setAttribute('data-tela', r);
     erro = '';
-    if (r !== ultima) window.scrollTo(0, 0);
+    if (r !== ultima) { window.scrollTo(0, 0); raiz.scrollTop = 0; } else if (rolAntes) raiz.scrollTop = rolAntes;
     ultima = r;
   }
 
