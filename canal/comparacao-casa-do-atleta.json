@@ -1,107 +1,4 @@
 {
- "2026-12-13 08h45": [
-  {
-   "modelo": "adidas Adizero Drive RC",
-   "genero": "Feminino",
-   "casa": {
-    "preco": 569.99,
-    "cupom": "Pix"
-   },
-   "radar": {
-    "loja": "Netshoes",
-    "preco_final": 569.99,
-    "cupom": null,
-    "link": "https://www.netshoes.com.br/p/tenis-adidas-adizero-drive-rc-feminino-FBA-2174-018"
-   },
-   "resultado": "igual"
-  },
-  {
-   "modelo": "adidas Adizero Drive RC",
-   "genero": "Masculino",
-   "casa": {
-    "preco": 599.99,
-    "cupom": null
-   },
-   "radar": {
-    "loja": "Netshoes",
-    "preco_final": 599.99,
-    "cupom": null,
-    "link": "https://www.netshoes.com.br/p/tenis-adidas-adizero-drive-rc-masculino-FBA-86EP-106"
-   },
-   "resultado": "igual"
-  },
-  {
-   "modelo": "adidas Latin Run 3.0",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 256.39,
-    "cupom": "ACASADOATLETA"
-   },
-   "radar": {
-    "loja": "Netshoes",
-    "preco_final": 299.99,
-    "cupom": null,
-    "link": "https://www.netshoes.com.br/p/tenis-adidas-latin-run-3-0-unissex-FBA-86EX-026"
-   },
-   "resultado": "acima"
-  },
-  {
-   "modelo": "ASICS Megablast",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 1179.0,
-    "cupom": "ATLETA"
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  },
-  {
-   "modelo": "Fila Speedrocker Skyfoam",
-   "genero": "Masculino",
-   "casa": {
-    "preco": 499.99,
-    "cupom": null
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  },
-  {
-   "modelo": "Fila Racer Speedzone TR",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 299.99,
-    "cupom": "Pix"
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  },
-  {
-   "modelo": "New Balance FuelCell Rebel V5",
-   "genero": "Masculino",
-   "casa": {
-    "preco": 579.9,
-    "cupom": "MODA1212 (Mercado Livre loja oficial)"
-   },
-   "radar": null,
-   "resultado": "acima",
-   "obs": "anúncio da loja oficial no Mercado Livre não localizado na busca; menor visto R$ 583,34 (Rdg Magazine, não oficial)"
-  },
-  {
-   "modelo": "Olympikus Corre 5",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 429.99,
-    "cupom": null
-   },
-   "radar": {
-    "loja": "Olympikus",
-    "preco_final": 499.99,
-    "cupom": null,
-    "link": "https://www.olympikus.com.br/tenis-olympikus-corre-5-unissex-cinza-12185/p"
-   },
-   "resultado": "acima"
-  }
- ],
  "2026-12-14 09h40": [
   {
    "modelo": "Li-Ning Red Hare 9",
@@ -578,6 +475,90 @@
    "radar": null,
    "resultado": "sem parceira",
    "obs": "preço não conferido nas parceiras nesta rodada"
+  }
+ ],
+ "2026-12-21 08h55": [
+  {
+   "modelo": "Olympikus Corre 5",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 316.72,
+    "cupom": "TOPFUT"
+   },
+   "radar": {
+    "loja": "Mercado Livre",
+    "preco_final": 449.99,
+    "cupom": null,
+    "link": "https://www.mercadolivre.com.br/tenis-de-corrida-olympikus-corre-5-preto-unissex/up/MLBU5687359620"
+   },
+   "resultado": "acima",
+   "obs": "Casa usa a Fut Fanatics com TOPFUT (o Canal já postou essa oferta em 20/12 12h25)"
+  },
+  {
+   "modelo": "Fila Speedrocker Skyfoam",
+   "genero": "Feminino e Masculino",
+   "casa": {
+    "preco": 499.99,
+    "cupom": null
+   },
+   "radar": {
+    "loja": "Fila",
+    "preco_final": 699.99,
+    "cupom": null,
+    "link": "https://www.fila.com.br/tenis-fila-speedrocker-skyfoam-feminino-1360748/p"
+   },
+   "resultado": "acima"
+  },
+  {
+   "modelo": "adidas Adizero Drive RC",
+   "genero": "Masculino",
+   "casa": {
+    "preco": 599.99,
+    "cupom": null
+   },
+   "radar": {
+    "loja": "Mercado Livre",
+    "preco_final": 629.99,
+    "cupom": null,
+    "link": "https://www.mercadolivre.com.br/tenis-adidas-adizero-drive-rc-corrida-leve-energy-rods-azul/up/MLBU4358203769"
+   },
+   "resultado": "acima"
+  },
+  {
+   "modelo": "adidas Adizero Drive RC",
+   "genero": "Feminino",
+   "casa": {
+    "preco": 599.99,
+    "cupom": null
+   },
+   "radar": null,
+   "resultado": "acima",
+   "obs": "Netshoes R$ 699,99 (saiu do site: Centauro R$ 649,99)"
+  },
+  {
+   "modelo": "Asics Gel-Nimbus 28",
+   "genero": "Masculino",
+   "casa": {
+    "preco": 679.99,
+    "cupom": "PRESENTE15"
+   },
+   "radar": {
+    "loja": "Netshoes",
+    "preco_final": 699.99,
+    "cupom": null,
+    "link": "https://www.netshoes.com.br/p/tenis-asics-gelnimbus-28-masculino-SG4-01UE-004"
+   },
+   "resultado": "acima"
+  },
+  {
+   "modelo": "Li-Ning Red Hare 9 / Feidian Elite 7, Anta C202 G9 2.0 e C202 8, Xtep 160X 8 Pro, Dynafish Xiaonian, Shadow Wing 4",
+   "genero": "vários",
+   "casa": {
+    "preco": null,
+    "cupom": "ACASADOATLETA/SUPERCASA"
+   },
+   "radar": null,
+   "resultado": "sem parceira"
   }
  ]
 }
