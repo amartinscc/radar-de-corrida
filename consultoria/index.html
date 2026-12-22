@@ -199,6 +199,8 @@ textarea.fld{min-height:64px;resize:vertical}
     }, function () {});
   };
 
+  /* No iPhone, o app em segundo plano é congelado e a conexão do banco pode voltar morta. Isto força reconectar e reler o que mudou. */
+  N.reconectar = function () { if (!N.db || !N.ativo) return Promise.resolve(); return N.db.disableNetwork().then(function () { return N.db.enableNetwork(); }).catch(function () { /* segue */ }); };
   /* ---------- equipe (portal) ---------- */
   N.souEquipe = function () { return N.db.doc('equipe/' + uid()).get().then(function (d) { return d.exists ? Object.assign({ uid: uid() }, d.data()) : null; }); };
   N.alunos = function () { return N.db.collection('alunos').get().then(function (q) { return q.docs.map(function (d) { return Object.assign({ uid: d.id }, d.data()); }); }); };
@@ -1628,7 +1630,13 @@ textarea.fld{min-height:64px;resize:vertical}
   function tentarDeNovo() { if (ouvindo && conta() && pendentes()) reenviarPendentes(); }
   try {
     window.addEventListener('online', function () { setTimeout(tentarDeNovo, 1500); });
-    document.addEventListener('visibilitychange', function () { if (!document.hidden) tentarDeNovo(); });
+    var escondidoEm = 0;
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) { escondidoEm = Date.now(); return; }
+      if (ouvindo && escondidoEm && Date.now() - escondidoEm > 5000) NU.reconectar().then(tentarDeNovo); else tentarDeNovo();
+      escondidoEm = 0;
+    });
+    window.addEventListener('pageshow', function (e) { if (e.persisted && ouvindo) NU.reconectar(); });
     setInterval(tentarDeNovo, 60000);
   } catch (e) { /* segue */ }
   function reenviarPendentes() {
