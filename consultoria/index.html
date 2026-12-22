@@ -884,6 +884,13 @@ textarea.fld{min-height:64px;resize:vertical}
       '<div class="card" style="gap:8px"><span class="eye">Escala</span><div class="prog" style="height:10px"><i style="width:' + pct + '%;height:10px;background:#1D1220"></i></div><div class="sm" style="display:flex;justify-content:space-between"><span>Embarque ' + br(estado.escala.embarque) + '</span><span>Desembarque ' + br(estado.escala.desembarque) + '</span></div></div>' +
       painelTeste() + '<div style="display:flex;flex-direction:column;align-items:center;gap:6px">' + (conta() ? '<button class="lnk" data-a="c-sair">Sair da conta</button>' : simular + '<button class="lnk" data-a="zerar">Versão de teste: recomeçar do zero</button>') + '</div></main>' + nav('Hoje');
   };
+  /* Mesma tela com conteúdo novo (próxima série, próximo exercício, volta) também volta ao topo. */
+  function chaveTela(r) {
+    var s = estado.sessao;
+    if (!s || !s.itens || (r !== 'exercicio' && r !== 'descanso')) return r;
+    var it = s.itens.filter(function (i) { return !i.saiu; })[s.i];
+    return r + '|' + s.i + '|' + (s.volta || 0) + '|' + (it && it.registros ? it.registros.length : 0);
+  }
   function painelTeste() {
     if (conta() && !estado.testador) return '';
     var n = simDias();
@@ -1546,13 +1553,14 @@ textarea.fld{min-height:64px;resize:vertical}
     var r = destino(rota());
     if (r !== rota()) { try { window.history.replaceState(null, '', '#' + r); } catch (e) { /* segue com o endereço antigo */ } }
     salvar();
-    var rolAntes = raiz.scrollTop, vidAntes = raiz.querySelector('.anim.vid video');
+    var rolAntes = raiz.scrollTop, vidAntes = raiz.querySelector('.anim.vid video'), chave = chaveTela(r);
     raiz.innerHTML = T[r]();
     var vidNova = raiz.querySelector('.anim.vid video');
     if (vidAntes && vidNova && vidAntes.getAttribute('src') === vidNova.getAttribute('src')) { vidNova.parentNode.replaceChild(vidAntes, vidNova); try { var pp = vidAntes.play(); if (pp && pp.catch) pp.catch(function () {}); } catch (e) { /* segue */ } }
     raiz.setAttribute('data-tela', r);
     erro = '';
-    if (r !== ultima) { window.scrollTo(0, 0); raiz.scrollTop = 0; } else if (rolAntes) raiz.scrollTop = rolAntes;
+    if (r !== ultima || chave !== desenhar.chave) { window.scrollTo(0, 0); raiz.scrollTop = 0; } else if (rolAntes) raiz.scrollTop = rolAntes;
+    desenhar.chave = chave;
     ultima = r;
   }
 
