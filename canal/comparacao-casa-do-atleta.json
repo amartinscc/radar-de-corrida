@@ -1,96 +1,4 @@
 {
- "2026-12-14 09h40": [
-  {
-   "modelo": "Li-Ning Red Hare 9",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 746.1,
-    "cupom": "SUPERCASA Pix"
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  },
-  {
-   "modelo": "Anta C202 G9",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 746.1,
-    "cupom": "SUPERCASA Pix"
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  },
-  {
-   "modelo": "Li-Ning Feidian Elite 6",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 1016.1,
-    "cupom": "SUPERCASA Pix"
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  },
-  {
-   "modelo": "Dynafish Xiaonian",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 746.1,
-    "cupom": "SUPERCASA Pix"
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  },
-  {
-   "modelo": "Anta C202 7",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 611.1,
-    "cupom": "SUPERCASA Pix"
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  },
-  {
-   "modelo": "Qiaodan Leili 2.0 GT",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 656.1,
-    "cupom": "SUPERCASA Pix"
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  },
-  {
-   "modelo": "Anta Zone 2",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 656.1,
-    "cupom": "SUPERCASA Pix"
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  },
-  {
-   "modelo": "Irunsvan Heat Carbon",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 359.1,
-    "cupom": "SUPERCASA Pix"
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  },
-  {
-   "modelo": "Fila Racer Speedzone TR",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 299.99,
-    "cupom": "Pix"
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  }
- ],
  "2026-12-15 09h40": [
   {
    "modelo": "adidas Adizero Evo SL 2",
@@ -556,6 +464,116 @@
    "casa": {
     "preco": null,
     "cupom": "ACASADOATLETA/SUPERCASA"
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  }
+ ],
+ "2026-12-22 09h30": [
+  {
+   "modelo": "New Balance FuelCell Rebel V5",
+   "genero": "Masculino",
+   "casa": {
+    "preco": 615.91,
+    "cupom": "TOPFUT"
+   },
+   "radar": {
+    "loja": "Fut Fanatics",
+    "preco_final": 615.91,
+    "cupom": "TOPFUT",
+    "link": "https://www.futfanatics.com.br/tenis-new-balance-fuelcell-rebel-v5-cinza-e-vermelho"
+   },
+   "resultado": "igual",
+   "obs": "R$ 554,32 no Pix nos dois; no site fica o Mercado Livre (R$ 619,90, até R$ 10 a mais); Centauro R$ 633,50"
+  },
+  {
+   "modelo": "New Balance FuelCell Rebel V5",
+   "genero": "Feminino",
+   "casa": {
+    "preco": 615.91,
+    "cupom": "TOPFUT"
+   },
+   "radar": {
+    "loja": "Fut Fanatics",
+    "preco_final": 615.91,
+    "cupom": "TOPFUT",
+    "link": "https://www.futfanatics.com.br/tenis-new-balance-fuelcell-rebel-v5-feminino-rosa-claro"
+   },
+   "resultado": "igual",
+   "obs": "Mercado Livre R$ 652; Centauro R$ 663,20"
+  },
+  {
+   "modelo": "Asics Gel-Nimbus 28",
+   "genero": "Masculino",
+   "casa": {
+    "preco": 679.99,
+    "cupom": "PRESENTE15"
+   },
+   "radar": {
+    "loja": "Netshoes",
+    "preco_final": 699.99,
+    "cupom": null,
+    "link": "https://www.netshoes.com.br/p/tenis-asics-gelnimbus-28-masculino-SG4-01UE-004"
+   },
+   "resultado": "acima"
+  },
+  {
+   "modelo": "Fila Speedrocker Skyfoam",
+   "genero": "Feminino e Masculino",
+   "casa": {
+    "preco": 479.99,
+    "cupom": null
+   },
+   "radar": {
+    "loja": "Fila",
+    "preco_final": 699.99,
+    "cupom": null,
+    "link": "https://www.fila.com.br/tenis-fila-speedrocker-skyfoam-masculino-1360738/p"
+   },
+   "resultado": "acima"
+  },
+  {
+   "modelo": "Fila Speedzone 2",
+   "genero": "Feminino e Masculino",
+   "casa": {
+    "preco": 449.99,
+    "cupom": null
+   },
+   "radar": null,
+   "resultado": "sem parceira",
+   "obs": "promoção da Casa valia até 09h de 22/12"
+  },
+  {
+   "modelo": "Olympikus Pós Corre (chinelo)",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 139.99,
+    "cupom": null
+   },
+   "radar": {
+    "loja": "Olympikus",
+    "preco_final": 199.99,
+    "cupom": null,
+    "link": "https://www.olympikus.com.br/chinelo-olympikus-pos-corre-54111405-3-030/p"
+   },
+   "resultado": "acima"
+  },
+  {
+   "modelo": "Energy Gel Z2 Pitaya 10 un.",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 99.99,
+    "cupom": null
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  },
+  {
+   "modelo": "Qiaodan Feiying Plaid 2.0, Li-Ning Red Hare 9",
+   "genero": "vários",
+   "casa": {
+    "preco": null,
+    "cupom": "ACASADOATLETA"
    },
    "radar": null,
    "resultado": "sem parceira"

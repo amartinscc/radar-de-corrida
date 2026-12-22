@@ -794,5 +794,33 @@
    "valor_total": 227.99,
    "testado_em": "carrinho, item adicionado e removido"
   }
+ ],
+ "2026-12-22 09h30": [
+  {
+   "loja": "Fut Fanatics",
+   "cupom": "TOPFUT",
+   "resultado": "VALE: 12% (R$ 699,90 -> R$ 615,91 no cartão; R$ 554,32 no Pix)",
+   "produto": "New Balance FuelCell Rebel V5 Cinza e Vermelho M tam. 40",
+   "valor_total": 554.32,
+   "testado_em": "carrinho, item adicionado e removido"
+  },
+  {
+   "loja": "Fut Fanatics",
+   "cupom": "TOPFUT",
+   "resultado": "VALE: 12% (R$ 699,90 -> R$ 615,91 no cartão; R$ 554,32 no Pix)",
+   "produto": "New Balance FuelCell Rebel V5 Feminino Rosa Claro tam. 37",
+   "valor_total": 554.32,
+   "testado_em": "carrinho, item adicionado e removido"
+  },
+  {
+   "loja": "Decathlon",
+   "cupom": "10OFFNOPIX",
+   "resultado": "selo da loja no Kiprun KS900 2 F; não testado no carrinho (sem preco_final)"
+  },
+  {
+   "loja": "Lauri Esporte",
+   "cupom": "NATAL10",
+   "resultado": "não testado no carrinho (sem preco_final)"
+  }
  ]
 }
