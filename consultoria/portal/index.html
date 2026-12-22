@@ -556,7 +556,7 @@ textarea.fld{min-height:96px;resize:vertical}
       '<div class="aviso lil">Urgência de saúde não espera a fila: a orientação de segurança que você aprovou aparece na hora no aparelho do aluno, mesmo sem sinal. O alerta chega a você quando o aparelho dele conectar.</div>');
   };
   T.config = function () {
-    var l2 = estado.lote2, ult = l2.hist[l2.hist.length - 1];
+    var l2 = real() ? C.lote2 : estado.lote2; l2.hist = l2.hist || []; var ult = l2.hist[l2.hist.length - 1];
     function lin(a, b, extra) { return '<div class="linha"><span>' + a + '</span><b style="text-align:right">' + b + (extra || '') + '</b></div>'; }
     return pagina('config', '<div class="cab"><div><span class="eye">Regras da consultoria · mudanças valem a partir do próximo fechamento</span><h1>Configurações</h1></div><span class="pill amb">Dados fictícios de teste</span></div>' +
       '<div class="card"><span class="eye">Aprovação em lote</span>' + lin('Lote 1 · planos que não mudam nada', 'Sempre disponível') +
@@ -641,8 +641,12 @@ textarea.fld{min-height:96px;resize:vertical}
       '<div class="grade" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))"><div class="card"><span class="eye">Objetivo e rotina</span>' + lin('Objetivo', h(o.principal || '—')) + lin('Tempo de treino', h(o.tempo || '—')) + lin('Dias por semana', h(ro.dias || '—')) + lin('Escala', h(ro.escala || '—') + ' · ' + escalaTxt(a)) + lin('Regime', h(ro.regime || '—')) + lin('Embarcação', h(ro.embarcacao || '—')) + '</div>' +
       '<div class="card"><span class="eye">Saúde e documentos</span>' + (a.exigeAtestado ? '<div class="aviso amb">Prontidão com sim' + (sims.length ? ' (pergunta ' + sims.join(', ') + ')' : '') + ': confira o atestado antes de liberar.</div>' : '') + lin('Lesão ou dor frequente', h(sa.lesao || '—') + (sa.onde ? ' · ' + h(sa.onde) : '')) + lin('Remédio contínuo', h(sa.remedio || '—')) + lin('Termo', co.termo ? 'Aceito em ' + h(dm(co.data) || '') : 'Não') + lin('Dados de saúde', co.dadosSaude ? 'Autorizado' : 'Não') + lin('Imagem nas fotos', co.imagem ? 'Autorizado' : 'Não') + '</div></div>' +
       '<div class="card"><span class="eye">Últimos registros</span>' + (regs == null ? '<div class="acoes"><button class="bt" data-a="r-regs" data-id="' + id + '">Carregar registros</button></div>' : regs.length ? regs.map(function (r) { var d = r.dados || {}; return '<div class="linha"><span>' + h(r.tipo === 'treino' ? 'Treino ' + (d.treino || '') + ' · nota ' + (d.letra || '') + ' (' + (d.total || 0) + ')' : r.tipo === 'checkin' ? 'Check-in · dor ' + d.dor + ' · cansaço ' + d.cansaco : 'Descanso · ' + (d.motivo || '')) + '</span><b>' + h(dm(d.data) || '') + '</b></div>'; }).join('') : '<span class="sm">Nenhum registro ainda.</span>') + '</div>' +
-      (a.statusPlano === 'aguardando' ? '<div class="acoes"><button class="bt pri" data-a="r-liberar" data-id="' + id + '">Liberar plano</button></div>' : ''));
+      (a.statusPlano === 'aguardando' ? '<div class="acoes"><button class="bt pri" data-a="r-liberar" data-id="' + id + '">Liberar plano</button></div>' : '') +
+      '<div class="card">' + caixaNova(id, 'Mensagem para o aluno') + '</div>');
   };
+  function caixaNova(uid, rotulo) {
+    return '<span class="eye">' + rotulo + '</span><textarea class="fld" id="resp" aria-label="' + rotulo + '">' + h(estado.rascResp || '') + '</textarea><span class="sm">Vai exatamente como você escrever, com a sua assinatura.</span>' + (erro ? '<div class="aviso ver" role="alert">' + h(erro) + '</div>' : '') + '<div class="acoes"><button class="bt pri" data-a="r-responder" data-u="' + uid + '" data-id="">Enviar</button></div>';
+  }
   TR.mensagens = function () {
     var itens = [];
     C.alunos.forEach(function (a) { var l = C.msgs[a.uid] || [], resp = {}; l.forEach(function (m) { if (m.de === 'aline' && m.respostaA) resp[m.respostaA] = m; }); l.forEach(function (m) { if (m.de === 'aluno') itens.push({ a: a, m: m, r: resp[m.id] }); }); });
@@ -651,7 +655,7 @@ textarea.fld{min-height:96px;resize:vertical}
     var tipo = function (m) { var t0 = (m.triagem || {}).tipo; return t0 === 'urgente' ? ['Urgência', 'ver'] : t0 === 'pessoal' ? ['Pessoal', 'cin'] : t0 === 'frequente' ? ['Frequente', ''] : ['Dúvida técnica', '']; };
     var det = sel ? '<div class="card"><div class="cab"><h2>' + nomeAluno(sel.a) + '</h2><button class="lnk" data-a="ir" data-r="ficha-' + sel.a.uid + '">Abrir ficha</button></div><div class="item"><span>' + h(sel.m.texto) + '</span></div>' +
       ((sel.m.triagem || {}).tipo === 'urgente' ? '<div class="aviso ver">O aluno recebeu na hora a orientação de segurança.</div>' : (sel.m.triagem || {}).tipo === 'frequente' ? '<div class="aviso lil">O aluno recebeu a resposta da biblioteca. Responda se quiser completar.</div>' : '') +
-      (sel.r ? feito('Respondida: “' + h(sel.r.texto) + '” · ' + h(sel.r.assinatura || '')) : '<span class="eye">Sua resposta</span><textarea class="fld" id="resp" aria-label="Sua resposta">' + h(estado.rascResp || '') + '</textarea><span class="sm">Vai exatamente como você escrever.</span>' + (erro ? '<div class="aviso ver" role="alert">' + h(erro) + '</div>' : '') + '<div class="acoes"><button class="bt pri" data-a="r-responder" data-u="' + sel.a.uid + '" data-id="' + sel.m.id + '">Enviar</button></div>') + '</div>' : '<div class="card"><span class="sm">Nenhuma mensagem ainda.</span></div>';
+      (sel.r ? feito('Respondida: “' + h(sel.r.texto) + '” · ' + h(sel.r.assinatura || '')) + caixaNova(sel.a.uid, 'Nova mensagem para ' + nomeAluno(sel.a)) : '<span class="eye">Sua resposta</span><textarea class="fld" id="resp" aria-label="Sua resposta">' + h(estado.rascResp || '') + '</textarea><span class="sm">Vai exatamente como você escrever.</span>' + (erro ? '<div class="aviso ver" role="alert">' + h(erro) + '</div>' : '') + '<div class="acoes"><button class="bt pri" data-a="r-responder" data-u="' + sel.a.uid + '" data-id="' + sel.m.id + '">Enviar</button></div>') + '</div>' : '<div class="card"><span class="sm">Nenhuma mensagem ainda.</span></div>';
     return pagina('mensagens', '<div class="cab"><div><span class="eye">' + pendentesMsg() + ' aguardando você</span><h1>Mensagens</h1></div><button class="bt" data-a="r-recarregar">Atualizar</button></div><div style="display:grid;grid-template-columns:minmax(220px,1fr) 2fr;gap:14px;align-items:start"><div style="display:flex;flex-direction:column;gap:8px">' +
       itens.map(function (x) { var tp = tipo(x.m); return '<button class="item" style="text-align:left;cursor:pointer;background:' + (sel && x.m.id === sel.m.id ? 'var(--lilas)' : '#fff') + '" data-a="r-msg" data-id="' + x.m.id + '"><span><b>' + nomeAluno(x.a) + '</b> <span class="pill ' + tp[1] + '">' + tp[0] + '</span></span><span>' + h(x.m.texto) + '</span><span class="sm">' + (x.r ? 'Respondida' : 'Aguardando você') + '</span></button>'; }).join('') + '</div>' + det + '</div>');
   };
@@ -676,7 +680,7 @@ textarea.fld{min-height:96px;resize:vertical}
 
   /* ---------- diálogos ---------- */
   function dlgLote2() {
-    var ligar = !estado.lote2.ligado;
+    var ligar = !(real() ? C.lote2.ligado : estado.lote2.ligado);
     return '<div class="fundo-dlg"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><h2 id="dlg-t">' + (ligar ? 'Ligar o lote 2?' : 'Desligar o lote 2?') + '</h2><span>' + (ligar ? 'Os planos que só sobem a carga pela regra que você validou poderão ser aprovados de uma vez. Nenhum exercício troca e a etapa não muda.' : 'Os planos que só sobem a carga voltam a ser aprovados um a um.') + '</span><span class="sm">Fica registrado quem mudou e quando.</span><div class="acoes"><button class="bt pri" data-a="lote2-ok">' + (ligar ? 'Ligar' : 'Desligar') + '</button><button class="bt" data-a="fechar">Cancelar</button></div></div></div>';
   }
   function dlgRecusa(id) {
@@ -734,7 +738,7 @@ textarea.fld{min-height:96px;resize:vertical}
       var t0 = (document.getElementById('resp').value || '');
       if (!t0.trim()) { erro = 'Escreva a resposta antes de enviar.'; return desenhar(); }
       var u = el.dataset.u, id = el.dataset.id, ass = assinaReal();
-      NU.responder(u, id, t0, ass).then(function () { C.msgs[u].push({ id: 'novo', de: 'aline', respostaA: id, texto: t0, assinatura: ass }); estado.rascResp = ''; desenhar(); }, function () { erro = 'Não deu para enviar agora.'; desenhar(); });
+      NU.responder(u, id || null, t0, ass).then(function () { (C.msgs[u] = C.msgs[u] || []).push({ id: 'novo', de: 'aline', respostaA: id || null, texto: t0, assinatura: ass }); estado.rascResp = ''; C.aviso = 'Mensagem enviada.'; desenhar(); }, function () { erro = 'Não deu para enviar agora.'; desenhar(); });
     },
     lote1: function () { estado.lote1.status = 'aprovado'; estado.lote1.assinatura = assinatura(); ir('central'); },
     lote2: function () { if (!estado.lote2.ligado) return; var s = assinatura(); filaL2().forEach(function (p) { p.status = 'aprovada'; p.assinatura = s; }); desenhar(); },
