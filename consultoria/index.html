@@ -252,13 +252,14 @@ textarea.fld{min-height:64px;resize:vertical}
 
   /* Escala: a bordo ou em terra, dia do embarque e ciclo de 7 dias contado do embarque. */
   function situacao(escala, hoje) {
-    var dEmb = diasEntre(escala.embarque, hoje), total = diasEntre(escala.embarque, escala.desembarque) + 1;
+    /* Escala: o dia do desembarque já é o 1º dia em terra (embarque 09/12, desembarque 06/01 = 28 dias a bordo, 4 ciclos de 7). */
+    var dEmb = diasEntre(escala.embarque, hoje), total = diasEntre(escala.embarque, escala.desembarque);
     if (dEmb >= 0 && dEmb < total) {
       var d = dEmb + 1;
       return { aBordo: true, dia: d, total: total, ciclo: Math.ceil(d / 7), ciclos: Math.ceil(total / 7), diaDoCiclo: ((d - 1) % 7) + 1 };
     }
-    var depois = diasEntre(escala.desembarque, hoje);
-    if (depois > 0) return { aBordo: false, diasEmTerra: depois, livre: depois <= 2, reentrada: depois > 2 && depois <= 9, diaDaReentrada: depois > 2 && depois <= 9 ? depois - 2 : null };
+    var depois = diasEntre(escala.desembarque, hoje) + 1; /* o dia do desembarque é o 1º dia em terra */
+    if (depois >= 1) return { aBordo: false, diasEmTerra: depois, livre: depois <= 2, reentrada: depois > 2 && depois <= 9, diaDaReentrada: depois > 2 && depois <= 9 ? depois - 2 : null };
     return { aBordo: false, diasParaEmbarque: -dEmb, livre: false, reentrada: false };
   }
 
@@ -619,7 +620,7 @@ textarea.fld{min-height:64px;resize:vertical}
         rotina: { dias: '3', minutos: '45', escala: '28x28', regime: 'Turno de dia', trocaTurno: 'Não', embarcacao: 'Apoio', internet: 'Instável' },
         evitar: []
       },
-      escala: { embarque: emb, desembarque: maisDias(emb, 27) },
+      escala: { embarque: emb, desembarque: maisDias(emb, 28) },
       plano: { status: 'nenhum' },
       cond: { operacao: 'navegando', balanco: 'leve', dor: 0, sono: 'mais6', localId: 'navio', tempo: '45' },
       sessao: null, historico: [], descansos: [], checkins: {}, rascCheckin: null,
