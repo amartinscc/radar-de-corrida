@@ -3,7 +3,7 @@
 Vale para TODAS as tarefas e scripts que falam com quem comprou o vídeo (corrida no mapa, linha do tempo, HYROX, grupo de amigos).
 
 ## Regras gerais
-- Prazo prometido em todo lugar: **entrega em até 24 horas** (páginas, formulários, e-mails).
+- Desde 22/12/2026 (decisão do Leandro) as páginas e formulários NÃO mostram prazo: só "Receba no seu e-mail". A meta interna continua entregar em até 24 horas; nos e-mails ao cliente só citar prazo quando o caso pedir (atraso, conferência).
 - Canal: **e-mail primeiro**, sempre pelo radardecorrida@gmail.com (ação `avisar_cliente` do back-end).
   **WhatsApp da agência só como reforço**: 24 h depois de um e-mail sem resposta, ou quando o e-mail voltou (mailer-daemon). Nunca pelo e-mail ou WhatsApp pessoais do Leandro.
 - Assinatura: "Equipe Radar de Corrida". Português simples, cordial, sem jargão técnico.

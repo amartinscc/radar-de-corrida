@@ -235,7 +235,7 @@
         <h1 style="margin-bottom:16px">Tudo certo! Falta só o pagamento.</h1>
         <div class="card">${o.linhas.map(([a, b]) => `<div class="fx-lin"><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join("")}
           ${o.fotos && o.fotos.length ? `<div class="fx-lin"><span>Foto${o.fotos.length > 1 ? "s" : ""}</span><b class="fx-fotos">${o.fotos.map(f => `<i style="background-image:url(${f})"></i>`).join("")}</b></div>` : ""}
-          <div class="fx-lin"><span>Entrega</span><b>${esc(o.dados.email)} · até ${esc(o.prazo || "24 horas")}</b></div></div>
+          <div class="fx-lin"><span>Entrega</span><b>${esc(o.dados.email)}</b></div></div>
         ${extras.length ? `<div class="fx-alerta">Na página de pagamento, <b>marque ${extras.length > 1 ? "os adicionais" : "o adicional"}</b>: ${extras.map(x => `<b>${esc(x.rotulo)}</b> (${brl(x.valor)})`).join(" e ")}. Ele${extras.length > 1 ? "s aparecem" : " aparece"} logo acima do botão de pagar.</div>` : ""}
         ${sug ? `<div class="fx-alerta">Confira o e-mail: <b>${esc(o.dados.email)}</b>. Não seria <b>${esc(sug)}</b>? O vídeo vai para o e-mail escrito aqui. Se estiver errado, toque em "Voltar e corrigir".</div>` : ""}
         ${rep ? `<div class="fx-alerta">Você já fez um pedido dessa prova com este e-mail nas últimas 24 horas${rep.id ? ` (pedido <b>${esc(rep.id)}</b>)` : ""}. Se for outro vídeo (outra pessoa ou outro formato), pode seguir normalmente.</div>` : ""}
@@ -255,7 +255,7 @@
           if (!j.ok) throw new Error(j.erro || "Não foi possível salvar.");
           if (j.pago && !j.falta) {   // já havia uma compra paga com este e-mail
             painel(`<div class="fx-ok">✓</div><h1 style="text-align:center">Recebemos tudo!</h1>
-              <div class="card"><p class="sub" style="margin:0">Encontramos a sua compra. Pedido <b>${esc(j.id)}</b>. O vídeo chega no e-mail <b>${esc(o.dados.email)}</b> em até ${esc(o.prazo || "24 horas")}.</p></div><p class="fx-nota">${SPAM}</p>`);
+              <div class="card"><p class="sub" style="margin:0">Encontramos a sua compra. Pedido <b>${esc(j.id)}</b>. O vídeo chega no e-mail <b>${esc(o.dados.email)}</b>.</p></div><p class="fx-nota">${SPAM}</p>`);
             guardaHist(o.dados, j.id); return;
           }
           guardaHist(o.dados, j.id);
@@ -279,7 +279,7 @@
       limpaRascunho(); mostraForm(false);
       const pn = painel(`<div class="fx-ok">✓</div><div class="tag" style="text-align:center">Pagamento recebido</div>
         <h1 style="text-align:center">Pronto! Seu vídeo está a caminho.</h1>
-        <div class="card"><p class="sub" style="margin:0">Pedido <b>${esc(p.id)}</b>. Seus dados já estavam salvos, então não precisa preencher nada de novo. O vídeo chega no e-mail <b>${esc(p.email)}</b> em até ${esc(p.prazo)}.</p></div>
+        <div class="card"><p class="sub" style="margin:0">Pedido <b>${esc(p.id)}</b>. Seus dados já estavam salvos, então não precisa preencher nada de novo. O vídeo chega no e-mail <b>${esc(p.email)}</b>.</p></div>
         <p class="fx-nota">${SPAM}</p>
         <p class="fx-nota">Ainda vai pagar ou o pagamento não foi concluído? Volte na aba da Kiwify. Se precisar, fale com a gente pelo @radardecorrida.</p>
         <button class="fx-volta" id="fx-novo" type="button">Montar outro vídeo</button>`);

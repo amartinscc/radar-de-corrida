@@ -403,3 +403,6 @@ Leia este arquivo antes de mexer no radar. Atualize-o sempre que mudar regras, t
 - Grupo de amigos: só em português por enquanto. Vídeos de exemplo: `percurso/v/av-<tipo>-<idioma>.mp4` (atletas fictícios, gerados com RADAR_IDIOMA).
 - ESPANHOL (Leandro, 21/12/2026): mais barato que o inglês, para a América Latina: US$ 5,00 / 7,90 / 9,90 (a Kiwify não aceita menos de US$ 5,00). Produtos Kiwify "Video del recorrido HYROX · Individual / Dobles / Relevos (4)" = H7TJExo / z6ME5P2 / ZyYLhev (e-mails em espanhol, USD com conversão automática, só cartão, à vista, pixel, obrigado em /es/video/?tipo=...). Páginas /es/ e /es/video/ geradas pelo mesmo src/intl.py.
 - ESPANHA recebe a versão em INGLÊS: a página /es/ manda para /en/ quem está no fuso de Madri/Canárias/Ceuta. Anúncios em espanhol: só América Latina; Espanha entra no público dos anúncios em inglês.
+
+## 22/12/2026 · Sem prazo nas páginas (decisão do Leandro)
+- Removido o "em até 24 h" de todas as páginas e formulários do vídeo (PT, /en/, /es/, /corrida/, /percurso/, /video/, amigos, fluxo.js). No lugar: "Receba no seu e-mail". A meta interna de entrega segue 24 h (ver src/tarefas/contato-cliente-video.md). Não recolocar prazo nas páginas sem o OK dele.
