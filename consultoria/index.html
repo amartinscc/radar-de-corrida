@@ -844,7 +844,16 @@ textarea.fld{min-height:64px;resize:vertical}
   };
 
   /* ---------- telas do treino ---------- */
+  function seriesFeitas(s) { return s && s.itens ? s.itens.reduce(function (t, i) { return t + (i.registros ? i.registros.length : 0); }, 0) : 0; }
+  function seriesPrevistas(s) { return s.itens.filter(function (i) { return !i.saiu; }).reduce(function (t, i) { return t + (i.series || 0); }, 0); }
+  /* Treino começado e não terminado: continua no mesmo dia; de um dia anterior, salva sozinho o que foi feito. */
+  function emAndamento() { var s = estado.sessao; return !!(s && s.inicio && !s.fim && (s.data || iso()) === iso()); }
+  function fecharPendente() {
+    var s = estado.sessao;
+    if (s && s.inicio && !s.fim && s.data && s.data < iso()) { if (seriesFeitas(s)) finalizar(true); else estado.sessao = null; salvar(); }
+  }
   T.hoje = function () {
+    fecharPendente();
     var s = sit(), x = xpAtual(), q = sequencias(), feito = feitoHoje(), desc = descansoHoje(), nome = h(String(estado.conta.nome || '').trim().split(' ')[0] || 'Aluno'), cab, meio;
     if (s.aBordo) cab = ['A bordo · dia ' + s.dia + ' de ' + s.total, 'Ciclo ' + s.ciclo + ' de ' + s.ciclos + ' a bordo · dia ' + s.diaDoCiclo + ' de 7'];
     else cab = ['Em terra', s.diasParaEmbarque ? 'Embarque em ' + s.diasParaEmbarque + ' dias' : (s.livre ? 'Dias livres depois do desembarque' : s.reentrada ? 'Semana de reentrada · dia ' + s.diaDaReentrada + ' de 7' : 'Plano de terra')];
@@ -852,6 +861,10 @@ textarea.fld{min-height:64px;resize:vertical}
     if (estado.plano.status === 'aguardando') {
       meio = conta() ? '<div class="card"><span class="eye">Plano em análise</span><h2 style="font-size:21px;line-height:1.2">A Aline está montando o seu plano</h2><span class="sm" style="font-size:13px">' + (exigeAtestado() ? 'Mande o atestado médico pelas Mensagens. ' : '') + 'O plano aparece aqui assim que ela liberar.</span></div>'
         : '<div class="card"><span class="eye">Plano em análise</span><h2 style="font-size:21px;line-height:1.2">A Aline está avaliando o seu atestado</h2><span class="sm" style="font-size:13px">O primeiro plano só sai depois da liberação. Você recebe um aviso aqui.</span><button class="lnk" data-a="liberar">Versão de teste: simular a liberação da Aline</button></div>';
+    } else if (emAndamento()) {
+      var se = estado.sessao, nf = seriesFeitas(se);
+      meio = '<div class="card" style="gap:8px"><span class="eye">Treino em andamento</span><h2 style="font-size:21px;line-height:1.2">' + nomeTreino(se.treino, se.modo === 'reentrada') + ' · ' + nf + ' de ' + seriesPrevistas(se) + ' séries feitas</h2><span class="sm" style="font-size:13px">O que você já registrou está guardado. Continue de onde parou ou encerre e salve.</span>' +
+        cta('Continuar de onde parei', 'continuar') + (nf ? '<button class="lnk" style="align-self:center" data-a="encerrar">Encerrar e salvar o que fiz</button>' : '<button class="lnk" style="align-self:center" data-a="descartar">Começar de novo</button>') + '</div>';
     } else if (feito) {
       meio = '<div class="card"><span class="eye">Treino de hoje</span><h2 style="font-size:21px;line-height:1.2">' + nomeTreino(feito.treino, feito.modo === 'reentrada') + (feito.treino === 'Curta' ? ' feita' : ' feito') + ' · nota ' + feito.letra + '</h2><span class="sm" style="font-size:13px">' + feito.total + ' de 100 · ' + feito.series + ' séries · ' + h(condTexto(feito.cond)) + '</span>' + (estado.sessao && estado.sessao.fim ? '<button class="sec" data-a="ir" data-r="fim">Ver o resultado</button>' : '') + '</div>';
     } else if (desc) {
@@ -967,7 +980,7 @@ textarea.fld{min-height:64px;resize:vertical}
       '<div class="gr"><span class="eye">Quantas ainda faria (reserva)</span><div class="esc">' + rirs + '</div>' + (r.rir == null ? '<span class="sm">Marque a reserva: sem ela, a série não conta no esforço nem na regra de carga.</span>' : '') + '</div><div class="gr"><span class="eye">Dor de 0 a 10</span><div class="esc">' + dores + '</div>' +
       (acao === 'reduzir' ? '<div class="aviso amb" role="status">Diminua a carga ou troque pelo exercício alternativo. Se a dor subir, pare.</div>' : '') +
       (acao === 'parar' ? '<div class="aviso ver" role="alert">Pare este exercício. Dor forte é sinal para não continuar. A Aline vê o registro quando houver sinal.</div>' : '') + '</div></div>' +
-      '<div class="pe"><span class="sm" style="text-align:center">' + (circ ? (s.i === ativos.length - 1 ? 'Fim da volta: ' + pl.descansoVolta + ' s de descanso' : 'Sem descanso: siga para o próximo') : 'Descanso depois da série: ' + (it.descanso >= 120 ? (it.descanso / 60) + ' min' : it.descanso + ' s')) + '</span>' + cta(acao === 'parar' ? 'Registrar e encerrar o exercício' : 'Registrar série', 'registrar') + '<button class="lnk" style="align-self:center" data-a="pular">Pular este exercício</button></div></main>';
+      '<div class="pe"><span class="sm" style="text-align:center">' + (circ ? (s.i === ativos.length - 1 ? 'Fim da volta: ' + pl.descansoVolta + ' s de descanso' : 'Sem descanso: siga para o próximo') : 'Descanso depois da série: ' + (it.descanso >= 120 ? (it.descanso / 60) + ' min' : it.descanso + ' s')) + '</span>' + cta(acao === 'parar' ? 'Registrar e encerrar o exercício' : 'Registrar série', 'registrar') + '<button class="lnk" style="align-self:center" data-a="pular">Pular este exercício</button>' + (seriesFeitas(s) ? '<button class="lnk" style="align-self:center" data-a="encerrar">Encerrar o treino e salvar o que fiz</button>' : '') + '</div></main>';
   };
   T.fim = function () {
     var s = estado.sessao, n = s.fim.nota, x = xpAtual(), q = sequencias();
@@ -1295,7 +1308,7 @@ textarea.fld{min-height:64px;resize:vertical}
     if (s.i >= ativos.length) return finalizar();
     rascunho(); ir('exercicio');
   }
-  function finalizar() {
+  function finalizar(silencioso) {
     var s = estado.sessao, ativos = s.itens.filter(function (i) { return !i.saiu; });
     var nota = R.notaTreino(ativos.map(function (i) { return { previstas: i.series, rir: i.rir, temCarga: D.BANCO[i.cod].temCarga, series: i.registros }; }));
     var coment = [];
@@ -1311,8 +1324,9 @@ textarea.fld{min-height:64px;resize:vertical}
     s.fim = { nota: nota, minutos: Math.max(1, Math.round((Date.now() - (s.inicio || Date.now())) / 60000)), comentario: coment.join(' ') };
     var exs = {};
     ativos.forEach(function (i) { if (!i.registros.length) return; exs[i.cod] = { carga: Math.max.apply(null, i.registros.map(function (g) { return g.carga || 0; })), reps: Math.max.apply(null, i.registros.map(function (g) { return g.reps || 0; })), segundos: i.segundos }; });
-    estado.historico.push({ exs: exs, onde: s.cond.emTerra ? 'terra' : 'bordo', embarque: estado.escala.embarque, data: iso(), treino: s.treino, modo: s.modo, total: nota.total, letra: nota.letra, partes: nota.partes, series: nota.series, minutos: s.fim.minutos, cond: { operacao: s.cond.operacao, balanco: s.cond.balanco } });
+    estado.historico.push({ exs: exs, onde: s.cond.emTerra ? 'terra' : 'bordo', embarque: estado.escala.embarque, data: s.data || iso(), treino: s.treino, modo: s.modo, total: nota.total, letra: nota.letra, partes: nota.partes, series: nota.series, minutos: s.fim.minutos, cond: { operacao: s.cond.operacao, balanco: s.cond.balanco } });
     sinc('treino', estado.historico[estado.historico.length - 1]);
+    if (silencioso) { estado.sessao = null; return; }
     ir('fim');
   }
 
@@ -1422,7 +1436,10 @@ textarea.fld{min-height:64px;resize:vertical}
     descanso: function (el) { estado.descansos = estado.descansos.filter(function (x) { return x.data !== iso(); }); var d0 = { data: iso(), motivo: el.dataset.m, cond: { operacao: estado.cond.operacao, balanco: estado.cond.balanco, dor: estado.cond.dor } }; estado.descansos.push(d0); sinc('descanso', d0); ir('hoje'); },
     montar: function (el) { estado.descansos = estado.descansos.filter(function (x) { return x.data !== iso(); }); montar(el.dataset.t); ir('treino'); },
     'sim-dia': function (el) { if (conta() && !estado.testador) return; var k = +el.dataset.n; estado.simDias = k ? simDias() + k : 0; estado.sessao = null; salvar(); ir('hoje'); },
-    comecar: function () { var s = estado.sessao; if (!s.itens.some(function (i) { return !i.saiu; })) return ir('hoje'); s.inicio = Date.now(); s.i = 0; s.volta = 1; rascunho(); ir('exercicio'); },
+    continuar: function () { var s = estado.sessao; if (!s || s.fim) return ir('hoje'); if (!s.rasc) rascunho(); ir('exercicio'); },
+    encerrar: function () { var s = estado.sessao; if (!s || s.fim || !seriesFeitas(s)) return ir('hoje'); finalizar(); },
+    descartar: function () { estado.sessao = null; salvar(); ir('hoje'); },
+    comecar: function () { var s = estado.sessao; if (!s.itens.some(function (i) { return !i.saiu; })) return ir('hoje'); s.inicio = Date.now(); s.data = iso(); s.i = 0; s.volta = 1; rascunho(); ir('exercicio'); },
     passo: function (el) {
       var r = estado.sessao.rasc, n = +el.dataset.n;
       var itA = estado.sessao.itens.filter(function (i) { return !i.saiu; })[estado.sessao.i], exA = D.BANCO[itA.cod];
