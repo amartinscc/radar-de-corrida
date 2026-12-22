@@ -343,7 +343,15 @@ textarea.fld{min-height:64px;resize:vertical}
      Frequente: resposta da biblioteca, com "Ainda tenho dúvida". Pessoal ou comercial: direto para a Aline.
      O resto é dúvida técnica: fila da Aline, resposta só depois que ela aprova. Palavras-chave: proposta, a validar. */
   function semAcento(x) { return String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
-  var URGENTE = /dor no peito|aperto no peito|falta de ar|sem ar|desmai|tontura forte|palpita|peito doendo|nao consigo respirar/;
+  /* Sinais de urgência (auditoria 22/12/2026: ampliado para o jeito que as pessoas escrevem). Na dúvida, trata como urgente. */
+  var URGENTE = new RegExp([
+    'dor (no|na|nos) (peito|braco esquerdo|mandibula|queixo)', 'peito (apertad|aperta|doendo|doi|doeu|queima|pesad)', 'aperto no peito', 'pressao no peito', 'queimacao no peito',
+    'falta de ar', 'sem ar', 'nao consigo respirar', 'dificuldade (pra|para) respirar', 'respirando mal', 'sufoc',
+    'desmai', 'apaguei', 'apagou', 'perdi (a|os) sentido', 'quase caio', 'quase cai',
+    'tontura', 'tonto', 'tonta', 'vertigem', 'vista escur', 'visao (turva|escur|embac)',
+    'palpita', 'coracao (disparou|disparad|acelerad|batendo (muito|forte)|descompass|falhando)', 'arritmia',
+    'dor (muito |bem )?forte', 'dor insuportavel', 'dor que piora', 'dormencia', 'formigamento (no|na) (braco|rosto|lado)'
+  ].join('|'));
   var PESSOAL = /preco|pagamento|pagar|mensalidade|boleto|pix|cancel|desconto|parceria|patrocin|contrato|nota fiscal|reembols/;
   var BIBLIOTECA = [
     { id: 'perdi', re: /perdi o treino|faltei|nao treinei ontem|perdi um treino|pulei o treino/ },
@@ -352,7 +360,9 @@ textarea.fld{min-height:64px;resize:vertical}
   ];
   function triagem(texto) {
     var x = semAcento(texto);
-    if (URGENTE.test(x)) return { tipo: 'urgente' };
+    /* "sem dor forte", "não tive tontura": a negação não vira urgência. "Fiquei sem ar" continua urgente. */
+    var xu = x.replace(/\b(sem|nao (tive|tenho|senti|sinto|estou com|to com|tô com)|nenhuma?)\s+(dor( (muito|bem))? forte|tontura|falta de ar|palpitac\w*|dor no peito)/g, ' ');
+    if (URGENTE.test(xu)) return { tipo: 'urgente' };
     if (PESSOAL.test(x)) return { tipo: 'pessoal' };
     for (var i = 0; i < BIBLIOTECA.length; i++) if (BIBLIOTECA[i].re.test(x) && !/\bdor\b|\bdoi\b|\bdoeu\b|senti/.test(x)) return { tipo: 'frequente', id: BIBLIOTECA[i].id };
     return { tipo: 'tecnica', dor: /\bdor\b|\bdoi\b|\bdoeu\b|\bdoendo\b|senti o|senti a|incomod/.test(x) };
@@ -383,7 +393,7 @@ textarea.fld{min-height:64px;resize:vertical}
     var cumprimento = previstas ? Math.min(1, feitas / previstas) * 40 : 0;
     var esforco = feitas ? (noAlvo / feitas) * 30 : 0;
     var registro = feitas ? (campos / (feitas * 3)) * 20 : 0;
-    var dor = dorMax <= 2 ? 10 : dorMax === 3 ? 5 : 0;
+    var dor = !feitas ? 0 : dorMax <= 2 ? 10 : dorMax === 3 ? 5 : 0;
     var partes = { cumprimento: Math.round(cumprimento), esforco: Math.round(esforco), registro: Math.round(registro), dor: dor };
     var total = partes.cumprimento + partes.esforco + partes.registro + partes.dor;
     return { total: total, letra: total >= 85 ? 'A' : total >= 70 ? 'B' : total >= 50 ? 'C' : 'D', partes: partes, dorMax: dorMax, series: feitas, previstas: previstas };
@@ -893,7 +903,7 @@ textarea.fld{min-height:64px;resize:vertical}
     if (s.aBordo && estado.plano.status === 'teste' && s.diaDoCiclo >= 5) {
       var ck = estado.checkins[chaveCiclo()];
       meio += ck ? '<div class="aviso lil" role="status">Check-in desta semana registrado: +10 XP.</div>'
-        : '<div class="card" style="flex-direction:row;align-items:center;justify-content:space-between;gap:12px"><div><span class="eye">Check-in da semana · vale 10 XP</span><br><span style="font-size:13px">1 minuto. A Aline usa as respostas para ajustar o seu plano.</span></div><button class="sec" style="width:auto;padding:0 16px" data-a="ir" data-r="checkin">Responder</button></div>';
+        : '<div class="card" style="flex-direction:row;align-items:center;justify-content:space-between;gap:12px"><div><span class="eye">Check-in da semana · vale 10 XP</span><br><span style="font-size:13px">1 minuto. A Aline usa as respostas para ajustar o seu plano.</span></div><button class="sec" style="width:auto;padding:0 14px;flex-shrink:0;white-space:nowrap" data-a="ir" data-r="checkin">Responder</button></div>';
     }
     var pct = Math.round((s.aBordo ? s.dia / s.total : 0) * 100);
     return selo() + '<header class="topo" style="padding:16px 20px 18px;gap:14px"><div style="display:flex;align-items:center;justify-content:space-between">' + marca(34) + '<span class="pill" style="background:#33243A;color:#DDB9DD;font-size:11px;font-weight:700">' + (conta() ? 'Conta da consultoria' : 'Guardado no aparelho') + '</span></div>' +
@@ -1210,7 +1220,7 @@ textarea.fld{min-height:64px;resize:vertical}
     }).join('');
     var atalhos = [['Vou embarcar', 'Vou embarcar'], ['Trocar exercício', 'Quero trocar o exercício '], ['Dor no treino', 'Senti dor no treino ']];
     return selo() + '<header class="topo"><span class="eye">Consultoria da Aline</span><h1>Mensagens</h1><span class="sub">Resposta da Aline em até 24 h depois do envio' + (fila ? ' · ' + fila + ' na fila' : '') + '</span></header><main class="corpo">' +
-      (pend ? '<div class="card" style="flex-direction:row;align-items:center;justify-content:space-between;gap:12px"><span class="eye">Check-in do ciclo · vale 10 XP</span><button class="sec" style="width:auto;padding:0 16px" data-a="ir" data-r="checkin">Responder</button></div>' : '') +
+      (pend ? '<div class="card" style="flex-direction:row;align-items:center;justify-content:space-between;gap:12px"><span class="eye">Check-in do ciclo · vale 10 XP</span><button class="sec" style="width:auto;padding:0 14px;flex-shrink:0;white-space:nowrap" data-a="ir" data-r="checkin">Responder</button></div>' : '') +
       (lista || '<span class="sm" style="font-size:13px">Nenhuma mensagem ainda. Escreva para a Aline sobre o seu treino.</span>') +
       '<div class="aviso ver" style="font-size:13px"><b>Este chat não atende emergência.</b> ' + SEGURANCA + '</div>' +
       '<div class="row" style="gap:8px">' + atalhos.map(function (a0) { return '<button class="chip" data-a="msg-atalho" data-v="' + h(a0[1]) + '">' + a0[0] + '</button>'; }).join('') + '</div>' +
@@ -1255,8 +1265,8 @@ textarea.fld{min-height:64px;resize:vertical}
     setTimeout(atualizaPrevia, 0);
     return topoVolta('fim', nomeTreino(s0.treino, s0.modo === 'reentrada') + (s0.treino === 'Curta' ? ' feita' : ' feito'), 'Foto do treino') + '<main class="corpo">' +
       '<img id="previa-foto" alt="Prévia da foto do treino com moldura" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;background:#33243A">' +
-      '<div style="display:flex;gap:8px"><label class="sec" style="display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;flex:1">' + (fotoDados ? 'Tirar outra' : 'Tirar foto') + '<input id="foto-arquivo" type="file" accept="image/*" capture="environment" style="position:absolute;width:1px;height:1px;opacity:0"></label>' +
-      '<label class="sec" style="display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;flex:1">Da galeria<input id="foto-galeria" type="file" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0"></label></div>' +
+      '<div style="display:flex;gap:8px"><label class="sec" style="display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;flex:1;overflow:hidden">' + (fotoDados ? 'Tirar outra' : 'Tirar foto') + '<input id="foto-arquivo" type="file" accept="image/*" capture="environment" style="position:absolute;width:1px;height:1px;opacity:0"></label>' +
+      '<label class="sec" style="display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;flex:1;overflow:hidden">Da galeria<input id="foto-galeria" type="file" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0"></label></div>' +
       grupo('Frase', '<div class="row" style="gap:8px">' + rot.map(function (r, i) { return '<button class="chip" data-a="foto-frase" data-i="' + i + '" aria-pressed="' + (f.f === i) + '">' + h(r) + '</button>'; }).join('') + '</div>') +
       (f.f === 3 ? '<div class="gr"><label class="lb" for="foto-minha">Sua frase, até 24 letras</label><input class="fld" id="foto-minha" maxlength="24" value="' + h(f.minha) + '"><span class="sm" id="foto-conta">' + f.minha.length + ' de 24</span>' +
         '<span class="sm" id="foto-aviso" role="status" style="color:#9B2C2C">' + (f.minha && !v.ok && v.motivo === 'palavra' ? 'Essa frase não pode ir na foto. Escolha outra.' : '') + '</span></div>' : '') +

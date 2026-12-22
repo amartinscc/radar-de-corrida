@@ -300,7 +300,15 @@ textarea.fld{min-height:96px;resize:vertical}
      Frequente: resposta da biblioteca, com "Ainda tenho dúvida". Pessoal ou comercial: direto para a Aline.
      O resto é dúvida técnica: fila da Aline, resposta só depois que ela aprova. Palavras-chave: proposta, a validar. */
   function semAcento(x) { return String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
-  var URGENTE = /dor no peito|aperto no peito|falta de ar|sem ar|desmai|tontura forte|palpita|peito doendo|nao consigo respirar/;
+  /* Sinais de urgência (auditoria 22/12/2026: ampliado para o jeito que as pessoas escrevem). Na dúvida, trata como urgente. */
+  var URGENTE = new RegExp([
+    'dor (no|na|nos) (peito|braco esquerdo|mandibula|queixo)', 'peito (apertad|aperta|doendo|doi|doeu|queima|pesad)', 'aperto no peito', 'pressao no peito', 'queimacao no peito',
+    'falta de ar', 'sem ar', 'nao consigo respirar', 'dificuldade (pra|para) respirar', 'respirando mal', 'sufoc',
+    'desmai', 'apaguei', 'apagou', 'perdi (a|os) sentido', 'quase caio', 'quase cai',
+    'tontura', 'tonto', 'tonta', 'vertigem', 'vista escur', 'visao (turva|escur|embac)',
+    'palpita', 'coracao (disparou|disparad|acelerad|batendo (muito|forte)|descompass|falhando)', 'arritmia',
+    'dor (muito |bem )?forte', 'dor insuportavel', 'dor que piora', 'dormencia', 'formigamento (no|na) (braco|rosto|lado)'
+  ].join('|'));
   var PESSOAL = /preco|pagamento|pagar|mensalidade|boleto|pix|cancel|desconto|parceria|patrocin|contrato|nota fiscal|reembols/;
   var BIBLIOTECA = [
     { id: 'perdi', re: /perdi o treino|faltei|nao treinei ontem|perdi um treino|pulei o treino/ },
@@ -309,7 +317,9 @@ textarea.fld{min-height:96px;resize:vertical}
   ];
   function triagem(texto) {
     var x = semAcento(texto);
-    if (URGENTE.test(x)) return { tipo: 'urgente' };
+    /* "sem dor forte", "não tive tontura": a negação não vira urgência. "Fiquei sem ar" continua urgente. */
+    var xu = x.replace(/\b(sem|nao (tive|tenho|senti|sinto|estou com|to com|tô com)|nenhuma?)\s+(dor( (muito|bem))? forte|tontura|falta de ar|palpitac\w*|dor no peito)/g, ' ');
+    if (URGENTE.test(xu)) return { tipo: 'urgente' };
     if (PESSOAL.test(x)) return { tipo: 'pessoal' };
     for (var i = 0; i < BIBLIOTECA.length; i++) if (BIBLIOTECA[i].re.test(x) && !/\bdor\b|\bdoi\b|\bdoeu\b|senti/.test(x)) return { tipo: 'frequente', id: BIBLIOTECA[i].id };
     return { tipo: 'tecnica', dor: /\bdor\b|\bdoi\b|\bdoeu\b|\bdoendo\b|senti o|senti a|incomod/.test(x) };
@@ -340,7 +350,7 @@ textarea.fld{min-height:96px;resize:vertical}
     var cumprimento = previstas ? Math.min(1, feitas / previstas) * 40 : 0;
     var esforco = feitas ? (noAlvo / feitas) * 30 : 0;
     var registro = feitas ? (campos / (feitas * 3)) * 20 : 0;
-    var dor = dorMax <= 2 ? 10 : dorMax === 3 ? 5 : 0;
+    var dor = !feitas ? 0 : dorMax <= 2 ? 10 : dorMax === 3 ? 5 : 0;
     var partes = { cumprimento: Math.round(cumprimento), esforco: Math.round(esforco), registro: Math.round(registro), dor: dor };
     var total = partes.cumprimento + partes.esforco + partes.registro + partes.dor;
     return { total: total, letra: total >= 85 ? 'A' : total >= 70 ? 'B' : total >= 50 ? 'C' : 'D', partes: partes, dorMax: dorMax, series: feitas, previstas: previstas };
