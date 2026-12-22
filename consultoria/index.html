@@ -181,10 +181,12 @@ textarea.fld{min-height:64px;resize:vertical}
   N.criarAluno = function (dados) { return N.db.doc('alunos/' + uid()).set(Object.assign({}, dados, { email: N.email(), statusPlano: 'aguardando', criadoEm: ts() })); };
   N.atualizarAluno = function (dados) { return N.db.doc('alunos/' + uid()).update(dados); };
   N.ouvirAluno = function (cb) { return N.db.doc('alunos/' + uid()).onSnapshot(function (d) { cb(d.exists ? d.data() : null); }, function () {}); };
-  N.registrar = function (tipo, dados) {
-    var id = uid(); if (!id) return Promise.resolve();
-    var limpo = JSON.parse(JSON.stringify(dados || {})); delete limpo.sinc;
-    return N.db.collection('alunos/' + id + '/registros').add({ uid: id, tipo: tipo, dados: limpo, criadoEm: ts() });
+  /* Com rid fixo, reenviar o mesmo registro não duplica: a 2ª gravação é recusada pelas regras (registro não se altera). */
+  N.registrar = function (tipo, dados, rid) {
+    var id = uid(); if (!id) return Promise.reject(new Error('sem conta'));
+    var limpo = JSON.parse(JSON.stringify(dados || {})); delete limpo.sinc; delete limpo.rid;
+    var col = N.db.collection('alunos/' + id + '/registros');
+    return (rid ? col.doc(rid) : col.doc()).set({ uid: id, tipo: tipo, dados: limpo, criadoEm: ts() });
   };
   N.enviarMensagem = function (texto, triagem) {
     var ref = N.db.collection('alunos/' + uid() + '/mensagens').doc();
@@ -885,6 +887,7 @@ textarea.fld{min-height:64px;resize:vertical}
     } else {
       meio = '<div class="card"><span class="eye">Em terra</span><h2 style="font-size:21px;line-height:1.2">' + (s.livre ? 'Dias livres depois do desembarque' : 'O plano de terra entra numa próxima versão de teste') + '</h2><span class="sm" style="font-size:13px">' + (s.livre ? 'A semana de reentrada começa no 3º dia em terra.' : 'Esta versão cobre o treino a bordo e a semana de reentrada.') + '</span></div>';
     }
+    if (conta() && pendentes()) { var np = pendentes(); meio += '<div class="aviso lil" role="status" data-pendentes="1" style="font-size:13px">' + (np === 1 ? '1 registro guardado no aparelho, esperando internet para chegar à Aline.' : np + ' registros guardados no aparelho, esperando internet para chegar à Aline.') + ' Ele sobe sozinho quando a conexão voltar.</div>'; }
     if (s.aBordo && estado.plano.status === 'teste' && s.diaDoCiclo >= 5) {
       var ck = estado.checkins[chaveCiclo()];
       meio += ck ? '<div class="aviso lil" role="status">Check-in desta semana registrado: +10 XP.</div>'
@@ -1603,10 +1606,31 @@ textarea.fld{min-height:64px;resize:vertical}
       });
     }).catch(function (x) { pendente = null; erro = /^prazo\//.test((x && x.code) || '') ? 'A conexão com o servidor está lenta agora (' + x.code.slice(6) + '). Toque em Entrar de novo daqui a pouco.' : errFb(x); ir('entrar'); });
   }
+  var emVoo = {};
   function sinc(tipo, obj, extra) {
-    if (!obj || !conta() || !NU.auth || !NU.auth.currentUser) return;
-    NU.registrar(tipo, Object.assign({}, extra || {}, obj, simDias() ? { simulado: true } : {})).then(function () { obj.sinc = true; salvar(); }, function () { /* tenta de novo na próxima abertura */ });
+    if (!obj || obj.sinc || !conta() || !NU.auth || !NU.auth.currentUser) return;
+    if (!obj.rid) { obj.rid = 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); salvar(); }
+    if (emVoo[obj.rid]) return; emVoo[obj.rid] = 1;
+    var dados = Object.assign({}, extra || {}, obj, simDias() ? { simulado: true } : {});
+    NU.registrar(tipo, dados, obj.rid).then(function () { delete emVoo[obj.rid]; obj.sinc = true; salvar(); redesenharPendentes(); },
+      function (e) { delete emVoo[obj.rid]; if (e && e.code === 'permission-denied') { obj.sinc = true; salvar(); redesenharPendentes(); } });
   }
+  /* Quantos registros ainda não chegaram ao banco (treino, descanso, check-in). */
+  function pendentes() {
+    var n = 0;
+    (estado.historico || []).forEach(function (x) { if (!x.sinc) n++; });
+    (estado.descansos || []).forEach(function (x) { if (!x.sinc) n++; });
+    Object.keys(estado.checkins || {}).forEach(function (k) { var c = estado.checkins[k]; if (c && typeof c === 'object' && !c.sinc) n++; });
+    return n;
+  }
+  function redesenharPendentes() { var el = document.querySelector('[data-pendentes]'); if (el && !pendentes()) desenhar(); }
+  /* Tenta de novo quando a internet volta, quando o app volta à tela e a cada minuto. */
+  function tentarDeNovo() { if (ouvindo && conta() && pendentes()) reenviarPendentes(); }
+  try {
+    window.addEventListener('online', function () { setTimeout(tentarDeNovo, 1500); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) tentarDeNovo(); });
+    setInterval(tentarDeNovo, 60000);
+  } catch (e) { /* segue */ }
   function reenviarPendentes() {
     (estado.historico || []).forEach(function (x) { if (!x.sinc) sinc('treino', x); });
     (estado.descansos || []).forEach(function (x) { if (!x.sinc) sinc('descanso', x); });

@@ -138,10 +138,12 @@ textarea.fld{min-height:96px;resize:vertical}
   N.criarAluno = function (dados) { return N.db.doc('alunos/' + uid()).set(Object.assign({}, dados, { email: N.email(), statusPlano: 'aguardando', criadoEm: ts() })); };
   N.atualizarAluno = function (dados) { return N.db.doc('alunos/' + uid()).update(dados); };
   N.ouvirAluno = function (cb) { return N.db.doc('alunos/' + uid()).onSnapshot(function (d) { cb(d.exists ? d.data() : null); }, function () {}); };
-  N.registrar = function (tipo, dados) {
-    var id = uid(); if (!id) return Promise.resolve();
-    var limpo = JSON.parse(JSON.stringify(dados || {})); delete limpo.sinc;
-    return N.db.collection('alunos/' + id + '/registros').add({ uid: id, tipo: tipo, dados: limpo, criadoEm: ts() });
+  /* Com rid fixo, reenviar o mesmo registro não duplica: a 2ª gravação é recusada pelas regras (registro não se altera). */
+  N.registrar = function (tipo, dados, rid) {
+    var id = uid(); if (!id) return Promise.reject(new Error('sem conta'));
+    var limpo = JSON.parse(JSON.stringify(dados || {})); delete limpo.sinc; delete limpo.rid;
+    var col = N.db.collection('alunos/' + id + '/registros');
+    return (rid ? col.doc(rid) : col.doc()).set({ uid: id, tipo: tipo, dados: limpo, criadoEm: ts() });
   };
   N.enviarMensagem = function (texto, triagem) {
     var ref = N.db.collection('alunos/' + uid() + '/mensagens').doc();
