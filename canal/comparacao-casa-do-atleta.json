@@ -1,78 +1,4 @@
 {
- "2026-12-15 09h40": [
-  {
-   "modelo": "adidas Adizero Evo SL 2",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 1139.99,
-    "cupom": "Pix"
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  },
-  {
-   "modelo": "ASICS Megablast",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 1179.0,
-    "cupom": "ATLETA Pix"
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  },
-  {
-   "modelo": "Fila Racer Speedzone TR",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 299.99,
-    "cupom": "Pix"
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  },
-  {
-   "modelo": "New Balance FuelCell Rebel V5",
-   "genero": "Feminino",
-   "casa": {
-    "preco": 554.32,
-    "cupom": "PROMO12 Pix"
-   },
-   "radar": {
-    "loja": "Mercado Livre",
-    "preco_final": 673.08,
-    "cupom": null,
-    "link": "https://www.mercadolivre.com.br/tenis-new-balance-de-corrida-fuelcell-rebel-v5-feminino/up/MLBU3974554702"
-   },
-   "resultado": "acima"
-  },
-  {
-   "modelo": "New Balance FuelCell Rebel V5",
-   "genero": "Masculino",
-   "casa": {
-    "preco": 554.32,
-    "cupom": "PROMO12 Pix"
-   },
-   "radar": null,
-   "resultado": "sem parceira",
-   "obs": "anúncio masculino não localizado nas parceiras hoje"
-  },
-  {
-   "modelo": "Olympikus Corre 5",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 429.99,
-    "cupom": "Pix (vendido pela Centauro)"
-   },
-   "radar": {
-    "loja": "Decathlon",
-    "preco_final": 449.99,
-    "cupom": null,
-    "link": "https://www.decathlon.com.br/tenis-unissex-de-corrida-olympikus-corre-5-vanderlei-bronze-9026080-olk/p"
-   },
-   "resultado": "acima",
-   "obs": "Corre 5 Vanderlei; CORRE15 não testado (carrinho da Decathlon não respondeu)"
-  }
- ],
  "2026-12-16 08h55": [
   {
    "modelo": "Nike Pegasus 42",
@@ -574,6 +500,95 @@
    "casa": {
     "preco": null,
     "cupom": "ACASADOATLETA"
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  }
+ ],
+ "2026-12-23 08h45": [
+  {
+   "modelo": "Olympikus Corre 5",
+   "genero": "Masculino",
+   "casa": {
+    "preco": 404.71,
+    "cupom": "TOPFUT (Fut Fanatics, branco)"
+   },
+   "radar": {
+    "loja": "Fut Fanatics",
+    "preco_final": 404.71,
+    "cupom": "TOPFUT",
+    "link": "https://www.futfanatics.com.br/tenis-olympikus-corre-5-branco"
+   },
+   "resultado": "igual",
+   "obs": "já foi ao Canal em 20/12 por R$ 351,91 (não repete)"
+  },
+  {
+   "modelo": "Olympikus Corre 5",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 351.91,
+    "cupom": "TOPFUT"
+   },
+   "radar": null,
+   "resultado": "sem parceira",
+   "obs": "preço de R$ 399,90 não encontrado hoje na Fut Fanatics (cores a R$ 459,90/R$ 499,90)"
+  },
+  {
+   "modelo": "adidas Adizero Drive RC",
+   "genero": "Masculino",
+   "casa": {
+    "preco": 615.91,
+    "cupom": "TOPFUT"
+   },
+   "radar": {
+    "loja": "Fut Fanatics",
+    "preco_final": 615.91,
+    "cupom": "TOPFUT",
+    "link": "https://www.futfanatics.com.br/tenis-adidas-adizero-drive-rc-azul-e-verde"
+   },
+   "resultado": "igual"
+  },
+  {
+   "modelo": "adidas Adizero Drive RC",
+   "genero": "Feminino",
+   "casa": {
+    "preco": 615.91,
+    "cupom": "TOPFUT"
+   },
+   "radar": {
+    "loja": "Fut Fanatics",
+    "preco_final": 615.91,
+    "cupom": "TOPFUT",
+    "link": "https://www.futfanatics.com.br/tenis-adidas-adizero-drive-rc-feminino-marinho"
+   },
+   "resultado": "igual"
+  },
+  {
+   "modelo": "adidas Adizero Prime X3 Strung",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 1614.99,
+    "cupom": "MAIS15 (adiClub)"
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  },
+  {
+   "modelo": "adidas Adizero SL2",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 509.99,
+    "cupom": "MAIS15 (adiClub)"
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  },
+  {
+   "modelo": "Li-Ning, Anta, Xtep, Qiaodan, Irunsvan (12 modelos)",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 269.1,
+    "cupom": "SUPERCASA (loja própria)"
    },
    "radar": null,
    "resultado": "sem parceira"

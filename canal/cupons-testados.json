@@ -822,5 +822,60 @@
    "cupom": "NATAL10",
    "resultado": "não testado no carrinho (sem preco_final)"
   }
+ ],
+ "2026-12-23 08h45": [
+  {
+   "loja": "Fut Fanatics",
+   "cupom": "TOPFUT",
+   "resultado": "VALE: 12% (R$ 699,90 -> R$ 615,91 no cartão; R$ 554,32 no Pix)",
+   "produto": "adidas Adizero Drive RC Azul e Verde M tam. 40",
+   "valor_total": 554.32,
+   "testado_em": "carrinho, item adicionado e removido"
+  },
+  {
+   "loja": "Fut Fanatics",
+   "cupom": "TOPFUT",
+   "resultado": "VALE: 12% (R$ 699,90 -> R$ 615,91 no cartão; R$ 554,32 no Pix)",
+   "produto": "adidas Adizero Drive RC Feminino Marinho tam. 37",
+   "valor_total": 554.32,
+   "testado_em": "carrinho, item adicionado e removido"
+  },
+  {
+   "loja": "Fut Fanatics",
+   "cupom": "TOPFUT",
+   "resultado": "VALE: 12% (R$ 459,90 -> R$ 404,71 no cartão; R$ 364,24 no Pix)",
+   "produto": "Olympikus Corre 5 Branco M tam. 41",
+   "valor_total": 364.24,
+   "testado_em": "carrinho, item adicionado e removido"
+  },
+  {
+   "loja": "Fila",
+   "cupom": "MAXXI20",
+   "resultado": "VALE: R$ 549,99 -> R$ 439,99 (FILA10 e GIFT26 sem desconto)",
+   "produto": "Fila Float Maxxi 2 Pro Masculino e Feminino",
+   "valor_total": 439.99,
+   "testado_em": "simulação de carrinho VTEX"
+  },
+  {
+   "loja": "Fila",
+   "cupom": "MAXXI20",
+   "resultado": "não elegível (FILA10 e GIFT26 também sem desconto)",
+   "produto": "Fila KR7 Pro Speed Tech Masculino",
+   "valor_total": 399.99,
+   "testado_em": "simulação de carrinho VTEX"
+  },
+  {
+   "loja": "New Balance",
+   "cupom": "PRIMEIRA10",
+   "resultado": "'Cupom inválido'",
+   "produto": "FuelCell SuperComp Elite V5 Masculino",
+   "valor_total": 999.99,
+   "testado_em": "simulação de carrinho VTEX"
+  },
+  {
+   "loja": "Lauri Esporte",
+   "cupom": "NATAL10",
+   "resultado": "não testado no carrinho (sem preco_final)"
+  }
  ]
 }
