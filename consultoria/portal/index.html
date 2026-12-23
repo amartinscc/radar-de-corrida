@@ -259,7 +259,8 @@ textarea.fld{min-height:96px;resize:vertical}
   }
 
   /* Dor: 3 a 4 alivia ou troca; 5 ou mais para o exercício. */
-  function acaoDor(d) { return d >= 5 ? 'parar' : d >= 3 ? 'reduzir' : 'seguir'; }
+  /* Escala de dor da Aline (23/12/2026): 1-2 segue monitorando; 3-4 reduz carga, intensidade ou amplitude; 5-6 interrompe o exercício; 7-10 para o treino. */
+  function acaoDor(d) { return d >= 7 ? 'pararTreino' : d >= 5 ? 'parar' : d >= 3 ? 'reduzir' : 'seguir'; }
   /* Sono: menos de 5 h pede sessão curta; de 5 a 6 h, nada novo e sem carga alta em pé. */
   function acaoSono(s) { return s === 'menos5' ? 'curta' : s === '5a6' ? 'nadaNovo' : 'normal'; }
 
@@ -575,7 +576,7 @@ textarea.fld{min-height:96px;resize:vertical}
       '<div class="card"><span class="eye">Aprovação em lote</span>' + lin('Lote 1 · planos que não mudam nada', 'Sempre disponível') +
       '<div class="linha" style="align-items:center"><span>Lote 2 · aprovar de uma vez os planos que só sobem a carga pela regra<br><span class="sm" id="lote2-nota">' + (ult ? (ult.ligado ? 'Ligado' : 'Desligado') + ' por ' + h(ult.quem) + ' em ' + h(ult.data) + ', às ' + h(ult.hora) + '.' : 'Começa desligado. Quando desligado, esses planos são aprovados um a um.') + '</span></span><button class="chave" role="switch" aria-checked="' + l2.ligado + '" aria-label="Lote 2" data-a="lote2-tg"></button></div>' +
       (l2.hist.length > 1 ? '<details><summary class="sm">Histórico da chave</summary>' + l2.hist.map(function (x) { return '<div class="sm">' + (x.ligado ? 'Ligado' : 'Desligado') + ' por ' + h(x.quem) + ' em ' + h(x.data) + ', às ' + h(x.hora) + '</div>'; }).join('') + '</details>' : '') + '</div>' +
-      '<div class="card"><span class="eye">Ciclo e XP</span>' + lin('Fechamento do ciclo', 'A cada 7 dias, contados do embarque e do desembarque') + lin('Meta de XP para trocar de etapa', '80 XP') + lin('Pesos do XP: treinos · registro · check-in · qualidade', '60 · 15 · 10 · 15') + lin('Alerta de comprometimento', 'Abaixo de 50 XP por 2 ciclos') + '<span class="sm">O XP decide só a troca de etapa. A carga sobe sempre pela regra técnica.</span></div>' +
+      '<div class="card"><span class="eye">Ciclo e XP</span>' + lin('Revisão do plano', 'Mensal, por você') + lin('Entre as revisões', 'Carga sobe pela regra técnica (lote 2) e os alertas chegam na hora') + lin('Fechamento do ciclo', 'A cada 7 dias, contados do embarque e do desembarque') + lin('Meta de XP para trocar de etapa', '80 XP') + lin('Pesos do XP: treinos · registro · check-in · qualidade', '60 · 15 · 10 · 15') + lin('Alerta de comprometimento', 'Abaixo de 50 XP por 2 ciclos') + '<span class="sm">O XP decide só a troca de etapa. A carga sobe sempre pela regra técnica.</span></div>' +
       '<div class="card"><span class="eye">Nota do treino, de 0 a 100</span>' + lin('Cumprimento', '40') + lin('Esforço no alvo', '30') + lin('Registro', '20') + lin('Dor', '10') + '<span class="sm">A: 85 ou mais · B: 70 a 84 · C: 50 a 69 · D: abaixo de 50</span></div>' +
       '<div class="card"><div class="cab"><span class="eye">Regra de balanço</span><span class="pill amb">A validar</span></div>' + lin('Atracado ou fundeado', 'O app não pergunta o balanço') + lin(R.ROTULO_BALANCO.calmo + ' e ' + R.ROTULO_BALANCO.leve.toLowerCase(), 'Todo o plano: esteira, salto e carregar andando') + lin(R.ROTULO_BALANCO.moderado, 'Sem esteira, salto, carregar andando, carga pendular e carga alta em pé') + lin(R.ROTULO_BALANCO.intenso, 'Só máquina, banco, chão e elástico') + lin(R.ROTULO_BALANCO.extremo + ' ou ordem de bordo', 'Descanso, e não conta como falta') + lin('Arremesso de bola', 'Só no local em que o teto permite') + '</div>' +
       '<div class="card"><span class="eye">Segurança</span>' + lin('Dor que reduz a carga ou troca o exercício', '3 a 4') + lin('Dor que para o exercício', '5 ou mais') + lin('Dor que segura o plano', '4 ou mais em 2 check-ins') + lin('Prontidão com sim', 'Bloqueia até o atestado médico') + lin('Orientações de segurança', '7 aprovadas · valem sem sinal') + '</div>' +
@@ -625,7 +626,7 @@ textarea.fld{min-height:96px;resize:vertical}
     var recentes = regs.filter(function (r) { return diasAte((r.dados || {}).data) <= 14; });
     recentes.forEach(function (r) {
       var d = r.dados || {}, dor = dorDe(r);
-      if (r.tipo === 'treino' && dor >= 5) out.push({ id: 'dor5-' + r.id, nivel: 'vermelho', titulo: 'Dor ' + dor + ' no treino', texto: 'Treino ' + (d.treino || '') + ' de ' + dm(d.data) + sim(r) + '. Pela regra, o exercício para e você avalia antes de seguir.', acao: 'mensagem' });
+      if (r.tipo === 'treino' && dor >= 5) out.push({ id: 'dor5-' + r.id, nivel: 'vermelho', titulo: 'Dor ' + dor + ' no treino', texto: 'Treino ' + (d.treino || '') + ' de ' + dm(d.data) + sim(r) + (dor >= 7 ? '. Dor 7 ou mais: o treino parou. Vale ver se precisa de avaliação profissional.' : '. Dor 5 a 6: o exercício parou e você reavalia antes de seguir.'), acao: 'mensagem' });
       else if (r.tipo === 'treino' && dor === 4) out.push({ id: 'dor4-' + r.id, nivel: 'amarelo', titulo: 'Dor 4 no treino', texto: 'Treino ' + (d.treino || '') + ' de ' + dm(d.data) + sim(r) + '. Carga reduzida ou exercício trocado pela regra.', acao: 'mensagem' });
       if (r.tipo === 'descanso' && d.motivo === 'dor') out.push({ id: 'desc-' + r.id, nivel: 'amarelo', titulo: 'Descanso por dor', texto: 'Registrou descanso por dor em ' + dm(d.data) + sim(r) + '.', acao: 'mensagem' });
       if (r.tipo === 'checkin' && d.sono === 'menos5' && +d.cansaco >= 4) out.push({ id: 'sono-' + r.id, nivel: 'amarelo', titulo: 'Sono curto e cansaço alto', texto: 'Check-in de ' + dm(d.data) + sim(r) + ': menos de 5 h de sono e cansaço ' + d.cansaco + ' de 5.', acao: 'mensagem' });
@@ -635,7 +636,7 @@ textarea.fld{min-height:96px;resize:vertical}
     if (a.statusPlano === 'liberado') {
       var ult = regs.filter(function (r) { return (r.tipo === 'treino' || r.tipo === 'descanso') && !(r.dados || {}).simulado; })[0];
       var sem = ult ? diasAte((ult.dados || {}).data) : null;
-      if (sem != null ? sem >= 4 : false) out.push({ id: 'parado-' + (ult.dados || {}).data, nivel: 'amarelo', titulo: 'Sem treinar há ' + sem + ' dias', texto: 'Último registro: ' + (ult.tipo === 'treino' ? 'treino' : 'descanso') + ' em ' + dm((ult.dados || {}).data) + '. Vale uma mensagem.', acao: 'mensagem' });
+      if (sem != null ? sem >= 7 : false) out.push({ id: 'parado-' + (ult.dados || {}).data, nivel: 'amarelo', titulo: 'Sem treinar há ' + sem + ' dias', texto: 'Último registro: ' + (ult.tipo === 'treino' ? 'treino' : 'descanso') + ' em ' + dm((ult.dados || {}).data) + '. Vale uma mensagem.', acao: 'mensagem' });
       if (!ult && a.liberadoEm && a.liberadoEm.toDate && (Date.now() - a.liberadoEm.toDate().getTime()) > 3 * 864e5) out.push({ id: 'nunca', nivel: 'amarelo', titulo: 'Ainda não treinou', texto: 'Plano liberado há mais de 3 dias e nenhum treino registrado.', acao: 'mensagem' });
     }
     var vistos = a.alertasVistos || {};

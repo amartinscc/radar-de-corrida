@@ -302,7 +302,8 @@ textarea.fld{min-height:64px;resize:vertical}
   }
 
   /* Dor: 3 a 4 alivia ou troca; 5 ou mais para o exercício. */
-  function acaoDor(d) { return d >= 5 ? 'parar' : d >= 3 ? 'reduzir' : 'seguir'; }
+  /* Escala de dor da Aline (23/12/2026): 1-2 segue monitorando; 3-4 reduz carga, intensidade ou amplitude; 5-6 interrompe o exercício; 7-10 para o treino. */
+  function acaoDor(d) { return d >= 7 ? 'pararTreino' : d >= 5 ? 'parar' : d >= 3 ? 'reduzir' : 'seguir'; }
   /* Sono: menos de 5 h pede sessão curta; de 5 a 6 h, nada novo e sem carga alta em pé. */
   function acaoSono(s) { return s === 'menos5' ? 'curta' : s === '5a6' ? 'nadaNovo' : 'normal'; }
 
@@ -994,9 +995,10 @@ textarea.fld{min-height:64px;resize:vertical}
         (ult ? '<span class="sm">' + (s.modo === 'reentrada' ? 'Antes do embarque: ' + ult + ' kg. Na reentrada, 90%: ' + s.cargaIni[it.cod] + ' kg.' : 'Última vez: ' + ult + ' kg.' + (s.cond.emTerra ? '' : ' Com balanço, pode ser menos: vale a reserva.')) + '</span>' : '') : '<span class="sm">Sem carga: a dificuldade vem do degrau do exercício.</span>') +
       '<div class="passo"><span id="lb-r" style="font-size:13px;font-weight:600">' + (it.segundos ? 'Segundos feitos' : 'Repetições feitas') + '</span><div role="group" aria-labelledby="lb-r" style="display:flex;align-items:center;gap:12px"><button class="sq" data-a="passo" data-k="reps" data-n="-1" aria-label="' + (it.segundos ? 'Menos 5 segundos' : 'Menos uma') + '">−</button><span class="num" style="min-width:30px">' + r.reps + (it.segundos ? ' s' : '') + '</span><button class="sq" data-a="passo" data-k="reps" data-n="1" aria-label="' + (it.segundos ? 'Mais 5 segundos' : 'Mais uma') + '">+</button></div></div>' +
       '<div class="gr"><span class="eye">Quantas ainda faria (reserva)</span><div class="esc">' + rirs + '</div>' + (r.rir == null ? '<span class="sm">Marque a reserva: sem ela, a série não conta no esforço nem na regra de carga.</span>' : '') + '</div><div class="gr"><span class="eye">Dor de 0 a 10</span><div class="esc">' + dores + '</div>' +
-      (acao === 'reduzir' ? '<div class="aviso amb" role="status">Diminua a carga ou troque pelo exercício alternativo. Se a dor subir, pare.</div>' : '') +
-      (acao === 'parar' ? '<div class="aviso ver" role="alert">Pare este exercício. Dor forte é sinal para não continuar. A Aline vê o registro quando houver sinal.</div>' : '') + '</div></div>' +
-      '<div class="pe"><span class="sm" style="text-align:center">' + (circ ? (s.i === ativos.length - 1 ? 'Fim da volta: ' + pl.descansoVolta + ' s de descanso' : 'Sem descanso: siga para o próximo') : 'Descanso depois da série: ' + (it.descanso >= 120 ? (it.descanso / 60) + ' min' : it.descanso + ' s')) + '</span>' + cta(acao === 'parar' ? 'Registrar e encerrar o exercício' : 'Registrar série', 'registrar') + '<button class="lnk" style="align-self:center" data-a="pular">Pular este exercício</button>' + (seriesFeitas(s) ? '<button class="lnk" style="align-self:center" data-a="encerrar">Encerrar o treino e salvar o que fiz</button>' : '') + '</div></main>';
+      (acao === 'reduzir' ? '<div class="aviso amb" role="status">Dor 3 a 4: diminua a carga, a intensidade ou a amplitude, ou troque pelo exercício alternativo, e observe. Se a dor subir, pare.</div>' : '') +
+      (acao === 'parar' ? '<div class="aviso ver" role="alert">Dor 5 a 6: pare este exercício. A Aline é avisada e reavalia.</div>' : '') +
+      (acao === 'pararTreino' ? '<div class="aviso ver" role="alert">Dor 7 ou mais: pare o treino de hoje. A Aline é avisada e vê com você se precisa de avaliação profissional.</div>' : '') + '</div></div>' +
+      '<div class="pe"><span class="sm" style="text-align:center">' + (circ ? (s.i === ativos.length - 1 ? 'Fim da volta: ' + pl.descansoVolta + ' s de descanso' : 'Sem descanso: siga para o próximo') : 'Descanso depois da série: ' + (it.descanso >= 120 ? (it.descanso / 60) + ' min' : it.descanso + ' s')) + '</span>' + cta(acao === 'pararTreino' ? 'Registrar e encerrar o treino' : acao === 'parar' ? 'Registrar e encerrar o exercício' : 'Registrar série', 'registrar') + '<button class="lnk" style="align-self:center" data-a="pular">Pular este exercício</button>' + (seriesFeitas(s) ? '<button class="lnk" style="align-self:center" data-a="encerrar">Encerrar o treino e salvar o que fiz</button>' : '') + '</div></main>';
   };
   T.fim = function () {
     var s = estado.sessao, n = s.fim.nota, x = xpAtual(), q = sequencias();
@@ -1020,7 +1022,7 @@ textarea.fld{min-height:64px;resize:vertical}
       grupo('Cansaço no fim da semana', esc('cansaco', ['1', '2', '3', '4', '5']) + '<div class="sm" style="display:flex;justify-content:space-between"><span>1 = descansado</span><span>5 = exausto</span></div>') +
       grupo('Dor', esc('dor', dores, function (v) { return +v >= 5 ? 'ver' : +v >= 3 ? 'amb' : ''; }) + '<div class="sm" style="display:flex;justify-content:space-between"><span>0 = nenhuma</span><span>10 = a pior que já sentiu</span></div>') +
       (c.dor != null && +c.dor > 0 ? grupo('Onde dói?', linha(['Ombro', 'Lombar', 'Joelho', 'Outro lugar'].map(function (v) { return '<button class="chip" data-a="ck-onde" data-v="' + v + '" aria-pressed="' + (c.onde.indexOf(v) >= 0) + '">' + v + '</button>'; }).join(''))) : '') +
-      (c.dor != null && +c.dor >= 4 ? '<div class="aviso amb" role="status">Dor 4 ou mais: o plano fica como está até a Aline avaliar.</div>' : '') +
+      (c.dor != null && +c.dor >= 5 ? '<div class="aviso amb" role="status">Dor 5 ou mais: o plano fica como está até a Aline avaliar.</div>' : c.dor != null && +c.dor >= 3 ? '<div class="aviso amb" role="status">Dor 3 a 4: nos próximos treinos, alivie a carga na região e observe.</div>' : '') +
       grupo('Quanto curtiu os treinos?', esc('curtiu', ['1', '2', '3', '4', '5']) + '<div class="sm" style="display:flex;justify-content:space-between"><span>1 = nada</span><span>5 = muito</span></div>') +
       grupo('Quer contar algo para a Aline?', '<textarea class="fld" id="ck-texto" maxlength="500" rows="3" style="min-height:84px;padding-top:10px;resize:vertical" placeholder="Troca de turno na quinta: passo para a noite.">' + h(c.texto) + '</textarea>', opc()) +
       msgErro() + '<div class="pe">' + cta('Enviar check-in', 'ck-enviar') + '</div></main>';
@@ -1213,7 +1215,7 @@ textarea.fld{min-height:64px;resize:vertical}
       if (m.tipo === 'urgente') resp = '<div class="aviso ver" role="alert" style="font-size:13px"><b>Orientação de segurança.</b> ' + SEGURANCA + '<br>Alerta para a Aline registrado.</div>';
       else if (m.tipo === 'frequente' && m.estado !== 'fila' && m.estado !== 'respondida') resp = '<div class="card" style="gap:6px;background:#F6F0F6"><span class="eye">Resposta da biblioteca</span><span style="font-size:13px">' + h(BIBLIO[m.id]) + '</span><button class="lnk" style="align-self:flex-start" data-a="msg-duvida" data-i="' + i + '">Ainda tenho dúvida</button></div>';
       else if (m.estado === 'fila') resp = '<span class="pill amb" style="align-self:flex-start">' + (m.tipo === 'pessoal' ? 'Direto para a Aline' : 'Na fila da Aline') + ' · resposta em até 24 h</span>' +
-        (m.dor ? '<div class="aviso amb" style="font-size:13px">Enquanto isso: dor 3 ou 4, alivie a carga ou troque o exercício; dor 5 ou mais, pare.</div>' : '') +
+        (m.dor ? '<div class="aviso amb" style="font-size:13px">Enquanto isso: dor 3 a 4, alivie a carga ou troque o exercício; dor 5 a 6, pare o exercício; dor 7 ou mais, pare o treino.</div>' : '') +
         (conta() ? '' : '<button class="lnk" style="align-self:flex-start" data-a="msg-simular" data-i="' + i + '">Versão de teste: simular a resposta da Aline</button>');
       else if (m.estado === 'respondida') resp = '<div class="card" style="gap:6px;background:#F6F0F6"><span class="eye">Resposta da Aline</span><span style="font-size:13px">' + h(m.resposta) + '</span></div>';
       if (!m.texto) return '<div style="display:flex;flex-direction:column;gap:6px">' + resp + '</div>';
@@ -1468,6 +1470,7 @@ textarea.fld{min-height:64px;resize:vertical}
     registrar: function () {
       var s = estado.sessao, it = s.itens.filter(function (i) { return !i.saiu; })[s.i], r = s.rasc;
       it.registros.push({ carga: r.carga, reps: r.reps, rir: r.rir, dor: r.dor });
+      if (R.acaoDor(r.dor) === 'pararTreino') { s.itens.forEach(function (i) { i.parado = true; }); return finalizar(); }
       if (R.acaoDor(r.dor) === 'parar') it.parado = true;
       if (s.circuito || it.parado || it.registros.length >= it.series) return proximo();
       rascunho(); desenhar();
