@@ -163,7 +163,8 @@ textarea.fld{min-height:96px;resize:vertical}
   N.alunos = function () { return N.db.collection('alunos').get().then(function (q) { return q.docs.map(function (d) { return Object.assign({ uid: d.id }, d.data()); }); }); };
   N.liberarPlano = function (aluno, assinatura) { return N.db.doc('alunos/' + aluno).update({ statusPlano: 'liberado', liberadoPor: assinatura, liberadoEm: ts() }); };
   N.mensagensDe = function (aluno) { return N.db.collection('alunos/' + aluno + '/mensagens').orderBy('criadoEm').get().then(function (q) { return q.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); }); }); };
-  N.registrosDe = function (aluno) { return N.db.collection('alunos/' + aluno + '/registros').orderBy('criadoEm', 'desc').limit(20).get().then(function (q) { return q.docs.map(function (d) { return d.data(); }); }); };
+  N.registrosDe = function (aluno, n) { return N.db.collection('alunos/' + aluno + '/registros').orderBy('criadoEm', 'desc').limit(n || 60).get().then(function (q) { return q.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); }); }); };
+  N.alertaVisto = function (aluno, id, assinatura) { var o = {}; o['alertasVistos.' + id] = assinatura; return N.db.doc('alunos/' + aluno).update(o); };
   N.responder = function (aluno, respostaA, texto, assinatura) {
     var b = N.db.batch(), nova = N.db.collection('alunos/' + aluno + '/mensagens').doc();
     b.set(nova, { de: 'aline', texto: texto, respostaA: respostaA, assinatura: assinatura, criadoEm: ts() });
@@ -484,7 +485,7 @@ textarea.fld{min-height:96px;resize:vertical}
   function msgsAguardando() {
     if (real()) return pendentesMsg(); return estado.mensagens.filter(function (m) { return m.status === 'aguardando'; }).length; }
   function menu(ativo) {
-    var it = [['central', 'Central', totalFila()], ['alunos', 'Alunos', 0], ['alertas', 'Alertas', 3], ['mensagens', 'Mensagens', msgsAguardando()], ['biblioteca', 'Biblioteca', 0], ['config', 'Configurações', 0]];
+    var it = [['central', 'Central', totalFila()], ['alunos', 'Alunos', 0], ['alertas', 'Alertas', real() ? alertasAbertos().length : 3], ['mensagens', 'Mensagens', msgsAguardando()], ['biblioteca', 'Biblioteca', 0], ['config', 'Configurações', 0]];
     return '<nav class="menu" aria-label="Portal">' + (LOGO ? '<img class="logo" src="' + LOGO + '" alt="Radar de Corrida">' : '') + '<span class="eye">Portal da consultoria</span>' +
       it.map(function (x) { return '<a href="#' + x[0] + '"' + (x[0] === ativo ? ' aria-current="page"' : '') + '>' + x[1] + (x[2] ? '<span class="n">' + x[2] + '</span>' : '') + '</a>'; }).join('') +
       '<span class="assina">' + (real() ? h((C.equipe && C.equipe.nome) || 'Aline') + '<br><button class="lnk" style="color:var(--rosa)" data-a="r-sair">Sair</button>' : ASSINA + (NUVEM ? '<br><button class="lnk" style="color:var(--rosa)" data-a="sair-demo">Voltar para o login</button>' : '')) + '</span></nav>';
@@ -607,6 +608,48 @@ textarea.fld{min-height:96px;resize:vertical}
   };
   T.breve = function (r) { return pagina(r, '<h1>' + (r === 'alertas' ? 'Alertas' : 'Biblioteca') + '</h1><div class="aviso lil">Esta tela já está desenhada e aprovada. Entra na próxima versão de teste do portal.</div>'); };
 
+  /* ---------- alertas (dados reais) ----------
+     Regras propostas, a validar pela Aline:
+     vermelho: mensagem urgente sem resposta; treino com dor 5 ou mais; dor 4 ou mais em 2 registros seguidos (segurar o plano).
+     amarelo: dor 4 num treino; descanso por dor; aluno liberado sem treinar nem registrar descanso há 4 dias; sono abaixo de 5 h com cansaço alto; atestado para conferir. */
+  function hojeIso() { var d = new Date(), p = function (n) { return String(n).padStart(2, '0'); }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
+  function diasAte(i) { if (!i) return 999; var p = i.split('-'), q = hojeIso().split('-'); return Math.round((new Date(+q[0], +q[1] - 1, +q[2]) - new Date(+p[0], +p[1] - 1, +p[2])) / 864e5); }
+  function dorDe(r) { var d = r.dados || {}; if (r.tipo === 'treino') return d.dorMax != null ? d.dorMax : (d.partes && d.partes.dor === 0 ? 4 : d.partes && d.partes.dor === 5 ? 3 : 0); if (r.tipo === 'checkin') return +d.dor || 0; if (r.tipo === 'descanso') return d.motivo === 'dor' ? 5 : 0; return 0; }
+  function quando(i) { var n = diasAte(i); return n <= 0 ? 'hoje' : n === 1 ? 'ontem' : 'há ' + n + ' dias'; }
+  function alertasDe(a) {
+    var out = [], regs = (C.regs[a.uid] || []).slice().sort(function (x, y) { return String((y.dados || {}).data || '').localeCompare(String((x.dados || {}).data || '')); });
+    var msgs = C.msgs[a.uid] || [], resp = {}, sim = function (r) { return (r.dados || {}).simulado ? ' (dia simulado)' : ''; };
+    msgs.forEach(function (m) { if (m.de === 'aline' && m.respostaA) resp[m.respostaA] = 1; });
+    msgs.forEach(function (m) { if (m.de === 'aluno' && m.triagem && m.triagem.tipo === 'urgente' && !resp[m.id]) out.push({ id: 'msg-' + m.id, nivel: 'vermelho', titulo: 'Mensagem urgente sem resposta', texto: '“' + String(m.texto || '').slice(0, 140) + '”', acao: 'mensagem' }); });
+    if (a.statusPlano === 'aguardando' && a.exigeAtestado) out.push({ id: 'atestado', nivel: 'amarelo', titulo: 'Atestado para conferir', texto: 'Respondeu "sim" na prontidão. Confira o atestado antes de liberar o plano.', acao: 'ficha' });
+    var recentes = regs.filter(function (r) { return diasAte((r.dados || {}).data) <= 14; });
+    recentes.forEach(function (r) {
+      var d = r.dados || {}, dor = dorDe(r);
+      if (r.tipo === 'treino' && dor >= 5) out.push({ id: 'dor5-' + r.id, nivel: 'vermelho', titulo: 'Dor ' + dor + ' no treino', texto: 'Treino ' + (d.treino || '') + ' de ' + dm(d.data) + sim(r) + '. Pela regra, o exercício para e você avalia antes de seguir.', acao: 'mensagem' });
+      else if (r.tipo === 'treino' && dor === 4) out.push({ id: 'dor4-' + r.id, nivel: 'amarelo', titulo: 'Dor 4 no treino', texto: 'Treino ' + (d.treino || '') + ' de ' + dm(d.data) + sim(r) + '. Carga reduzida ou exercício trocado pela regra.', acao: 'mensagem' });
+      if (r.tipo === 'descanso' && d.motivo === 'dor') out.push({ id: 'desc-' + r.id, nivel: 'amarelo', titulo: 'Descanso por dor', texto: 'Registrou descanso por dor em ' + dm(d.data) + sim(r) + '.', acao: 'mensagem' });
+      if (r.tipo === 'checkin' && d.sono === 'menos5' && +d.cansaco >= 4) out.push({ id: 'sono-' + r.id, nivel: 'amarelo', titulo: 'Sono curto e cansaço alto', texto: 'Check-in de ' + dm(d.data) + sim(r) + ': menos de 5 h de sono e cansaço ' + d.cansaco + ' de 5.', acao: 'mensagem' });
+    });
+    var comDor = recentes.filter(function (r) { return r.tipo === 'treino' || r.tipo === 'checkin'; });
+    if (comDor.length >= 2 && dorDe(comDor[0]) >= 4 && dorDe(comDor[1]) >= 4) out.push({ id: 'dor2x-' + comDor[0].id, nivel: 'vermelho', titulo: 'Dor 4 ou mais duas vezes seguidas', texto: 'Pela regra de dor, o plano fica parado até você avaliar.', acao: 'mensagem' });
+    if (a.statusPlano === 'liberado') {
+      var ult = regs.filter(function (r) { return (r.tipo === 'treino' || r.tipo === 'descanso') && !(r.dados || {}).simulado; })[0];
+      var sem = ult ? diasAte((ult.dados || {}).data) : null;
+      if (sem != null ? sem >= 4 : false) out.push({ id: 'parado-' + (ult.dados || {}).data, nivel: 'amarelo', titulo: 'Sem treinar há ' + sem + ' dias', texto: 'Último registro: ' + (ult.tipo === 'treino' ? 'treino' : 'descanso') + ' em ' + dm((ult.dados || {}).data) + '. Vale uma mensagem.', acao: 'mensagem' });
+      if (!ult && a.liberadoEm && a.liberadoEm.toDate && (Date.now() - a.liberadoEm.toDate().getTime()) > 3 * 864e5) out.push({ id: 'nunca', nivel: 'amarelo', titulo: 'Ainda não treinou', texto: 'Plano liberado há mais de 3 dias e nenhum treino registrado.', acao: 'mensagem' });
+    }
+    var vistos = a.alertasVistos || {};
+    out.forEach(function (x) { x.aluno = a; x.visto = vistos[x.id] || ''; });
+    return out;
+  }
+  try { if (location.hostname === '127.0.0.1') window.__portalTeste = { alertasDe: alertasDe, C: C }; } catch (e) { /* segue */ }
+  function todosAlertas() { var l = []; C.alunos.forEach(function (a) { l = l.concat(alertasDe(a)); }); return l.sort(function (x, y) { return (x.nivel === 'vermelho' ? 0 : 1) - (y.nivel === 'vermelho' ? 0 : 1); }); }
+  function alertasAbertos() { return todosAlertas().filter(function (x) { return !x.visto; }); }
+  function cartaoAlerta(x, comNome) {
+    return '<div class="item" style="border-left:4px solid ' + (x.nivel === 'vermelho' ? '#B3261E' : '#C98A0B') + ';padding-left:12px"><b>' + (comNome ? '<button class="lnk" data-a="ir" data-r="ficha-' + x.aluno.uid + '">' + nomeAluno(x.aluno) + '</button> · ' : '') + h(x.titulo) + '</b><span>' + h(x.texto) + '</span>' +
+      (x.visto ? '<span class="sm">Visto · ' + h(x.visto) + '</span>' : '<div class="acoes">' + (x.acao === 'mensagem' ? '<button class="bt" data-a="ir" data-r="ficha-' + x.aluno.uid + '">Abrir a ficha e responder</button>' : '<button class="bt" data-a="ir" data-r="ficha-' + x.aluno.uid + '">Abrir a ficha</button>') + '<button class="bt" data-a="r-visto" data-u="' + x.aluno.uid + '" data-id="' + h(x.id) + '">Marcar como visto</button></div>') + '</div>';
+  }
+
   /* ---------- telas com a conta da equipe (Firebase) ---------- */
   var TR = {};
   function nomeAluno(a) { return h(a.nome || a.email || 'Aluno'); }
@@ -626,12 +669,33 @@ textarea.fld{min-height:96px;resize:vertical}
   TR.fora = function () { return '<main style="max-width:480px;margin:40px auto;padding:0 16px"><h1>' + (C.recemCriada ? 'Senha criada' : 'Esta conta ainda não faz parte da equipe') + '</h1>' + (C.recemCriada ? '<div class="aviso vd">Confirme o e-mail pelo link que acabou de chegar em ' + h(NU.email()) + '. Depois, avise a consultoria para liberar o seu acesso ao portal.</div>' : '<div class="aviso amb">O acesso ao portal é liberado pela consultoria para cada pessoa da equipe. Se já foi liberado, toque em Tentar de novo.</div><div class="acoes"><button class="bt pri" data-a="r-tentar">Tentar de novo</button></div>') + (NU.auth && NU.auth.currentUser && !NU.auth.currentUser.emailVerified ? '<div class="card"><b>Não chegou o e-mail de confirmação?</b><span class="sm">Olhe também no spam e em Promoções. O remetente é noreply@radardecorrida-app.firebaseapp.com.</span>' + (C.aviso ? '<div class="aviso vd" role="status">' + h(C.aviso) + '</div>' : '') + '<div class="acoes"><button class="bt" data-a="r-reenviar">Reenviar e-mail de confirmação</button></div></div>' : '') + '<div class="acoes"><button class="bt" data-a="r-sair">Sair</button><button class="lnk" data-a="r-demo">Ver a demonstração do portal</button></div></main>'; };
   TR.central = function () {
     var ag = C.alunos.filter(function (a) { return a.statusPlano === 'aguardando'; }), lib = C.alunos.filter(function (a) { return a.statusPlano === 'liberado'; });
-    return pagina('central', '<div class="cab"><div><span class="eye">' + h(agora().data) + '</span><h1>Central de aprovação</h1></div><button class="bt" data-a="r-recarregar">Atualizar</button></div>' + (C.aviso ? feito(h(C.aviso)) : '') + (erro ? '<div class="aviso ver" role="alert">' + h(erro) + '</div>' : '') +
-      '<div class="grade"><div class="card kpi"><span class="eye">Alunos</span><b>' + C.alunos.length + '</b><span class="sm">' + lib.length + ' com plano liberado</span></div><div class="card kpi"><span class="eye">Aguardando liberação</span><b>' + ag.length + '</b><span class="sm">cadastros novos</span></div><div class="card kpi"><span class="eye">Mensagens</span><b>' + pendentesMsg() + '</b><span class="sm">aguardando resposta</span></div><div class="card kpi"><span class="eye">Convites</span><b>' + C.convites.length + '</b><span class="sm">registrados</span></div></div>' +
+    var bordo = 0, terra = 0, treinaram = 0;
+    lib.forEach(function (a) {
+      var sx = a.escala && a.escala.embarque ? R.situacao(a.escala, hojeIso()) : null; if (sx && sx.aBordo) bordo++; else terra++;
+      if ((C.regs[a.uid] || []).some(function (r) { return r.tipo === 'treino' && !(r.dados || {}).simulado && diasAte((r.dados || {}).data) <= 6; })) treinaram++;
+    });
+    var ab = alertasAbertos(), ve = ab.filter(function (x) { return x.nivel === 'vermelho'; }), pm = pendentesMsg();
+    function kpi(t, n, sub, cor) { return '<div class="card kpi"><span class="eye">' + t + '</span><b' + (cor ? ' style="color:' + cor + '"' : '') + '>' + n + '</b><span class="sm">' + sub + '</span></div>'; }
+    return pagina('central', '<div class="cab"><div><span class="eye">' + h(agora().data) + '</span><h1>Central</h1></div><button class="bt" data-a="r-recarregar">Atualizar</button></div>' + (C.aviso ? feito(h(C.aviso)) : '') + (erro ? '<div class="aviso ver" role="alert">' + h(erro) + '</div>' : '') +
+      '<div class="grade">' + kpi('Alunos ativos', lib.length, bordo + ' a bordo · ' + terra + ' em terra') + kpi('Treinaram nos últimos 7 dias', treinaram + ' de ' + lib.length, 'sem contar dias simulados') +
+      kpi('Alertas abertos', ab.length, ve.length ? ve.length + ' para agir agora' : 'nenhum urgente', ve.length ? '#B3261E' : '') + kpi('Mensagens', pm, pm === 1 ? 'aguardando resposta' : 'aguardando resposta', pm ? '#8A5A00' : '') + '</div>' +
+      (ve.length ? '<div class="card"><span class="eye" style="color:#B3261E">Agir agora</span>' + ve.map(function (x) { return cartaoAlerta(x, true); }).join('') + '</div>' : '') +
+      (ab.length > ve.length ? '<div class="aviso amb">' + (ab.length - ve.length) + ' alerta' + (ab.length - ve.length === 1 ? '' : 's') + ' para acompanhar. <button class="lnk" data-a="ir" data-r="alertas">Ver alertas</button></div>' : '') +
+      (pm ? '<div class="aviso amb">' + pm + (pm === 1 ? ' mensagem espera' : ' mensagens esperam') + ' a sua resposta. <button class="lnk" data-a="ir" data-r="mensagens">Abrir mensagens</button></div>' : '') +
       '<div class="card"><span class="eye">Aguardando liberação</span>' + (ag.length ? '<table><thead><tr><th>Aluno</th><th>Escala</th><th>Prontidão</th><th>Ação</th></tr></thead><tbody>' + ag.map(function (a) {
         return '<tr><td><button class="lnk" data-a="ir" data-r="ficha-' + a.uid + '">' + nomeAluno(a) + '</button><br><span class="sm">' + h(a.email) + '</span></td><td>' + escalaTxt(a) + '</td><td>' + (a.exigeAtestado ? '<span class="pill amb">Precisa de atestado</span>' : '<span class="pill vd">Sem restrição</span>') + '</td><td><button class="bt pri" data-a="r-liberar" data-id="' + a.uid + '">Liberar plano</button></td></tr>';
       }).join('') + '</tbody></table>' : '<span class="sm">Nenhum cadastro aguardando.</span>') + '</div>' +
-      '<div class="aviso lil">As propostas semanais de ajuste aparecem aqui quando houver treinos e check-ins registrados pelos alunos. Até lá, nada muda no plano sem a sua decisão.</div>');
+      '<div class="aviso lil">A proposta do plano de cada ciclo aparece aqui no fechamento dos 7 dias. Até lá, nada muda no plano sem a sua decisão.</div>');
+  };
+  TR.alertas = function () {
+    var ab = alertasAbertos(), vs = todosAlertas().filter(function (x) { return x.visto; });
+    var ve = ab.filter(function (x) { return x.nivel === 'vermelho'; }), am = ab.filter(function (x) { return x.nivel === 'amarelo'; });
+    return pagina('alertas', '<div class="cab"><div><span class="eye">' + ab.length + (ab.length === 1 ? ' alerta aberto' : ' alertas abertos') + '</span><h1>Alertas</h1></div><button class="bt" data-a="r-recarregar">Atualizar</button></div>' + (C.aviso ? feito(h(C.aviso)) : '') +
+      (ve.length ? '<div class="card"><span class="eye" style="color:#B3261E">Agir agora</span>' + ve.map(function (x) { return cartaoAlerta(x, true); }).join('') + '</div>' : '') +
+      (am.length ? '<div class="card"><span class="eye" style="color:#8A5A00">Acompanhar</span>' + am.map(function (x) { return cartaoAlerta(x, true); }).join('') + '</div>' : '') +
+      (ab.length ? '' : feito('Nenhum alerta aberto. Tudo em ordem com os alunos.')) +
+      (vs.length ? '<details class="card"><summary class="eye">Já vistos (' + vs.length + ')</summary>' + vs.slice(0, 30).map(function (x) { return cartaoAlerta(x, true); }).join('') + '</details>' : '') +
+      '<div class="aviso lil">Regras dos alertas em validação: dor 5 ou mais, dor 4 duas vezes seguidas, mensagem urgente, descanso por dor, 4 dias sem treinar, sono curto com cansaço alto e atestado para conferir. Dias simulados aparecem marcados.</div>');
   };
   TR.alunos = function () {
     var b = (estado.busca || '').toLowerCase(), vis = C.alunos.filter(function (a) { return !b || String(a.nome || '').toLowerCase().indexOf(b) >= 0 || String(a.email || '').indexOf(b) >= 0; });
@@ -650,6 +714,7 @@ textarea.fld{min-height:96px;resize:vertical}
     function lin(x, y) { return '<div class="linha"><span>' + x + '</span><b style="text-align:right">' + y + '</b></div>'; }
     return pagina('alunos', '<button class="lnk" data-a="ir" data-r="alunos">Alunos</button><div class="cab"><div><h1>' + nomeAluno(a) + '</h1><span class="sm">' + h(a.email) + '</span></div><span class="pill ' + (a.statusPlano === 'liberado' ? 'vd' : 'amb') + '">' + (a.statusPlano === 'liberado' ? 'Plano liberado' : 'Aguardando liberação') + '</span></div>' + (C.aviso ? feito(h(C.aviso)) : '') +
       (a.liberadoPor ? '<span class="sm">Liberado por ' + h(a.liberadoPor) + '</span>' : '') +
+      (function () { var l = alertasDe(a).filter(function (x) { return !x.visto; }); return l.length ? '<div class="card"><span class="eye">Alertas deste aluno</span>' + l.map(function (x) { return cartaoAlerta(x, false); }).join('') + '</div>' : ''; })() +
       '<div class="grade" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))"><div class="card"><span class="eye">Objetivo e rotina</span>' + lin('Objetivo', h(o.principal || '—')) + lin('Tempo de treino', h(o.tempo || '—')) + lin('Dias por semana', h(ro.dias || '—')) + lin('Escala', h(ro.escala || '—') + ' · ' + escalaTxt(a)) + lin('Regime', h(ro.regime || '—')) + lin('Embarcação', h(ro.embarcacao || '—')) + '</div>' +
       '<div class="card"><span class="eye">Saúde e documentos</span>' + (a.exigeAtestado ? '<div class="aviso amb">Prontidão com sim' + (sims.length ? ' (pergunta ' + sims.join(', ') + ')' : '') + ': confira o atestado antes de liberar.</div>' : '') + lin('Lesão ou dor frequente', h(sa.lesao || '—') + (sa.onde ? ' · ' + h(sa.onde) : '')) + lin('Remédio contínuo', h(sa.remedio || '—')) + lin('Termo', co.termo ? 'Aceito em ' + h(dm(co.data) || '') : 'Não') + lin('Dados de saúde', co.dadosSaude ? 'Autorizado' : 'Não') + lin('Imagem nas fotos', co.imagem ? 'Autorizado' : 'Não') + '</div></div>' +
       '<div class="card"><span class="eye">Últimos registros</span>' + (regs == null ? '<div class="acoes"><button class="bt" data-a="r-regs" data-id="' + id + '">Carregar registros</button></div>' : regs.length ? regs.map(function (r) { var d = r.dados || {}; return '<div class="linha"><span>' + h(r.tipo === 'treino' ? 'Treino ' + (d.treino || '') + ' · nota ' + (d.letra || '') + ' (' + (d.total || 0) + ')' : r.tipo === 'checkin' ? 'Check-in · dor ' + d.dor + ' · cansaço ' + d.cansaco : 'Descanso · ' + (d.motivo || '')) + '</span><b>' + h(dm(d.data) || '') + '</b></div>'; }).join('') : '<span class="sm">Nenhum registro ainda.</span>') + '</div>' +
@@ -679,7 +744,7 @@ textarea.fld{min-height:96px;resize:vertical}
   function recarregar() {
     return Promise.all([NU.alunos(), NU.convites(), NU.lote2()]).then(function (r) {
       C.alunos = r[0]; C.convites = r[1]; C.lote2 = r[2];
-      return Promise.all(C.alunos.map(function (a) { return NU.mensagensDe(a.uid).then(function (l) { C.msgs[a.uid] = l; }, function () { C.msgs[a.uid] = []; }); }));
+      return Promise.all(C.alunos.map(function (a) { return Promise.all([NU.mensagensDe(a.uid).then(function (l) { C.msgs[a.uid] = l; }, function () { C.msgs[a.uid] = []; }), NU.registrosDe(a.uid, 60).then(function (l) { C.regs[a.uid] = l; }, function () { C.regs[a.uid] = []; })]); }));
     });
   }
   function entrarReal() {
@@ -739,6 +804,7 @@ textarea.fld{min-height:96px;resize:vertical}
     },
     'r-sair': function () { NU.sair().then(function () { location.reload(); }); },
     'r-recarregar': function () { recarregar().then(desenhar); },
+    'r-visto': function (el) { var u = el.dataset.u, id = el.dataset.id, ass = assinaReal(); NU.alertaVisto(u, id, ass).then(function () { var a = C.alunos.filter(function (x) { return x.uid === u; })[0]; if (a) { a.alertasVistos = a.alertasVistos || {}; a.alertasVistos[id] = ass; } C.aviso = 'Alerta marcado como visto.'; desenhar(); }, function () { erro = 'Não deu para marcar agora. Tente de novo.'; desenhar(); }); },
     'r-regs': function (el) { NU.registrosDe(el.dataset.id).then(function (l) { C.regs[el.dataset.id] = l; desenhar(); }, function () { C.regs[el.dataset.id] = []; desenhar(); }); },
     'r-liberar': function (el) { dlg = dlgLiberar(el.dataset.id); desenhar(); },
     'r-liberar-ok': function (el) {
@@ -810,7 +876,7 @@ textarea.fld{min-height:96px;resize:vertical}
     }
     if (real()) {
       if (r.indexOf('ficha-') === 0) html = TR.ficha(r.slice(6));
-      else if (r === 'alertas' || r === 'biblioteca') html = T.breve(r);
+      else if (r === 'biblioteca') html = T.breve(r);
       else html = (TR[r] && ['login', 'fora', 'carregando'].indexOf(r) < 0 ? TR[r] : TR.central)();
       raiz.innerHTML = html; raiz.setAttribute('data-tela', r.indexOf('ficha-') === 0 ? 'ficha' : (TR[r] ? r : 'central'));
       var b0 = document.getElementById('busca'); if (b0 && estado.focoBusca) { b0.focus(); b0.setSelectionRange(b0.value.length, b0.value.length); }

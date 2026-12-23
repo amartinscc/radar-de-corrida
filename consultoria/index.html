@@ -206,7 +206,8 @@ textarea.fld{min-height:64px;resize:vertical}
   N.alunos = function () { return N.db.collection('alunos').get().then(function (q) { return q.docs.map(function (d) { return Object.assign({ uid: d.id }, d.data()); }); }); };
   N.liberarPlano = function (aluno, assinatura) { return N.db.doc('alunos/' + aluno).update({ statusPlano: 'liberado', liberadoPor: assinatura, liberadoEm: ts() }); };
   N.mensagensDe = function (aluno) { return N.db.collection('alunos/' + aluno + '/mensagens').orderBy('criadoEm').get().then(function (q) { return q.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); }); }); };
-  N.registrosDe = function (aluno) { return N.db.collection('alunos/' + aluno + '/registros').orderBy('criadoEm', 'desc').limit(20).get().then(function (q) { return q.docs.map(function (d) { return d.data(); }); }); };
+  N.registrosDe = function (aluno, n) { return N.db.collection('alunos/' + aluno + '/registros').orderBy('criadoEm', 'desc').limit(n || 60).get().then(function (q) { return q.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); }); }); };
+  N.alertaVisto = function (aluno, id, assinatura) { var o = {}; o['alertasVistos.' + id] = assinatura; return N.db.doc('alunos/' + aluno).update(o); };
   N.responder = function (aluno, respostaA, texto, assinatura) {
     var b = N.db.batch(), nova = N.db.collection('alunos/' + aluno + '/mensagens').doc();
     b.set(nova, { de: 'aline', texto: texto, respostaA: respostaA, assinatura: assinatura, criadoEm: ts() });
@@ -1338,8 +1339,8 @@ textarea.fld{min-height:64px;resize:vertical}
     else coment.push(s.itens.some(function (i) { return i.saiu || i.troca; }) ? 'O que trocou ou saiu pelo balanço não tira ponto.' : 'Balanço não tira ponto.');
     s.fim = { nota: nota, minutos: Math.max(1, Math.round((Date.now() - (s.inicio || Date.now())) / 60000)), comentario: coment.join(' ') };
     var exs = {};
-    ativos.forEach(function (i) { if (!i.registros.length) return; exs[i.cod] = { carga: Math.max.apply(null, i.registros.map(function (g) { return g.carga || 0; })), reps: Math.max.apply(null, i.registros.map(function (g) { return g.reps || 0; })), segundos: i.segundos }; });
-    estado.historico.push({ exs: exs, onde: s.cond.emTerra ? 'terra' : 'bordo', embarque: estado.escala.embarque, data: s.data || iso(), treino: s.treino, modo: s.modo, total: nota.total, letra: nota.letra, partes: nota.partes, series: nota.series, minutos: s.fim.minutos, cond: { operacao: s.cond.operacao, balanco: s.cond.balanco } });
+    ativos.forEach(function (i) { if (!i.registros.length) return; exs[i.cod] = { carga: Math.max.apply(null, i.registros.map(function (g) { return g.carga || 0; })), reps: Math.max.apply(null, i.registros.map(function (g) { return g.reps || 0; })), dor: Math.max.apply(null, i.registros.map(function (g) { return g.dor || 0; })), segundos: i.segundos }; });
+    estado.historico.push({ exs: exs, onde: s.cond.emTerra ? 'terra' : 'bordo', embarque: estado.escala.embarque, data: s.data || iso(), treino: s.treino, modo: s.modo, total: nota.total, letra: nota.letra, partes: nota.partes, series: nota.series, previstas: nota.previstas, dorMax: nota.dorMax, minutos: s.fim.minutos, cond: { operacao: s.cond.operacao, balanco: s.cond.balanco } });
     sinc('treino', estado.historico[estado.historico.length - 1]);
     if (silencioso) { estado.sessao = null; return; }
     ir('fim');

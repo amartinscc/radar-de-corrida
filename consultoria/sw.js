@@ -1,5 +1,5 @@
 // App da consultoria: guarda a página para abrir sem internet. Versão muda a cada publicação.
-const CACHE = 'consultoria-a9c100c59f';
+const CACHE = 'consultoria-a73538df3f';
 const ARQUIVOS = ['./', './index.html', './manifest.webmanifest', './icone-192.png', './icone-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARQUIVOS)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('consultoria-') && k !== CACHE && k !== 'consultoria-sdk').map(k => caches.delete(k)))).then(() => self.clients.claim())); });
