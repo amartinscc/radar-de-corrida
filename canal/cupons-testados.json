@@ -877,5 +877,47 @@
    "cupom": "NATAL10",
    "resultado": "não testado no carrinho (sem preco_final)"
   }
+ ],
+ "2026-12-26 13h25": [
+  {
+   "loja": "Fila",
+   "cupom": "MAXXI20",
+   "resultado": "VALE: R$ 549,99 -> R$ 439,99",
+   "produto": "Tênis Fila Float Maxxi 2 Pro Masculino e Feminino",
+   "valor_total": 439.99,
+   "testado_em": "carrinho VTEX pela API (orderForm), item adicionado e cupom removido"
+  },
+  {
+   "loja": "Fila",
+   "cupom": "FILA10",
+   "resultado": "NÃO ELEGÍVEL no Float Maxxi 2 Pro e no KR7 Pro Speed Tech (aceito sem desconto)",
+   "produto": "Float Maxxi 2 Pro / KR7 Pro Speed Tech M",
+   "valor_total": null,
+   "testado_em": "carrinho VTEX pela API"
+  },
+  {
+   "loja": "Fila",
+   "cupom": "FILA10",
+   "resultado": "VALE: 10% (R$ 359,99 -> R$ 323,99)",
+   "produto": "Tênis Fila Racer Speedzone Masculino",
+   "valor_total": 323.99,
+   "testado_em": "carrinho VTEX pela API"
+  },
+  {
+   "loja": "Fila",
+   "cupom": "FILA10",
+   "resultado": "VALE: 10% (meia R$ 29,99 -> R$ 26,99; viseira R$ 59,99 -> R$ 53,99)",
+   "produto": "Meia Fila Sport Life Xadrez / Viseira Fila F-Box",
+   "valor_total": 26.99,
+   "testado_em": "carrinho VTEX pela API"
+  },
+  {
+   "loja": "Fila",
+   "cupom": "GIFT26",
+   "resultado": "NÃO ELEGÍVEL com 1 item (exige 2 itens e R$ 400)",
+   "produto": "Tênis Fila KR7 Pro Speed Tech M",
+   "valor_total": null,
+   "testado_em": "carrinho VTEX pela API"
+  }
  ]
 }
