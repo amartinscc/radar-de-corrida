@@ -212,10 +212,13 @@ function cartao(p) {
     </div>
   </article>`;
 }
+/* fila do quadro (Leandro, 26/12/2026): ordem cronológica de postagem (data e hora); urgentes e promoções de tênis para o Canal passam à frente */
+function furaFila(p) { const u = String(p.urgente || '').toLowerCase(); return u === 'sim' || u === 'true' || /🚨|⚡|rel[aâ]mpago|urgente|canal/i.test((p.titulo || '') + ' ' + (p.formato || '')); }
+function ordemFila(a, b) { const fa = furaFila(a) ? 0 : 1, fb = furaFila(b) ? 0 : 1; if (fa !== fb) return fa - fb; return ((a.data || '9999-99-99') + (a.hora || '99:99')).localeCompare((b.data || '9999-99-99') + (b.hora || '99:99')); }
 function render() {
   const foco = document.activeElement?.dataset?.id;
   $('#quadro').innerHTML = COLS.map(k => {
-    const l = pecas.filter(p => colDe(p) === k.c);
+    const l = pecas.filter(p => colDe(p) === k.c).sort(ordemFila);
     return `<section class="col" data-c="${k.c}"><h2><span class="ponto"></span>${k.nome}<span class="n">${l.length}</span></h2><p class="dica">${k.dica}</p>
       <div class="lista">${l.length ? l.map(cartao).join('') : `<div class="vazio">${k.fixa ? 'Nenhum ajuste em andamento' : 'Leve uma peça para cá'}</div>`}</div></section>`;
   }).join('');
