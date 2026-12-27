@@ -425,13 +425,43 @@ textarea.fld{min-height:64px;resize:vertical}
     return { acao: 'subir', carga: maiores[0] };
   }
 
+
+  /* Sequências (decisão do Leandro, 25/12/2026): o dia de cada treino é do aluno, então nada depende de dia fixo.
+     Semanas cumpridas: semanas seguidas (segunda a domingo) com todos os treinos previstos feitos; cada descanso
+     registrado (balanço extremo, ordem de bordo, dor, turno) diminui em 1 o que a semana pede. A semana em curso só
+     entra quando já foi cumprida. Dias com treino: total de dias diferentes com treino registrado. */
+  function segunda(d) { var x = dia(d), w = (x.getDay() + 6) % 7; x.setDate(x.getDate() - w); return x; }
+  function isoDia(x) { var m = x.getMonth() + 1, d = x.getDate(); return x.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (d < 10 ? '0' : '') + d; }
+  function sequencias(historico, descansos, previstos, hoje) {
+    var h = historico || [], ds = descansos || [], prev = Math.max(1, Number(previstos) || 3), datas = {};
+    h.forEach(function (x) { datas[String(x.data).slice(0, 10)] = 1; });
+    var diasCom = Object.keys(datas).length;
+    if (!h.length) return { semanas: 0, dias: 0, treinos: 0 };
+    function semanaInfo(ini) {
+      var a = isoDia(ini), f = new Date(ini); f.setDate(f.getDate() + 6); var b = isoDia(f);
+      var feitos = h.filter(function (x) { var d = String(x.data).slice(0, 10); return d >= a && d <= b; }).length;
+      var desc = ds.filter(function (x) { var d = String(x.data).slice(0, 10); return d >= a && d <= b; }).length;
+      return { cumprida: feitos > 0 || desc > 0 ? feitos >= Math.max(0, prev - desc) : false };
+    }
+    var primeira = segunda(h.map(function (x) { return String(x.data).slice(0, 10); }).sort()[0]);
+    var ini = segunda(hoje), n = 0;
+    if (!semanaInfo(ini).cumprida) ini.setDate(ini.getDate() - 7);
+    while (ini >= primeira && semanaInfo(ini).cumprida) { n++; ini.setDate(ini.getDate() - 7); }
+    return { semanas: n, dias: diasCom, treinos: h.length };
+  }
+  /* Treino vazio (auditoria 1.19): sem nenhuma série registrada, o treino não conta. */
+  function treinoConta(nota) { return !!nota && nota.series > 0; }
+  /* Idade: 60 anos ou mais = idoso; cadastro sem plano até a liberação do Leandro e da Aline (decisão de 25/12/2026). */
+  function idoso(nascimento, hoje) { return idade(nascimento, hoje) >= 60; }
+
   return {
     NIVEIS: NIVEIS, ROTULO_BALANCO: ROTULO_BALANCO, ROTULO_OPERACAO: ROTULO_OPERACAO,
     idade: idade, maiorDeIdade: maiorDeIdade, prontidao: prontidao, situacao: situacao, diasEntre: diasEntre,
     balancoEfetivo: balancoEfetivo, diaVira: diaVira, permitido: permitido, disponivel: disponivel,
     resolver: resolver, montarTreino: montarTreino, tipoSessao: tipoSessao, reduzir30: reduzir30,
     proximoTreino: proximoTreino, triagem: triagem, fraseValida: fraseValida, planoReentrada: planoReentrada, cargaReentrada: cargaReentrada, acaoDor: acaoDor, acaoSono: acaoSono,
-    ajusteReentrada: ajusteReentrada, notaTreino: notaTreino, xpCiclo: xpCiclo, progressao: progressao
+    ajusteReentrada: ajusteReentrada, notaTreino: notaTreino, xpCiclo: xpCiclo, progressao: progressao,
+    sequencias: sequencias, treinoConta: treinoConta, idoso: idoso
   };
 });
 
@@ -677,13 +707,7 @@ textarea.fld{min-height:64px;resize:vertical}
     var c = estado.historico.filter(function (x) { return x.data >= ini; });
     return R.xpCiclo({ previstos: Number(estado.entrada.rotina.dias) || 3, feitos: c.length, comRegistro: c.filter(function (x) { return x.partes.registro === 20; }).length, checkin: !!(k && estado.checkins[k]), notas: c.map(function (x) { return x.total; }) });
   }
-  function sequencias() {
-    var dias = {}, n = 0, d = iso();
-    estado.historico.forEach(function (x) { dias[x.data] = 1; });
-    if (!dias[d]) d = maisDias(d, -1);
-    while (dias[d]) { n++; d = maisDias(d, -1); }
-    return { dias: n, treinos: estado.historico.length };
-  }
+  function sequencias() { return R.sequencias(estado.historico, estado.descansos, estado.entrada.rotina.dias, iso()); }
 
   /* ---------- pedaços de tela ---------- */
   var SETA = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg>';
@@ -783,6 +807,9 @@ textarea.fld{min-height:64px;resize:vertical}
   T.menor = function () {
     return topoEtapa(1, 'Idade e termo', 'Quando você nasceu?', 'sair') + '<main class="corpo"><div class="aviso ver" role="alert" style="font-size:13px"><b>Você tem menos de 18 anos.</b><br>Este app ainda não atende menores de idade. Nenhum dado seu foi guardado.</div><div class="pe"><button class="sec" data-a="sair">Sair</button></div></main>';
   };
+  T.idoso = function () {
+    return topoEtapa(1, 'Idade e termo', 'Quando você nasceu?', 'sair') + '<main class="corpo"><div class="aviso lil" role="status" style="font-size:13px"><b>Obrigado pelo interesse.</b><br>Para quem tem 60 anos ou mais, a consultoria ainda está em preparação, com cuidados próprios. Nenhum dado seu foi guardado. Fale com a Aline pelo Instagram @radardecorrida para entrar na lista de espera.</div><div class="pe"><button class="sec" data-a="sair">Sair</button></div></main>';
+  };
   T.termo = function () {
     var t = estado.entrada.termo;
     return topoEtapa(1, 'Idade e termo', 'Antes de começar', 'idade') + '<main class="corpo">' + grupo('Seu nome completo', campo('conta.nome', 'text', 'autocomplete="name" placeholder="Como no seu documento" maxlength="80"')) + '<span class="sm" style="font-size:13px">Duas autorizações obrigatórias e duas opcionais.</span>' +
@@ -874,6 +901,7 @@ textarea.fld{min-height:64px;resize:vertical}
     if (s.aBordo) cab = ['A bordo · dia ' + s.dia + ' de ' + s.total, 'Ciclo ' + s.ciclo + ' de ' + s.ciclos + ' a bordo · dia ' + s.diaDoCiclo + ' de 7'];
     else cab = ['Em terra', s.diasParaEmbarque ? 'Embarque em ' + s.diasParaEmbarque + ' dias' : (s.livre ? 'Dias livres depois do desembarque' : s.reentrada ? 'Semana de reentrada · dia ' + s.diaDaReentrada + ' de 7' : 'Plano de terra')];
     var ctx = contexto(), simular = '<button class="lnk" data-a="sim" data-d="bordo">Versão de teste: pôr o embarque para hoje</button><button class="lnk" data-a="sim" data-d="r1">Versão de teste: reentrada, dia 1</button><button class="lnk" data-a="sim" data-d="r3">Versão de teste: reentrada, dia 3</button>';
+    var avisoH = estado.avisoHoje ? '<div class="aviso amb" role="status">' + h(estado.avisoHoje) + '</div>' : ''; estado.avisoHoje = '';
     if (estado.plano.status === 'aguardando') {
       meio = conta() ? '<div class="card"><span class="eye">Plano em análise</span><h2 style="font-size:21px;line-height:1.2">A Aline está montando o seu plano</h2><span class="sm" style="font-size:13px">' + (exigeAtestado() ? 'Mande o atestado médico pelas Mensagens. ' : '') + 'O plano aparece aqui assim que ela liberar.</span></div>'
         : '<div class="card"><span class="eye">Plano em análise</span><h2 style="font-size:21px;line-height:1.2">A Aline está avaliando o seu atestado</h2><span class="sm" style="font-size:13px">O primeiro plano só sai depois da liberação. Você recebe um aviso aqui.</span><button class="lnk" data-a="liberar">Versão de teste: simular a liberação da Aline</button></div>';
@@ -902,6 +930,7 @@ textarea.fld{min-height:64px;resize:vertical}
       meio = '<div class="card"><span class="eye">Em terra</span><h2 style="font-size:21px;line-height:1.2">' + (s.livre ? 'Dias livres depois do desembarque' : 'O plano de terra entra numa próxima versão de teste') + '</h2><span class="sm" style="font-size:13px">' + (s.livre ? 'A semana de reentrada começa no 3º dia em terra.' : 'Esta versão cobre o treino a bordo e a semana de reentrada.') + '</span></div>';
     }
     if (conta() && pendentes()) { var np = pendentes(); meio += '<div class="aviso lil" role="status" data-pendentes="1" style="font-size:13px">' + (np === 1 ? '1 registro guardado no aparelho, esperando internet para chegar à Aline.' : np + ' registros guardados no aparelho, esperando internet para chegar à Aline.') + ' Ele sobe sozinho quando a conexão voltar.</div>'; }
+    meio = avisoH + meio;
     if (s.aBordo && estado.plano.status === 'teste' && s.diaDoCiclo >= 5) {
       var ck = estado.checkins[chaveCiclo()];
       meio += ck ? '<div class="aviso lil" role="status">Check-in desta semana registrado: +10 XP.</div>'
@@ -911,7 +940,7 @@ textarea.fld{min-height:64px;resize:vertical}
     return selo() + '<header class="topo" style="padding:16px 20px 18px;gap:14px"><div style="display:flex;align-items:center;justify-content:space-between">' + marca(34) + '<span class="pill" style="background:#33243A;color:#DDB9DD;font-size:11px;font-weight:700">' + (conta() ? 'Conta da consultoria' : 'Guardado no aparelho') + '</span></div>' +
       '<div><span class="eye">' + cab[0] + '</span><h1>Bom treino, ' + nome + '</h1><span class="sub">' + cab[1] + '</span></div></header><main class="corpo">' + meio +
       '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px"><div class="card"><span class="eye">XP do ciclo</span><div style="display:flex;align-items:baseline;gap:6px"><h2 style="font-size:30px;line-height:1">' + x.total + '</h2><span class="sm">meta 80</span></div><div class="prog"><i style="width:' + Math.min(100, x.total) + '%"></i></div><span class="sm">' + (x.total >= 80 ? 'Meta atingida' : 'Faltam ' + (80 - x.total) + ' para a meta') + '</span></div>' +
-      '<div class="card"><span class="eye">Sequências</span><div style="display:flex;align-items:baseline;gap:6px"><h2 style="font-size:30px;line-height:1">' + q.dias + '</h2><span class="sm">dias seguidos</span></div><span class="sm">' + q.treinos + (q.treinos === 1 ? ' treino do plano' : ' treinos do plano') + '</span></div></div>' +
+      '<div class="card"><span class="eye">Sequências</span><div style="display:flex;align-items:baseline;gap:6px"><h2 style="font-size:30px;line-height:1">' + q.semanas + '</h2><span class="sm">' + (q.semanas === 1 ? 'semana cumprida' : 'semanas cumpridas') + '</span></div><span class="sm">' + q.dias + (q.dias === 1 ? ' dia com treino' : ' dias com treino') + '</span></div></div>' +
       '<div class="card" style="gap:8px"><span class="eye">Escala</span><div class="prog" style="height:10px"><i style="width:' + pct + '%;height:10px;background:#1D1220"></i></div><div class="sm" style="display:flex;justify-content:space-between"><span>Embarque ' + br(estado.escala.embarque) + '</span><span>Desembarque ' + br(estado.escala.desembarque) + '</span></div></div>' +
       painelTeste() + '<div style="display:flex;flex-direction:column;align-items:center;gap:6px">' + (conta() ? '<button class="lnk" data-a="c-sair">Sair da conta</button>' : simular + '<button class="lnk" data-a="zerar">Versão de teste: recomeçar do zero</button>') + '</div></main>' + nav('Hoje');
   };
@@ -996,8 +1025,8 @@ textarea.fld{min-height:64px;resize:vertical}
       '<div class="passo"><span id="lb-r" style="font-size:13px;font-weight:600">' + (it.segundos ? 'Segundos feitos' : 'Repetições feitas') + '</span><div role="group" aria-labelledby="lb-r" style="display:flex;align-items:center;gap:12px"><button class="sq" data-a="passo" data-k="reps" data-n="-1" aria-label="' + (it.segundos ? 'Menos 5 segundos' : 'Menos uma') + '">−</button><span class="num" style="min-width:30px">' + r.reps + (it.segundos ? ' s' : '') + '</span><button class="sq" data-a="passo" data-k="reps" data-n="1" aria-label="' + (it.segundos ? 'Mais 5 segundos' : 'Mais uma') + '">+</button></div></div>' +
       '<div class="gr"><span class="eye">Quantas ainda faria (reserva)</span><div class="esc">' + rirs + '</div>' + (r.rir == null ? '<span class="sm">Marque a reserva: sem ela, a série não conta no esforço nem na regra de carga.</span>' : '') + '</div><div class="gr"><span class="eye">Dor de 0 a 10</span><div class="esc">' + dores + '</div>' +
       (acao === 'reduzir' ? '<div class="aviso amb" role="status">Dor 3 a 4: diminua a carga, a intensidade ou a amplitude, ou troque pelo exercício alternativo, e observe. Se a dor subir, pare.</div>' : '') +
-      (acao === 'parar' ? '<div class="aviso ver" role="alert">Dor 5 a 6: pare este exercício. A Aline é avisada e reavalia.</div>' : '') +
-      (acao === 'pararTreino' ? '<div class="aviso ver" role="alert">Dor 7 ou mais: pare o treino de hoje. A Aline é avisada e vê com você se precisa de avaliação profissional.</div>' : '') + '</div></div>' +
+      (acao === 'parar' ? '<div class="aviso ver" role="alert">Dor 5 a 6: pare este exercício. O registro vai para o painel da Aline, que reavalia.</div>' : '') +
+      (acao === 'pararTreino' ? '<div class="aviso ver" role="alert">Dor 7 ou mais: pare o treino de hoje. O registro vai para o painel da Aline, que vê com você se precisa de avaliação profissional. Se a dor for forte ou vier com outros sinais, procure atendimento (a bordo, a enfermaria).</div>' : '') + '</div></div>' +
       '<div class="pe"><span class="sm" style="text-align:center">' + (circ ? (s.i === ativos.length - 1 ? 'Fim da volta: ' + pl.descansoVolta + ' s de descanso' : 'Sem descanso: siga para o próximo') : 'Descanso depois da série: ' + (it.descanso >= 120 ? (it.descanso / 60) + ' min' : it.descanso + ' s')) + '</span>' + cta(acao === 'pararTreino' ? 'Registrar e encerrar o treino' : acao === 'parar' ? 'Registrar e encerrar o exercício' : 'Registrar série', 'registrar') + '<button class="lnk" style="align-self:center" data-a="pular">Pular este exercício</button>' + (seriesFeitas(s) ? '<button class="lnk" style="align-self:center" data-a="encerrar">Encerrar o treino e salvar o que fiz</button>' : '') + '</div></main>';
   };
   T.fim = function () {
@@ -1008,7 +1037,7 @@ textarea.fld{min-height:64px;resize:vertical}
       '<div style="display:flex;gap:8px">' + p(n.partes.cumprimento, 40, 'Cumprido') + p(n.partes.esforco, 30, 'Esforço') + p(n.partes.registro, 20, 'Registro') + p(n.partes.dor, 10, n.dorMax <= 2 ? 'Sem dor' : 'Dor') + '</div>' +
       '<span class="sm" style="font-size:13px">' + h(s.fim.comentario) + '</span>' +
       '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px"><div class="card"><span class="eye">XP do ciclo</span><h2 style="font-size:30px;line-height:1">' + x.total + '</h2><span class="sm">' + (x.total >= 80 ? 'meta 80 atingida' : (estado.checkins[chaveCiclo()] ? 'meta 80 · check-in já registrado' : 'meta 80 · o check-in vale mais 10')) + '</span></div>' +
-      '<div class="card"><span class="eye">Sequências</span><h2 style="font-size:30px;line-height:1">' + q.dias + '</h2><span class="sm">' + (q.dias === 1 ? 'dia seguido' : 'dias seguidos') + ' · ' + q.treinos + (q.treinos === 1 ? ' treino' : ' treinos') + ' do plano</span></div></div>' +
+      '<div class="card"><span class="eye">Sequências</span><h2 style="font-size:30px;line-height:1">' + q.semanas + '</h2><span class="sm">' + (q.semanas === 1 ? 'semana cumprida' : 'semanas cumpridas') + ' · ' + q.dias + (q.dias === 1 ? ' dia com treino' : ' dias com treino') + '</span></div></div>' +
       '<div class="card" style="gap:8px"><span class="eye">Foto do treino</span>' + (fotoPronta ? '<img src="' + fotoPronta + '" alt="Foto do treino com moldura" style="width:100%;border-radius:12px">' : '<span style="font-size:13px">Monte a foto com a moldura do Radar e a sua frase.</span>') +
       (fotoPronta ? (/iPhone|iPad|iPod/.test(navigator.userAgent) ? '<button class="sec" data-a="foto-compartilhar">Compartilhar ou salvar na galeria</button><span class="sm">Na lista do iPhone: "Salvar Imagem" guarda no app Fotos; para o Instagram, toque em Mais.</span>' : '<div style="display:flex;gap:8px"><button class="sec" style="flex:1" data-a="foto-compartilhar">Compartilhar</button><button class="sec" style="flex:1" data-a="foto-baixar">Salvar na galeria</button></div>') + (estado.avisoFoto ? '<span class="sm" role="status">' + h(estado.avisoFoto) + '</span>' : '') + (/iPhone|iPad|iPod/.test(navigator.userAgent) ? '<span class="sm">Dica: em Mais, toque em Editar e adicione o Instagram aos favoritos (só uma vez); ele passa a aparecer entre os primeiros.</span>' : '') : '') +
       '<button class="sec" data-a="ir" data-r="foto">' + (fotoPronta ? 'Montar outra' : 'Tirar a foto') + '</button><span class="sm">Marque @radardecorrida e ganhe pontos de divulgação.</span></div><div class="pe">' + cta('Voltar ao início', 'ir', 'data-r="hoje"') + '</div></main>';
@@ -1124,7 +1153,7 @@ textarea.fld{min-height:64px;resize:vertical}
     return selo() + '<header class="topo"><span class="eye">Evolução</span><h1>Sua evolução</h1><span class="sub">Desde ' + br(estado.conta.desde || iso()) + '</span></header><main class="corpo">' +
       '<div style="display:flex;gap:8px"><div class="stat"><b>' + H.length + '</b><span>treinos feitos</span></div><div class="stat"><b>' + pct + '%</b><span>do plano cumprido</span></div><div class="stat"><b>0</b><span>etapas vencidas</span></div></div>' +
       alterna('evolucao', 'bordo', 'terra', 'A bordo', 'Em terra') + corpo +
-      '<div class="card" style="gap:6px"><span class="eye">Sequências</span><div style="display:flex;gap:18px"><div><h2 style="font-size:28px;line-height:1">' + q.dias + '</h2><span class="sm">dias seguidos</span></div><div><h2 style="font-size:28px;line-height:1">' + q.treinos + '</h2><span class="sm">treinos do plano</span></div></div></div>' +
+      '<div class="card" style="gap:6px"><span class="eye">Sequências</span><div style="display:flex;gap:18px"><div><h2 style="font-size:28px;line-height:1">' + q.semanas + '</h2><span class="sm">' + (q.semanas === 1 ? 'semana cumprida' : 'semanas cumpridas') + '</span></div><div><h2 style="font-size:28px;line-height:1">' + q.dias + '</h2><span class="sm">' + (q.dias === 1 ? 'dia com treino' : 'dias com treino') + '</span></div></div></div>' +
       '<div class="card" style="gap:6px"><span class="eye">Marcos</span>' + marcos.map(function (m) { return '<div style="display:flex;gap:8px;align-items:center;font-size:13px' + (m[0] ? '' : ';color:#6B5A6E') + '"><span class="box" style="' + (m[0] ? 'background:#7A4E7D;color:#fff' : '') + '">' + (m[0] ? CHECK : '') + '</span>' + m[1] + '</div>'; }).join('') + '</div></main>' + nav('Evolução');
   };
 
@@ -1241,7 +1270,7 @@ textarea.fld{min-height:64px;resize:vertical}
         g.fillStyle = grad; g.fillRect(0, H * 0.55, W, H * 0.45);
         if (f.pers) { g.setLineDash([18, 12]); g.strokeStyle = '#DDB9DD'; g.lineWidth = 5; g.strokeRect(W - 330, H - 640, 270, 330); g.setLineDash([]); g.fillStyle = '#DDB9DD'; g.font = '600 30px sans-serif'; g.textAlign = 'center'; g.fillText('Personagem', W - 195, H - 465); g.font = '24px sans-serif'; g.fillText('(espaço reservado)', W - 195, H - 428); }
         g.textAlign = 'left'; g.fillStyle = '#fff'; g.font = '800 84px Urbanist, sans-serif'; g.fillText(fraseFoto() || 'Tá pago', 60, H - 210);
-        if (f.num && fim) { g.font = '500 38px "Plus Jakarta Sans", sans-serif'; g.fillStyle = '#EFE3EF'; g.fillText('Musculação · ' + fim.minutos + ' min · ' + q.dias + (q.dias === 1 ? ' dia seguido' : ' dias seguidos'), 60, H - 140); }
+        if (f.num && fim) { g.font = '500 38px "Plus Jakarta Sans", sans-serif'; g.fillStyle = '#EFE3EF'; g.fillText('Musculação · ' + fim.minutos + ' min · ' + q.semanas + (q.semanas === 1 ? ' semana cumprida' : ' semanas cumpridas'), 60, H - 140); }
         g.font = '600 34px "Plus Jakarta Sans", sans-serif'; g.fillStyle = '#F2A36F'; g.fillText('@radardecorrida', 60, H - 70);
         if (LOGO) { var lg = new Image(); lg.onload = function () { var lw = 330, lh = lw * lg.height / lg.width; g.fillStyle = 'rgba(29,18,32,0.9)'; g.fillRect(40, 40, lw + 40, lh + 30); g.drawImage(lg, 60, 55, lw, lh); fim0(); }; lg.onerror = fim0; lg.src = LOGO; } else fim0();
       }
@@ -1342,6 +1371,7 @@ textarea.fld{min-height:64px;resize:vertical}
     s.fim = { nota: nota, minutos: Math.max(1, Math.round((Date.now() - (s.inicio || Date.now())) / 60000)), comentario: coment.join(' ') };
     var exs = {};
     ativos.forEach(function (i) { if (!i.registros.length) return; exs[i.cod] = { carga: Math.max.apply(null, i.registros.map(function (g) { return g.carga || 0; })), reps: Math.max.apply(null, i.registros.map(function (g) { return g.reps || 0; })), dor: Math.max.apply(null, i.registros.map(function (g) { return g.dor || 0; })), segundos: i.segundos }; });
+    if (!R.treinoConta(nota)) { estado.sessao = null; if (silencioso) return; estado.avisoHoje = 'Nenhuma série registrada: o treino não conta. Quando treinar, registre pelo menos uma série.'; return ir('hoje'); }
     estado.historico.push({ exs: exs, onde: s.cond.emTerra ? 'terra' : 'bordo', embarque: estado.escala.embarque, data: s.data || iso(), treino: s.treino, modo: s.modo, total: nota.total, letra: nota.letra, partes: nota.partes, series: nota.series, previstas: nota.previstas, dorMax: nota.dorMax, minutos: s.fim.minutos, cond: { operacao: s.cond.operacao, balanco: s.cond.balanco } });
     sinc('treino', estado.historico[estado.historico.length - 1]);
     if (silencioso) { estado.sessao = null; return; }
@@ -1419,6 +1449,7 @@ textarea.fld{min-height:64px;resize:vertical}
       var n = estado.entrada.nasc, d = +n.d, m = +n.m, a = +n.a, dt = new Date(a, m - 1, d);
       if (!d || !m || !a || a < 1900 || dt.getFullYear() !== a || dt.getMonth() !== m - 1 || dt.getDate() !== d || dt > new Date()) { erro = 'Confira a data: dia, mês e ano com 4 números.'; return desenhar(); }
       if (!R.maiorDeIdade(iso(dt), iso())) { estado = novo(); tmpEmail = ''; menor = true; if (conta()) NU.apagarConta(); return ir('menor'); }
+      if (R.idoso(iso(dt), iso())) { estado = novo(); tmpEmail = ''; menor = true; if (conta()) NU.apagarConta(); return ir('idoso'); }
       avancar('termo');
     },
     sair: function () { estado = novo(); menor = false; ir('entrar'); },

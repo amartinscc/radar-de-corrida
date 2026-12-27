@@ -382,13 +382,43 @@ textarea.fld{min-height:96px;resize:vertical}
     return { acao: 'subir', carga: maiores[0] };
   }
 
+
+  /* Sequências (decisão do Leandro, 25/12/2026): o dia de cada treino é do aluno, então nada depende de dia fixo.
+     Semanas cumpridas: semanas seguidas (segunda a domingo) com todos os treinos previstos feitos; cada descanso
+     registrado (balanço extremo, ordem de bordo, dor, turno) diminui em 1 o que a semana pede. A semana em curso só
+     entra quando já foi cumprida. Dias com treino: total de dias diferentes com treino registrado. */
+  function segunda(d) { var x = dia(d), w = (x.getDay() + 6) % 7; x.setDate(x.getDate() - w); return x; }
+  function isoDia(x) { var m = x.getMonth() + 1, d = x.getDate(); return x.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (d < 10 ? '0' : '') + d; }
+  function sequencias(historico, descansos, previstos, hoje) {
+    var h = historico || [], ds = descansos || [], prev = Math.max(1, Number(previstos) || 3), datas = {};
+    h.forEach(function (x) { datas[String(x.data).slice(0, 10)] = 1; });
+    var diasCom = Object.keys(datas).length;
+    if (!h.length) return { semanas: 0, dias: 0, treinos: 0 };
+    function semanaInfo(ini) {
+      var a = isoDia(ini), f = new Date(ini); f.setDate(f.getDate() + 6); var b = isoDia(f);
+      var feitos = h.filter(function (x) { var d = String(x.data).slice(0, 10); return d >= a && d <= b; }).length;
+      var desc = ds.filter(function (x) { var d = String(x.data).slice(0, 10); return d >= a && d <= b; }).length;
+      return { cumprida: feitos > 0 || desc > 0 ? feitos >= Math.max(0, prev - desc) : false };
+    }
+    var primeira = segunda(h.map(function (x) { return String(x.data).slice(0, 10); }).sort()[0]);
+    var ini = segunda(hoje), n = 0;
+    if (!semanaInfo(ini).cumprida) ini.setDate(ini.getDate() - 7);
+    while (ini >= primeira && semanaInfo(ini).cumprida) { n++; ini.setDate(ini.getDate() - 7); }
+    return { semanas: n, dias: diasCom, treinos: h.length };
+  }
+  /* Treino vazio (auditoria 1.19): sem nenhuma série registrada, o treino não conta. */
+  function treinoConta(nota) { return !!nota && nota.series > 0; }
+  /* Idade: 60 anos ou mais = idoso; cadastro sem plano até a liberação do Leandro e da Aline (decisão de 25/12/2026). */
+  function idoso(nascimento, hoje) { return idade(nascimento, hoje) >= 60; }
+
   return {
     NIVEIS: NIVEIS, ROTULO_BALANCO: ROTULO_BALANCO, ROTULO_OPERACAO: ROTULO_OPERACAO,
     idade: idade, maiorDeIdade: maiorDeIdade, prontidao: prontidao, situacao: situacao, diasEntre: diasEntre,
     balancoEfetivo: balancoEfetivo, diaVira: diaVira, permitido: permitido, disponivel: disponivel,
     resolver: resolver, montarTreino: montarTreino, tipoSessao: tipoSessao, reduzir30: reduzir30,
     proximoTreino: proximoTreino, triagem: triagem, fraseValida: fraseValida, planoReentrada: planoReentrada, cargaReentrada: cargaReentrada, acaoDor: acaoDor, acaoSono: acaoSono,
-    ajusteReentrada: ajusteReentrada, notaTreino: notaTreino, xpCiclo: xpCiclo, progressao: progressao
+    ajusteReentrada: ajusteReentrada, notaTreino: notaTreino, xpCiclo: xpCiclo, progressao: progressao,
+    sequencias: sequencias, treinoConta: treinoConta, idoso: idoso
   };
 });
 
