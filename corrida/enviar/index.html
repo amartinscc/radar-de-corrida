@@ -87,7 +87,7 @@ footer a{color:var(--muted)}
       <select id="n"><option value="3">3 pessoas</option><option value="4">4 pessoas</option></select></div>
     <label for="email">Seu e-mail</label>
     <input id="email" type="email" autocomplete="email" placeholder="voce@email.com">
-    <p class="hint">É para esse e-mail que mandamos o vídeo. Ele já vai preenchido no pagamento.</p>
+    <p class="hint" id="email-hint">É para esse e-mail que mandamos o vídeo. Ele já vai preenchido no pagamento.</p>
     <label for="nome">Seu nome</label>
     <input id="nome" autocomplete="name" placeholder="Seu nome completo">
     <label for="zap">WhatsApp (opcional)</label>
@@ -166,7 +166,7 @@ footer a{color:var(--muted)}
   <footer>Radar de Corrida · <a href="https://radardecorrida.com.br">radardecorrida.com.br</a> · @radardecorrida</footer>
 </div>
 <script src="/video/metricas.js?v=20261219p"></script>
-<script src="/video/fluxo.js?v=20261221a"></script>
+<script src="/video/fluxo.js?v=20261227a"></script>
 <script src="/video/avatar.js?v=20261215c"></script>
 <script src="/video/evento.js?v=20261214"></script>
 <script>
@@ -178,6 +178,17 @@ const LINHA = new URLSearchParams(location.search).get("versao") === "linha";
 const CONF_PACE = [];
 let TREINO = false, LIDO = null;
 let tipo = "rua_individual", traj = "atividade", atv = null, mapa = null, acv = null, ACERVO = []; const P = [];
+/* Comprou primeiro (página de venda por prova, 27/12/2026): ?pago=1 vem da página de obrigado da Kiwify. */
+const PAGO = new URLSearchParams(location.search).get("pago") === "1";
+if (PAGO) {
+  document.querySelectorAll("[data-fx-topo]").forEach(e => {
+    if (e.classList.contains("tag")) e.textContent = "Pagamento confirmado ✓";
+    else if (e.tagName === "H1") e.textContent = "Agora monte o seu vídeo.";
+    else e.innerHTML = "Obrigado pela compra! Leva uns 2 minutos: a sua foto, as 3 fotos da prova (se quiser), o seu avatar e o seu resultado. <b style=\"color:var(--ink)\">Use o mesmo e-mail do pagamento.</b>";
+  });
+  const g = document.getElementById("go"); if (g) g.textContent = "Enviar meus dados";
+  const eh = document.getElementById("email-hint"); if (eh) eh.innerHTML = "Use o <b>mesmo e-mail do pagamento</b>: é por ele que encontramos a sua compra e mandamos o vídeo.";
+}
 function seg(id, attr, cb) {
   document.querySelectorAll(`#${id} button`).forEach(b => b.onclick = () => { if (b.disabled) return;
     document.querySelectorAll(`#${id} button`).forEach(x => x.classList.toggle("on", x === b)); cb(b.dataset[attr]); });
@@ -330,7 +341,12 @@ $("prova").addEventListener("input", () => { if (acv && $("prova").value !== acv
 function lkLinha() { const q = new URLSearchParams({ versao: "linha", tipo: tipo.replace("rua_", "") }); const em = $("email").value.trim(); if (em) q.set("email", em); $("lk-linha").href = "/corrida/enviar/?" + q; }
 $("lk-linha").addEventListener("click", lkLinha); $("lk-linha").addEventListener("touchstart", lkLinha, { passive: true });
 fetch("/video/acervo.json", { cache: "no-cache" }).then(r => r.json()).then(j => { ACERVO = j.corridas || [];
-  if (acv && acv.id) acv = ACERVO.find(c => c.id === acv.id) || null; acvPinta(); }).catch(() => {});
+  if (acv && acv.id) acv = ACERVO.find(c => c.id === acv.id) || null;
+  /* prova escolhida na página de venda (guardada antes de ir para a Kiwify) */
+  let pid = ""; try { pid = new URLSearchParams(location.search).get("prova") || localStorage.getItem("radar_prova") || ""; } catch (e) {}
+  if (!acv && pid && !TREINO && !LINHA) { const c = ACERVO.find(x => x.id === pid);
+    if (c) { acv = c; $("prova").value = c.nome.slice(0, 60); if (c.data && !$("data").value) $("data").value = c.data; if (c.cidade && !$("cidade").value) $("cidade").value = c.cidade + (c.uf ? " - " + c.uf : ""); } }
+  acvPinta(); }).catch(() => {});
 RadarFluxo.rascunho({
   estado: () => ({ tipo, traj, atv, mapa, acv, TREINO, LIDO, P: P.slice(0, qtd()) }),
   aplica: (e, c) => {

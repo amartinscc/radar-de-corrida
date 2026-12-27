@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>{{NOME}}: o vídeo da sua corrida no mapa · Radar de Corrida</title>
+<meta name="description" content="O vídeo da sua corrida na {{NOME}}, no mapa oficial da prova, com as suas fotos e o seu tempo. R$ 9,90.">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@700&family=Urbanist:wght@600;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#0C0B0F;--surface:#17141C;--line:#2C2632;--ink:#F4ECF4;--muted:#A99BAB;--hot:#F28A5C}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+.wrap{max-width:520px;margin:0 auto;padding:14px 18px 40px}
+.top{display:flex;justify-content:center}.top img{height:38px}
+.tag{font-size:11px;letter-spacing:2.5px;color:var(--hot);font-weight:700;text-transform:uppercase;margin-top:14px;text-align:center}
+h1{font-family:Urbanist,sans-serif;font-weight:800;font-size:30px;line-height:1.08;margin:6px 0 8px;text-align:center}
+.lead{color:var(--muted);font-size:14.5px;line-height:1.5;margin:0 0 4px;text-align:center}.lead b{color:var(--ink)}
+.btn{display:block;width:100%;border:0;border-radius:999px;padding:17px 12px;background:var(--hot);color:#1D1220;font:800 18px Urbanist,sans-serif;text-align:center;margin-top:12px;text-decoration:none;box-shadow:0 6px 22px rgba(242,138,92,.28)}
+.btn small{display:block;font:600 12px "Plus Jakarta Sans",sans-serif;opacity:.8;margin-top:2px}
+.mini{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5;text-align:center}
+.hero{position:relative;margin:22px auto 6px;width:min(330px,86%);aspect-ratio:9/16;border-radius:22px;overflow:hidden;border:2px solid var(--hot);background:#000}
+.hero video{width:100%;height:100%;object-fit:cover;display:block}
+.eg{font-size:11px;color:var(--muted);letter-spacing:.5px;text-align:center;margin-top:6px}.eg a{color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;margin:18px 0 0}
+.card h2{font-family:Urbanist,sans-serif;font-size:20px;margin:0 0 12px}
+ul.ok{list-style:none;padding:0;margin:0;display:grid;gap:12px}ul.ok li{font-size:14px;line-height:1.45;color:var(--muted);padding-left:30px;position:relative}
+ul.ok li span{position:absolute;left:0;top:-1px;font-size:18px}ul.ok li b{color:var(--ink);display:block;font-size:15px}
+.av{width:100%;height:auto;display:block;margin:12px 0 0;border-radius:12px}
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 0}
+.passos div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center;font-size:12px;line-height:1.35;color:var(--muted)}
+.passos b{display:block;font:800 22px Outfit,sans-serif;color:var(--hot)}.passos i{font-style:normal;color:var(--ink);font-weight:700;display:block}
+footer{text-align:center;color:var(--muted);font-size:11px;line-height:1.6;margin-top:22px}
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(12,11,15,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s}
+.barra.on{transform:none}.barra>div{max-width:520px;margin:0 auto;padding:10px 18px calc(10px + env(safe-area-inset-bottom))}.barra .btn{margin:0;padding:14px;font-size:17px;box-shadow:none}
+body{padding-bottom:80px}
+</style></head><body><div class="wrap">
+<div class="top"><a href="/"><img src="{{LOGO}}" alt="Radar de Corrida"></a></div>
+
+<div class="tag">{{NOME}} · {{DISTS}}</div>
+<h1>{{PERGUNTA}} Sua prova virou vídeo.</h1>
+<p class="lead">Seu avatar no <b>mapa oficial da prova</b>, com <b>3 fotos suas</b> e o seu tempo oficial. Pronto para postar.</p>
+<a class="btn compra" id="b-topo" href="{{CHECKOUT}}" data-plano="individual" data-pos="topo">Comprar vídeo · R$ 9,90<small>Pix ou cartão · você preenche depois</small></a>
+
+<div class="hero"><video id="ex" src="exemplo.mp4" poster="exemplo.jpg" autoplay muted loop playsinline></video></div>
+<div class="eg">Exemplo no mapa da {{NOME}}, com fotos da Aline Martins (<a href="https://www.instagram.com/amartinscc/" target="_blank" rel="noopener">@amartinscc</a>)</div>
+<a class="btn compra" href="{{CHECKOUT}}" data-plano="individual" data-pos="depois-video">Quero o meu vídeo · R$ 9,90</a>
+
+<div class="card"><h2>O que vem no seu vídeo</h2><ul class="ok">
+<li><span>🗺️</span><b>O mapa oficial da {{NOME}}</b>{{LOCAL}}: largada, percurso e chegada.</li>
+<li><span>📸</span><b>3 fotos suas no vídeo</b>Você escolhe três fotos da prova e elas aparecem durante o percurso.</li>
+<li><span>🏃</span><b>Você escolhe o seu avatar</b>Feminino ou masculino, cor da camisa, tom de pele e cabelo.<img class="av" src="/corrida/v/avatares.webp" alt="Exemplos de avatares" loading="lazy"></li>
+<li><span>⏱️</span><b>Seu tempo oficial e a sua chegada</b>Com pace e colocação, do jeito que saiu no resultado.</li>
+<li><span>🎵</span><b>Sem música, de propósito</b>Você posta com o som que quiser. Vertical, 1080×1920.</li>
+</ul></div>
+
+<div class="passos"><div><b>1</b><i>Compre</i>R$ 9,90, Pix ou cartão</div><div><b>2</b><i>Preencha</i>fotos, avatar e tempo, em 2 min</div><div><b>3</b><i>Receba</i>no seu e-mail</div></div>
+
+<a class="btn compra" href="{{CHECKOUT}}" data-plano="individual" data-pos="final">Comprar vídeo · R$ 9,90</a>
+<p class="mini">🔒 Pagamento seguro pela Kiwify. Algum dado saiu errado por falha nossa? A gente corrige e reenvia sem custo.</p>
+
+<footer>Radar de Corrida · radardecorrida.com.br · @radardecorrida<br>Produto independente, sem vínculo com a organização da prova.</footer>
+</div>
+<div class="barra" id="barra"><div><a class="btn compra" href="{{CHECKOUT}}" data-plano="individual" data-pos="barra-fixa">Comprar vídeo · R$ 9,90</a></div></div>
+<script>
+(function(){
+  /* Ao comprar: guarda a prova (o formulário pós-compra já abre com o mapa dela) e leva a origem do anúncio para a Kiwify. */
+  var PROVA="{{ACERVO}}", q=new URLSearchParams(location.search), utm={};
+  ["utm_source","utm_medium","utm_campaign"].forEach(function(k){var v=q.get(k);if(v)utm[k]=v;});
+  try{if(!utm.utm_campaign){var m=JSON.parse(sessionStorage.getItem("radar_utm")||"{}");["utm_source","utm_medium","utm_campaign"].forEach(function(k){if(m[k]&&!utm[k])utm[k]=m[k];});}}catch(e){}
+  var cup=q.get("cupom");
+  document.querySelectorAll("a.compra").forEach(function(a){
+    var u=new URL(a.href);
+    Object.keys(utm).forEach(function(k){if(/^[A-Za-z0-9_.-]{1,60}$/.test(utm[k]))u.searchParams.set(k,utm[k]);});
+    if(cup&&/^[A-Za-z0-9_-]{3,30}$/.test(cup))u.searchParams.set("coupon",cup.toUpperCase());
+    a.href=u.toString();
+    a.addEventListener("click",function(){try{localStorage.setItem("radar_prova",PROVA);}catch(e){}
+      if(window.RadarMetricas)window.RadarMetricas.cap("ida_pagamento",{produto:"corrida",pagina:"venda-prova",prova:PROVA,posicao_botao:a.dataset.pos},true);});
+  });
+  /* o exemplo já abre no mapa da prova, com a 1ª foto (depois repete inteiro) */
+  var ex=document.getElementById("ex");ex.addEventListener("loadedmetadata",function(){if(ex.currentTime<1)ex.currentTime=5;},{once:true});
+  var t=document.getElementById("b-topo"),b=document.getElementById("barra");
+  new IntersectionObserver(function(e){b.classList.toggle("on",!e[0].isIntersecting&&e[0].boundingClientRect.top<0);}).observe(t);
+})();
+</script>
+<script src="/video/metricas.js?v=20261219p"></script>
+</body></html>

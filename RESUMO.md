@@ -413,3 +413,12 @@ Leia este arquivo antes de mexer no radar. Atualize-o sempre que mudar regras, t
 - Todos os index.html de /turmas são o MESMO arquivo, gerado pelo código fora do repositório (build.py da plataforma de turmas; cópia no Drive: "Plataforma de turmas - codigo fase 1 (2026-12-27).zip"). Não editar à mão.
 - Dados no Firebase radardecorrida-app, coleção /turmas/{grupo}, separada da consultoria. Regras publicadas em 27/12/2026 (a parte da consultoria ficou idêntica).
 - noindex, fora do sitemap, Disallow: /turmas/ no robots. Não divulgar.
+
+
+## 27/12/2026 · Página de venda por prova: compra primeiro, preenche depois (Leandro)
+- Diagnóstico do Leandro (confirmado pelo PostHog dos anúncios de 27/12: 79 visitas, ninguém passou do topo): o formulário longo ANTES da compra matava a venda. Novo fluxo: botão de compra direto para a Kiwify, formulário depois.
+- `src/venda_prova.py` + `src/venda_prova.html` geram `corrida/p/<slug>/index.html` (noindex, fora do sitemap): botão "Comprar vídeo · R$ 9,90" no topo, vídeo de exemplo no mapa real da prova (`exemplo.mp4`, começa no 5º segundo), outro botão, explicação curta (mapa oficial, 3 fotos suas, escolha do avatar, tempo oficial, sem música), passos e botão final. Só para provas com mapa no acervo (regra do Leandro).
+- Exemplo: robô com o mapa da prova e as 3 fotos da Aline correndo (Instagram @amartinscc, autorizado pelo Leandro em 27/12/2026); legenda "Exemplo ... com fotos da Aline Martins". Fotos de trabalho fora do repositório.
+- Ao clicar: guarda `radar_prova` (id do acervo) no aparelho e leva utm_* e cupom para a Kiwify (checkout XrkgUgH).
+- Formulário `/corrida/enviar/?tipo=individual&pago=1` (página de obrigado da Kiwify): textos "Pagamento confirmado", botão "Enviar meus dados", prova já escolhida (`radar_prova` ou `?prova=`). `video/fluxo.js` (`enviaPago`): salva os dados e confirma, NUNCA manda pagar de novo; o backend libera quando acha a compra paga do mesmo e-mail (na hora ou pelo webhook). O fluxo antigo continua funcionando.
+- Páginas: /corrida/p/rio-maravilha-seasons/ e /corrida/p/teatro-amazonas/. Nova prova: entrada em PROVAS + exemplo.mp4/jpg + `python3 src/venda_prova.py`.

@@ -48,6 +48,31 @@
     if (sim) { const p = document.getElementById("fx-painel"); if (p) p.classList.add("hide"); }
   }
 
+  /* Modo "comprou primeiro" (?pago=1, página de obrigado da Kiwify): salva os dados e confirma. O backend libera o pedido
+     sozinho quando acha a compra paga com o mesmo e-mail (na hora ou quando o webhook chegar). Nunca manda pagar de novo. */
+  async function enviaPago(o) {
+    const M = window.RadarMetricas;
+    if (M) M.cap("formulario_envio", { produto: /corrida/.test(location.pathname) ? "corrida" : "hyrox", tipo: o.dados && o.dados.tipo, pago_antes: 1 });
+    mostraForm(false);
+    const p = painel(`<div class="fx-ok">⏳</div><h1 style="text-align:center">Enviando os seus dados…</h1><p class="fx-nota">Não feche esta página.</p>`);
+    try {
+      const r = await fetch(o.endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(o.dados) });
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.erro || "Não foi possível salvar.");
+      guardaHist(o.dados, j.id); limpaRascunho();
+      try { localStorage.removeItem("radar_prova"); } catch (e) {}
+      painel(`<div class="fx-ok">✓</div><div class="tag" style="text-align:center">${j.pago ? "Compra encontrada" : "Dados recebidos"}</div>
+        <h1 style="text-align:center">Pronto! Seu vídeo está a caminho.</h1>
+        <div class="card"><p class="sub" style="margin:0">Pedido <b>${esc(j.id)}</b>. ${j.pago ? "Encontramos a sua compra." : "Assim que a Kiwify confirmar o pagamento feito com este e-mail, o vídeo entra na fila sozinho."} O vídeo chega no e-mail <b>${esc(o.dados.email)}</b>.</p></div>
+        ${j.pago ? "" : `<p class="fx-nota">Pagou com outro e-mail? Fale com a gente pelo @radardecorrida que a gente junta a compra com os seus dados. <b>Não precisa pagar de novo.</b></p>`}
+        <p class="fx-nota">${SPAM}</p>`);
+    } catch (x) {
+      painel(`<div class="fx-ok">⚠️</div><h1 style="text-align:center">Não conseguimos enviar agora.</h1><div class="msg err">${esc(x.message)}</div><button class="go" id="fx-de-novo" type="button">Tentar de novo</button><button class="fx-volta" id="fx-volta" type="button">← Voltar ao formulário</button>`)
+        .querySelector("#fx-de-novo").onclick = () => enviaPago(o);
+      document.getElementById("fx-volta").onclick = () => mostraForm(true);
+    }
+  }
+
   /* opções: { endpoint, dados, linhas:[[rotulo, valor]], fotos:[b64], total, cod, extras:[{rotulo, valor, cod}], prazo } */
   /* Rascunho: guarda o que já foi preenchido no próprio aparelho. No Android, abrir a galeria pode fazer o
      navegador recarregar a página; ao voltar, o formulário é refeito com tudo o que a pessoa já tinha colocado. */
@@ -224,6 +249,7 @@
     },
     cupom: () => cupom,
     revisar(o) {
+      if (q.get("pago") === "1") return enviaPago(o);   /* comprou primeiro (página de venda nova, 27/12/2026): só salva os dados, sem pagamento */
       const M = window.RadarMetricas, mp = () => ({ produto: /corrida/.test(location.pathname) ? "corrida" : "hyrox", tipo: o.dados && o.dados.tipo, versao: (o.dados && o.dados.versao) || new URLSearchParams(location.search).get("versao") || undefined, total: o.total, cupom: cupom ? 1 : 0 });
       if (M) M.cap("formulario_envio", mp());
       mostraForm(false);
