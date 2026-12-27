@@ -8,4 +8,5 @@ Disallow: /midia/
 Disallow: /consultoria/
 Disallow: /bruk/
 Disallow: /meu-treino/
+Disallow: /turmas/
 Disallow: /painel/anuncios/

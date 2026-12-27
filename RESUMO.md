@@ -406,3 +406,10 @@ Leia este arquivo antes de mexer no radar. Atualize-o sempre que mudar regras, t
 
 ## 22/12/2026 · Sem prazo nas páginas (decisão do Leandro)
 - Removido o "em até 24 h" de todas as páginas e formulários do vídeo (PT, /en/, /es/, /corrida/, /percurso/, /video/, amigos, fluxo.js). No lugar: "Receba no seu e-mail". A meta interna de entrega segue 24 h (ver src/tarefas/contato-cliente-video.md). Não recolocar prazo nas páginas sem o OK dele.
+
+## /turmas (plataforma de turmas do Radar para academias: Bruk, Zone Fit e próximas) — oculta (noindex), fase 1
+- Publicada em 27/12/2026 com o OK do Leandro. Substitui, quando estrear, o check-in antigo de /bruk (que continua no ar até lá).
+- Endereços: radardecorrida.com.br/turmas/<grupo>/ (aluno, professor e gestor na mesma página; o papel vem do cadastro) e /turmas/aline/ (painel da Aline: semana, relatos, dados das aulas, grupo e equipe). Pastas prontas: bruk, zonefit, teste.
+- Todos os index.html de /turmas são o MESMO arquivo, gerado pelo código fora do repositório (build.py da plataforma de turmas; cópia no Drive: "Plataforma de turmas - codigo fase 1 (2026-12-27).zip"). Não editar à mão.
+- Dados no Firebase radardecorrida-app, coleção /turmas/{grupo}, separada da consultoria. Regras publicadas em 27/12/2026 (a parte da consultoria ficou idêntica).
+- noindex, fora do sitemap, Disallow: /turmas/ no robots. Não divulgar.

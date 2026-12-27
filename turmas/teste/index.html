@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1D1220">
+<title>Turma de corrida · Radar de Corrida</title>
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--fundo:#F6F0F6;--cartao:#fff;--tinta:#1D1220;--apoio:#6B5A6E;--linha:#E7DAE8;--malva:#7A4E7D;--lilas:#DDB9DD;--lilas2:#B28AB1;--suave:#EFE3EF;--quente:#B4501F;--quentef:#FCEDE4;--ok:#1F5C3F;--okf:#E6F4EC;--perigo:#9B1C1C;--perigof:#FBEAEA;--tit:"Urbanist",system-ui,sans-serif;--txt:"Plus Jakarta Sans",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}html,body{margin:0;background:var(--fundo);color:var(--tinta);font:16px/1.45 var(--txt)}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--tit);text-wrap:balance}button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--quente);outline-offset:2px}
+.pg{max-width:520px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+body.largo .pg{max-width:1180px}
+.cab{background:var(--tinta);color:#fff;padding:16px 18px 14px;display:flex;flex-direction:column;gap:10px}
+.cab .lin{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.marca{display:flex;align-items:center;gap:10px}.marca img{height:34px;width:auto;display:block}.marca .x{color:var(--lilas);font:700 16px var(--tit)}
+.marca .grupo{font:800 15px/1.1 var(--tit);letter-spacing:.04em;color:#fff;border:1.5px solid #6B5A6E;border-radius:8px;padding:6px 8px}
+.olho{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--lilas)}
+.cab h1{font-weight:800;font-size:28px;line-height:1.1}
+.sair{background:none;border:1px solid #6B5A6E;color:var(--lilas);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+nav.abas{display:flex;gap:6px;overflow-x:auto;padding:10px 14px 0;background:var(--tinta)}
+nav.abas button{flex:none;background:none;border:0;color:var(--lilas);padding:10px 12px 12px;font:700 15px var(--tit);cursor:pointer;border-bottom:3px solid transparent}
+nav.abas button[aria-current=true]{color:#fff;border-bottom-color:var(--quente)}
+nav.abas .n{display:inline-block;min-width:20px;padding:0 6px;margin-left:6px;border-radius:999px;background:var(--quente);color:#fff;font-size:12px;line-height:20px;text-align:center}
+main{padding:16px 14px 28px;display:flex;flex-direction:column;gap:14px;flex:1}
+.cartao{background:var(--cartao);border:1px solid var(--linha);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.cartao h2{font-size:21px;font-weight:800}.cartao h3{font-size:17px;font-weight:800}
+.dica{font-size:14px;color:var(--apoio)}.peq{font-size:13px;color:var(--apoio)}
+.rot{font-size:14px;font-weight:700;display:block;margin-bottom:4px}
+input[type=text],input[type=email],input[type=password],input[type=tel],input[type=number],input[type=date],input[type=time],textarea,select{width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--lilas2);padding:10px 12px;font-size:16px;background:#fff}
+textarea{min-height:76px;resize:vertical}
+.btn{min-height:52px;border-radius:14px;border:0;background:var(--tinta);color:#fff;font:800 17px var(--tit);cursor:pointer;width:100%;padding:0 16px}
+.btn[disabled]{opacity:.45;cursor:default}
+.btn.claro{background:#fff;color:var(--tinta);border:1.5px solid var(--tinta)}
+.btn.laranja{background:var(--quente)}
+.btn.peq{min-height:40px;font-size:14px;width:auto;border-radius:10px}
+.lnk{background:none;border:0;color:var(--malva);font-weight:700;text-decoration:underline;cursor:pointer;padding:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid #D9C1D9;background:#fff;font-weight:600;font-size:15px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#fff;font-weight:700}
+.onze{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px}.onze .chip{padding:0;min-height:40px;font:800 15px var(--tit)}
+.aviso{border-radius:14px;padding:12px 14px;font-size:14px;display:flex;flex-direction:column;gap:6px}
+.aviso.laranja{background:var(--quentef);border:1px solid #F0C9B3}.aviso.ok{background:var(--okf);border:1px solid #B9DEC8}
+.aviso.perigo{background:var(--perigof);border:1px solid #F1C4C4}.aviso.lilas{background:var(--suave);border:1px solid var(--linha)}
+.aviso b{font-family:var(--tit);font-size:16px}
+.erro{color:var(--perigo);font-weight:600;font-size:14px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--suave);color:var(--malva)}
+.tag.n1{background:#E6F4EC;color:#1F5C3F}.tag.n2{background:#FFF3D6;color:#7A5300}.tag.n3{background:#FCE4DA;color:#8A3410}.tag.sem{background:var(--quentef);color:var(--quente)}
+.lista{display:flex;flex-direction:column}.lista .it{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--linha)}.lista .it:first-child{border-top:0}
+.lista .it .nm{flex:1;display:flex;flex-direction:column}.lista .it .nm b{font-weight:700}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.num{background:var(--suave);border-radius:12px;padding:10px;text-align:center}.num b{display:block;font:800 28px/1 var(--tit)}.num span{font-size:12px;color:var(--apoio);font-weight:600}
+.treino{border-left:4px solid var(--malva);padding:4px 0 4px 12px;display:flex;flex-direction:column;gap:4px}
+.treino p{white-space:pre-wrap}
+.barra{height:10px;border-radius:999px;background:var(--suave);overflow:hidden}.barra i{display:block;height:100%;background:var(--malva)}
+.barra.cheia i{background:var(--quente)}
+.grade{display:grid;gap:14px}
+body.largo .grade.duas{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+table.t{width:100%;border-collapse:collapse;font-size:14px}table.t th{text-align:left;font-size:12px;color:var(--apoio);padding:6px 6px;border-bottom:1px solid var(--linha)}table.t td{padding:8px 6px;border-bottom:1px solid var(--linha);vertical-align:top}
+.rodape{padding:0 16px 20px;font-size:12px;color:var(--apoio);text-align:center}.rodape.cuidado{font-size:13px;font-weight:600;color:var(--tinta);padding-bottom:8px}
+.campo{display:flex;flex-direction:column;gap:2px}
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.linha{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.esp{flex:1}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px}.check input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--malva)}
+.vazio{color:var(--apoio);font-size:14px;padding:6px 0}
+svg.graf{width:100%;height:auto;display:block}
+.demo{background:var(--quente);color:#fff;text-align:center;font-size:12px;font-weight:700;padding:4px}
+</style>
+</head>
+<body>
+<div class="pg">
+<div id="faixa-demo"></div>
+<header class="cab" id="cab">
+  <div class="lin">
+    <div class="marca"><img src="/bruk/img/logo-radar.png" alt="Radar de Corrida" width="94" height="34"><span class="x" aria-hidden="true">×</span><span class="grupo" id="nome-grupo">Turma</span></div>
+    <button class="sair" id="sair" hidden>Sair</button>
+  </div>
+  <div><div class="olho" id="olho">Turma de corrida</div><h1 id="titulo">Bem-vindo</h1></div>
+</header>
+<nav class="abas" id="abas" hidden></nav>
+<main id="tela"><div class="cartao"><p class="dica">Abrindo…</p></div></main>
+<p class="rodape cuidado">Dor no peito, tontura forte ou falta de ar fora do normal: pare e procure atendimento.</p>
+<p class="rodape">Radar de Corrida · Programa de treino criado por Aline Martins (CREF). A academia responde pelos alunos e pelas aulas. <a href="/privacidade/">Privacidade</a></p>
+</div>
+<script>
+'use strict';
+// ---------- Configuração ----------
+const FIREBASE_CONFIG = {
+  apiKey: 'AIzaSyBLq9SfgvOuUwmLkrMwkg8az8JYXvJvge4',
+  authDomain: 'radardecorrida-app.firebaseapp.com',
+  projectId: 'radardecorrida-app',
+};
+const SDK = window.FIREBASE_SDK_BASE || 'https://www.gstatic.com/firebasejs/10.14.1/';
+const GRUPOS_INFO = {
+  bruk: { nome: 'Bruk Barra', fuso: 'America/Sao_Paulo' },
+  zonefit: { nome: 'Zone Fit', fuso: 'Africa/Luanda' },
+  teste: { nome: 'Turma de teste', fuso: 'America/Sao_Paulo' },
+};
+const NIVEIS = ['N1', 'N2', 'N3'];
+const NOME_NIVEL = { N1: 'Nível 1', N2: 'Nível 2', N3: 'Nível 3' };
+const LOCAIS = ['Joelho', 'Tornozelo ou pé', 'Panturrilha', 'Coxa', 'Quadril', 'Costas', 'Peito ou falta de ar', 'Tontura', 'Outro'];
+const PERGUNTAS_PADRAO = [
+  { id: 'completo', texto: 'Fez o treino completo?', tipo: 'simnao' },
+  { id: 'esforco', texto: 'Esforço do treino (0 a 10)', tipo: 'escala' },
+];
+const H12 = 12 * 3600e3;
+
+const params = new URLSearchParams(location.search);
+const partes = location.pathname.split('/').filter(Boolean);
+const iT = partes.indexOf('turmas');
+const MODO_ALINE = partes[iT + 1] === 'aline' || params.get('modo') === 'aline';
+const GRUPO = MODO_ALINE ? null : (params.get('g') || partes[iT + 1] || 'teste').toLowerCase();
+const EMU = params.get('emu') === '1';
+
+// ---------- Utilidades ----------
+const $ = (id) => document.getElementById(id);
+const tela = $('tela');
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function h(html) { tela.innerHTML = html; }
+function fuso() { return (S.turma && S.turma.fuso) || (GRUPOS_INFO[S.g] || {}).fuso || 'America/Sao_Paulo'; }
+function agoraMs() { return Date.now() + (S.desvio || 0); }
+function dataLocal(ms, tz) { return new Intl.DateTimeFormat('en-CA', { timeZone: tz || fuso(), year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(ms)); }
+function hoje() { return dataLocal(agoraMs()); }
+function fmtData(d) { const [a, m, dd] = d.split('-').map(Number); const dt = new Date(Date.UTC(a, m - 1, dd, 12)); return dt.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }); }
+function fmtCurta(d) { const [a, m, dd] = d.split('-'); return `${dd}/${m}`; }
+function ms(ts) { return ts ? (ts.toMillis ? ts.toMillis() : (ts.seconds ? ts.seconds * 1000 : +new Date(ts))) : 0; }
+function fmtHora(ts) { const t = ms(ts); return t ? new Date(t).toLocaleString('pt-BR', { timeZone: fuso(), day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : ''; }
+function tagNivel(n) { return n ? `<span class="tag ${n.toLowerCase()}">${NOME_NIVEL[n] || n}</span>` : '<span class="tag sem">Sem nível</span>'; }
+function msg(t) { const p = document.createElement('div'); p.className = 'aviso ok'; p.textContent = t; tela.prepend(p); setTimeout(() => p.remove(), 4000); window.scrollTo(0, 0); }
+function erroTexto(e) {
+  const c = (e && e.code) || '';
+  if (c.includes('wrong-password') || c.includes('invalid-credential') || c.includes('user-not-found')) return 'E-mail ou senha não conferem.';
+  if (c.includes('email-already-in-use')) return 'Este e-mail já tem conta. Use "Entrar".';
+  if (c.includes('weak-password')) return 'A senha precisa de pelo menos 6 caracteres.';
+  if (c.includes('invalid-email')) return 'Confira o e-mail.';
+  if (c.includes('permission-denied')) return 'Ação não permitida agora.';
+  if (c.includes('network')) return 'Sem conexão. Tente de novo.';
+  return 'Não deu certo. Tente de novo.';
+}
+function aulaAberta(a) { if (!a) return false; if (a.aberta === true) return true; if (a.aberta === false) return false; const t = agoraMs(); return t >= ms(a.abreEm) && t <= ms(a.fechaEm); }
+function bloqueado(m) { return !!(m && m.relatoAberto && m.relatoEm && agoraMs() >= ms(m.relatoEm) + H12); }
+function nomeCurto(m) { return m ? (m.nome || m.email || '').trim() : ''; }
+
+function carregar(src) { return new Promise((ok, falha) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = falha; document.head.appendChild(s); }); }
+
+// ---------- Estado ----------
+const S = { g: GRUPO, user: null, membro: null, turma: null, equipe: false, aba: null, desvio: 0, membros: {}, cancelar: [] };
+let auth, db, FV;
+
+async function iniciar() {
+  $('nome-grupo').textContent = MODO_ALINE ? 'Aline' : ((GRUPOS_INFO[S.g] || {}).nome || S.g);
+  if (MODO_ALINE) { document.body.classList.add('largo'); $('olho').textContent = 'Painel da Aline · Plataforma de turmas'; }
+  await carregar(SDK + 'firebase-app-compat.js');
+  await Promise.all([carregar(SDK + 'firebase-auth-compat.js'), carregar(SDK + 'firebase-firestore-compat.js')]);
+  firebase.initializeApp(FIREBASE_CONFIG);
+  auth = firebase.auth(); db = firebase.firestore(); FV = firebase.firestore.FieldValue;
+  if (EMU) {
+    auth.useEmulator('http://127.0.0.1:9099', { disableWarnings: true });
+    db.useEmulator('127.0.0.1', 8080);
+    $('faixa-demo').innerHTML = '<div class="demo">Ambiente de teste</div>';
+    const d = params.get('desvioh'); if (d) S.desvio = Number(d) * 3600e3;
+  }
+  $('sair').onclick = () => auth.signOut();
+  auth.onAuthStateChanged(entrou);
+}
+
+async function entrou(user) {
+  S.cancelar.forEach((f) => f()); S.cancelar = [];
+  S.user = user; S.membro = null; S.turma = null; S.equipe = false; S.aba = null;
+  $('abas').hidden = true; $('sair').hidden = !user;
+  if (!user) return telaLogin();
+  try { S.equipe = (await db.doc('equipe/' + user.uid).get()).exists; } catch (e) { S.equipe = false; }
+  if (MODO_ALINE) {
+    if (!S.equipe) { $('titulo').textContent = 'Sem acesso'; return h('<div class="cartao"><p>Este painel é só da Aline.</p></div>'); }
+    return Aline.iniciar();
+  }
+  await carregarMembro();
+}
+
+async function carregarMembro() {
+  const ref = db.doc(`turmas/${S.g}/membros/${S.user.uid}`);
+  let snap = await ref.get().catch(() => null);
+  if (!snap || !snap.exists) {
+    // Convite de professor ou gestor?
+    const conv = await db.doc(`turmas/${S.g}/convites/${S.user.email}`).get().catch(() => null);
+    if (conv && conv.exists) {
+      if (!S.user.emailVerified) return telaVerificar();
+      const pend = JSON.parse(localStorage.getItem('turmas-cadastro') || '{}');
+      await ref.set({ papel: conv.data().papel, status: 'ativo', email: S.user.email, nome: pend.nome || S.user.displayName || S.user.email, whatsapp: pend.whatsapp || '', aceitouTermos: true, criadoEm: FV.serverTimestamp() });
+      snap = await ref.get();
+    } else if (S.equipe) {
+      // A Aline sem cadastro na turma usa a visão de professora.
+      S.membro = { papel: 'professor', status: 'ativo', nome: 'Aline Martins', aline: true };
+      return montar();
+    } else {
+      const pend = JSON.parse(localStorage.getItem('turmas-cadastro') || 'null');
+      if (pend && pend.email === S.user.email) {
+        await criarAluno(pend);
+        snap = await ref.get();
+      } else return telaEntrarNaTurma();
+    }
+  }
+  S.cancelar.push(ref.onSnapshot((s) => { if (!s.exists) return; const antes = S.membro; S.membro = s.data({ serverTimestamps: 'estimate' }); if (!antes || antes.status !== S.membro.status || antes.nivel !== S.membro.nivel || antes.relatoAberto !== S.membro.relatoAberto) montar(); }));
+}
+
+async function criarAluno(d) {
+  await db.doc(`turmas/${S.g}/membros/${S.user.uid}`).set({ papel: 'aluno', status: 'pendente', email: S.user.email, nome: d.nome, whatsapp: d.whatsapp || '', aceitouTermos: true, criadoEm: FV.serverTimestamp() });
+  localStorage.removeItem('turmas-cadastro');
+}
+
+// ---------- Login e cadastro ----------
+const TERMO = 'Li e aceito os termos e a <a href="/privacidade/" target="_blank">política de privacidade</a>. Autorizo o uso dos meus dados de treino pela academia, pelos professores da turma e pela criadora do programa, só para acompanhar o meu treino.';
+function telaLogin(modo) {
+  $('titulo').textContent = modo === 'criar' ? 'Criar conta' : 'Entrar';
+  h(`<div class="cartao">
+    <div class="chips"><button class="chip" aria-pressed="${modo !== 'criar'}" id="m-entrar">Já tenho conta</button><button class="chip" aria-pressed="${modo === 'criar'}" id="m-criar">Primeira vez</button></div>
+    ${modo === 'criar' ? `
+      <div class="dupla"><label class="campo"><span class="rot">Nome</span><input type="text" id="c-nome" autocomplete="given-name"></label><label class="campo"><span class="rot">Sobrenome</span><input type="text" id="c-sobre" autocomplete="family-name"></label></div>
+      <label class="campo"><span class="rot">WhatsApp</span><input type="tel" id="c-zap" autocomplete="tel" placeholder="(21) 99999-9999"></label>` : ''}
+    <label class="campo"><span class="rot">E-mail</span><input type="email" id="c-email" autocomplete="email"></label>
+    <label class="campo"><span class="rot">Senha</span><input type="password" id="c-senha" autocomplete="${modo === 'criar' ? 'new-password' : 'current-password'}"></label>
+    ${modo === 'criar' ? `<label class="check"><input type="checkbox" id="c-termo"><span>${TERMO}</span></label>` : ''}
+    <p class="erro" id="c-erro" role="alert"></p>
+    <button class="btn" id="c-ok">${modo === 'criar' ? 'Criar conta' : 'Entrar'}</button>
+    ${modo === 'criar' ? '<p class="peq">Depois do cadastro, a academia confirma a sua entrada na turma.</p>' : '<button class="lnk" id="c-esqueci">Esqueci a senha</button>'}
+  </div>`);
+  $('m-entrar').onclick = () => telaLogin('entrar'); $('m-criar').onclick = () => telaLogin('criar');
+  if ($('c-esqueci')) $('c-esqueci').onclick = async () => { const e = $('c-email').value.trim(); if (!e) return ($('c-erro').textContent = 'Digite o e-mail primeiro.'); await auth.sendPasswordResetEmail(e).catch(() => {}); $('c-erro').textContent = 'Se o e-mail tiver conta, enviamos um link para criar uma senha nova.'; };
+  $('c-ok').onclick = async () => {
+    const email = $('c-email').value.trim(), senha = $('c-senha').value; const er = $('c-erro'); er.textContent = '';
+    const b = $('c-ok'); b.disabled = true;
+    try {
+      if (modo === 'criar') {
+        const nome = ($('c-nome').value.trim() + ' ' + $('c-sobre').value.trim()).trim(), whatsapp = $('c-zap').value.trim();
+        if (!$('c-nome').value.trim() || !$('c-sobre').value.trim()) throw { msg: 'Preencha nome e sobrenome.' };
+        if (!$('c-termo').checked) throw { msg: 'Para entrar na turma, aceite os termos.' };
+        localStorage.setItem('turmas-cadastro', JSON.stringify({ email, nome, whatsapp }));
+        const cred = await auth.createUserWithEmailAndPassword(email, senha);
+        await cred.user.updateProfile({ displayName: nome }).catch(() => {});
+        await cred.user.sendEmailVerification().catch(() => {});
+      } else await auth.signInWithEmailAndPassword(email, senha);
+    } catch (e) { er.textContent = e.msg || erroTexto(e); b.disabled = false; }
+  };
+}
+
+function telaVerificar() {
+  $('titulo').textContent = 'Confirme o e-mail';
+  h(`<div class="cartao"><p>Você foi convidado para a equipe desta turma. Enviamos um link para <b>${esc(S.user.email)}</b>. Abra o link e depois toque em "Já confirmei".</p>
+    <button class="btn" id="v-ok">Já confirmei</button><button class="btn claro" id="v-reenviar">Enviar o link de novo</button></div>`);
+  $('v-ok').onclick = async () => { await S.user.reload(); await S.user.getIdToken(true); carregarMembro(); };
+  $('v-reenviar').onclick = async () => { await S.user.sendEmailVerification().catch(() => {}); msg('Link enviado.'); };
+}
+
+function telaEntrarNaTurma() {
+  $('titulo').textContent = 'Entrar na turma';
+  h(`<div class="cartao"><p>Você já tem conta no Radar, mas ainda não está nesta turma.</p>
+    <label class="campo"><span class="rot">Nome e sobrenome</span><input type="text" id="t-nome" value="${esc(S.user.displayName || '')}"></label>
+    <label class="campo"><span class="rot">WhatsApp</span><input type="tel" id="t-zap"></label>
+    <label class="check"><input type="checkbox" id="t-termo"><span>${TERMO}</span></label>
+    <p class="erro" id="t-erro"></p><button class="btn" id="t-ok">Pedir entrada na turma</button></div>`);
+  $('t-ok').onclick = async () => {
+    if (!$('t-termo').checked) return ($('t-erro').textContent = 'Para entrar na turma, aceite os termos.');
+    if (!$('t-nome').value.trim()) return ($('t-erro').textContent = 'Preencha o nome.');
+    try { await criarAluno({ nome: $('t-nome').value.trim(), whatsapp: $('t-zap').value.trim() }); carregarMembro(); } catch (e) { $('t-erro').textContent = erroTexto(e); }
+  };
+}
+
+// ---------- Montagem por papel ----------
+function abas(lista) {
+  const n = $('abas'); n.hidden = false;
+  if (!S.aba || !lista.find((a) => a.id === S.aba)) S.aba = lista[0].id;
+  n.innerHTML = lista.map((a) => `<button data-a="${a.id}" aria-current="${a.id === S.aba}">${a.nome}${a.n ? `<span class="n">${a.n}</span>` : ''}</button>`).join('');
+  n.querySelectorAll('button').forEach((b) => (b.onclick = () => { S.aba = b.dataset.a; MODO_ALINE ? Aline.montar() : montar(); }));
+}
+
+async function montar() {
+  const m = S.membro; if (!m) return;
+  if (!S.turma) { const t = await db.doc('turmas/' + S.g).get().catch(() => null); S.turma = t && t.exists ? t.data() : {}; }
+  if (S.turma.nome) $('nome-grupo').textContent = S.turma.nome;
+  if (m.papel === 'aluno') return Aluno.montar();
+  if (m.status !== 'ativo') { $('titulo').textContent = 'Acesso desativado'; return h('<div class="cartao"><p>Seu acesso a esta turma está desativado. Fale com a academia.</p></div>'); }
+  await carregarMembros();
+  if (m.papel === 'gestor') { document.body.classList.add('largo'); return Gestor.montar(); }
+  return Professor.montar();
+}
+
+async function carregarMembros() {
+  const q = await db.collection(`turmas/${S.g}/membros`).get();
+  S.membros = {}; q.forEach((d) => (S.membros[d.id] = { id: d.id, ...d.data() }));
+}
+async function relatosAbertos() {
+  const q = await db.collection(`turmas/${S.g}/relatos`).orderBy('criadoEm', 'desc').limit(60).get();
+  return q.docs.map((d) => ({ id: d.id, ...d.data() }));
+}
+async function aulaDoDia(data) { const s = await db.doc(`turmas/${S.g}/aulas/${data}`).get(); return s.exists ? { id: s.id, ...s.data() } : null; }
+async function proximaAula(aPartir) {
+  const q = await db.collection(`turmas/${S.g}/aulas`).where(firebase.firestore.FieldPath.documentId(), '>=', aPartir).orderBy(firebase.firestore.FieldPath.documentId()).limit(1).get();
+  return q.empty ? null : { id: q.docs[0].id, ...q.docs[0].data() };
+}
+async function aulasPassadas(ate, n) {
+  const q = await db.collection(`turmas/${S.g}/aulas`).where('data', '<=', ate).orderBy('data', 'desc').limit(n || 12).get();
+  return q.docs.map((d) => ({ id: d.id, ...d.data() }));
+}
+
+function cartaoTreino(aula, nivel) {
+  const t = aula && aula.treinos && aula.treinos[nivel];
+  if (!t) return `<div class="treino"><b>${NOME_NIVEL[nivel]}</b><p class="dica">Treino ainda não publicado.</p></div>`;
+  return `<div class="treino"><b>${NOME_NIVEL[nivel]} · ${esc(t.titulo || '')}</b>${t.descricao ? `<p>${esc(t.descricao)}</p>` : ''}</div>`;
+}
+
+// ---------- Aluno ----------
+const Aluno = {
+  async montar() {
+    const m = S.membro;
+    $('titulo').textContent = 'Olá, ' + esc(nomeCurto(m).split(' ')[0]);
+    if (m.status === 'pendente') { $('abas').hidden = true; return h(`<div class="cartao"><h2>Cadastro enviado</h2><p>A academia vai confirmar a sua entrada na turma. Quando confirmar, esta tela muda sozinha.</p></div>`); }
+    if (m.status !== 'ativo') { $('abas').hidden = true; return h('<div class="cartao"><p>Seu acesso a esta turma está desativado. Fale com a academia.</p></div>'); }
+    abas([{ id: 'hoje', nome: 'Aula' }, { id: 'evolucao', nome: 'Minha evolução' }]);
+    if (S.aba === 'evolucao') return this.evolucao();
+    return this.hoje();
+  },
+  async hoje() {
+    const m = S.membro, d = hoje();
+    h('<div class="cartao"><p class="dica">Carregando a aula…</p></div>');
+    if (!m.nivel) return h(`<div class="cartao"><h2>Quase lá</h2><p>Seu cadastro foi aprovado. O professor vai definir o seu nível antes da primeira aula.</p></div>`);
+    if (bloqueado(m)) return h(`<div class="cartao"><h2>Fale com o professor</h2><p>Você relatou um desconforto no último treino. Antes da próxima aula, converse com o professor da turma.</p><p class="peq">A aula é liberada assim que a equipe da academia confirmar que viu o seu relato.</p></div>`);
+    let aula = await aulaDoDia(d);
+    if (!aula) {
+      const prox = await proximaAula(d);
+      return h(`<div class="cartao"><h2>Hoje não tem aula</h2>${prox ? `<p>Próxima aula: <b>${fmtData(prox.id)}</b></p>${cartaoTreino(prox, m.nivel)}` : '<p class="dica">A próxima aula ainda não foi publicada.</p>'}</div>`);
+    }
+    const ref = db.doc(`turmas/${S.g}/aulas/${d}`);
+    const [pres, co, conf] = await Promise.all([
+      ref.collection('presencas').doc(S.user.uid).get(),
+      ref.collection('checkouts').doc(S.user.uid).get(),
+      ref.collection('presencas').where('nivel', '==', m.nivel).get(),
+    ]);
+    const aberta = aulaAberta(aula);
+    let corpo = `<div class="cartao"><div class="linha"><span class="olho" style="color:var(--malva)">${fmtData(d)}</span><span class="esp"></span>${tagNivel(m.nivel)}</div>${cartaoTreino(aula, m.nivel)}</div>`;
+    if (!pres.exists) {
+      corpo += `<div class="cartao"><h2>Vai participar da aula de hoje?</h2>
+        ${aberta ? '<button class="btn laranja" id="vou">Vou participar</button>' : '<p class="dica">O check-in abre perto do horário da aula ou quando o professor liberar.</p>'}
+        <p class="peq">Confirmados no ${NOME_NIVEL[m.nivel]}: <b>${conf.size}</b></p></div>`;
+    } else if (!co.exists) {
+      corpo += `<div class="aviso ok"><b>Presença confirmada</b><span>Confirmados no ${NOME_NIVEL[m.nivel]}: ${conf.size}. Depois do treino, faça o check-out.</span></div>`;
+      corpo += this.formCheckout(aula);
+    } else {
+      corpo += `<div class="aviso ok"><b>Check-out feito</b><span>Obrigado! Seus dados de hoje já estão na sua evolução.</span></div>`;
+    }
+    h(corpo);
+    if ($('vou')) $('vou').onclick = async () => {
+      $('vou').disabled = true;
+      try { await ref.collection('presencas').doc(S.user.uid).set({ uid: S.user.uid, nivel: m.nivel, criadoEm: FV.serverTimestamp() }); this.hoje(); }
+      catch (e) { $('vou').disabled = false; msg(erroTexto(e)); }
+    };
+    if ($('co-ok')) this.ligarCheckout(aula, ref);
+  },
+  perguntas(aula) { const t = aula.treinos && aula.treinos[S.membro.nivel]; return (t && t.perguntas && t.perguntas.length) ? t.perguntas : PERGUNTAS_PADRAO; },
+  formCheckout(aula) {
+    const ps = this.perguntas(aula);
+    return `<div class="cartao" id="co"><h2>Check-out</h2>
+      ${ps.map((p) => `<div class="campo" data-p="${esc(p.id)}" data-tipo="${p.tipo}"><span class="rot">${esc(p.texto)}${p.unidade ? ` (${esc(p.unidade)})` : ''}</span>${this.campo(p)}</div>`).join('')}
+      <div class="campo"><span class="rot">Sentiu algum desconforto no treino?</span><div class="chips" id="desc"><button class="chip" data-v="nao" aria-pressed="false">Não</button><button class="chip" data-v="sim" aria-pressed="false">Sim</button></div></div>
+      <div id="desc-sim" hidden class="grade">
+        <div class="aviso perigo"><b>Cuide-se</b><span>Dor no peito, tontura forte ou falta de ar fora do normal: pare e procure atendimento. Seu professor e a academia vão receber o seu relato.</span></div>
+        <label class="campo"><span class="rot">Onde?</span><select id="desc-local"><option value="">Escolha</option>${LOCAIS.map((l) => `<option>${l}</option>`).join('')}</select></label>
+        <label class="campo"><span class="rot">Conte como foi</span><textarea id="desc-txt" maxlength="600"></textarea></label>
+      </div>
+      <label class="campo"><span class="rot">Recado para o professor (opcional)</span><textarea id="co-recado" maxlength="600"></textarea></label>
+      <p class="erro" id="co-erro"></p><button class="btn" id="co-ok">Enviar check-out</button></div>`;
+  },
+  campo(p) {
+    if (p.tipo === 'simnao') return `<div class="chips">${['Sim', 'Não'].map((v) => `<button class="chip" data-v="${v}" aria-pressed="false">${v}</button>`).join('')}</div>`;
+    if (p.tipo === 'escala') return `<div class="onze">${Array.from({ length: 11 }, (_, i) => `<button class="chip" data-v="${i}" aria-pressed="false">${i}</button>`).join('')}</div>`;
+    if (p.tipo === 'numero') return `<input type="number" inputmode="decimal" step="any">`;
+    if (p.tipo === 'tempo') return `<input type="text" inputmode="numeric" placeholder="mm:ss">`;
+    return `<input type="text">`;
+  },
+  ligarCheckout(aula, ref) {
+    const co = $('co');
+    co.querySelectorAll('.chips,.onze').forEach((g) => g.addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; g.querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', x === b)); if (g.id === 'desc') $('desc-sim').hidden = b.dataset.v !== 'sim'; }));
+    $('co-ok').onclick = async () => {
+      const er = $('co-erro'); er.textContent = '';
+      const resp = {};
+      co.querySelectorAll('[data-p]').forEach((c) => { const sel = c.querySelector('[aria-pressed=true]'); const inp = c.querySelector('input'); let v = sel ? sel.dataset.v : (inp ? inp.value.trim() : ''); if (c.dataset.tipo === 'escala' && v !== '') v = Number(v); if (c.dataset.tipo === 'numero' && v !== '') v = Number(String(v).replace(',', '.')); if (v !== '') resp[c.dataset.p] = v; });
+      const d = co.querySelector('#desc [aria-pressed=true]');
+      if (!d) return (er.textContent = 'Responda se sentiu algum desconforto.');
+      const sim = d.dataset.v === 'sim', local = $('desc-local').value, txt = $('desc-txt').value.trim();
+      if (sim && !local) return (er.textContent = 'Diga onde sentiu o desconforto.');
+      const b = $('co-ok'); b.disabled = true;
+      const lote = db.batch(), uid = S.user.uid, m = S.membro;
+      lote.set(ref.collection('checkouts').doc(uid), { uid, grupo: S.g, data: aula.id, nivel: m.nivel, respostas: resp, rotulos: Object.fromEntries(this.perguntas(aula).map((p) => [p.id, p.texto + (p.unidade ? ' (' + p.unidade + ')' : '')])), recado: $('co-recado').value.trim(), desconforto: sim, local: sim ? local : '', criadoEm: FV.serverTimestamp() });
+      if (sim) {
+        const rr = db.collection(`turmas/${S.g}/relatos`).doc();
+        lote.set(rr, { uid, nome: nomeCurto(m), nivel: m.nivel, grupo: S.g, data: aula.id, local, texto: txt, cienciaProfessor: null, cienciaGestor: null, criadoEm: FV.serverTimestamp() });
+        lote.update(db.doc(`turmas/${S.g}/membros/${uid}`), { relatoAberto: rr.id, relatoEm: FV.serverTimestamp() });
+      }
+      try { await lote.commit(); this.hoje(); } catch (e) { b.disabled = false; er.textContent = erroTexto(e); }
+    };
+  },
+  async evolucao() {
+    h('<div class="cartao"><p class="dica">Carregando…</p></div>');
+    const aulas = (await aulasPassadas(hoje(), 16)).reverse();
+    const uid = S.user.uid;
+    const dados = await Promise.all(aulas.map(async (a) => { const r = db.doc(`turmas/${S.g}/aulas/${a.id}`); const [p, c] = await Promise.all([r.collection('presencas').doc(uid).get(), r.collection('checkouts').doc(uid).get()]); return { a, p: p.exists, c: c.exists ? c.data() : null }; }));
+    const feitas = dados.filter((x) => x.p).length;
+    const esf = dados.filter((x) => x.c && typeof x.c.respostas.esforco === 'number').map((x) => ({ d: x.a.id, v: x.c.respostas.esforco }));
+    h(`<div class="cartao"><h2>Minha evolução</h2><div class="trio"><div class="num"><b>${feitas}</b><span>aulas feitas</span></div><div class="num"><b>${aulas.length}</b><span>aulas no período</span></div><div class="num"><b>${aulas.length ? Math.round(100 * feitas / aulas.length) : 0}%</b><span>frequência</span></div></div>
+      <p class="peq">Painel com os seus próprios registros. Não é acompanhamento individual: dúvidas, com o professor da turma.</p></div>
+      <div class="cartao"><h3>Esforço por aula (0 a 10)</h3>${grafico(esf)}</div>
+      <div class="cartao"><h3>Últimas aulas</h3><div class="lista">${dados.slice().reverse().map((x) => `<div class="it"><div class="nm"><b>${fmtCurta(x.a.id)} · ${esc((x.a.treinos && x.a.treinos[S.membro.nivel] && x.a.treinos[S.membro.nivel].titulo) || 'Aula')}</b><span class="peq">${x.c ? resumoResp(x.c.respostas, x.c.rotulos) : (x.p ? 'Presença sem check-out' : 'Não participou')}</span></div>${x.c && x.c.desconforto ? '<span class="tag sem">Relato</span>' : ''}</div>`).join('') || '<p class="vazio">Ainda sem aulas.</p>'}</div></div>`);
+  },
+};
+const ROT_CURTO = { completo: 'Completo', esforco: 'Esforço' };
+function resumoResp(r, rot) { return Object.entries(r || {}).map(([k, v]) => `${esc(ROT_CURTO[k] || ((rot || {})[k] || k).replace(/\s*\(0 a 10\)/, ''))}: ${esc(v)}`).join(' · ') || 'Check-out feito'; }
+function grafico(pts) {
+  if (!pts.length) return '<p class="vazio">Aparece depois dos primeiros check-outs.</p>';
+  const W = 320, H = 120, pad = 22, n = pts.length, x = (i) => pad + (n === 1 ? (W - 2 * pad) / 2 : i * (W - 2 * pad) / (n - 1)), y = (v) => H - pad - v * (H - 2 * pad) / 10;
+  return `<svg class="graf" viewBox="0 0 ${W} ${H}" role="img" aria-label="Esforço por aula"><line x1="${pad}" x2="${W - pad}" y1="${y(0)}" y2="${y(0)}" stroke="#E7DAE8"/><line x1="${pad}" x2="${W - pad}" y1="${y(10)}" y2="${y(10)}" stroke="#E7DAE8"/>
+    <polyline fill="none" stroke="#7A4E7D" stroke-width="2.5" points="${pts.map((p, i) => `${x(i)},${y(p.v)}`).join(' ')}"/>
+    ${pts.map((p, i) => `<circle cx="${x(i)}" cy="${y(p.v)}" r="4" fill="#B4501F"/><text x="${x(i)}" y="${H - 4}" font-size="9" text-anchor="middle" fill="#6B5A6E">${fmtCurta(p.d)}</text><text x="${x(i)}" y="${y(p.v) - 8}" font-size="10" text-anchor="middle" fill="#1D1220" font-weight="700">${p.v}</text>`).join('')}</svg>`;
+}
+
+// ---------- Componentes de professor e gestor ----------
+const Equipe = {
+  async aula(papel) {
+    h('<div class="cartao"><p class="dica">Carregando…</p></div>');
+    let d = S.dataAula || hoje();
+    let aula = await aulaDoDia(d);
+    if (!aula && !S.dataAula) { const p = await proximaAula(d); if (p) { aula = p; d = p.id; } }
+    const relatos = await relatosAbertos();
+    const pend = relatos.filter((r) => pendenteDe(r, papel));
+    if (!aula) return h(`${avisoRelatos(pend)}<div class="cartao"><h2>Sem aula publicada</h2><p class="dica">A próxima aula aparece aqui quando a Aline publicar a semana.</p></div>`);
+    const ref = db.doc(`turmas/${S.g}/aulas/${d}`);
+    const [pres, cos] = await Promise.all([ref.collection('presencas').get(), ref.collection('checkouts').get()]);
+    const porNivel = { N1: [], N2: [], N3: [] }; pres.forEach((p) => { const x = p.data(); (porNivel[x.nivel] = porNivel[x.nivel] || []).push(x.uid); });
+    const feitos = {}; cos.forEach((c) => (feitos[c.id] = c.data()));
+    const aberta = aulaAberta(aula);
+    h(`${avisoRelatos(pend)}
+      <div class="cartao"><div class="linha"><span class="olho" style="color:var(--malva)">${d === hoje() ? 'Hoje · ' : ''}${fmtData(d)}</span></div>
+        <div class="linha"><b>Check-in ${aberta ? '<span style="color:var(--ok)">aberto</span>' : 'fechado'}</b><span class="esp"></span><button class="btn peq ${aberta ? 'claro' : 'laranja'}" id="abrir">${aberta ? 'Fechar check-in' : 'Abrir check-in'}</button></div>
+        <p class="peq">${aula.aberta == null ? 'Abre sozinho perto do horário da aula.' : (aula.aberta ? 'Aberto manualmente.' : 'Fechado manualmente.')}</p>
+        <h3>Confirmados por nível</h3>
+        <div class="trio">${NIVEIS.map((n) => `<div class="num"><b>${porNivel[n].length}</b><span>${NOME_NIVEL[n]}</span></div>`).join('')}</div>
+        <div class="lista">${NIVEIS.flatMap((n) => porNivel[n].map((u) => `<div class="it"><div class="nm"><b>${esc(nomeCurto(S.membros[u]) || 'Aluno')}</b><span class="peq">${feitos[u] ? 'Check-out feito' + (feitos[u].desconforto ? ' · relatou desconforto' : '') : 'Aguardando check-out'}</span></div>${tagNivel(n)}</div>`)).join('') || '<p class="vazio">Ninguém confirmou ainda.</p>'}</div>
+      </div>
+      <div class="cartao"><h3>Treino por nível</h3>${NIVEIS.map((n) => cartaoTreino(aula, n)).join('')}</div>
+      ${Object.values(feitos).some((f) => f.recado) ? `<div class="cartao"><h3>Recados dos alunos</h3><div class="lista">${Object.values(feitos).filter((f) => f.recado).map((f) => `<div class="it"><div class="nm"><b>${esc(nomeCurto(S.membros[f.uid]))}</b><span>${esc(f.recado)}</span></div></div>`).join('')}</div></div>` : ''}`);
+    $('abrir').onclick = async () => { await ref.update({ aberta: !aberta, abertaPor: S.user.uid, abertaEm: FV.serverTimestamp() }).catch((e) => msg(erroTexto(e))); Equipe.aula(papel); };
+    document.querySelectorAll('[data-ir-relatos]').forEach((b) => (b.onclick = () => { S.aba = 'relatos'; montar(); }));
+  },
+  async relatos(papel) {
+    h('<div class="cartao"><p class="dica">Carregando…</p></div>');
+    const lista = await relatosAbertos();
+    const abertos = lista.filter((r) => !r.cienciaProfessor || !r.cienciaGestor), fechados = lista.filter((r) => r.cienciaProfessor && r.cienciaGestor).slice(0, 10);
+    const cobrar = abertos.filter((r) => agoraMs() - ms(r.criadoEm) >= H12);
+    h(`${cobrar.length ? `<div class="aviso laranja"><b>Mensagem da Aline</b><span>${cobrar.length === 1 ? `O relato de ${esc(cobrar[0].nome)} está` : `${cobrar.length} relatos estão`} sem a ciência do professor e da academia há mais de 12 horas. Enquanto isso, o aluno não tem a próxima aula liberada. Por favor, confirme que viu.</span></div>` : ''}
+      <div class="cartao"><h2>Relatos de desconforto</h2><p class="peq">O professor e o gestor precisam dar ciência. Sem a ciência dos dois em 12 horas, o aluno que relatou não tem a próxima aula liberada.</p>
+      <div class="lista">${abertos.map((r) => itemRelato(r, papel)).join('') || '<p class="vazio">Nenhum relato aguardando ciência.</p>'}</div></div>
+      ${fechados.length ? `<div class="cartao"><h3>Já confirmados</h3><div class="lista">${fechados.map((r) => itemRelato(r, papel)).join('')}</div></div>` : ''}`);
+    document.querySelectorAll('[data-ciente]').forEach((b) => (b.onclick = () => darCiencia(b.dataset.ciente, papel, b)));
+  },
+};
+function pendenteDe(r, papel) { if (S.membro.aline) return !r.cienciaProfessor; return papel === 'gestor' ? !r.cienciaGestor : !r.cienciaProfessor; }
+function avisoRelatos(pend) { return pend.length ? `<div class="aviso perigo"><b>${pend.length === 1 ? '1 relato de desconforto' : pend.length + ' relatos de desconforto'} aguardando a sua ciência</b><span>${pend.map((r) => esc(r.nome)).join(', ')}.</span><button class="btn peq" data-ir-relatos>Ver relatos</button></div>` : ''; }
+function itemRelato(r, papel) {
+  const campo = (S.membro.aline || papel === 'professor') ? 'cienciaProfessor' : 'cienciaGestor';
+  const c = (x, rot) => x ? `<span class="peq">✓ ${rot}: ${esc(x.nome)} · ${fmtHora(x.em)}</span>` : `<span class="peq" style="color:var(--quente)">Falta ${rot.toLowerCase()}</span>`;
+  return `<div class="it" style="align-items:flex-start"><div class="nm"><b>${esc(r.nome)} ${tagNivel(r.nivel)}</b><span>${esc(r.local || '')}${r.texto ? ' · ' + esc(r.texto) : ''}</span><span class="peq">Aula de ${fmtCurta(r.data || '')} · relatado ${fmtHora(r.criadoEm)}</span>${c(r.cienciaProfessor, 'Professor')}${c(r.cienciaGestor, 'Gestor')}</div>
+    ${!r[campo] ? `<button class="btn peq laranja" data-ciente="${r.id}">Ciente</button>` : ''}</div>`;
+}
+async function darCiencia(id, papel, botao) {
+  botao.disabled = true;
+  const campo = (S.membro.aline || papel === 'professor') ? 'cienciaProfessor' : 'cienciaGestor';
+  const ref = db.doc(`turmas/${S.g}/relatos/${id}`);
+  try {
+    await ref.update({ [campo]: { uid: S.user.uid, nome: nomeCurto(S.membro), em: FV.serverTimestamp() } });
+    const r = (await ref.get()).data();
+    if (r.cienciaProfessor && r.cienciaGestor) {
+      const mref = db.doc(`turmas/${S.g}/membros/${r.uid}`); const m = (await mref.get()).data();
+      if (m && m.relatoAberto === id) await mref.update({ relatoAberto: null, relatoEm: null });
+    }
+    msg('Ciência registrada.');
+  } catch (e) { msg(erroTexto(e)); }
+  Equipe.relatos(papel);
+}
+function selNivel(uid, atual) { return `<select data-nivel="${uid}" style="width:auto;min-height:40px"><option value="">${atual ? 'Mudar nível' : 'Definir nível'}</option>${NIVEIS.map((n) => `<option value="${n}" ${n === atual ? 'disabled' : ''}>${NOME_NIVEL[n]}</option>`).join('')}</select>`; }
+function ligarNiveis(depois) {
+  document.querySelectorAll('[data-nivel]').forEach((s) => (s.onchange = async () => { if (!s.value) return; s.disabled = true; try { await db.doc(`turmas/${S.g}/membros/${s.dataset.nivel}`).update({ nivel: s.value, nivelPor: S.user.uid, nivelEm: FV.serverTimestamp() }); S.membros[s.dataset.nivel].nivel = s.value; msg('Nível salvo. Vale a partir da próxima aula.'); } catch (e) { msg(erroTexto(e)); } depois(); }));
+}
+function turmaNiveis() {
+  const alunos = Object.values(S.membros).filter((m) => m.papel === 'aluno' && m.status === 'ativo').sort((a, b) => (a.nivel ? 1 : 0) - (b.nivel ? 1 : 0) || nomeCurto(a).localeCompare(nomeCurto(b)));
+  return `<div class="cartao"><h2>Turma e níveis</h2><p class="peq">O professor define o nível de cada aluno e muda quando ele evoluir. ${alunos.length} alunos ativos.</p>
+    <div class="lista">${alunos.map((m) => `<div class="it"><div class="nm"><b>${esc(nomeCurto(m))}</b><span class="peq">${m.nivel ? '' : 'Aluno novo · defina o nível antes da primeira aula'}</span></div>${tagNivel(m.nivel)}${selNivel(m.id, m.nivel)}</div>`).join('') || '<p class="vazio">Sem alunos ativos.</p>'}</div></div>`;
+}
+async function evolucaoTurma() {
+  const aulas = (await aulasPassadas(hoje(), 8)).reverse();
+  const reg = await Promise.all(aulas.map(async (a) => { const r = db.doc(`turmas/${S.g}/aulas/${a.id}`); const [p, c] = await Promise.all([r.collection('presencas').get(), r.collection('checkouts').get()]); return { a, p: p.docs.map((x) => x.data()), c: c.docs.map((x) => x.data()) }; }));
+  const alunos = Object.values(S.membros).filter((m) => m.papel === 'aluno' && m.status === 'ativo');
+  const linhas = alunos.map((m) => { const feitas = reg.filter((r) => r.p.some((p) => p.uid === m.id)).length; const esf = reg.map((r) => r.c.find((c) => c.uid === m.id)).filter((c) => c && typeof c.respostas.esforco === 'number').map((c) => c.respostas.esforco); return { m, feitas, esf: esf.length ? (esf.reduce((a, b) => a + b, 0) / esf.length).toFixed(1) : '–', rel: reg.filter((r) => r.c.some((c) => c.uid === m.id && c.desconforto)).length }; }).sort((a, b) => b.feitas - a.feitas);
+  return `<div class="cartao"><h2>Evolução da turma</h2><p class="peq">Últimas ${aulas.length} aulas publicadas.</p>
+    <div class="trio">${aulas.length ? `<div class="num"><b>${Math.round(reg.reduce((s, r) => s + r.p.length, 0) / aulas.length)}</b><span>presença média</span></div>` : '<div class="num"><b>–</b><span>presença média</span></div>'}<div class="num"><b>${alunos.length}</b><span>alunos ativos</span></div><div class="num"><b>${reg.reduce((s, r) => s + r.c.filter((c) => c.desconforto).length, 0)}</b><span>relatos</span></div></div>
+    <table class="t"><thead><tr><th>Aluno</th><th>Nível</th><th>Aulas</th><th>Esforço médio</th><th>Relatos</th></tr></thead><tbody>${linhas.map((l) => `<tr><td>${esc(nomeCurto(l.m))}</td><td>${tagNivel(l.m.nivel)}</td><td>${l.feitas}/${aulas.length}</td><td>${l.esf}</td><td>${l.rel || ''}</td></tr>`).join('')}</tbody></table></div>`;
+}
+
+// ---------- Professor ----------
+const Professor = {
+  async montar() {
+    $('titulo').textContent = S.membro.aline ? 'Aline · visão do professor' : 'Professor · ' + esc(nomeCurto(S.membro).split(' ')[0]);
+    const pend = (await relatosAbertos()).filter((r) => pendenteDe(r, 'professor')).length;
+    const semNivel = Object.values(S.membros).filter((m) => m.papel === 'aluno' && m.status === 'ativo' && !m.nivel).length;
+    abas([{ id: 'aula', nome: 'Aula' }, { id: 'relatos', nome: 'Relatos', n: pend }, { id: 'turma', nome: 'Turma', n: semNivel }, { id: 'evolucao', nome: 'Evolução' }]);
+    if (S.aba === 'relatos') return Equipe.relatos('professor');
+    if (S.aba === 'turma') { h(turmaNiveis()); return ligarNiveis(() => Professor.montar()); }
+    if (S.aba === 'evolucao') { h('<div class="cartao"><p class="dica">Carregando…</p></div>'); return h(await evolucaoTurma()); }
+    return Equipe.aula('professor');
+  },
+};
+
+// ---------- Gestor ----------
+const Gestor = {
+  async montar() {
+    $('titulo').textContent = 'Gestão · ' + esc(S.turma.nome || (GRUPOS_INFO[S.g] || {}).nome || S.g);
+    const pend = (await relatosAbertos()).filter((r) => pendenteDe(r, 'gestor')).length;
+    const cad = Object.values(S.membros).filter((m) => m.status === 'pendente').length;
+    abas([{ id: 'resumo', nome: 'Resumo' }, { id: 'cadastros', nome: 'Cadastros', n: cad }, { id: 'relatos', nome: 'Relatos', n: pend }, { id: 'aula', nome: 'Aula' }, { id: 'turma', nome: 'Níveis' }, { id: 'equipe', nome: 'Professores' }, { id: 'evolucao', nome: 'Evolução' }]);
+    if (S.aba === 'relatos') return Equipe.relatos('gestor');
+    if (S.aba === 'aula') return Equipe.aula('gestor');
+    if (S.aba === 'turma') { h(turmaNiveis()); return ligarNiveis(() => Gestor.montar()); }
+    if (S.aba === 'evolucao') { h('<div class="cartao"><p class="dica">Carregando…</p></div>'); return h(await evolucaoTurma()); }
+    if (S.aba === 'cadastros') return this.cadastros();
+    if (S.aba === 'equipe') return this.equipe();
+    return this.resumo();
+  },
+  plano() {
+    const p = S.turma.plano || {}; const ativos = Object.values(S.membros).filter((m) => m.papel === 'aluno' && m.status === 'ativo').length;
+    const vagas = Number(p.vagas) || 0; const pct = vagas ? Math.round(100 * ativos / vagas) : 0;
+    const ate = p.acessoAte ? ms(p.acessoAte) : 0; const dias = ate ? Math.ceil((ate - agoraMs()) / 86400e3) : null;
+    return { p, ativos, vagas, pct, dias, cheio: vagas && ativos >= vagas };
+  },
+  avisosPlano() {
+    const x = this.plano(), a = [];
+    if (x.dias !== null && x.dias <= 10) a.push(`<div class="aviso laranja"><b>${x.dias <= 0 ? 'Seu acesso acabou' : `Seu acesso acaba em ${x.dias} ${x.dias === 1 ? 'dia' : 'dias'}`}</b><span>${x.p.modelo === 'prepago' ? 'Resgate um código novo para continuar.' : 'Renove o plano para não interromper as aulas.'}</span></div>`);
+    if (x.vagas && x.pct >= 90) a.push(`<div class="aviso laranja"><b>${x.ativos} de ${x.vagas} vagas ocupadas (${x.pct}%)</b><span>${x.cheio ? 'Novos cadastros ficam na fila de espera até liberar vagas ou mudar de plano.' : 'Você está perto do limite do plano.'}</span></div>`);
+    return a.join('');
+  },
+  resumo() {
+    const x = this.plano(); const p = x.p;
+    const modelo = { parceria: 'Parceria · sem custo', prepago: 'Acesso pré-pago (códigos)', mensal: 'Plano mensal' }[p.modelo] || 'Parceria';
+    const pendentes = Object.values(S.membros).filter((m) => m.status === 'pendente').length;
+    const prof = Object.values(S.membros).filter((m) => m.papel === 'professor' && m.status === 'ativo').length;
+    h(`${this.avisosPlano()}
+      <div class="grade duas">
+      <div class="cartao"><h2>Plano</h2><p><b>${modelo}</b>${p.treinosSemana ? ` · ${p.treinosSemana} treinos por semana` : ''}</p>
+        ${x.vagas ? `<div class="linha"><span>${x.ativos} de ${x.vagas} vagas</span><span class="esp"></span><b>${x.pct}%</b></div><div class="barra ${x.pct >= 90 ? 'cheia' : ''}"><i style="width:${Math.min(100, x.pct)}%"></i></div>` : `<p class="peq">${x.ativos} alunos ativos · sem limite de vagas</p>`}
+        ${x.dias !== null ? `<p class="peq">Acesso até ${new Date(ms(p.acessoAte)).toLocaleDateString('pt-BR', { timeZone: fuso() })} (${Math.max(0, x.dias)} dias)</p>` : ''}
+        <p class="peq">Resgate de códigos e mudança de plano chegam na próxima etapa.</p></div>
+      <div class="cartao"><h2>Turma</h2><div class="trio"><div class="num"><b>${x.ativos}</b><span>alunos ativos</span></div><div class="num"><b>${pendentes}</b><span>cadastros a aprovar</span></div><div class="num"><b>${prof}</b><span>professores</span></div></div>
+        ${pendentes ? '<button class="btn peq" id="ir-cad">Aprovar cadastros</button>' : ''}</div>
+      </div>`);
+    if ($('ir-cad')) $('ir-cad').onclick = () => { S.aba = 'cadastros'; montar(); };
+  },
+  cadastros() {
+    const x = this.plano();
+    const pend = Object.values(S.membros).filter((m) => m.status === 'pendente');
+    const ativos = Object.values(S.membros).filter((m) => m.papel === 'aluno' && m.status === 'ativo').sort((a, b) => nomeCurto(a).localeCompare(nomeCurto(b)));
+    const inativos = Object.values(S.membros).filter((m) => m.papel === 'aluno' && m.status === 'inativo');
+    h(`${this.avisosPlano()}<div class="cartao"><h2>Cadastros para aprovar</h2>${x.cheio ? '<p class="peq">Vagas lotadas: os cadastros ficam na fila de espera.</p>' : ''}
+      <div class="lista">${pend.map((m) => `<div class="it"><div class="nm"><b>${esc(nomeCurto(m))}</b><span class="peq">${esc(m.email)}${m.whatsapp ? ' · ' + esc(m.whatsapp) : ''} · ${fmtHora(m.criadoEm)}</span></div><button class="btn peq" data-aprovar="${m.id}" ${x.cheio ? 'disabled' : ''}>Aprovar</button><button class="btn peq claro" data-status="${m.id}" data-v="inativo">Recusar</button></div>`).join('') || '<p class="vazio">Nenhum cadastro aguardando.</p>'}</div></div>
+      <div class="cartao"><h2>Alunos ativos (${ativos.length})</h2><div class="lista">${ativos.map((m) => `<div class="it"><div class="nm"><b>${esc(nomeCurto(m))}</b><span class="peq">${esc(m.email)}</span></div>${tagNivel(m.nivel)}<button class="btn peq claro" data-status="${m.id}" data-v="inativo">Desativar</button></div>`).join('') || '<p class="vazio">Sem alunos ativos.</p>'}</div></div>
+      ${inativos.length ? `<div class="cartao"><h3>Desativados</h3><div class="lista">${inativos.map((m) => `<div class="it"><div class="nm"><b>${esc(nomeCurto(m))}</b></div><button class="btn peq claro" data-status="${m.id}" data-v="ativo" ${x.cheio ? 'disabled' : ''}>Reativar</button></div>`).join('')}</div></div>` : ''}`);
+    const mudar = async (uid, status) => { try { await db.doc(`turmas/${S.g}/membros/${uid}`).update({ status, aprovadoPor: S.user.uid, aprovadoEm: FV.serverTimestamp() }); S.membros[uid].status = status; msg(status === 'ativo' ? 'Aluno aprovado. O professor define o nível.' : 'Feito.'); } catch (e) { msg(erroTexto(e)); } Gestor.montar(); };
+    document.querySelectorAll('[data-aprovar]').forEach((b) => (b.onclick = () => mudar(b.dataset.aprovar, 'ativo')));
+    document.querySelectorAll('[data-status]').forEach((b) => (b.onclick = () => mudar(b.dataset.status, b.dataset.v)));
+  },
+  async equipe() {
+    const prof = Object.values(S.membros).filter((m) => m.papel === 'professor');
+    const conv = await db.collection(`turmas/${S.g}/convites`).get();
+    const pendentes = conv.docs.filter((d) => !Object.values(S.membros).some((m) => m.email === d.id));
+    h(`<div class="cartao"><h2>Professores</h2><div class="lista">${prof.map((m) => `<div class="it"><div class="nm"><b>${esc(nomeCurto(m))}</b><span class="peq">${esc(m.email)}</span></div>${m.status === 'ativo' ? `<button class="btn peq claro" data-st="${m.id}" data-v="inativo">Desativar</button>` : `<button class="btn peq claro" data-st="${m.id}" data-v="ativo">Reativar</button>`}</div>`).join('') || '<p class="vazio">Nenhum professor cadastrado.</p>'}</div></div>
+      <div class="cartao"><h2>Convidar professor</h2><p class="peq">O professor cria a conta nesta mesma página com este e-mail e confirma o e-mail. Ele entra já com o painel do professor.</p>
+        <label class="campo"><span class="rot">E-mail do professor</span><input type="email" id="cv-email"></label><button class="btn" id="cv-ok">Convidar</button>
+        ${pendentes.length ? `<h3>Convites aguardando</h3><div class="lista">${pendentes.map((d) => `<div class="it"><div class="nm"><b>${esc(d.id)}</b><span class="peq">${d.data().papel}</span></div><button class="btn peq claro" data-cancela="${esc(d.id)}">Cancelar</button></div>`).join('')}</div>` : ''}</div>`);
+    $('cv-ok').onclick = async () => { const e = $('cv-email').value.trim().toLowerCase(); if (!/^\S+@\S+\.\S+$/.test(e)) return msg('Confira o e-mail.'); try { await db.doc(`turmas/${S.g}/convites/${e}`).set({ papel: 'professor', por: S.user.uid, em: FV.serverTimestamp() }); msg('Convite criado. Avise o professor para criar a conta com este e-mail.'); } catch (er) { msg(erroTexto(er)); } Gestor.equipe(); };
+    document.querySelectorAll('[data-cancela]').forEach((b) => (b.onclick = async () => { await db.doc(`turmas/${S.g}/convites/${b.dataset.cancela}`).delete().catch(() => {}); Gestor.equipe(); }));
+    document.querySelectorAll('[data-st]').forEach((b) => (b.onclick = async () => { await db.doc(`turmas/${S.g}/membros/${b.dataset.st}`).update({ status: b.dataset.v, aprovadoPor: S.user.uid, aprovadoEm: FV.serverTimestamp() }).catch((e) => msg(erroTexto(e))); await carregarMembros(); Gestor.equipe(); }));
+  },
+};
+
+// ---------- Painel da Aline ----------
+const Aline = {
+  grupos: [],
+  async iniciar() {
+    $('titulo').textContent = 'Painel da Aline';
+    const q = await db.collection('turmas').get();
+    this.grupos = q.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (a.nome || a.id).localeCompare(b.nome || b.id));
+    S.g = localStorage.getItem('aline-grupo') || (this.grupos[0] && this.grupos[0].id) || null;
+    if (S.g && !this.grupos.find((g) => g.id === S.g)) S.g = this.grupos[0] && this.grupos[0].id;
+    this.montar();
+  },
+  seletor() {
+    return `<div class="cartao"><label class="campo"><span class="rot">Grupo de corrida</span><select id="al-grupo">${this.grupos.map((g) => `<option value="${g.id}" ${g.id === S.g ? 'selected' : ''}>${esc(g.nome || g.id)}</option>`).join('')}<option value="__novo">+ Novo grupo</option></select></label></div>`;
+  },
+  async montar() {
+    abas([{ id: 'semana', nome: 'Semana' }, { id: 'relatos', nome: 'Relatos' }, { id: 'dados', nome: 'Dados das aulas' }, { id: 'grupo', nome: 'Grupo e equipe' }]);
+    if (!S.g || S.aba === 'novo') return this.novoGrupo();
+    S.turma = this.grupos.find((g) => g.id === S.g) || {};
+    S.membro = { papel: 'aline', nome: 'Aline Martins', aline: true };
+    await carregarMembros();
+    if (S.aba === 'relatos') await this.relatos(); else if (S.aba === 'dados') await this.dados(); else if (S.aba === 'grupo') await this.grupo(); else await this.semana();
+    tela.insertAdjacentHTML('afterbegin', this.seletor());
+    $('al-grupo').onchange = (e) => { if (e.target.value === '__novo') { S.aba = 'novo'; return this.novoGrupo(); } S.g = e.target.value; localStorage.setItem('aline-grupo', S.g); this.montar(); };
+  },
+  segunda(d) { const [a, m, dd] = d.split('-').map(Number); const t = new Date(Date.UTC(a, m - 1, dd)); const w = (t.getUTCDay() + 6) % 7; t.setUTCDate(t.getUTCDate() - w); return t.toISOString().slice(0, 10); },
+  somaDias(d, n) { const [a, m, dd] = d.split('-').map(Number); const t = new Date(Date.UTC(a, m - 1, dd)); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); },
+  diasDaSemana(seg) { const dias = (S.turma.dias || [2, 6]); return dias.map((w) => this.somaDias(seg, (w + 6) % 7)).sort(); },
+  instante(data, hora, minDelta) { // horário local do grupo -> milissegundos
+    const [a, m, d] = data.split('-').map(Number), [hh, mm] = (hora || '07:00').split(':').map(Number);
+    const palpite = Date.UTC(a, m - 1, d, hh, mm);
+    const tz = fuso(); const f = new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' }).formatToParts(new Date(palpite)).reduce((o, p) => ((o[p.type] = p.value), o), {});
+    const visto = Date.UTC(+f.year, +f.month - 1, +f.day, +f.hour, +f.minute);
+    return palpite + (palpite - visto) + (minDelta || 0) * 60e3;
+  },
+  async semana() {
+    const seg = S.semana || this.segunda(this.somaDias(hoje(), 1));
+    const datas = this.diasDaSemana(seg);
+    const rasc = await db.doc(`turmas/${S.g}/semanas/${seg}`).get();
+    const r = rasc.exists ? rasc.data() : { aulas: {} };
+    const pub = {}; await Promise.all(datas.map(async (d) => { const a = await aulaDoDia(d); if (a) pub[d] = a; }));
+    const val = (d, n, k) => esc(((r.aulas[d] || {})[n] || (pub[d] && pub[d].treinos && pub[d].treinos[n]) || {})[k] || '');
+    const pergs = (d, n) => (((r.aulas[d] || {})[n] || (pub[d] && pub[d].treinos && pub[d].treinos[n]) || {}).perguntas) || PERGUNTAS_PADRAO;
+    h(`<div class="cartao"><div class="linha"><button class="btn peq claro" id="sem-ant">‹ Semana anterior</button><span class="esp" style="text-align:center"><b>Semana de ${fmtCurta(seg)} a ${fmtCurta(this.somaDias(seg, 6))}</b></span><button class="btn peq claro" id="sem-prox">Próxima semana ›</button></div>
+        <p class="peq">${esc(S.turma.nome || S.g)} · aulas ${(S.turma.dias || [2, 6]).map((w) => ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'][w]).join(' e ')} às ${esc(S.turma.horario || '07:00')}. Só a semana aprovada aparece para professores e alunos.</p></div>
+      ${datas.map((d) => `<div class="cartao"><div class="linha"><h2>${fmtData(d)}</h2><span class="esp"></span>${pub[d] ? '<span class="tag n1">Publicada</span>' : '<span class="tag sem">Rascunho</span>'}</div>
+        <div class="grade duas">${NIVEIS.map((n) => `<div class="campo" style="gap:6px">${tagNivel(n)}
+          <input type="text" placeholder="Título do treino" data-d="${d}" data-n="${n}" data-k="titulo" value="${val(d, n, 'titulo')}">
+          <textarea placeholder="Descrição (aquecimento, parte principal, volta à calma)" data-d="${d}" data-n="${n}" data-k="descricao">${val(d, n, 'descricao')}</textarea>
+          <span class="peq">Check-out: ${pergs(d, n).map((p) => esc(p.texto)).join(' · ')}</span>
+          <input type="text" placeholder="Perguntas extras do check-out (ex.: Distância feita|numero|km; Pace médio|tempo|min/km)" data-d="${d}" data-n="${n}" data-k="extras" value="${esc(pergs(d, n).filter((p) => !PERGUNTAS_PADRAO.some((q) => q.id === p.id)).map((p) => [p.texto, p.tipo, p.unidade || ''].join('|')).join('; '))}">
+        </div>`).join('')}</div></div>`).join('')}
+      <div class="cartao"><div class="linha"><button class="btn claro" id="sem-salvar" style="flex:1">Salvar rascunho</button><button class="btn laranja" id="sem-pub" style="flex:1">Aprovar e publicar a semana</button></div><p class="peq">Ao publicar, o check-in de cada aula abre 1 hora antes do horário e fecha 2 horas depois. Professor e gestor podem abrir ou fechar na hora.</p></div>`);
+    $('sem-ant').onclick = () => { S.semana = this.somaDias(seg, -7); this.montar(); };
+    $('sem-prox').onclick = () => { S.semana = this.somaDias(seg, 7); this.montar(); };
+    const coletar = () => {
+      const aulas = {};
+      tela.querySelectorAll('[data-d]').forEach((el) => { const { d, n, k } = el.dataset; aulas[d] = aulas[d] || {}; aulas[d][n] = aulas[d][n] || {}; aulas[d][n][k] = el.value.trim(); });
+      Object.values(aulas).forEach((porN) => Object.values(porN).forEach((t) => {
+        const extras = (t.extras || '').split(';').map((s) => s.trim()).filter(Boolean).map((s, i) => { const [texto, tipo, unidade] = s.split('|').map((x) => (x || '').trim()); return { id: 'p' + (i + 1) + '_' + texto.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '').slice(0, 16), texto, tipo: ['numero', 'tempo', 'escala', 'simnao', 'texto'].includes(tipo) ? tipo : 'texto', ...(unidade ? { unidade } : {}) }; });
+        t.perguntas = PERGUNTAS_PADRAO.concat(extras); delete t.extras;
+      }));
+      return aulas;
+    };
+    $('sem-salvar').onclick = async () => { await db.doc(`turmas/${S.g}/semanas/${seg}`).set({ aulas: coletar(), status: 'rascunho', em: FV.serverTimestamp() }); msg('Rascunho salvo.'); };
+    $('sem-pub').onclick = async () => {
+      const aulas = coletar(); const lote = db.batch();
+      for (const d of datas) {
+        const treinos = {}; NIVEIS.forEach((n) => { if (aulas[d][n].titulo) treinos[n] = aulas[d][n]; });
+        if (!Object.keys(treinos).length) continue;
+        lote.set(db.doc(`turmas/${S.g}/aulas/${d}`), { data: d, treinos, abreEm: firebase.firestore.Timestamp.fromMillis(this.instante(d, S.turma.horario, -60)), fechaEm: firebase.firestore.Timestamp.fromMillis(this.instante(d, S.turma.horario, 120)), aprovadaPor: S.user.uid, aprovadaEm: FV.serverTimestamp() }, { merge: true });
+      }
+      lote.set(db.doc(`turmas/${S.g}/semanas/${seg}`), { aulas, status: 'aprovada', em: FV.serverTimestamp() });
+      try { await lote.commit(); msg('Semana publicada.'); } catch (e) { msg(erroTexto(e)); }
+      this.montar();
+    };
+  },
+  async relatos() {
+    const lista = await relatosAbertos();
+    h(`<div class="cartao"><h2>Relatos de desconforto · controle</h2><p class="peq">Você recebe só para controle. Quem dá ciência são o professor e o gestor da academia.</p>
+      <table class="t"><thead><tr><th>Aluno</th><th>Aula</th><th>Onde</th><th>Relato</th><th>Professor</th><th>Gestor</th><th>Situação</th></tr></thead><tbody>
+      ${lista.map((r) => { const ab = !r.cienciaProfessor || !r.cienciaGestor; const atraso = ab && agoraMs() - ms(r.criadoEm) >= H12; return `<tr><td>${esc(r.nome)} ${tagNivel(r.nivel)}</td><td>${fmtCurta(r.data || '')}</td><td>${esc(r.local)}</td><td>${esc(r.texto)}</td><td>${r.cienciaProfessor ? '✓ ' + esc(r.cienciaProfessor.nome) : '–'}</td><td>${r.cienciaGestor ? '✓ ' + esc(r.cienciaGestor.nome) : '–'}</td><td>${!ab ? '<span class="tag n1">Ciência dos dois</span>' : atraso ? '<span class="tag n3">Cobrança enviada · aluno bloqueado</span>' : '<span class="tag sem">Aguardando</span>'}</td></tr>`; }).join('') || '<tr><td colspan="7" class="vazio">Nenhum relato.</td></tr>'}
+      </tbody></table></div>`);
+  },
+  async dados() {
+    const aulas = await aulasPassadas(this.somaDias(hoje(), 7), 10);
+    const reg = await Promise.all(aulas.map(async (a) => { const r = db.doc(`turmas/${S.g}/aulas/${a.id}`); const [p, c] = await Promise.all([r.collection('presencas').get(), r.collection('checkouts').get()]); return { a, p: p.docs.map((x) => x.data()), c: c.docs.map((x) => x.data()) }; }));
+    h(`<div class="cartao"><h2>Dados das aulas</h2><p class="peq">Todos os dados dos treinos dos alunos ativos.</p></div>
+      ${reg.map((r) => `<div class="cartao"><div class="linha"><h3>${fmtData(r.a.id)}</h3><span class="esp"></span>${NIVEIS.map((n) => `<span class="tag ${n.toLowerCase()}">${NOME_NIVEL[n]}: ${r.p.filter((p) => p.nivel === n).length}</span>`).join(' ')}</div>
+        ${r.c.length ? `<table class="t"><thead><tr><th>Aluno</th><th>Nível</th><th>Respostas</th><th>Recado</th><th>Desconforto</th></tr></thead><tbody>${r.c.map((c) => `<tr><td>${esc(nomeCurto(S.membros[c.uid]))}</td><td>${tagNivel(c.nivel)}</td><td>${resumoResp(c.respostas, c.rotulos)}</td><td>${esc(c.recado)}</td><td>${c.desconforto ? esc(c.local) : ''}</td></tr>`).join('')}</tbody></table>` : '<p class="vazio">Sem check-outs.</p>'}</div>`).join('') || '<div class="cartao"><p class="vazio">Sem aulas publicadas.</p></div>'}`);
+  },
+  async grupo() {
+    const t = S.turma; const p = t.plano || {};
+    const conv = await db.collection(`turmas/${S.g}/convites`).get();
+    const equipe = Object.values(S.membros).filter((m) => m.papel !== 'aluno');
+    h(`<div class="grade duas"><div class="cartao"><h2>Dados do grupo</h2>
+        <label class="campo"><span class="rot">Nome</span><input type="text" id="gr-nome" value="${esc(t.nome || '')}"></label>
+        <div class="dupla"><label class="campo"><span class="rot">Dias de aula</span><input type="text" id="gr-dias" value="${esc((t.dias || [2, 6]).join(','))}" placeholder="2,6 = terça e sábado"></label><label class="campo"><span class="rot">Horário</span><input type="time" id="gr-hora" value="${esc(t.horario || '07:00')}"></label></div>
+        <label class="campo"><span class="rot">Fuso</span><select id="gr-fuso">${['America/Sao_Paulo', 'Africa/Luanda'].map((z) => `<option ${z === (t.fuso || 'America/Sao_Paulo') ? 'selected' : ''}>${z}</option>`).join('')}</select></label>
+        <div class="dupla"><label class="campo"><span class="rot">Modelo</span><select id="gr-modelo">${[['parceria', 'Parceria'], ['prepago', 'Pré-pago'], ['mensal', 'Mensal']].map(([v, n]) => `<option value="${v}" ${v === (p.modelo || 'parceria') ? 'selected' : ''}>${n}</option>`).join('')}</select></label><label class="campo"><span class="rot">Vagas (0 = sem limite)</span><input type="number" id="gr-vagas" value="${p.vagas || 0}"></label></div>
+        <div class="dupla"><label class="campo"><span class="rot">Treinos por semana</span><input type="number" id="gr-tps" value="${p.treinosSemana || 2}"></label><label class="campo"><span class="rot">Acesso até</span><input type="date" id="gr-ate" value="${p.acessoAte ? dataLocal(ms(p.acessoAte)) : ''}"></label></div>
+        <button class="btn" id="gr-salvar">Salvar grupo</button></div>
+      <div class="cartao"><h2>Equipe da academia</h2><div class="lista">${equipe.map((m) => `<div class="it"><div class="nm"><b>${esc(nomeCurto(m))}</b><span class="peq">${m.papel} · ${esc(m.email)} · ${m.status}</span></div></div>`).join('') || '<p class="vazio">Ninguém ainda.</p>'}</div>
+        <h3>Convidar</h3><label class="campo"><span class="rot">E-mail</span><input type="email" id="gr-cv"></label><div class="chips" id="gr-papel"><button class="chip" data-v="gestor" aria-pressed="true">Gestor</button><button class="chip" data-v="professor" aria-pressed="false">Professor</button></div><button class="btn" id="gr-cv-ok">Convidar</button>
+        ${conv.size ? `<p class="peq">Convites: ${conv.docs.map((d) => esc(d.id) + ' (' + d.data().papel + ')').join(', ')}</p>` : ''}
+        <p class="peq">Endereço da turma: radardecorrida.com.br/turmas/${esc(S.g)}/</p></div></div>`);
+    $('gr-papel').onclick = (e) => { const b = e.target.closest('.chip'); if (!b) return; $('gr-papel').querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', x === b)); };
+    $('gr-salvar').onclick = () => this.salvarGrupo(S.g);
+    $('gr-cv-ok').onclick = async () => { const e = $('gr-cv').value.trim().toLowerCase(); if (!/^\S+@\S+\.\S+$/.test(e)) return msg('Confira o e-mail.'); await db.doc(`turmas/${S.g}/convites/${e}`).set({ papel: $('gr-papel').querySelector('[aria-pressed=true]').dataset.v, por: S.user.uid, em: FV.serverTimestamp() }); msg('Convite criado.'); this.montar(); };
+  },
+  async salvarGrupo(id) {
+    const ate = $('gr-ate').value;
+    const dados = { nome: $('gr-nome').value.trim() || id, dias: $('gr-dias').value.split(',').map((x) => parseInt(x, 10)).filter((x) => x >= 0 && x <= 6), horario: $('gr-hora').value || '07:00', fuso: $('gr-fuso').value,
+      plano: { modelo: $('gr-modelo').value, vagas: Number($('gr-vagas').value) || 0, treinosSemana: Number($('gr-tps').value) || 2, acessoAte: ate ? firebase.firestore.Timestamp.fromMillis(this.instante(ate, '23:59')) : null } };
+    await db.doc('turmas/' + id).set(dados, { merge: true });
+    msg('Grupo salvo.'); await this.iniciar();
+  },
+  novoGrupo() {
+    h(`<div class="cartao"><h2>Novo grupo de corrida</h2><label class="campo"><span class="rot">Código do endereço (só letras minúsculas)</span><input type="text" id="ng-id" placeholder="zonefit"></label>
+      <label class="campo"><span class="rot">Nome</span><input type="text" id="ng-nome"></label><button class="btn" id="ng-ok">Criar grupo</button>${this.grupos.length ? '<button class="lnk" id="ng-volta">Voltar</button>' : ''}</div>`);
+    if ($('ng-volta')) $('ng-volta').onclick = () => { S.aba = 'semana'; this.montar(); };
+    $('ng-ok').onclick = async () => { const id = $('ng-id').value.trim().toLowerCase().replace(/[^a-z0-9-]/g, ''); if (!id) return msg('Preencha o código.'); await db.doc('turmas/' + id).set({ nome: $('ng-nome').value.trim() || id, dias: [2, 6], horario: '07:00', fuso: 'America/Sao_Paulo', plano: { modelo: 'parceria', vagas: 0, treinosSemana: 2 }, criadoEm: FV.serverTimestamp() }); S.g = id; localStorage.setItem('aline-grupo', id); S.aba = 'grupo'; await this.iniciar(); };
+  },
+};
+
+iniciar().catch((e) => { console.error(e); h('<div class="cartao"><p>Não foi possível abrir. Confira a conexão e recarregue a página.</p></div>'); });
+</script>
+</body>
+</html>
