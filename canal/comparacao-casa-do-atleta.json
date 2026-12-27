@@ -1,22 +1,4 @@
 {
- "2026-12-19 08h40": [
-  {
-   "modelo": "Adidas Adizero Dropset Pro (cor Polka)",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 1299.99,
-    "cupom": null
-   },
-   "radar": {
-    "loja": "Netshoes",
-    "preco_final": 1079.99,
-    "cupom": null,
-    "link": "https://www.netshoes.com.br/p/tenis-adidas-adizero-dropset-pro-trainer-masculino-FBA-86LS-028"
-   },
-   "resultado": "abaixo",
-   "obs": "outra cor do mesmo modelo; R$ 1.079,99 no Pix na Netshoes, preço cheio R$ 1.199,99, sem desconto de tabela: não foi ao Canal. A Casa do Atleta só tinha 1 story no ar às 8h40."
-  }
- ],
  "2026-12-20 08h44": [
   {
    "modelo": "Adidas Adizero Drive RC",
@@ -498,6 +480,61 @@
    },
    "radar": null,
    "resultado": "sem parceira"
+  }
+ ],
+ "2026-12-27 09h40": [
+  {
+   "modelo": "Fila Speedrocker Skyfoam",
+   "genero": "Masculino/Feminino",
+   "casa": {
+    "preco": 499.99,
+    "cupom": null
+   },
+   "radar": {
+    "loja": "Fila",
+    "preco_final": 699.99,
+    "cupom": null,
+    "link": "https://www.fila.com.br/tenis-fila-speedrocker-skyfoam-masculino-1372377/p"
+   },
+   "resultado": "acima",
+   "obs": "Fila oficial R$ 699,99 (de R$ 799,99); FILA10 não testado (daria R$ 629,99, ainda acima)"
+  },
+  {
+   "modelo": "adidas Adizero Drive RC",
+   "genero": "Masculino",
+   "casa": {
+    "preco": 649.99,
+    "cupom": null
+   },
+   "radar": {
+    "loja": "Fut Fanatics",
+    "preco_final": null,
+    "cupom": "TOPFUT (não testado hoje)",
+    "link": "https://www.futfanatics.com.br"
+   },
+   "resultado": "abaixo",
+   "obs": "R$ 615,91 com TOPFUT já foi ao Canal em 23/12 (não repete; Awin)"
+  },
+  {
+   "modelo": "Li-Ning, Qiaodan, Anta, 361, Irunsvan, Dynafish, Runsify, Shadow Wing (vários)",
+   "genero": "Unissex",
+   "casa": {
+    "preco": null,
+    "cupom": "SUPERCASA"
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  },
+  {
+   "modelo": "Olympikus Pos Corre (chinelo)",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 139.99,
+    "cupom": null
+   },
+   "radar": null,
+   "resultado": "sem parceira",
+   "obs": "chinelo, fora do foco"
   }
  ]
 }
