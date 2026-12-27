@@ -199,6 +199,8 @@ textarea.fld{min-height:64px;resize:vertical}
     }, function () {});
   };
 
+  /* Plano editado pela Aline: o aluno só lê (regras do banco). */
+  N.ouvirPlano = function (cb) { return N.db.doc('alunos/' + uid() + '/plano/atual').onSnapshot(function (d) { cb(d.exists ? d.data() : null); }, function () {}); };
   /* No iPhone, o app em segundo plano é congelado e a conexão do banco pode voltar morta. Isto força reconectar e reler o que mudou. */
   N.reconectar = function () { if (!N.db || !N.ativo) return Promise.resolve(); return N.db.disableNetwork().then(function () { return N.db.enableNetwork(); }).catch(function () { /* segue */ }); };
   /* ---------- equipe (portal) ---------- */
@@ -212,6 +214,14 @@ textarea.fld{min-height:64px;resize:vertical}
     var b = N.db.batch(), nova = N.db.collection('alunos/' + aluno + '/mensagens').doc();
     b.set(nova, { de: 'aline', texto: texto, respostaA: respostaA, assinatura: assinatura, criadoEm: ts() });
     if (respostaA) b.update(N.db.doc('alunos/' + aluno + '/mensagens/' + respostaA), { respondida: true });
+    return b.commit();
+  };
+  N.planoDe = function (aluno) { return N.db.doc('alunos/' + aluno + '/plano/atual').get().then(function (d) { return d.exists ? d.data() : null; }); };
+  /* Grava o plano novo e guarda a versão no histórico; os dois ou nenhum. */
+  N.salvarPlano = function (aluno, treinos, versao, assinatura) {
+    var b = N.db.batch(), dados = { treinos: treinos, versao: versao, assinatura: assinatura, aprovadoEm: ts() };
+    b.set(N.db.doc('alunos/' + aluno + '/plano/atual'), dados);
+    b.set(N.db.doc('alunos/' + aluno + '/plano/v' + versao), dados);
     return b.commit();
   };
   N.lote2 = function () { return N.db.doc('config/lote2').get().then(function (d) { return d.exists ? d.data() : { ligado: false, hist: [] }; }); };
@@ -454,6 +464,33 @@ textarea.fld{min-height:64px;resize:vertical}
   /* Idade: 60 anos ou mais = idoso; cadastro sem plano até a liberação do Leandro e da Aline (decisão de 25/12/2026). */
   function idoso(nascimento, hoje) { return idade(nascimento, hoje) >= 60; }
 
+
+  /* Plano editado pela Aline no portal (27/12/2026). Confere tudo antes de gravar e antes de usar no app:
+     exercícios que existem no banco, 1 a 12 exercícios por treino, séries 1 a 6, repetições 1 a 60,
+     reserva 0 a 5 e descanso 0 a 300 s. Devolve o plano limpo ou a lista do que corrigir. */
+  function inteiro(v) { var n = Number(v); return isFinite(n) && Math.floor(n) === n ? n : NaN; }
+  function validarPlano(treinos, banco) {
+    var erros = [], limpo = {};
+    ['A', 'B'].forEach(function (k) {
+      var t = treinos && treinos[k], itens = t && t.itens;
+      if (!Array.isArray(itens) || !itens.length) { erros.push('Treino ' + k + ': precisa de pelo menos 1 exercício.'); return; }
+      if (itens.length > 12) erros.push('Treino ' + k + ': no máximo 12 exercícios.');
+      limpo[k] = { itens: itens.slice(0, 12).map(function (it, i) {
+        var n = 'Treino ' + k + ', linha ' + (i + 1) + ': ', o = it.opcoes || {};
+        var padrao = String(it.padrao || '').trim().slice(0, 40);
+        if (!padrao) erros.push(n + 'dê um nome ao bloco (ex.: Joelho dominante).');
+        ['navio', 'kit', 'corpo'].forEach(function (q) { if (!banco[o[q]]) erros.push(n + 'escolha um exercício que exista no banco (' + (q === 'navio' ? 'academia' : q === 'kit' ? 'kit mínimo' : 'sem equipamento') + ').'); });
+        var se = inteiro(it.series), r0 = inteiro((it.reps || [])[0]), r1 = inteiro((it.reps || [])[1]), q0 = inteiro((it.rir || [])[0]), q1 = inteiro((it.rir || [])[1]), de = inteiro(it.descanso);
+        if (!(se >= 1 && se <= 6)) erros.push(n + 'séries de 1 a 6.');
+        if (!(r0 >= 1 && r1 <= 60 && r0 <= r1)) erros.push(n + 'repetições de 1 a 60, a menor primeiro.');
+        if (!(q0 >= 0 && q1 <= 5 && q0 <= q1)) erros.push(n + 'reserva de 0 a 5, a menor primeiro.');
+        if (!(de >= 0 && de <= 300)) erros.push(n + 'descanso de 0 a 300 segundos.');
+        return { padrao: padrao, opcoes: { navio: o.navio, kit: o.kit, corpo: o.corpo }, series: se, reps: [r0, r1], rir: [q0, q1], descanso: de, porLado: !!it.porLado };
+      }) };
+    });
+    return { ok: !erros.length, erros: erros, treinos: limpo };
+  }
+
   return {
     NIVEIS: NIVEIS, ROTULO_BALANCO: ROTULO_BALANCO, ROTULO_OPERACAO: ROTULO_OPERACAO,
     idade: idade, maiorDeIdade: maiorDeIdade, prontidao: prontidao, situacao: situacao, diasEntre: diasEntre,
@@ -461,7 +498,7 @@ textarea.fld{min-height:64px;resize:vertical}
     resolver: resolver, montarTreino: montarTreino, tipoSessao: tipoSessao, reduzir30: reduzir30,
     proximoTreino: proximoTreino, triagem: triagem, fraseValida: fraseValida, planoReentrada: planoReentrada, cargaReentrada: cargaReentrada, acaoDor: acaoDor, acaoSono: acaoSono,
     ajusteReentrada: ajusteReentrada, notaTreino: notaTreino, xpCiclo: xpCiclo, progressao: progressao,
-    sequencias: sequencias, treinoConta: treinoConta, idoso: idoso
+    sequencias: sequencias, treinoConta: treinoConta, idoso: idoso, validarPlano: validarPlano
   };
 });
 
@@ -684,6 +721,14 @@ textarea.fld{min-height:64px;resize:vertical}
   function local() {
     var ls = locaisDe(sit().aBordo ? 'bordo' : 'terra');
     return ls.filter(function (l) { return l.id === estado.cond.localId; })[0] || ls[0];
+  }
+  /* Plano aprovado pela Aline no portal: troca os itens dos treinos A e B; o resto (nome, minutos, sessão curta) fica. */
+  var PADRAO = { A: D.TREINOS.A, B: D.TREINOS.B };
+  function aplicarPlano(p) {
+    ['A', 'B'].forEach(function (k) { D.TREINOS[k] = PADRAO[k]; });
+    if (!p || !p.treinos) return;
+    var v = R.validarPlano(p.treinos, D.BANCO); if (!v.ok) return;
+    ['A', 'B'].forEach(function (k) { D.TREINOS[k] = Object.assign({}, PADRAO[k], { itens: v.treinos[k].itens }); });
   }
   /* O que vale hoje: a bordo, a vez do A ou do B; em terra, a semana de reentrada. */
   function contexto() {
@@ -915,7 +960,7 @@ textarea.fld{min-height:64px;resize:vertical}
       meio = '<div class="aviso ' + (desc.motivo === 'dor' ? 'ver' : 'lil') + '" role="status" style="font-size:13px">' + (desc.motivo === 'dor' ? 'Dor registrada. Hoje sem treino de carga. A Aline vê este registro quando houver sinal.' : desc.motivo === 'turno' ? 'Descanso registrado pelo turno. A sessão curta desta semana já tinha sido usada.' : 'Descanso registrado pelo balanço. O dia não conta como falta.') + '</div><button class="sec" data-a="ir" data-r="antes">Informar de novo</button>';
     } else if (s.aBordo) {
       var tb = D.TREINOS[ctx.treinoId];
-      meio = '<div class="card" style="gap:8px"><span class="eye">Musculação · Treino ' + ctx.treinoId + '</span><h2 style="font-size:21px;line-height:1.2">' + tb.resumo + '</h2><span class="sm" style="font-size:13px">' + tb.itens.length + ' exercícios · cerca de ' + tb.minutos + ' min · ' + local().nome + '</span>' + cta('Informar o balanço e começar', 'ir', 'data-r="antes"') + '</div>';
+      meio = '<div class="card" style="gap:8px"><span class="eye">Musculação · Treino ' + ctx.treinoId + '</span><h2 style="font-size:21px;line-height:1.2">' + tb.resumo + '</h2>' + (estado.planoAline ? '<span class="sm">Plano revisado por ' + h(estado.planoAline.assinatura) + '</span>' : '') + '<span class="sm" style="font-size:13px">' + tb.itens.length + ' exercícios · cerca de ' + tb.minutos + ' min · ' + local().nome + '</span>' + cta('Informar o balanço e começar', 'ir', 'data-r="antes"') + '</div>';
     } else if (ctx.reentrada) {
       var dias = [[1, 'Força A · reentrada', '1 série a menos · carga a 90% · reserva de 3 repetições'], [3, 'Força B · reentrada', 'Mesma regra. Técnica primeiro'], [6, 'Teste de referência', 'Define as cargas do seu plano de terra']];
       meio = '<div class="card" style="gap:8px"><span class="eye">Primeira semana em terra</span><h2 style="font-size:21px;line-height:1.2">Bem-vindo de volta, ' + nome + '</h2><span class="sm" style="font-size:13px">O corpo manteve a força a bordo. Agora ele volta às cargas de terra aos poucos.</span>' +
@@ -1699,6 +1744,11 @@ textarea.fld{min-height:64px;resize:vertical}
       var st = a.statusPlano === 'liberado' ? 'teste' : 'aguardando';
       if (estado.entrada.etapa === 'ok' && estado.plano.status !== st) { estado.plano.status = st; desenhar(); }
     });
+    NU.ouvirPlano(function (p) {
+      var novo = p && p.treinos ? { treinos: p.treinos, versao: p.versao || 0, assinatura: p.assinatura || '' } : null;
+      if (JSON.stringify(novo) === JSON.stringify(estado.planoAline || null)) return;
+      estado.planoAline = novo; aplicarPlano(novo); salvar(); desenhar();
+    });
     NU.ouvirMensagens(function (lista) {
       var resp = {}, soltas = [];
       lista.forEach(function (d) { if (d.de === 'aline') { if (d.respostaA) resp[d.respostaA] = d; else soltas.push(d); } });
@@ -1747,6 +1797,7 @@ textarea.fld{min-height:64px;resize:vertical}
   });
   window.addEventListener('hashchange', desenhar);
   estado = carregar();
+  aplicarPlano(estado.planoAline);
   if (conta()) {
     // Aluno já conhecido neste aparelho: abre na hora com o que está guardado e liga o banco por trás (internet de bordo pode ser lenta).
     var conhecido = estado.conta && estado.conta.uid && estado.entrada.etapa === 'ok';

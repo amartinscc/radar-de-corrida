@@ -156,6 +156,8 @@ textarea.fld{min-height:96px;resize:vertical}
     }, function () {});
   };
 
+  /* Plano editado pela Aline: o aluno só lê (regras do banco). */
+  N.ouvirPlano = function (cb) { return N.db.doc('alunos/' + uid() + '/plano/atual').onSnapshot(function (d) { cb(d.exists ? d.data() : null); }, function () {}); };
   /* No iPhone, o app em segundo plano é congelado e a conexão do banco pode voltar morta. Isto força reconectar e reler o que mudou. */
   N.reconectar = function () { if (!N.db || !N.ativo) return Promise.resolve(); return N.db.disableNetwork().then(function () { return N.db.enableNetwork(); }).catch(function () { /* segue */ }); };
   /* ---------- equipe (portal) ---------- */
@@ -169,6 +171,14 @@ textarea.fld{min-height:96px;resize:vertical}
     var b = N.db.batch(), nova = N.db.collection('alunos/' + aluno + '/mensagens').doc();
     b.set(nova, { de: 'aline', texto: texto, respostaA: respostaA, assinatura: assinatura, criadoEm: ts() });
     if (respostaA) b.update(N.db.doc('alunos/' + aluno + '/mensagens/' + respostaA), { respondida: true });
+    return b.commit();
+  };
+  N.planoDe = function (aluno) { return N.db.doc('alunos/' + aluno + '/plano/atual').get().then(function (d) { return d.exists ? d.data() : null; }); };
+  /* Grava o plano novo e guarda a versão no histórico; os dois ou nenhum. */
+  N.salvarPlano = function (aluno, treinos, versao, assinatura) {
+    var b = N.db.batch(), dados = { treinos: treinos, versao: versao, assinatura: assinatura, aprovadoEm: ts() };
+    b.set(N.db.doc('alunos/' + aluno + '/plano/atual'), dados);
+    b.set(N.db.doc('alunos/' + aluno + '/plano/v' + versao), dados);
     return b.commit();
   };
   N.lote2 = function () { return N.db.doc('config/lote2').get().then(function (d) { return d.exists ? d.data() : { ligado: false, hist: [] }; }); };
@@ -411,6 +421,33 @@ textarea.fld{min-height:96px;resize:vertical}
   /* Idade: 60 anos ou mais = idoso; cadastro sem plano até a liberação do Leandro e da Aline (decisão de 25/12/2026). */
   function idoso(nascimento, hoje) { return idade(nascimento, hoje) >= 60; }
 
+
+  /* Plano editado pela Aline no portal (27/12/2026). Confere tudo antes de gravar e antes de usar no app:
+     exercícios que existem no banco, 1 a 12 exercícios por treino, séries 1 a 6, repetições 1 a 60,
+     reserva 0 a 5 e descanso 0 a 300 s. Devolve o plano limpo ou a lista do que corrigir. */
+  function inteiro(v) { var n = Number(v); return isFinite(n) && Math.floor(n) === n ? n : NaN; }
+  function validarPlano(treinos, banco) {
+    var erros = [], limpo = {};
+    ['A', 'B'].forEach(function (k) {
+      var t = treinos && treinos[k], itens = t && t.itens;
+      if (!Array.isArray(itens) || !itens.length) { erros.push('Treino ' + k + ': precisa de pelo menos 1 exercício.'); return; }
+      if (itens.length > 12) erros.push('Treino ' + k + ': no máximo 12 exercícios.');
+      limpo[k] = { itens: itens.slice(0, 12).map(function (it, i) {
+        var n = 'Treino ' + k + ', linha ' + (i + 1) + ': ', o = it.opcoes || {};
+        var padrao = String(it.padrao || '').trim().slice(0, 40);
+        if (!padrao) erros.push(n + 'dê um nome ao bloco (ex.: Joelho dominante).');
+        ['navio', 'kit', 'corpo'].forEach(function (q) { if (!banco[o[q]]) erros.push(n + 'escolha um exercício que exista no banco (' + (q === 'navio' ? 'academia' : q === 'kit' ? 'kit mínimo' : 'sem equipamento') + ').'); });
+        var se = inteiro(it.series), r0 = inteiro((it.reps || [])[0]), r1 = inteiro((it.reps || [])[1]), q0 = inteiro((it.rir || [])[0]), q1 = inteiro((it.rir || [])[1]), de = inteiro(it.descanso);
+        if (!(se >= 1 && se <= 6)) erros.push(n + 'séries de 1 a 6.');
+        if (!(r0 >= 1 && r1 <= 60 && r0 <= r1)) erros.push(n + 'repetições de 1 a 60, a menor primeiro.');
+        if (!(q0 >= 0 && q1 <= 5 && q0 <= q1)) erros.push(n + 'reserva de 0 a 5, a menor primeiro.');
+        if (!(de >= 0 && de <= 300)) erros.push(n + 'descanso de 0 a 300 segundos.');
+        return { padrao: padrao, opcoes: { navio: o.navio, kit: o.kit, corpo: o.corpo }, series: se, reps: [r0, r1], rir: [q0, q1], descanso: de, porLado: !!it.porLado };
+      }) };
+    });
+    return { ok: !erros.length, erros: erros, treinos: limpo };
+  }
+
   return {
     NIVEIS: NIVEIS, ROTULO_BALANCO: ROTULO_BALANCO, ROTULO_OPERACAO: ROTULO_OPERACAO,
     idade: idade, maiorDeIdade: maiorDeIdade, prontidao: prontidao, situacao: situacao, diasEntre: diasEntre,
@@ -418,8 +455,167 @@ textarea.fld{min-height:96px;resize:vertical}
     resolver: resolver, montarTreino: montarTreino, tipoSessao: tipoSessao, reduzir30: reduzir30,
     proximoTreino: proximoTreino, triagem: triagem, fraseValida: fraseValida, planoReentrada: planoReentrada, cargaReentrada: cargaReentrada, acaoDor: acaoDor, acaoSono: acaoSono,
     ajusteReentrada: ajusteReentrada, notaTreino: notaTreino, xpCiclo: xpCiclo, progressao: progressao,
-    sequencias: sequencias, treinoConta: treinoConta, idoso: idoso
+    sequencias: sequencias, treinoConta: treinoConta, idoso: idoso, validarPlano: validarPlano
   };
+});
+
+</script>
+<script>
+/* Dados da primeira fatia (musculação a bordo). Vêm do Banco de exercícios (238) e do Módulo 1 do Leandro.
+   O "max" é o balanço máximo de cada exercício, já na escala de balanço. Tudo segue "A validar" pela Aline.
+   Os passos de execução são provisórios, escritos para a versão de teste. */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.Dados = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  function ex(cod, nome, max, equip, temCarga, passos, dica) {
+    return { cod: cod, nome: nome, max: max, equip: equip, temCarga: temCarga, passos: passos, dica: dica || '',
+      carga: equip.indexOf('halteres') >= 0 ? 'halter' : temCarga ? 'maquina' : null };
+  }
+
+  var BANCO = {};
+  [
+    ex('AG-02', 'Agachamento goblet', 'moderado', ['halteres'], true,
+      ['Em pé, halter junto ao peito, pés na largura dos ombros.', 'Desça como quem senta, joelhos na direção dos pés.', 'Suba empurrando o chão, com o tronco firme.']),
+    ex('EM-02', 'Supino com halteres', 'moderado', ['halteres', 'banco'], true,
+      ['Deitado no banco, pés firmes no chão.', 'Halteres na linha do peito, cotovelos a 45 graus.', 'Suba sem bater os halteres e desça devagar.'], 'Desça em 3 segundos.'),
+    ex('PU-09', 'Remada unilateral com halter', 'moderado', ['halteres', 'banco'], true,
+      ['Mão e joelho do mesmo lado apoiados no banco.', 'Puxe o halter na direção do quadril.', 'Desça devagar, sem girar o tronco.']),
+    ex('DQ-04', 'Stiff com halteres', 'leve', ['halteres'], true,
+      ['Em pé, halteres à frente das coxas, joelhos soltos.', 'Leve o quadril para trás, com a coluna reta.', 'Suba apertando os glúteos.']),
+    ex('EM-14', 'Desenvolvimento sentado com halteres', 'leve', ['halteres', 'banco'], true,
+      ['Sentado, costas apoiadas, halteres na altura dos ombros.', 'Empurre para cima sem travar os cotovelos.', 'Desça até a linha das orelhas.']),
+    ex('CO-04', 'Dead bug', 'intenso', [], false,
+      ['Deitado, braços para o teto e joelhos a 90 graus.', 'Estenda braço e perna opostos, com a lombar no chão.', 'Volte e troque o lado.']),
+    ex('EL-01', 'Agachamento com elástico', 'moderado', ['elastico'], false,
+      ['Pise no elástico e leve as alças aos ombros.', 'Desça como quem senta, joelhos na direção dos pés.', 'Suba contra o elástico, com o tronco firme.']),
+    ex('EL-02', 'Supino com elástico ancorado', 'intenso', ['elastico'], false,
+      ['Prenda o elástico em ponto próprio, atrás de você.', 'Empurre as alças para a frente, na linha do peito.', 'Volte devagar, sem deixar o elástico puxar.']),
+    ex('PU-14', 'Remada com elástico', 'intenso', ['elastico'], false,
+      ['Sentado, elástico preso nos pés ou em ponto próprio.', 'Puxe as alças até a cintura, juntando as escápulas.', 'Volte devagar.']),
+    ex('EL-03', 'Ponte com elástico sobre o quadril', 'intenso', ['elastico'], false,
+      ['Deitado, elástico sobre o quadril, preso pelas mãos no chão.', 'Suba o quadril até alinhar joelho, quadril e ombro.', 'Desça devagar.']),
+    ex('EM-16', 'Desenvolvimento com elástico', 'moderado', ['elastico'], false,
+      ['Ajoelhado sobre o elástico, alças nos ombros.', 'Empurre para cima sem arquear a lombar.', 'Desça até a linha das orelhas.']),
+    ex('CA-JD2', 'Agachamento livre', 'moderado', [], false,
+      ['Pés na largura dos ombros, braços à frente.', 'Desça como quem senta, calcanhares no chão.', 'Suba sem deixar os joelhos caírem para dentro.']),
+    ex('CA-EH4', 'Flexão de joelhos', 'intenso', [], false,
+      ['Mãos no chão, joelhos apoiados, corpo em linha.', 'Desça o peito até perto do chão.', 'Empurre até estender os braços.']),
+    ex('CA-PH3', 'Remada invertida em mesa fixa', 'intenso', [], false,
+      ['Deite sob uma mesa firme, mãos na borda, joelhos dobrados.', 'Puxe o peito na direção da mesa.', 'Desça devagar, com o corpo em linha.']),
+    ex('CA-QD1', 'Ponte', 'intenso', [], false,
+      ['Deitado, pés no chão perto do quadril.', 'Suba o quadril até alinhar joelho, quadril e ombro.', 'Desça devagar.']),
+    ex('CA-EV2', 'Pike push-up com mãos no banco', 'intenso', [], false,
+      ['Mãos no banco ou na cadeira firme, quadril alto.', 'Dobre os cotovelos e leve a cabeça na direção das mãos.', 'Empurre até estender os braços.']),
+    ex('CA-CA1', 'Dead bug', 'intenso', [], false,
+      ['Deitado, braços para o teto e joelhos a 90 graus.', 'Estenda braço e perna opostos, com a lombar no chão.', 'Volte e troque o lado.']),
+    /* Treino B e sessão curta (segunda fatia). */
+    ex('CA-QD4', 'Hip thrust com costas no banco ou beliche', 'intenso', [], false,
+      ['Costas apoiadas na borda do banco, pés no chão.', 'Suba o quadril até alinhar joelho, quadril e ombro.', 'Desça devagar, sem arquear a lombar.']),
+    ex('EL-04', 'Hip thrust com mini band e elástico', 'intenso', ['elastico', 'mini_band'], false,
+      ['Mini band acima dos joelhos, elástico sobre o quadril.', 'Suba o quadril empurrando os joelhos para fora.', 'Desça devagar.']),
+    ex('PU-05', 'Puxador frente', 'moderado', ['polia'], true,
+      ['Sentado, coxas presas, mãos um pouco além dos ombros.', 'Puxe a barra até o alto do peito, cotovelos para baixo.', 'Suba devagar, até esticar os braços.']),
+    ex('PU-07', 'Puxada com elástico', 'moderado', ['elastico'], false,
+      ['Elástico preso no alto, em ponto próprio. Ajoelhado.', 'Puxe as alças até o peito, cotovelos para baixo.', 'Volte devagar.']),
+    ex('AG-06', 'Agachamento búlgaro com halteres', 'moderado', ['halteres', 'banco'], true,
+      ['Pé de trás apoiado no banco, halteres ao lado do corpo.', 'Desça o joelho de trás em direção ao chão.', 'Suba empurrando com a perna da frente.']),
+    ex('EL-05', 'Split squat com elástico', 'moderado', ['elastico'], false,
+      ['Pé da frente sobre o elástico, alças nos ombros.', 'Desça o joelho de trás em direção ao chão.', 'Suba empurrando com a perna da frente.']),
+    ex('CA-JD3', 'Split squat com apoio de mão', 'moderado', [], false,
+      ['Uma mão num apoio firme, pés afastados um à frente do outro.', 'Desça o joelho de trás em direção ao chão.', 'Suba empurrando com a perna da frente.']),
+    ex('EM-03', 'Supino inclinado com halteres', 'moderado', ['halteres', 'banco'], true,
+      ['Banco inclinado, pés firmes no chão.', 'Halteres na linha do alto do peito.', 'Suba sem bater os halteres e desça devagar.']),
+    ex('EL-06', 'Flexão com elástico nas costas', 'intenso', ['elastico'], false,
+      ['Elástico pelas costas, preso sob as mãos.', 'Desça o peito até perto do chão, corpo em linha.', 'Empurre contra o elástico.']),
+    ex('CA-EH6', 'Flexão com pés elevados', 'intenso', [], false,
+      ['Pés no banco ou na cadeira firme, mãos no chão.', 'Desça o peito até perto do chão, corpo em linha.', 'Empurre até estender os braços.']),
+    ex('DQ-10', 'Mesa flexora', 'moderado', ['mesa_flexora'], true,
+      ['Deitado de bruços, rolo atrás dos tornozelos.', 'Dobre os joelhos levando os calcanhares ao glúteo.', 'Volte devagar, sem soltar o peso.']),
+    ex('EL-07', 'Flexora deitado com elástico', 'intenso', ['elastico'], false,
+      ['Deitado de bruços, elástico preso nos tornozelos e num ponto próprio.', 'Dobre os joelhos levando os calcanhares ao glúteo.', 'Volte devagar.']),
+    ex('CA-QD6', 'Flexora com toalha deslizando', 'intenso', [], false,
+      ['Deitado de costas, calcanhares sobre uma toalha no piso.', 'Suba o quadril e puxe os calcanhares para perto.', 'Estenda devagar, com o quadril no alto.']),
+    ex('PP-05', 'Panturrilha unilateral no degrau', 'moderado', [], false,
+      ['Ponta de um pé no degrau, mão num apoio firme.', 'Suba na ponta do pé o mais alto que puder.', 'Desça devagar, abaixo da linha do degrau.']),
+    ex('EL-10', 'Panturrilha unilateral com elástico', 'moderado', ['elastico'], false,
+      ['Sentado, elástico na ponta de um pé, alças nas mãos.', 'Empurre a ponta do pé contra o elástico.', 'Volte devagar.']),
+    ex('CA-CA2', 'Prancha', 'intenso', [], false,
+      ['Antebraços no chão, cotovelos abaixo dos ombros.', 'Corpo em linha, glúteos e abdômen firmes.', 'Respire sem soltar o quadril.'])
+  ].forEach(function (e) { BANCO[e.cod] = e; });
+
+  function item(padrao, navio, kit, corpo, series, reps, rir, descanso, porLado) {
+    return { padrao: padrao, opcoes: { navio: navio, kit: kit, corpo: corpo }, series: series, reps: reps, rir: rir, descanso: descanso, porLado: !!porLado };
+  }
+
+  /* Módulo 1, aba Planos a bordo, treino A. Séries: o plano diz "2 a 3"; a versão de teste usa 3 nos três primeiros. */
+  var TREINO_A = {
+    id: 'A', nome: 'Treino A · corpo inteiro', resumo: 'Corpo inteiro, versão a bordo', minutos: 40,
+    itens: [
+      item('Joelho dominante', 'AG-02', 'EL-01', 'CA-JD2', 3, [6, 12], [1, 2], 120),
+      item('Empurrar horizontal', 'EM-02', 'EL-02', 'CA-EH4', 3, [6, 12], [1, 2], 90),
+      item('Puxar horizontal', 'PU-09', 'PU-14', 'CA-PH3', 3, [8, 12], [1, 2], 90, true),
+      item('Quadril dominante', 'DQ-04', 'EL-03', 'CA-QD1', 2, [8, 12], [1, 2], 90),
+      item('Empurrar vertical', 'EM-14', 'EM-16', 'CA-EV2', 2, [8, 12], [1, 2], 90),
+      item('Core', 'CO-04', 'CO-04', 'CA-CA1', 2, [8, 10], [2, 2], 60, true)
+    ]
+  };
+
+  /* Módulo 1, aba Planos a bordo, treino B. Hip thrust com halter não tem código próprio no banco: o app usa CA-QD4.
+     Mesa flexora só aparece onde houver a máquina; na academia do navio de exemplo ela troca pelo elástico. */
+  var TREINO_B = {
+    id: 'B', nome: 'Treino B · corpo inteiro', resumo: 'Corpo inteiro, versão B', minutos: 40,
+    itens: [
+      item('Quadril dominante', 'CA-QD4', 'EL-04', 'CA-QD4', 3, [8, 12], [1, 2], 120),
+      item('Puxar vertical', 'PU-05', 'PU-07', 'CA-PH3', 3, [6, 12], [1, 2], 90),
+      item('Joelho dominante', 'AG-06', 'EL-05', 'CA-JD3', 3, [8, 12], [1, 2], 90, true),
+      item('Empurrar horizontal', 'EM-03', 'EL-06', 'CA-EH6', 2, [8, 12], [1, 2], 90),
+      item('Posterior de coxa', 'DQ-10', 'EL-07', 'CA-QD6', 2, [8, 12], [1, 2], 90),
+      item('Panturrilha', 'PP-05', 'EL-10', 'PP-05', 2, [12, 15], [1, 2], 60, true)
+    ]
+  };
+
+  /* Sessão curta: circuito de 3 voltas, 1 série por exercício em cada volta, 60 s entre voltas (Módulo 1 e tela B1). */
+  var CURTA = {
+    id: 'Curta', nome: 'Sessão curta', resumo: 'Circuito de 3 voltas', minutos: 18, voltas: 3, descansoVolta: 60,
+    itens: [
+      item('Joelho dominante', 'CA-JD2', 'CA-JD2', 'CA-JD2', 1, [10, 12], [2, 2], 0),
+      item('Empurrar horizontal', 'CA-EH4', 'CA-EH4', 'CA-EH4', 1, [8, 12], [2, 2], 0),
+      item('Puxar horizontal', 'PU-14', 'PU-14', 'CA-PH3', 1, [10, 12], [2, 2], 0),
+      item('Quadril dominante', 'CA-QD1', 'CA-QD1', 'CA-QD1', 1, [12, 15], [2, 2], 0),
+      item('Core', 'CA-CA2', 'CA-CA2', 'CA-CA2', 1, [30, 30], [2, 2], 0)
+    ]
+  };
+  CURTA.itens[4].segundos = true;
+
+  var LOCAIS = [
+    { id: 'navio', nome: 'Academia do navio', tipo: 'navio', onde: 'bordo', teto: false,
+      equip: ['halteres', 'polia', 'banco', 'barra_fixa', 'bike', 'elastico', 'mini_band'],
+      pesos: [2, 4, 6, 8, 10, 12, 14, 16, 18, 20] },
+    { id: 'camarote', nome: 'Camarote', tipo: 'kit', onde: 'bordo', teto: false,
+      equip: ['elastico', 'mini_band', 'colchonete', 'cadeira'], pesos: [] },
+    { id: 'academia', nome: 'Academia em terra', tipo: 'navio', onde: 'terra', teto: true,
+      equip: ['halteres', 'polia', 'banco', 'barra_fixa', 'mesa_flexora', 'elastico', 'mini_band'],
+      pesos: [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30] }
+  ];
+
+  /* Cargas da última vez (aluno fictício), em kg por halter. */
+  var ULTIMA_CARGA = { 'AG-02': 18, 'EM-02': 18, 'PU-09': 18, 'DQ-04': 16, 'EM-14': 12, 'AG-06': 10, 'EM-03': 14, 'PU-05': 40, 'DQ-10': 25 };
+
+  var PRONTIDAO = [
+    'Algum médico já disse que você tem problema no coração e só deve treinar com acompanhamento médico?',
+    'Sente dor no peito quando faz atividade física?',
+    'No último mês, sentiu dor no peito sem estar em atividade?',
+    'Já perdeu o equilíbrio por tontura ou desmaiou?',
+    'Tem problema nos ossos ou articulações que pode piorar com exercício?',
+    'Toma remédio para pressão alta ou para o coração?',
+    'Existe outro motivo para não fazer atividade física?'
+  ];
+
+  var TREINOS = { A: TREINO_A, B: TREINO_B, Curta: CURTA };
+  return { BANCO: BANCO, TREINO_A: TREINO_A, TREINO_B: TREINO_B, CURTA: CURTA, TREINOS: TREINOS, LOCAIS: LOCAIS, ULTIMA_CARGA: ULTIMA_CARGA, PRONTIDAO: PRONTIDAO };
 });
 
 </script>
@@ -429,7 +625,7 @@ textarea.fld{min-height:96px;resize:vertical}
    O que ela escreve vale exatamente como escrito. */
 (function () {
   'use strict';
-  var R = window.Regras, LOGO = window.LOGO_DADOS || '', CHAVE = 'radar.portal.teste.v1';
+  var R = window.Regras, DD = window.Dados, LOGO = window.LOGO_DADOS || '', CHAVE = 'radar.portal.teste.v1';
   var ASSINA = 'Aline · CREF 000000-G/RJ';
   var raiz = document.getElementById('portal'), memoria = null, estado, dlg = null, erro = '';
   var NU = window.Nuvem, NUVEM = !!(NU && NU.disponivel()), MODO = 'radar.portal.modo', memModo = '';
@@ -750,7 +946,45 @@ textarea.fld{min-height:96px;resize:vertical}
       '<div class="card"><span class="eye">Saúde e documentos</span>' + (a.exigeAtestado ? '<div class="aviso amb">Prontidão com sim' + (sims.length ? ' (pergunta ' + sims.join(', ') + ')' : '') + ': confira o atestado antes de liberar.</div>' : '') + lin('Lesão ou dor frequente', h(sa.lesao || '—') + (sa.onde ? ' · ' + h(sa.onde) : '')) + lin('Remédio contínuo', h(sa.remedio || '—')) + lin('Termo', co.termo ? 'Aceito em ' + h(dm(co.data) || '') : 'Não') + lin('Dados de saúde', co.dadosSaude ? 'Autorizado' : 'Não') + lin('Imagem nas fotos', co.imagem ? 'Autorizado' : 'Não') + '</div></div>' +
       '<div class="card"><span class="eye">Últimos registros</span>' + (regs == null ? '<div class="acoes"><button class="bt" data-a="r-regs" data-id="' + id + '">Carregar registros</button></div>' : regs.length ? regs.map(function (r) { var d = r.dados || {}; return '<div class="linha"><span>' + h(r.tipo === 'treino' ? 'Treino ' + (d.treino || '') + ' · nota ' + (d.letra || '') + ' (' + (d.total || 0) + ')' : r.tipo === 'checkin' ? 'Check-in · dor ' + d.dor + ' · cansaço ' + d.cansaco : 'Descanso · ' + (d.motivo || '')) + '</span><b>' + h(dm(d.data) || '') + '</b></div>'; }).join('') : '<span class="sm">Nenhum registro ainda.</span>') + '</div>' +
       (a.statusPlano === 'aguardando' ? '<div class="acoes"><button class="bt pri" data-a="r-liberar" data-id="' + id + '">Liberar plano</button></div>' : '') +
+      '<div class="card"><span class="eye">Plano de treino</span><span class="sm">Treinos A e B a bordo: exercício de cada local, séries, repetições, reserva e descanso. O aluno recebe a versão que você aprovar.</span><div class="acoes"><button class="bt" data-a="r-plano" data-id="' + id + '">Ver e editar o plano</button></div></div>' +
       '<div class="card">' + caixaNova(id, 'Mensagem para o aluno') + '</div>');
+  };
+  /* ---------- editor do plano (27/12/2026) ---------- */
+  function planoPadrao() {
+    var t = {};
+    ['A', 'B'].forEach(function (k) { t[k] = { itens: DD.TREINOS[k].itens.map(function (i) { return JSON.parse(JSON.stringify(i)); }) }; });
+    return t;
+  }
+  function opcoesEx(sel) {
+    return Object.keys(DD.BANCO).sort(function (x, y) { return DD.BANCO[x].nome.localeCompare(DD.BANCO[y].nome); }).map(function (c) {
+      return '<option value="' + c + '"' + (c === sel ? ' selected' : '') + '>' + h(DD.BANCO[c].nome) + ' (' + c + ')</option>'; }).join('');
+  }
+  TR.plano = function (id) {
+    var a = C.alunos.filter(function (x) { return x.uid === id; })[0]; if (!a) return TR.alunos();
+    var ed = C.ed; if (!ed || ed.uid !== id) return pagina('alunos', '<h1>Abrindo o plano…</h1>');
+    function num(campo, v, min, max) { return '<input class="fld" style="width:64px" type="number" inputmode="numeric" min="' + min + '" max="' + max + '" data-ed="' + campo + '" value="' + h(v) + '">'; }
+    var blocos = ['A', 'B'].map(function (k) {
+      var linhas = ed.treinos[k].itens.map(function (it, i) {
+        var p = k + '.' + i + '.';
+        return '<div class="item" style="gap:8px"><div class="cab"><input class="fld" style="max-width:260px;font-weight:700" maxlength="40" data-ed="' + p + 'padrao" value="' + h(it.padrao) + '" aria-label="Nome do bloco">' +
+          '<span class="acoes"><button class="lnk" data-a="ed-sobe" data-k="' + k + '" data-i="' + i + '"' + (i ? '' : ' disabled') + '>Subir</button><button class="lnk" data-a="ed-tira" data-k="' + k + '" data-i="' + i + '">Remover</button></span></div>' +
+          '<div class="grade" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">' +
+          '<label class="sm">Academia<select class="fld" data-ed="' + p + 'opcoes.navio">' + opcoesEx(it.opcoes.navio) + '</select></label>' +
+          '<label class="sm">Kit mínimo<select class="fld" data-ed="' + p + 'opcoes.kit">' + opcoesEx(it.opcoes.kit) + '</select></label>' +
+          '<label class="sm">Sem equipamento<select class="fld" data-ed="' + p + 'opcoes.corpo">' + opcoesEx(it.opcoes.corpo) + '</select></label></div>' +
+          '<div class="acoes" style="flex-wrap:wrap;gap:12px"><label class="sm">Séries ' + num(p + 'series', it.series, 1, 6) + '</label>' +
+          '<label class="sm">Repetições ' + num(p + 'reps.0', it.reps[0], 1, 60) + ' a ' + num(p + 'reps.1', it.reps[1], 1, 60) + '</label>' +
+          '<label class="sm">Reserva ' + num(p + 'rir.0', it.rir[0], 0, 5) + ' a ' + num(p + 'rir.1', it.rir[1], 0, 5) + '</label>' +
+          '<label class="sm">Descanso (s) ' + num(p + 'descanso', it.descanso, 0, 300) + '</label>' +
+          '<label class="sm"><input type="checkbox" data-ed="' + p + 'porLado"' + (it.porLado ? ' checked' : '') + '> Cada lado</label></div></div>';
+      }).join('');
+      return '<div class="card"><div class="cab"><span class="eye">Treino ' + k + '</span><button class="bt" data-a="ed-novo" data-k="' + k + '">Adicionar exercício</button></div>' + linhas + '</div>';
+    }).join('');
+    var errs = ed.erros && ed.erros.length ? '<div class="aviso ver" role="alert"><b>Antes de aprovar, corrija:</b><br>' + ed.erros.map(h).join('<br>') + '</div>' : '';
+    return pagina('alunos', '<button class="lnk" data-a="ir" data-r="ficha-' + id + '">' + nomeAluno(a) + '</button><div class="cab"><div><span class="eye">' + (ed.versao ? 'Versão ' + ed.versao + ' · ' + h(ed.assinatura || '') : 'Plano padrão (ainda sem versão sua)') + '</span><h1>Plano de treino</h1></div></div>' +
+      '<div class="aviso lil">O app escolhe sozinho o exercício do local onde o aluno está e troca pelo do kit ou sem equipamento quando falta aparelho ou o balanço não deixa. A carga continua subindo pela regra de progressão.</div>' +
+      blocos + errs +
+      '<div class="card"><div class="acoes"><button class="bt pri" data-a="ed-aprovar" data-id="' + id + '">Aprovar e enviar ao aluno</button><button class="bt" data-a="ed-descartar" data-id="' + id + '">Descartar alterações</button></div><span class="sm">O plano sai com a sua assinatura e o seu CREF. O aluno passa a ver a versão nova no próximo treino.</span></div>');
   };
   function caixaNova(uid, rotulo) {
     return '<span class="eye">' + rotulo + '</span><textarea class="fld" id="resp" aria-label="' + rotulo + '">' + h(estado.rascResp || '') + '</textarea><span class="sm">Vai exatamente como você escrever, com a sua assinatura.</span>' + (erro ? '<div class="aviso ver" role="alert">' + h(erro) + '</div>' : '') + '<div class="acoes"><button class="bt pri" data-a="r-responder" data-u="' + uid + '" data-id="">Enviar</button></div>';
@@ -837,6 +1071,26 @@ textarea.fld{min-height:96px;resize:vertical}
     'r-recarregar': function () { recarregar().then(desenhar); },
     'r-visto': function (el) { var u = el.dataset.u, id = el.dataset.id, ass = assinaReal(); NU.alertaVisto(u, id, ass).then(function () { var a = C.alunos.filter(function (x) { return x.uid === u; })[0]; if (a) { a.alertasVistos = a.alertasVistos || {}; a.alertasVistos[id] = ass; } C.aviso = 'Alerta marcado como visto.'; desenhar(); }, function () { erro = 'Não deu para marcar agora. Tente de novo.'; desenhar(); }); },
     'r-regs': function (el) { NU.registrosDe(el.dataset.id).then(function (l) { C.regs[el.dataset.id] = l; desenhar(); }, function () { C.regs[el.dataset.id] = []; desenhar(); }); },
+    'r-plano': function (el) {
+      var id = el.dataset.id;
+      C.ed = null; location.hash = '#plano-' + id;
+      NU.planoDe(id).then(function (p) {
+        C.ed = { uid: id, treinos: p && p.treinos ? JSON.parse(JSON.stringify(p.treinos)) : planoPadrao(), versao: p ? p.versao || 0 : 0, assinatura: p ? p.assinatura : '', erros: [] };
+        desenhar();
+      }, function () { C.ed = { uid: id, treinos: planoPadrao(), versao: 0, assinatura: '', erros: ['Não consegui ler o plano salvo agora. Confira a internet e abra de novo antes de aprovar.'] }; desenhar(); });
+    },
+    'ed-novo': function (el) { var l = C.ed.treinos[el.dataset.k].itens, b = l[l.length - 1] || DD.TREINOS.A.itens[0]; l.push({ padrao: 'Novo bloco', opcoes: JSON.parse(JSON.stringify(b.opcoes)), series: 2, reps: [8, 12], rir: [1, 2], descanso: 90, porLado: false }); desenhar(); },
+    'ed-tira': function (el) { C.ed.treinos[el.dataset.k].itens.splice(+el.dataset.i, 1); desenhar(); },
+    'ed-sobe': function (el) { var l = C.ed.treinos[el.dataset.k].itens, i = +el.dataset.i; if (i > 0) { var t = l[i]; l[i] = l[i - 1]; l[i - 1] = t; } desenhar(); },
+    'ed-descartar': function (el) { C.ed = null; location.hash = '#ficha-' + el.dataset.id; },
+    'ed-aprovar': function (el) {
+      var id = el.dataset.id, v = R.validarPlano(C.ed.treinos, DD.BANCO);
+      if (!v.ok) { C.ed.erros = v.erros; return desenhar(); }
+      var ass = assinaReal(), ver = (C.ed.versao || 0) + 1;
+      el.disabled = true;
+      NU.salvarPlano(id, v.treinos, ver, ass).then(function () { C.ed = null; C.aviso = 'Plano versão ' + ver + ' aprovado e enviado. ' + ass + '.'; location.hash = '#ficha-' + id; desenhar(); },
+        function () { el.disabled = false; C.ed.erros = ['Não foi possível salvar agora. Nada foi enviado ao aluno. Tente de novo.']; desenhar(); });
+    },
     'r-liberar': function (el) { dlg = dlgLiberar(el.dataset.id); desenhar(); },
     'r-liberar-ok': function (el) {
       var id = el.dataset.id, ass = assinaReal();
@@ -907,9 +1161,10 @@ textarea.fld{min-height:96px;resize:vertical}
     }
     if (real()) {
       if (r.indexOf('ficha-') === 0) html = TR.ficha(r.slice(6));
+      else if (r.indexOf('plano-') === 0) html = TR.plano(r.slice(6));
       else if (r === 'biblioteca') html = T.breve(r);
       else html = (TR[r] && ['login', 'fora', 'carregando'].indexOf(r) < 0 ? TR[r] : TR.central)();
-      raiz.innerHTML = html; raiz.setAttribute('data-tela', r.indexOf('ficha-') === 0 ? 'ficha' : (TR[r] ? r : 'central'));
+      raiz.innerHTML = html; raiz.setAttribute('data-tela', r.indexOf('ficha-') === 0 ? 'ficha' : r.indexOf('plano-') === 0 ? 'plano' : (TR[r] ? r : 'central'));
       var b0 = document.getElementById('busca'); if (b0 && estado.focoBusca) { b0.focus(); b0.setSelectionRange(b0.value.length, b0.value.length); }
       erro = ''; return;
     }
@@ -923,7 +1178,16 @@ textarea.fld{min-height:96px;resize:vertical}
     erro = '';
   }
   raiz.addEventListener('click', function (ev) { var el = ev.target.closest('[data-a]'); if (!el || el.disabled) return; ev.preventDefault(); A[el.dataset.a](el); });
+  function guardaEd(el) {
+    if (!el.dataset || !el.dataset.ed || !C.ed) return false;
+    var p = el.dataset.ed.split('.'), alvo = C.ed.treinos[p[0]].itens[+p[1]], ch = p.slice(2);
+    var v = el.type === 'checkbox' ? el.checked : el.type === 'number' ? (el.value === '' ? '' : Number(el.value)) : el.value;
+    var o = alvo; for (var i = 0; i < ch.length - 1; i++) o = o[ch[i]];
+    o[ch[ch.length - 1]] = v; C.ed.erros = []; return true;
+  }
+  raiz.addEventListener('change', function (ev) { guardaEd(ev.target); });
   raiz.addEventListener('input', function (ev) {
+    if (guardaEd(ev.target)) return;
     if (ev.target.id === 'busca') { estado.busca = ev.target.value; estado.focoBusca = true; desenhar(); estado.focoBusca = false; }
     if (ev.target.id === 'resp') { estado.rascResp = ev.target.value; estado.respDe = estado.msgSel || 'm1'; salvar(); }
   });
