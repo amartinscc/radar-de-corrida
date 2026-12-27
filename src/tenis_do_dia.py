@@ -38,6 +38,7 @@ def precos(o):
     return fin, base
 
 
+AWIN = {'Puma', 'Decathlon', 'Mizuno', 'Olympikus', 'Fut Fanatics', 'Lauri Esporte'}
 def escolhe(d, n, usar_hist=True):
     ofertas = achados_ativos(d)
     sl = slugs(ofertas, tenis_base, tenis_extra)
@@ -54,7 +55,8 @@ def escolhe(d, n, usar_hist=True):
         top = next((m for m, rx in rk if any(r.search(nk(o['nome'])) for r in rx)), None)
         pts = off + (40 if top else 0) + (15 if 'mais_vendido' in (o.get('motivos') or []) else 0) + (5 if o.get('cupom') else 0)
         cand.append((pts, o, s, fin, base, round(off), top))
-    cand.sort(key=lambda c: -c[0])
+    # Regra fora da Awin (Leandro, 15/12/2026): Rakuten/Amazon/Mercado Livre primeiro; loja Awin só se não houver alternativa
+    cand.sort(key=lambda c: (c[1].get('loja') in AWIN, -c[0]))
     sel, marcas, modelos = [], {}, set()
     for c in cand:  # variedade: no máximo 2 por marca e nunca o mesmo modelo duas vezes
         o = c[1]; mod = nk(o['nome'])[:28]
