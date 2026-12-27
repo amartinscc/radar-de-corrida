@@ -595,6 +595,30 @@ const Gestor = {
 // ---------- Painel da Aline ----------
 const Aline = {
   grupos: [],
+  pend: { itens: [] }, resp: {},
+  async carregarPendencias() {
+    try { this.pend = await (await fetch('/turmas/pendencias.json?v=' + Date.now(), { cache: 'no-store' })).json(); } catch (e) { this.pend = { itens: [] }; }
+    try { const d = await db.doc('config/pendencias-aline').get(); this.resp = d.exists ? (d.data().respostas || {}) : {}; } catch (e) { this.resp = {}; }
+  },
+  pendencias() {
+    const abertas = this.pend.itens.filter((p) => !this.resp[p.id]), feitas = this.pend.itens.filter((p) => this.resp[p.id]);
+    const cartao = (p) => `<div class="cartao" data-pid="${esc(p.id)}"><div class="linha"><span class="tag">${esc(p.origem)}</span><b>${esc(p.assunto)}</b></div><p>${esc(p.pergunta)}</p>
+      ${(p.opcoes || []).length ? `<div class="chips">${p.opcoes.map((o) => `<button class="chip" data-v="${esc(o)}" aria-pressed="false">${esc(o)}</button>`).join('')}</div>` : ''}
+      <label class="campo"><span class="rot">${p.livre ? 'Sua resposta' : 'Comentário (opcional)'}</span><textarea data-c maxlength="1500"></textarea></label></div>`;
+    h(`<div class="cartao"><h2>Pendências da criação</h2><p class="dica">Perguntas que dependem de você para terminar a plataforma e a consultoria. Responda quando puder: as respostas chegam direto para a equipe.</p></div>
+      ${abertas.map(cartao).join('') || '<div class="aviso ok"><b>Tudo respondido</b><span>Obrigado! Quando houver perguntas novas, elas aparecem aqui.</span></div>'}
+      ${abertas.length ? '<div class="cartao"><p class="erro" id="pd-erro"></p><button class="btn laranja" id="pd-ok">Enviar respostas</button><p class="peq">Pode responder só algumas: as outras continuam aqui.</p></div>' : ''}
+      ${feitas.length ? `<div class="cartao"><h3>Já respondidas</h3><div class="lista">${feitas.map((p) => `<div class="it"><div class="nm"><b>${esc(p.assunto)}</b><span>${esc(this.resp[p.id].resposta || '')}${this.resp[p.id].comentario ? ' · ' + esc(this.resp[p.id].comentario) : ''}</span></div></div>`).join('')}</div></div>` : ''}`);
+    tela.querySelectorAll('.chips').forEach((g) => g.addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; g.querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', x === b)); }));
+    if ($('pd-ok')) $('pd-ok').onclick = async () => {
+      const novas = {};
+      tela.querySelectorAll('[data-pid]').forEach((c) => { const sel = c.querySelector('[aria-pressed=true]'); const com = c.querySelector('[data-c]').value.trim(); if (sel || com) novas[c.dataset.pid] = { resposta: sel ? sel.dataset.v : com, comentario: sel ? com : '', em: new Date().toISOString() }; });
+      if (!Object.keys(novas).length) return ($('pd-erro').textContent = 'Escolha ou escreva pelo menos uma resposta.');
+      $('pd-ok').disabled = true;
+      try { await db.doc('config/pendencias-aline').set({ respostas: Object.assign({}, this.resp, novas), atualizadoEm: FV.serverTimestamp() }, { merge: true }); msg('Respostas enviadas. Obrigado!'); this.montar(); }
+      catch (e) { $('pd-ok').disabled = false; $('pd-erro').textContent = erroTexto(e); }
+    };
+  },
   async iniciar() {
     $('titulo').textContent = 'Painel da Aline';
     const q = await db.collection('turmas').get();
@@ -607,7 +631,11 @@ const Aline = {
     return `<div class="cartao"><label class="campo"><span class="rot">Grupo de corrida</span><select id="al-grupo">${this.grupos.map((g) => `<option value="${g.id}" ${g.id === S.g ? 'selected' : ''}>${esc(g.nome || g.id)}</option>`).join('')}<option value="__novo">+ Novo grupo</option></select></label></div>`;
   },
   async montar() {
-    abas([{ id: 'semana', nome: 'Semana' }, { id: 'relatos', nome: 'Relatos' }, { id: 'dados', nome: 'Dados das aulas' }, { id: 'grupo', nome: 'Grupo e equipe' }]);
+    await this.carregarPendencias();
+    const abertas = this.pend.itens.filter((p) => !this.resp[p.id]).length;
+    if (!S.aba && abertas) S.aba = 'pendencias';
+    abas([{ id: 'pendencias', nome: 'Pendências da criação', n: abertas }, { id: 'semana', nome: 'Semana' }, { id: 'relatos', nome: 'Relatos' }, { id: 'dados', nome: 'Dados das aulas' }, { id: 'grupo', nome: 'Grupo e equipe' }]);
+    if (S.aba === 'pendencias') return this.pendencias();
     if (!S.g || S.aba === 'novo') return this.novoGrupo();
     S.turma = this.grupos.find((g) => g.id === S.g) || {};
     S.membro = { papel: 'aline', nome: 'Aline Martins', aline: true };

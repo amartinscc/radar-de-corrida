@@ -413,6 +413,7 @@ Leia este arquivo antes de mexer no radar. Atualize-o sempre que mudar regras, t
 - Todos os index.html de /turmas são o MESMO arquivo, gerado pelo código fora do repositório (build.py da plataforma de turmas; cópia no Drive: "Plataforma de turmas - codigo fase 1 (2026-12-27).zip"). Não editar à mão.
 - Dados no Firebase radardecorrida-app, coleção /turmas/{grupo}, separada da consultoria. Regras publicadas em 27/12/2026 (a parte da consultoria ficou idêntica).
 - noindex, fora do sitemap, Disallow: /turmas/ no robots. Não divulgar.
+- Período de testes: aba "Pendências da criação" no painel da Aline. As perguntas ficam em /turmas/pendencias.json (editar o JSON para pôr ou tirar perguntas); as respostas dela ficam no Firebase, em config/pendencias-aline (lidas pelo console). Sai quando a plataforma estrear.
 
 
 ## 27/12/2026 · Página de venda por prova: compra primeiro, preenche depois (Leandro)
