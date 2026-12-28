@@ -127,10 +127,10 @@ function agoraMs() { return Date.now() + (S.desvio || 0); }
 function dataLocal(ms, tz) { return new Intl.DateTimeFormat('en-CA', { timeZone: tz || fuso(), year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(ms)); }
 function hoje() { return dataLocal(agoraMs()); }
 function fmtData(d) { const [a, m, dd] = d.split('-').map(Number); const dt = new Date(Date.UTC(a, m - 1, dd, 12)); return dt.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }); }
-function fmtCurta(d) { const [a, m, dd] = d.split('-'); return `${dd}/${m}`; }
+function fmtCurta(d) { const p = String(d || '').split('-'); return p.length === 3 ? esc(`${p[2]}/${p[1]}`) : ''; }
 function ms(ts) { return ts ? (ts.toMillis ? ts.toMillis() : (ts.seconds ? ts.seconds * 1000 : +new Date(ts))) : 0; }
 function fmtHora(ts) { const t = ms(ts); return t ? new Date(t).toLocaleString('pt-BR', { timeZone: fuso(), day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : ''; }
-function tagNivel(n) { return n ? `<span class="tag ${n.toLowerCase()}">${NOME_NIVEL[n] || n}</span>` : '<span class="tag sem">Sem nível</span>'; }
+function tagNivel(n) { if (!n) return '<span class="tag sem">Sem nível</span>'; return NIVEIS.includes(n) ? `<span class="tag ${n.toLowerCase()}">${NOME_NIVEL[n]}</span>` : '<span class="tag">Nível ?</span>'; }
 function msg(t) { const p = document.createElement('div'); p.className = 'aviso ok'; p.textContent = t; tela.prepend(p); setTimeout(() => p.remove(), 4000); window.scrollTo(0, 0); }
 function erroTexto(e) {
   const c = (e && e.code) || '';
@@ -139,12 +139,13 @@ function erroTexto(e) {
   if (c.includes('weak-password')) return 'A senha precisa de pelo menos 6 caracteres.';
   if (c.includes('invalid-email')) return 'Confira o e-mail.';
   if (c.includes('permission-denied')) return 'Ação não permitida agora.';
-  if (c.includes('network')) return 'Sem conexão. Tente de novo.';
+  if (c.includes('network-lenta')) return 'A conexão está lenta. Confira a internet e tente de novo.';
+  if (c.includes('network') || c.includes('unavailable')) return 'Sem conexão. Tente de novo.';
   return 'Não deu certo. Tente de novo.';
 }
 function aulaAberta(a) { if (!a) return false; if (a.aberta === true) return true; if (a.aberta === false) return false; const t = agoraMs(); return t >= ms(a.abreEm) && t <= ms(a.fechaEm); }
 function bloqueado(m) { return !!(m && m.relatoAberto && m.relatoEm && agoraMs() >= ms(m.relatoEm) + H12); }
-function nomeCurto(m) { return m ? (m.nome || m.email || '').trim() : ''; }
+function nomeCurto(m) { return m ? String(m.nome || m.email || '').trim() : ''; }
 
 function carregar(src) { return new Promise((ok, falha) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = falha; document.head.appendChild(s); }); }
 
@@ -184,37 +185,70 @@ async function entrou(user) {
 
 async function carregarMembro() {
   const ref = db.doc(`turmas/${S.g}/membros/${S.user.uid}`);
-  let snap = await ref.get().catch(() => null);
-  if (!snap || !snap.exists) {
-    // Convite de professor ou gestor?
-    const conv = await db.doc(`turmas/${S.g}/convites/${S.user.email}`).get().catch(() => null);
-    if (conv && conv.exists) {
+  let snap, conv;
+  try { snap = await ref.get(); } catch (e) { return telaErro(carregarMembro); }
+  try { conv = await db.doc(`turmas/${S.g}/convites/${S.user.email}`).get(); } catch (e) { conv = null; }
+  const temConvite = conv && conv.exists && ['gestor', 'professor'].includes(conv.data().papel);
+  if (temConvite && S.user.emailVerified) await S.user.getIdToken(true).catch(() => {});
+  // Convite criado depois da conta: quem ainda está pendente como aluno sai e entra com o papel do convite.
+  if (snap.exists && temConvite && snap.data().papel === 'aluno' && snap.data().status === 'pendente') {
+    if (!S.user.emailVerified) return telaVerificar();
+    try { await ref.delete(); snap = await ref.get(); } catch (e) { return telaErro(carregarMembro); }
+  }
+  if (!snap.exists) {
+    if (temConvite) {
       if (!S.user.emailVerified) return telaVerificar();
       const pend = JSON.parse(localStorage.getItem('turmas-cadastro') || '{}');
-      await ref.set({ papel: conv.data().papel, status: 'ativo', email: S.user.email, nome: pend.nome || S.user.displayName || S.user.email, whatsapp: pend.whatsapp || '', aceitouTermos: true, criadoEm: FV.serverTimestamp() });
-      snap = await ref.get();
+      if (!pend.aceitou || pend.email !== S.user.email) return telaTermoEquipe(conv.data().papel);
+      try {
+        await comPrazo(ref.set({ papel: conv.data().papel, status: 'ativo', email: S.user.email, nome: String(pend.nome || S.user.displayName || S.user.email).slice(0, 80), whatsapp: String(pend.whatsapp || '').slice(0, 30), aceitouTermos: true, termoVersao: TERMO_VERSAO, criadoEm: FV.serverTimestamp() }));
+        localStorage.removeItem('turmas-cadastro');
+        snap = await ref.get();
+      } catch (e) { return telaErro(carregarMembro); }
     } else if (S.equipe) {
       // A Aline sem cadastro na turma usa a visão de professora.
       S.membro = { papel: 'professor', status: 'ativo', nome: 'Aline Martins', aline: true };
       return montar();
     } else {
       const pend = JSON.parse(localStorage.getItem('turmas-cadastro') || 'null');
-      if (pend && pend.email === S.user.email) {
-        await criarAluno(pend);
-        snap = await ref.get();
+      if (pend && pend.email === S.user.email && pend.aceitou) {
+        try { await criarAluno(pend); snap = await ref.get(); } catch (e) { return telaErro(carregarMembro); }
       } else return telaEntrarNaTurma();
     }
   }
-  S.cancelar.push(ref.onSnapshot((s) => { if (!s.exists) return; const antes = S.membro; S.membro = s.data({ serverTimestamps: 'estimate' }); if (!antes || antes.status !== S.membro.status || antes.nivel !== S.membro.nivel || antes.relatoAberto !== S.membro.relatoAberto) montar(); }));
+  S.cancelar.push(ref.onSnapshot((s) => { if (!s.exists) return; const antes = S.membro; S.membro = s.data({ serverTimestamps: 'estimate' }); if (!antes || antes.status !== S.membro.status || antes.nivel !== S.membro.nivel || antes.relatoAberto !== S.membro.relatoAberto) montar(); }, () => {}));
+}
+
+function telaErro(tentar) {
+  $('titulo').textContent = 'Sem conexão';
+  h('<div class="cartao"><h2>Não foi possível carregar</h2><p>Confira a internet e tente de novo.</p><button class="btn" id="err-ok">Tentar de novo</button></div>');
+  $('err-ok').onclick = () => { h('<div class="cartao"><p class="dica">Carregando…</p></div>'); tentar(); };
+}
+function comPrazo(p, segundos) {
+  return Promise.race([p, new Promise((_, falha) => setTimeout(() => falha({ code: 'network-lenta' }), (segundos || 15) * 1000))]);
+}
+function telaTermoEquipe(papel) {
+  $('titulo').textContent = 'Entrar na equipe';
+  h(`<div class="cartao"><p>Você foi convidado como <b>${papel === 'gestor' ? 'gestor' : 'professor'}</b> desta turma.</p>
+    <label class="campo"><span class="rot">Nome e sobrenome</span><input type="text" id="te-nome" maxlength="80" value="${esc(S.user.displayName || '')}"></label>
+    <label class="check"><input type="checkbox" id="te-termo"><span>${TERMO}</span></label>
+    <p class="erro" id="te-erro"></p><button class="btn" id="te-ok">Entrar</button></div>`);
+  $('te-ok').onclick = () => {
+    if (!$('te-termo').checked) return ($('te-erro').textContent = 'Para entrar, aceite os termos.');
+    if (!$('te-nome').value.trim()) return ($('te-erro').textContent = 'Preencha o nome.');
+    localStorage.setItem('turmas-cadastro', JSON.stringify({ email: S.user.email, nome: $('te-nome').value.trim(), aceitou: true }));
+    carregarMembro();
+  };
 }
 
 async function criarAluno(d) {
-  await db.doc(`turmas/${S.g}/membros/${S.user.uid}`).set({ papel: 'aluno', status: 'pendente', email: S.user.email, nome: d.nome, whatsapp: d.whatsapp || '', aceitouTermos: true, criadoEm: FV.serverTimestamp() });
+  await comPrazo(db.doc(`turmas/${S.g}/membros/${S.user.uid}`).set({ papel: 'aluno', status: 'pendente', email: S.user.email, nome: String(d.nome || '').slice(0, 80), whatsapp: String(d.whatsapp || '').slice(0, 30), aceitouTermos: true, termoVersao: TERMO_VERSAO, criadoEm: FV.serverTimestamp() }));
   localStorage.removeItem('turmas-cadastro');
 }
 
 // ---------- Login e cadastro ----------
-const TERMO = 'Li e aceito os termos e a <a href="/privacidade/" target="_blank">política de privacidade</a>. Autorizo o uso dos meus dados de treino pela academia, pelos professores da turma e pela criadora do programa, só para acompanhar o meu treino.';
+const TERMO_VERSAO = '2026-12-28';
+const TERMO = 'Li e aceito a <a href="/privacidade/" target="_blank">política de privacidade</a>. Esta plataforma é usada pela academia para organizar a turma de corrida: meus dados de presença e de treino, inclusive relatos de desconforto, são vistos pela academia, pelos professores da turma e pela criadora do programa de treino, só para conduzir e acompanhar o treino. O contrato, a avaliação de saúde e a liberação médica são feitos com a academia.';
 function telaLogin(modo) {
   $('titulo').textContent = modo === 'criar' ? 'Criar conta' : 'Entrar';
   h(`<div class="cartao">
@@ -239,7 +273,7 @@ function telaLogin(modo) {
         const nome = ($('c-nome').value.trim() + ' ' + $('c-sobre').value.trim()).trim(), whatsapp = $('c-zap').value.trim();
         if (!$('c-nome').value.trim() || !$('c-sobre').value.trim()) throw { msg: 'Preencha nome e sobrenome.' };
         if (!$('c-termo').checked) throw { msg: 'Para entrar na turma, aceite os termos.' };
-        localStorage.setItem('turmas-cadastro', JSON.stringify({ email, nome, whatsapp }));
+        localStorage.setItem('turmas-cadastro', JSON.stringify({ email, nome, whatsapp, aceitou: true }));
         const cred = await auth.createUserWithEmailAndPassword(email, senha);
         await cred.user.updateProfile({ displayName: nome }).catch(() => {});
         await cred.user.sendEmailVerification().catch(() => {});
@@ -355,7 +389,7 @@ const Aluno = {
     h(corpo);
     if ($('vou')) $('vou').onclick = async () => {
       $('vou').disabled = true;
-      try { await ref.collection('presencas').doc(S.user.uid).set({ uid: S.user.uid, nivel: m.nivel, criadoEm: FV.serverTimestamp() }); this.hoje(); }
+      try { await comPrazo(ref.collection('presencas').doc(S.user.uid).set({ uid: S.user.uid, nivel: m.nivel, criadoEm: FV.serverTimestamp() })); this.hoje(); }
       catch (e) { $('vou').disabled = false; msg(erroTexto(e)); }
     };
     if ($('co-ok')) this.ligarCheckout(aula, ref);
@@ -398,9 +432,9 @@ const Aluno = {
       if (sim) {
         const rr = db.collection(`turmas/${S.g}/relatos`).doc();
         lote.set(rr, { uid, nome: nomeCurto(m), nivel: m.nivel, grupo: S.g, data: aula.id, local, texto: txt, cienciaProfessor: null, cienciaGestor: null, criadoEm: FV.serverTimestamp() });
-        lote.update(db.doc(`turmas/${S.g}/membros/${uid}`), { relatoAberto: rr.id, relatoEm: FV.serverTimestamp() });
+        if (!m.relatoAberto) lote.update(db.doc(`turmas/${S.g}/membros/${uid}`), { relatoAberto: rr.id, relatoEm: FV.serverTimestamp() });
       }
-      try { await lote.commit(); this.hoje(); } catch (e) { b.disabled = false; er.textContent = erroTexto(e); }
+      try { await comPrazo(lote.commit()); this.hoje(); } catch (e) { b.disabled = false; er.textContent = erroTexto(e); }
     };
   },
   async evolucao() {
@@ -444,14 +478,15 @@ const Equipe = {
     h(`${avisoRelatos(pend)}
       <div class="cartao"><div class="linha"><span class="olho" style="color:var(--malva)">${d === hoje() ? 'Hoje · ' : ''}${fmtData(d)}</span></div>
         <div class="linha"><b>Check-in ${aberta ? '<span style="color:var(--ok)">aberto</span>' : 'fechado'}</b><span class="esp"></span><button class="btn peq ${aberta ? 'claro' : 'laranja'}" id="abrir">${aberta ? 'Fechar check-in' : 'Abrir check-in'}</button></div>
-        <p class="peq">${aula.aberta == null ? 'Abre sozinho perto do horário da aula.' : (aula.aberta ? 'Aberto manualmente.' : 'Fechado manualmente.')}</p>
+        <p class="peq">${aula.aberta == null ? 'Abre sozinho 1 hora antes da aula e fecha 2 horas depois.' : (aula.aberta ? 'Aberto manualmente.' : 'Fechado manualmente.')} ${aula.aberta != null ? '<button class="lnk" id="auto">Voltar ao automático</button>' : ''}</p>
         <h3>Confirmados por nível</h3>
         <div class="trio">${NIVEIS.map((n) => `<div class="num"><b>${porNivel[n].length}</b><span>${NOME_NIVEL[n]}</span></div>`).join('')}</div>
         <div class="lista">${NIVEIS.flatMap((n) => porNivel[n].map((u) => `<div class="it"><div class="nm"><b>${esc(nomeCurto(S.membros[u]) || 'Aluno')}</b><span class="peq">${feitos[u] ? 'Check-out feito' + (feitos[u].desconforto ? ' · relatou desconforto' : '') : 'Aguardando check-out'}</span></div>${tagNivel(n)}</div>`)).join('') || '<p class="vazio">Ninguém confirmou ainda.</p>'}</div>
       </div>
       <div class="cartao"><h3>Treino por nível</h3>${NIVEIS.map((n) => cartaoTreino(aula, n)).join('')}</div>
       ${Object.values(feitos).some((f) => f.recado) ? `<div class="cartao"><h3>Recados dos alunos</h3><div class="lista">${Object.values(feitos).filter((f) => f.recado).map((f) => `<div class="it"><div class="nm"><b>${esc(nomeCurto(S.membros[f.uid]))}</b><span>${esc(f.recado)}</span></div></div>`).join('')}</div></div>` : ''}`);
-    $('abrir').onclick = async () => { await ref.update({ aberta: !aberta, abertaPor: S.user.uid, abertaEm: FV.serverTimestamp() }).catch((e) => msg(erroTexto(e))); Equipe.aula(papel); };
+    $('abrir').onclick = async () => { await comPrazo(ref.update({ aberta: !aberta, abertaPor: S.user.uid, abertaEm: FV.serverTimestamp() })).catch((e) => msg(erroTexto(e))); Equipe.aula(papel); };
+    if ($('auto')) $('auto').onclick = async () => { await comPrazo(ref.update({ aberta: null, abertaPor: S.user.uid, abertaEm: FV.serverTimestamp() })).catch((e) => msg(erroTexto(e))); Equipe.aula(papel); };
     document.querySelectorAll('[data-ir-relatos]').forEach((b) => (b.onclick = () => { S.aba = 'relatos'; montar(); }));
   },
   async relatos(papel) {
@@ -460,10 +495,12 @@ const Equipe = {
     const abertos = lista.filter((r) => !r.cienciaProfessor || !r.cienciaGestor), fechados = lista.filter((r) => r.cienciaProfessor && r.cienciaGestor).slice(0, 10);
     const cobrar = abertos.filter((r) => agoraMs() - ms(r.criadoEm) >= H12);
     h(`${cobrar.length ? `<div class="aviso laranja"><b>Mensagem da Aline</b><span>${cobrar.length === 1 ? `O relato de ${esc(cobrar[0].nome)} está` : `${cobrar.length} relatos estão`} sem a ciência do professor e da academia há mais de 12 horas. Enquanto isso, o aluno não tem a próxima aula liberada. Por favor, confirme que viu.</span></div>` : ''}
+      ${Object.keys(S.membros).length && !Object.values(S.membros).some((m) => m.papel === 'gestor' && m.status === 'ativo') ? '<div class="aviso laranja"><b>Turma sem gestor ativo</b><span>Sem a ciência do gestor, o aluno que relatou não é liberado. A Aline convida o gestor em "Grupo e equipe".</span></div>' : ''}
       <div class="cartao"><h2>Relatos de desconforto</h2><p class="peq">O professor e o gestor precisam dar ciência. Sem a ciência dos dois em 12 horas, o aluno que relatou não tem a próxima aula liberada.</p>
       <div class="lista">${abertos.map((r) => itemRelato(r, papel)).join('') || '<p class="vazio">Nenhum relato aguardando ciência.</p>'}</div></div>
       ${fechados.length ? `<div class="cartao"><h3>Já confirmados</h3><div class="lista">${fechados.map((r) => itemRelato(r, papel)).join('')}</div></div>` : ''}`);
     document.querySelectorAll('[data-ciente]').forEach((b) => (b.onclick = () => darCiencia(b.dataset.ciente, papel, b)));
+    document.querySelectorAll('[data-liberar]').forEach((b) => (b.onclick = () => liberarAluno(b.dataset.liberar, papel, b)));
   },
 };
 function pendenteDe(r, papel) { if (S.membro.aline) return !r.cienciaProfessor; return papel === 'gestor' ? !r.cienciaGestor : !r.cienciaProfessor; }
@@ -472,21 +509,36 @@ function itemRelato(r, papel) {
   const campo = (S.membro.aline || papel === 'professor') ? 'cienciaProfessor' : 'cienciaGestor';
   const c = (x, rot) => x ? `<span class="peq">✓ ${rot}: ${esc(x.nome)} · ${fmtHora(x.em)}</span>` : `<span class="peq" style="color:var(--quente)">Falta ${rot.toLowerCase()}</span>`;
   return `<div class="it" style="align-items:flex-start"><div class="nm"><b>${esc(r.nome)} ${tagNivel(r.nivel)}</b><span>${esc(r.local || '')}${r.texto ? ' · ' + esc(r.texto) : ''}</span><span class="peq">Aula de ${fmtCurta(r.data || '')} · relatado ${fmtHora(r.criadoEm)}</span>${c(r.cienciaProfessor, 'Professor')}${c(r.cienciaGestor, 'Gestor')}</div>
-    ${!r[campo] ? `<button class="btn peq laranja" data-ciente="${r.id}">Ciente</button>` : ''}</div>`;
+    ${!r[campo] ? `<button class="btn peq laranja" data-ciente="${esc(r.id)}">Ciente</button>` : (r.cienciaProfessor && r.cienciaGestor && S.membros[r.uid] && S.membros[r.uid].relatoAberto === r.id ? `<button class="btn peq" data-liberar="${esc(r.id)}">Liberar aluno</button>` : '')}</div>`;
 }
 async function darCiencia(id, papel, botao) {
   botao.disabled = true;
   const campo = (S.membro.aline || papel === 'professor') ? 'cienciaProfessor' : 'cienciaGestor';
+  const outro = campo === 'cienciaProfessor' ? 'cienciaGestor' : 'cienciaProfessor';
   const ref = db.doc(`turmas/${S.g}/relatos/${id}`);
   try {
-    await ref.update({ [campo]: { uid: S.user.uid, nome: nomeCurto(S.membro), em: FV.serverTimestamp() } });
     const r = (await ref.get()).data();
-    if (r.cienciaProfessor && r.cienciaGestor) {
+    const lote = db.batch();
+    lote.update(ref, { [campo]: { uid: S.user.uid, nome: nomeCurto(S.membro).slice(0, 80), em: FV.serverTimestamp() } });
+    // Com a outra ciência já dada, libera o aluno na mesma gravação.
+    if (r && r[outro]) {
       const mref = db.doc(`turmas/${S.g}/membros/${r.uid}`); const m = (await mref.get()).data();
-      if (m && m.relatoAberto === id) await mref.update({ relatoAberto: null, relatoEm: null });
+      if (m && m.relatoAberto === id) lote.update(mref, { relatoAberto: null, relatoEm: null });
     }
-    msg('Ciência registrada.');
+    await comPrazo(lote.commit());
+    msg(r && r[outro] ? 'Ciência registrada. Aluno liberado para a próxima aula.' : 'Ciência registrada.');
   } catch (e) { msg(erroTexto(e)); }
+  await carregarMembros().catch(() => {});
+  Equipe.relatos(papel);
+}
+async function liberarAluno(id, papel, botao) {
+  botao.disabled = true;
+  try {
+    const r = (await db.doc(`turmas/${S.g}/relatos/${id}`).get()).data();
+    await comPrazo(db.doc(`turmas/${S.g}/membros/${r.uid}`).update({ relatoAberto: null, relatoEm: null }));
+    msg('Aluno liberado.');
+  } catch (e) { msg(erroTexto(e)); }
+  await carregarMembros().catch(() => {});
   Equipe.relatos(papel);
 }
 function selNivel(uid, atual) { return `<select data-nivel="${uid}" style="width:auto;min-height:40px"><option value="">${atual ? 'Mudar nível' : 'Definir nível'}</option>${NIVEIS.map((n) => `<option value="${n}" ${n === atual ? 'disabled' : ''}>${NOME_NIVEL[n]}</option>`).join('')}</select>`; }
@@ -505,7 +557,8 @@ async function evolucaoTurma() {
   const linhas = alunos.map((m) => { const feitas = reg.filter((r) => r.p.some((p) => p.uid === m.id)).length; const esf = reg.map((r) => r.c.find((c) => c.uid === m.id)).filter((c) => c && typeof c.respostas.esforco === 'number').map((c) => c.respostas.esforco); return { m, feitas, esf: esf.length ? (esf.reduce((a, b) => a + b, 0) / esf.length).toFixed(1) : '–', rel: reg.filter((r) => r.c.some((c) => c.uid === m.id && c.desconforto)).length }; }).sort((a, b) => b.feitas - a.feitas);
   return `<div class="cartao"><h2>Evolução da turma</h2><p class="peq">Últimas ${aulas.length} aulas publicadas.</p>
     <div class="trio">${aulas.length ? `<div class="num"><b>${Math.round(reg.reduce((s, r) => s + r.p.length, 0) / aulas.length)}</b><span>presença média</span></div>` : '<div class="num"><b>–</b><span>presença média</span></div>'}<div class="num"><b>${alunos.length}</b><span>alunos ativos</span></div><div class="num"><b>${reg.reduce((s, r) => s + r.c.filter((c) => c.desconforto).length, 0)}</b><span>relatos</span></div></div>
-    <table class="t"><thead><tr><th>Aluno</th><th>Nível</th><th>Aulas</th><th>Esforço médio</th><th>Relatos</th></tr></thead><tbody>${linhas.map((l) => `<tr><td>${esc(nomeCurto(l.m))}</td><td>${tagNivel(l.m.nivel)}</td><td>${l.feitas}/${aulas.length}</td><td>${l.esf}</td><td>${l.rel || ''}</td></tr>`).join('')}</tbody></table></div>`;
+    <table class="t"><thead><tr><th>Aluno</th><th>Nível</th><th>Aulas</th><th>Esforço médio</th><th>Relatos</th></tr></thead><tbody>${linhas.map((l) => `<tr><td>${esc(nomeCurto(l.m))}</td><td>${tagNivel(l.m.nivel)}</td><td>${l.feitas}/${aulas.length}</td><td>${l.esf}</td><td>${l.rel || ''}</td></tr>`).join('')}</tbody></table></div>
+    ${(() => { const rec = reg.slice().reverse().flatMap((r) => r.c.filter((c) => c.recado).map((c) => ({ d: r.a.id, c }))).slice(0, 20); return rec.length ? `<div class="cartao"><h3>Recados dos alunos</h3><div class="lista">${rec.map((x) => `<div class="it"><div class="nm"><b>${esc(nomeCurto(S.membros[x.c.uid]))} · ${fmtCurta(x.d)}</b><span>${esc(x.c.recado)}</span></div></div>`).join('')}</div></div>` : ''; })()}`;
 }
 
 // ---------- Professor ----------
@@ -585,7 +638,7 @@ const Gestor = {
     h(`<div class="cartao"><h2>Professores</h2><div class="lista">${prof.map((m) => `<div class="it"><div class="nm"><b>${esc(nomeCurto(m))}</b><span class="peq">${esc(m.email)}</span></div>${m.status === 'ativo' ? `<button class="btn peq claro" data-st="${m.id}" data-v="inativo">Desativar</button>` : `<button class="btn peq claro" data-st="${m.id}" data-v="ativo">Reativar</button>`}</div>`).join('') || '<p class="vazio">Nenhum professor cadastrado.</p>'}</div></div>
       <div class="cartao"><h2>Convidar professor</h2><p class="peq">O professor cria a conta nesta mesma página com este e-mail e confirma o e-mail. Ele entra já com o painel do professor.</p>
         <label class="campo"><span class="rot">E-mail do professor</span><input type="email" id="cv-email"></label><button class="btn" id="cv-ok">Convidar</button>
-        ${pendentes.length ? `<h3>Convites aguardando</h3><div class="lista">${pendentes.map((d) => `<div class="it"><div class="nm"><b>${esc(d.id)}</b><span class="peq">${d.data().papel}</span></div><button class="btn peq claro" data-cancela="${esc(d.id)}">Cancelar</button></div>`).join('')}</div>` : ''}</div>`);
+        ${pendentes.length ? `<h3>Convites aguardando</h3><div class="lista">${pendentes.map((d) => `<div class="it"><div class="nm"><b>${esc(d.id)}</b><span class="peq">${esc(d.data().papel)}</span></div><button class="btn peq claro" data-cancela="${esc(d.id)}">Cancelar</button></div>`).join('')}</div>` : ''}</div>`);
     $('cv-ok').onclick = async () => { const e = $('cv-email').value.trim().toLowerCase(); if (!/^\S+@\S+\.\S+$/.test(e)) return msg('Confira o e-mail.'); try { await db.doc(`turmas/${S.g}/convites/${e}`).set({ papel: 'professor', por: S.user.uid, em: FV.serverTimestamp() }); msg('Convite criado. Avise o professor para criar a conta com este e-mail.'); } catch (er) { msg(erroTexto(er)); } Gestor.equipe(); };
     document.querySelectorAll('[data-cancela]').forEach((b) => (b.onclick = async () => { await db.doc(`turmas/${S.g}/convites/${b.dataset.cancela}`).delete().catch(() => {}); Gestor.equipe(); }));
     document.querySelectorAll('[data-st]').forEach((b) => (b.onclick = async () => { await db.doc(`turmas/${S.g}/membros/${b.dataset.st}`).update({ status: b.dataset.v, aprovadoPor: S.user.uid, aprovadoEm: FV.serverTimestamp() }).catch((e) => msg(erroTexto(e))); await carregarMembros(); Gestor.equipe(); }));
@@ -721,9 +774,9 @@ const Aline = {
         <div class="dupla"><label class="campo"><span class="rot">Modelo</span><select id="gr-modelo">${[['parceria', 'Parceria'], ['prepago', 'Pré-pago'], ['mensal', 'Mensal']].map(([v, n]) => `<option value="${v}" ${v === (p.modelo || 'parceria') ? 'selected' : ''}>${n}</option>`).join('')}</select></label><label class="campo"><span class="rot">Vagas (0 = sem limite)</span><input type="number" id="gr-vagas" value="${p.vagas || 0}"></label></div>
         <div class="dupla"><label class="campo"><span class="rot">Treinos por semana</span><input type="number" id="gr-tps" value="${p.treinosSemana || 2}"></label><label class="campo"><span class="rot">Acesso até</span><input type="date" id="gr-ate" value="${p.acessoAte ? dataLocal(ms(p.acessoAte)) : ''}"></label></div>
         <button class="btn" id="gr-salvar">Salvar grupo</button></div>
-      <div class="cartao"><h2>Equipe da academia</h2><div class="lista">${equipe.map((m) => `<div class="it"><div class="nm"><b>${esc(nomeCurto(m))}</b><span class="peq">${m.papel} · ${esc(m.email)} · ${m.status}</span></div></div>`).join('') || '<p class="vazio">Ninguém ainda.</p>'}</div>
+      <div class="cartao"><h2>Equipe da academia</h2>${!equipe.some((m) => m.papel === 'gestor' && m.status === 'ativo') ? '<div class="aviso laranja"><b>Sem gestor ativo</b><span>Toda academia precisa de um gestor: sem ele, o aluno que relata desconforto não é liberado. Convide abaixo.</span></div>' : ''}<div class="lista">${equipe.map((m) => `<div class="it"><div class="nm"><b>${esc(nomeCurto(m))}</b><span class="peq">${esc(m.papel)} · ${esc(m.email)} · ${esc(m.status)}</span></div></div>`).join('') || '<p class="vazio">Ninguém ainda.</p>'}</div>
         <h3>Convidar</h3><label class="campo"><span class="rot">E-mail</span><input type="email" id="gr-cv"></label><div class="chips" id="gr-papel"><button class="chip" data-v="gestor" aria-pressed="true">Gestor</button><button class="chip" data-v="professor" aria-pressed="false">Professor</button></div><button class="btn" id="gr-cv-ok">Convidar</button>
-        ${conv.size ? `<p class="peq">Convites: ${conv.docs.map((d) => esc(d.id) + ' (' + d.data().papel + ')').join(', ')}</p>` : ''}
+        ${conv.size ? `<p class="peq">Convites: ${conv.docs.map((d) => esc(d.id) + ' (' + esc(d.data().papel) + ')').join(', ')}</p>` : ''}
         <p class="peq">Endereço da turma: radardecorrida.com.br/turmas/${esc(S.g)}/</p></div></div>`);
     $('gr-papel').onclick = (e) => { const b = e.target.closest('.chip'); if (!b) return; $('gr-papel').querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', x === b)); };
     $('gr-salvar').onclick = () => this.salvarGrupo(S.g);
