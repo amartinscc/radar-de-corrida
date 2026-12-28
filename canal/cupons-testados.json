@@ -930,5 +930,15 @@
    "tamanhos": "39 a 44",
    "testado_em": "carrinho no Chrome do PC 08h44, item adicionado e removido"
   }
+ ],
+ "2026-12-28 12h22": [
+  {
+   "loja": "Fila",
+   "cupom": "FILA10 / MAXXI20 / GIFT26",
+   "resultado": "sem desconto (aceitos sem efeito); RADAR10 inválido",
+   "produto": "Tênis Fila KR7 Pro Speed Tech M (tam. 38) e F (tam. 34)",
+   "valor_total": 399.99,
+   "testado_em": "carrinho VTEX pela API (orderForm), item removido"
+  }
  ]
 }
