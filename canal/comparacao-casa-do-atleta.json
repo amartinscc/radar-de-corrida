@@ -536,5 +536,49 @@
    "resultado": "sem parceira",
    "obs": "chinelo, fora do foco"
   }
+ ],
+ "2026-12-28 08h45": [
+  {
+   "modelo": "Olympikus Corre 5",
+   "genero": "Masculino",
+   "casa": {
+    "preco": 439.91,
+    "cupom": "TOPFUT (Fut Fanatics)"
+   },
+   "radar": {
+    "loja": "Fut Fanatics",
+    "preco_final": 404.71,
+    "cupom": "TOPFUT",
+    "link": "https://www.futfanatics.com.br/tenis-olympikus-corre-5-branco"
+   },
+   "resultado": "abaixo",
+   "obs": "cor branca a R$ 459,90 antes do cupom; demais cores R$ 499,90 (= R$ 439,91 com TOPFUT, igual à Casa); Netshoes/Olympikus/Centauro R$ 499,99"
+  },
+  {
+   "modelo": "New Balance FuelCell Rebel V5",
+   "genero": "Masculino/Feminino",
+   "casa": {
+    "preco": 615.91,
+    "cupom": "TOPFUT (Fut Fanatics)"
+   },
+   "radar": {
+    "loja": "Fut Fanatics",
+    "preco_final": 615.91,
+    "cupom": "TOPFUT (12%, testado hoje no Corre 5; não testado no Rebel)",
+    "link": "https://www.futfanatics.com.br/tenis-new-balance-fuelcell-rebel-v5-preto"
+   },
+   "resultado": "igual",
+   "obs": "já foi ao Canal em 22/12 pelo mesmo preço; Mercado Livre M R$ 619,90"
+  },
+  {
+   "modelo": "Corra Barato (cupom SUPERCASA)",
+   "genero": "-",
+   "casa": {
+    "preco": null,
+    "cupom": "SUPERCASA"
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  }
  ]
 }

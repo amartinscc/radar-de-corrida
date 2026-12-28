@@ -919,5 +919,16 @@
    "valor_total": null,
    "testado_em": "carrinho VTEX pela API"
   }
+ ],
+ "2026-12-28 08h50": [
+  {
+   "loja": "Fut Fanatics",
+   "cupom": "TOPFUT",
+   "resultado": "VALE: 12% (R$ 459,90 -> R$ 404,71; R$ 364,24 no Pix)",
+   "produto": "Tênis Olympikus Corre 5 Branco (masculino), tam. 41",
+   "valor_total": 404.71,
+   "tamanhos": "39 a 44",
+   "testado_em": "carrinho no Chrome do PC 08h44, item adicionado e removido"
+  }
  ]
 }
