@@ -1,5 +1,5 @@
 {
- "conferido": "2026-12-21",
+ "conferido": "2026-12-28",
  "provas": [
   {
    "nome": "AIA HYROX Hong Kong",
@@ -17,17 +17,17 @@
    "publico": true,
    "categorias_esgotadas": [
     "Men",
-    "Women",
     "PRO Men",
     "Doubles Men",
-    "Doubles Women",
-    "Doubles Mixed",
     "Doubles PRO Men",
     "Doubles PRO Women",
     "Relay Mixed"
    ],
    "categorias_abertas": [
+    "Women (qui)",
     "PRO Women (sex)",
+    "Doubles Women (qui)",
+    "Doubles Mixed (qui, sab)",
     "Relay Men (sab)",
     "Relay Women (sex a sab)",
     "Adaptive Men (qui a sex)",
@@ -50,17 +50,17 @@
    "atletas": "parcial",
    "publico": true,
    "categorias_esgotadas": [
+    "PRO Women",
+    "Doubles PRO Men",
     "Doubles PRO Women"
    ],
    "categorias_abertas": [
     "Men (sab)",
     "Women (dom)",
     "PRO Men (sab)",
-    "PRO Women (sab)",
     "Doubles Men (dom)",
     "Doubles Women (dom)",
     "Doubles Mixed (sab)",
-    "Doubles PRO Men (dom)",
     "Relay Men (dom)",
     "Relay Women (dom)",
     "Relay Mixed (dom)",
@@ -85,21 +85,21 @@
    "publico": true,
    "categorias_esgotadas": [
     "Men",
-    "PRO Men",
     "Doubles PRO Men",
-    "Relay Women",
     "Relay Mixed",
     "Adaptive Men",
     "Adaptive Women"
    ],
    "categorias_abertas": [
-    "Women (qua a qui)",
-    "PRO Women (sex, sex)",
-    "Doubles Men (qua a qui, qua a qui)",
-    "Doubles Women (qui a sex, dom, qua a qui)",
-    "Doubles Mixed (qua a qui, qua a qui)",
-    "Doubles PRO Women (sab, sab)",
-    "Relay Men (sex, sex)"
+    "Women (qui a sex, qua, dom)",
+    "PRO Men (sex)",
+    "PRO Women (sex)",
+    "Doubles Men (qua, qua a qui)",
+    "Doubles Women (dom, qua a qui)",
+    "Doubles Mixed (qua a qui)",
+    "Doubles PRO Women (sab)",
+    "Relay Men (sex)",
+    "Relay Women (sex)"
    ],
    "fonte_status": "https://www.roxradar.com/hyrox-ticket-status/hyrox-manchester-2027"
   },
@@ -123,6 +123,7 @@
     "PRO Men",
     "PRO Women",
     "Doubles Men",
+    "Doubles Women",
     "Doubles PRO Men",
     "Doubles PRO Women",
     "Relay Men",
@@ -130,9 +131,8 @@
     "Relay Mixed"
    ],
    "categorias_abertas": [
-    "Doubles Women (seg)",
-    "Doubles Mixed (qui, seg)",
-    "Adaptive Men (qui a sab, seg)",
+    "Doubles Mixed (qui, sab, seg)",
+    "Adaptive Men (qui a sab)",
     "Adaptive Women (qui a sex, dom a seg)"
    ],
    "fonte_status": "https://www.roxradar.com/hyrox-ticket-status/hyrox-osaka-2027"
@@ -152,20 +152,20 @@
    "atletas": "parcial",
    "publico": true,
    "categorias_esgotadas": [
+    "Men",
     "PRO Men",
     "Doubles Men",
+    "Doubles Women",
     "Doubles Mixed",
-    "Doubles PRO Women",
     "Relay Men",
     "Relay Women",
     "Relay Mixed"
    ],
    "categorias_abertas": [
-    "Men (qui)",
     "Women (dom, qua a qui)",
-    "PRO Women (sex, sex)",
-    "Doubles Women (dom)",
+    "PRO Women (sex)",
     "Doubles PRO Men (sab)",
+    "Doubles PRO Women (sab)",
     "Adaptive Men (sex a sab, qua a qui, sab)",
     "Adaptive Women (sex, dom, qua a qui)"
    ],
@@ -195,9 +195,9 @@
    ],
    "categorias_abertas": [
     "Men (qui)",
-    "Women (qui, dom)",
+    "Women (qui)",
     "Doubles Men (qui)",
-    "Doubles Women (qui, dom)",
+    "Doubles Women (qui)",
     "Doubles Mixed (qui)",
     "Relay Mixed (sex)",
     "Adaptive Men (qui)",
@@ -262,7 +262,7 @@
     "Doubles Women"
    ],
    "categorias_abertas": [
-    "Doubles Mixed (qui a sab)",
+    "Doubles Mixed (qui, sab)",
     "Doubles PRO Men (sab)",
     "Doubles PRO Women (sab)",
     "Relay Men (sex)",
@@ -293,17 +293,17 @@
     "Doubles PRO Men",
     "Doubles PRO Women",
     "Relay Men",
-    "Relay Mixed"
+    "Relay Women",
+    "Relay Mixed",
+    "Adaptive Men",
+    "Adaptive Women"
    ],
    "categorias_abertas": [
     "Men (sex)",
     "Women (sex)",
     "Doubles Men (sex)",
     "Doubles Women (sex)",
-    "Doubles Mixed (sex)",
-    "Relay Women (dom)",
-    "Adaptive Men (sex)",
-    "Adaptive Women (sex, dom)"
+    "Doubles Mixed (sex)"
    ],
    "fonte_status": "https://www.roxradar.com/hyrox-ticket-status/hyrox-bilbao-2027"
   },
@@ -318,8 +318,8 @@
    "lat": 13.76,
    "lng": 100.5,
    "link": "https://hyrox.com/event/hyrox-bangkok/",
-   "status": "parcial",
-   "atletas": "parcial",
+   "status": "esgotada",
+   "atletas": "esgotada",
    "publico": true,
    "categorias_esgotadas": [
     "Men",
@@ -332,13 +332,12 @@
     "Doubles PRO Men",
     "Doubles PRO Women",
     "Relay Men",
-    "Relay Women"
+    "Relay Women",
+    "Relay Mixed",
+    "Adaptive Men",
+    "Adaptive Women"
    ],
-   "categorias_abertas": [
-    "Relay Mixed (dom)",
-    "Adaptive Men (qui a sex)",
-    "Adaptive Women (qui a sex, dom)"
-   ],
+   "categorias_abertas": [],
    "fonte_status": "https://www.roxradar.com/hyrox-ticket-status/hyrox-bangkok-2027"
   },
   {
@@ -371,7 +370,7 @@
    ],
    "categorias_abertas": [
     "Adaptive Men (qui, seg)",
-    "Adaptive Women (qui, sab a seg)"
+    "Adaptive Women (qui, sab, seg)"
    ],
    "fonte_status": "https://www.roxradar.com/hyrox-ticket-status/hyrox-chicago-2027"
   },
@@ -399,12 +398,12 @@
     "Doubles Mixed",
     "Doubles PRO Men",
     "Doubles PRO Women",
+    "Relay Men",
     "Relay Women",
     "Relay Mixed",
     "Adaptive Men"
    ],
    "categorias_abertas": [
-    "Relay Men (sex)",
     "Adaptive Women (sex, dom)"
    ],
    "fonte_status": "https://www.roxradar.com/hyrox-ticket-status/hyrox-basel-2027"
@@ -460,7 +459,7 @@
    "categorias_esgotadas": [],
    "categorias_abertas": [
     "Men (sex a sab)",
-    "Women (sex, dom)",
+    "Women (dom)",
     "PRO Men (sex)",
     "PRO Women (sex)",
     "Doubles Men (sex, dom)",
@@ -591,7 +590,7 @@
     "Doubles Women (qua a qui)",
     "Doubles Mixed (qua a qui)",
     "Relay Men (sex)",
-    "Adaptive Men (qua a sab)",
+    "Adaptive Men (qua a sex)",
     "Adaptive Women (qua a sex, dom)"
    ],
    "fonte_status": "https://www.roxradar.com/hyrox-ticket-status/hyrox-mechelen-2027"
@@ -641,12 +640,12 @@
    "lat": -33.45,
    "lng": -70.67,
    "link": "https://hyrox.com/event/hyrox-santiago/",
-   "status": "confira",
-   "atletas": "confira",
+   "status": "embreve",
+   "atletas": "embreve",
    "publico": null,
    "categorias_esgotadas": [],
    "categorias_abertas": [],
-   "fonte_status": "https://hyrox.com/event/hyrox-santiago/"
+   "fonte_status": "https://www.roxradar.com/hyrox-ticket-status/hyrox-santiago-2027"
   },
   {
    "nome": "HYROX Glasgow",
@@ -664,7 +663,6 @@
    "publico": true,
    "categorias_esgotadas": [
     "Men",
-    "Women",
     "PRO Men",
     "PRO Women",
     "Doubles Women",
@@ -673,7 +671,8 @@
     "Relay Mixed"
    ],
    "categorias_abertas": [
-    "Doubles Men (qua a sex)",
+    "Women (qua)",
+    "Doubles Men (qua a qui)",
     "Doubles Mixed (qua a qui)",
     "Doubles PRO Men (sab)",
     "Doubles PRO Women (sab)",
@@ -699,11 +698,11 @@
    "categorias_esgotadas": [
     "Men",
     "PRO Men",
+    "PRO Women",
     "Adaptive Men"
    ],
    "categorias_abertas": [
     "Women (dom)",
-    "PRO Women (sex)",
     "Doubles Men (dom)",
     "Doubles Women (sex, dom)",
     "Doubles Mixed (sab)",
@@ -731,17 +730,17 @@
    "atletas": "parcial",
    "publico": true,
    "categorias_esgotadas": [
+    "Men",
+    "Women",
     "PRO Men",
     "PRO Women",
     "Doubles Men",
+    "Doubles Women",
+    "Doubles Mixed",
     "Relay Women",
     "Relay Mixed"
    ],
    "categorias_abertas": [
-    "Men (sab)",
-    "Women (dom)",
-    "Doubles Women (dom)",
-    "Doubles Mixed (sab)",
     "Doubles PRO Men (sab)",
     "Doubles PRO Women (sab)",
     "Relay Men (dom)",
@@ -774,7 +773,7 @@
     "Relay Mixed"
    ],
    "categorias_abertas": [
-    "Men (qua a qui)",
+    "Men (qua)",
     "Women (qua a qui)",
     "Doubles Men (qua a qui)",
     "Doubles Women (qua a qui)",
@@ -783,6 +782,40 @@
     "Adaptive Women (qua a sex, dom)"
    ],
    "fonte_status": "https://www.roxradar.com/hyrox-ticket-status/hyrox-madrid-2027"
+  },
+  {
+   "nome": "HYROX Buenos Aires",
+   "cidade": "Buenos Aires",
+   "pais": "Argentina",
+   "iso": "AR",
+   "local": "La Rural",
+   "inicio": "2027-03-19",
+   "fim": "2027-03-21",
+   "lat": -34.58,
+   "lng": -58.42,
+   "link": "https://hyrox.com/event/hyrox-buenos-aires/",
+   "status": "parcial",
+   "atletas": "parcial",
+   "publico": true,
+   "categorias_esgotadas": [
+    "Men",
+    "PRO Men",
+    "PRO Women",
+    "Doubles PRO Men",
+    "Doubles PRO Women",
+    "Relay Men",
+    "Relay Women",
+    "Relay Mixed",
+    "Adaptive Men",
+    "Adaptive Women"
+   ],
+   "categorias_abertas": [
+    "Women (sex)",
+    "Doubles Men (sex)",
+    "Doubles Women (sex)",
+    "Doubles Mixed (sex)"
+   ],
+   "fonte_status": "https://www.roxradar.com/hyrox-ticket-status/hyrox-buenos-aires-2027"
   },
   {
    "nome": "HYROX Guadalajara",
@@ -805,11 +838,11 @@
     "Doubles Men",
     "Doubles Women",
     "Doubles Mixed",
-    "Doubles PRO Men"
+    "Doubles PRO Men",
+    "Doubles PRO Women"
    ],
    "categorias_abertas": [
     "PRO Women (sex)",
-    "Doubles PRO Women (sab)",
     "Relay Men (dom)",
     "Relay Women (dom)",
     "Relay Mixed (dom)",
@@ -817,40 +850,6 @@
     "Adaptive Women (dom)"
    ],
    "fonte_status": "https://www.roxradar.com/hyrox-ticket-status/hyrox-guadalajara-2027"
-  },
-  {
-   "nome": "HYROX Buenos Aires",
-   "cidade": "Buenos Aires",
-   "pais": "Argentina",
-   "iso": "AR",
-   "local": "La Rural",
-   "inicio": "2027-03-20",
-   "fim": "2027-03-21",
-   "lat": -34.58,
-   "lng": -58.42,
-   "link": "https://hyrox.com/event/hyrox-buenos-aires/",
-   "status": "parcial",
-   "atletas": "parcial",
-   "publico": true,
-   "categorias_esgotadas": [
-    "Men",
-    "Women",
-    "PRO Men",
-    "PRO Women",
-    "Doubles PRO Men",
-    "Doubles PRO Women",
-    "Relay Men",
-    "Relay Women",
-    "Relay Mixed",
-    "Adaptive Men",
-    "Adaptive Women"
-   ],
-   "categorias_abertas": [
-    "Doubles Men (sex)",
-    "Doubles Women (sex)",
-    "Doubles Mixed (sex)"
-   ],
-   "fonte_status": "https://www.roxradar.com/hyrox-ticket-status/hyrox-buenos-aires-2027"
   },
   {
    "nome": "BIOTHERM HYROX Copenhagen",
@@ -873,13 +872,13 @@
     "PRO Women",
     "Doubles Women",
     "Doubles Mixed",
+    "Doubles PRO Men",
     "Doubles PRO Women",
     "Relay Women",
     "Relay Mixed"
    ],
    "categorias_abertas": [
     "Doubles Men (dom)",
-    "Doubles PRO Men (sab)",
     "Relay Men (sex)",
     "Adaptive Men (qui a sab)",
     "Adaptive Women (qui a sex, dom)"
@@ -905,12 +904,12 @@
     "PRO Men",
     "PRO Women",
     "Doubles Men",
+    "Doubles Women",
     "Doubles Mixed",
     "Doubles PRO Men"
    ],
    "categorias_abertas": [
     "Women (qui, dom)",
-    "Doubles Women (qui)",
     "Doubles PRO Women (sab)",
     "Relay Men (sex)",
     "Relay Women (sex)",
@@ -946,10 +945,10 @@
     "Doubles PRO Women",
     "Relay Men",
     "Relay Women",
+    "Relay Mixed",
     "Adaptive Men"
    ],
    "categorias_abertas": [
-    "Relay Mixed (sex)",
     "Adaptive Women (sex)"
    ],
    "fonte_status": "https://www.roxradar.com/hyrox-ticket-status/hyrox-miami-beach-2027"
@@ -1085,16 +1084,15 @@
    "lat": 52.23,
    "lng": 21.01,
    "link": "https://hyrox.com/event/hyrox-warsaw-26-27/",
-   "status": "parcial",
-   "atletas": "parcial",
+   "status": "aberta",
+   "atletas": "aberta",
    "publico": true,
-   "categorias_esgotadas": [
-    "PRO Men",
-    "PRO Women"
-   ],
+   "categorias_esgotadas": [],
    "categorias_abertas": [
-    "Men (qua a qui)",
+    "Men (qua a sab)",
     "Women (qua a qui, dom)",
+    "PRO Men (sex)",
+    "PRO Women (sex)",
     "Doubles Men (qua a qui, dom)",
     "Doubles Women (qua a qui, dom)",
     "Doubles Mixed (qua a qui)",
@@ -1119,12 +1117,27 @@
    "lat": 48.87,
    "lng": 2.31,
    "link": "https://hyrox.com/event/hyrox-paris-grand-palais-s26-27/",
-   "status": "embreve",
-   "atletas": "embreve",
-   "publico": null,
-   "categorias_esgotadas": [],
+   "status": "esgotada",
+   "atletas": "esgotada",
+   "publico": false,
+   "categorias_esgotadas": [
+    "Men",
+    "Women",
+    "PRO Men",
+    "PRO Women",
+    "Doubles Men",
+    "Doubles Women",
+    "Doubles Mixed",
+    "Doubles PRO Men",
+    "Doubles PRO Women",
+    "Relay Men",
+    "Relay Women",
+    "Relay Mixed",
+    "Adaptive Men",
+    "Adaptive Women"
+   ],
    "categorias_abertas": [],
-   "fonte_status": "https://hyrox.com/event/hyrox-paris-grand-palais-s26-27/"
+   "fonte_status": "https://www.roxradar.com/hyrox-ticket-status/hyrox-paris-grand-palais-2027"
   },
   {
    "nome": "all inclusive Fitness HYROX Cologne",
@@ -1176,8 +1189,10 @@
    "publico": true,
    "categorias_esgotadas": [
     "Men",
+    "Women",
     "PRO Men",
     "PRO Women",
+    "Doubles Men",
     "Doubles Women",
     "Doubles Mixed",
     "Doubles PRO Men",
@@ -1187,8 +1202,6 @@
     "Relay Mixed"
    ],
    "categorias_abertas": [
-    "Women (dom)",
-    "Doubles Men (qui)",
     "Adaptive Men (qui a sab)",
     "Adaptive Women (qui a sex, dom)"
    ],
@@ -1244,18 +1257,18 @@
    "categorias_esgotadas": [
     "Men",
     "Women",
+    "PRO Men",
+    "PRO Women",
     "Doubles Men",
     "Doubles Women",
     "Doubles Mixed",
-    "Relay Women"
+    "Relay Women",
+    "Relay Mixed"
    ],
    "categorias_abertas": [
-    "PRO Men (sex)",
-    "PRO Women (sex)",
     "Doubles PRO Men (sab)",
     "Doubles PRO Women (sab)",
     "Relay Men (dom)",
-    "Relay Mixed (dom)",
     "Adaptive Men (sab)",
     "Adaptive Women (dom)"
    ],
@@ -1339,9 +1352,9 @@
    "lat": 33.75,
    "lng": -84.39,
    "link": "https://hyrox.com/event/factor_-hyrox-atlanta/",
-   "status": "parcial",
-   "atletas": "parcial",
-   "publico": true,
+   "status": "esgotada",
+   "atletas": "esgotada",
+   "publico": false,
    "categorias_esgotadas": [
     "Men",
     "Women",
@@ -1355,11 +1368,10 @@
     "Relay Men",
     "Relay Women",
     "Relay Mixed",
+    "Adaptive Men",
     "Adaptive Women"
    ],
-   "categorias_abertas": [
-    "Adaptive Men (sex)"
-   ],
+   "categorias_abertas": [],
    "fonte_status": "https://www.roxradar.com/hyrox-ticket-status/hyrox-atlanta-2027"
   },
   {
@@ -1391,8 +1403,8 @@
     "Doubles PRO Men (dom, sab)",
     "Doubles PRO Women (dom, sab)",
     "Relay Men (dom, sex)",
-    "Adaptive Men (qua a sab)",
-    "Adaptive Women (dom, qua a sex, dom)"
+    "Adaptive Men (qua a sex)",
+    "Adaptive Women (dom, qua a sex)"
    ],
    "fonte_status": "https://www.roxradar.com/hyrox-ticket-status/hyrox-london-olympia-2027"
   },
@@ -1411,6 +1423,7 @@
    "atletas": "parcial",
    "publico": true,
    "categorias_esgotadas": [
+    "Doubles Women",
     "Doubles Mixed"
    ],
    "categorias_abertas": [
@@ -1419,7 +1432,6 @@
     "PRO Men (sex)",
     "PRO Women (sex)",
     "Doubles Men (dom)",
-    "Doubles Women (dom)",
     "Doubles PRO Men (sab)",
     "Doubles PRO Women (sab)",
     "Relay Men (sex)",
@@ -1493,12 +1505,27 @@
    "lat": 45.76,
    "lng": 4.84,
    "link": "https://hyrox.com/event/hyrox-lyon-s26-27/",
-   "status": "confira",
-   "atletas": "confira",
-   "publico": null,
-   "categorias_esgotadas": [],
+   "status": "esgotada",
+   "atletas": "esgotada",
+   "publico": false,
+   "categorias_esgotadas": [
+    "Men",
+    "Women",
+    "PRO Men",
+    "PRO Women",
+    "Doubles Men",
+    "Doubles Women",
+    "Doubles Mixed",
+    "Doubles PRO Men",
+    "Doubles PRO Women",
+    "Relay Men",
+    "Relay Women",
+    "Relay Mixed",
+    "Adaptive Men",
+    "Adaptive Women"
+   ],
    "categorias_abertas": [],
-   "fonte_status": "https://hyrox.com/event/hyrox-lyon-s26-27/"
+   "fonte_status": "https://www.roxradar.com/hyrox-ticket-status/hyrox-lyon-2027"
   },
   {
    "nome": "BYD HYROX Incheon",
@@ -1564,7 +1591,7 @@
    ],
    "categorias_abertas": [
     "Adaptive Men (qui a sab)",
-    "Adaptive Women (qui, dom)"
+    "Adaptive Women (qui a sex, dom)"
    ],
    "fonte_status": "https://www.roxradar.com/hyrox-ticket-status/hyrox-san-diego-2027"
   },
@@ -1655,17 +1682,17 @@
    "atletas": "parcial",
    "publico": true,
    "categorias_esgotadas": [
+    "Men",
+    "PRO Men",
+    "Doubles Mixed",
     "Relay Women",
     "Relay Mixed"
    ],
    "categorias_abertas": [
-    "Men (sab)",
     "Women (dom)",
-    "PRO Men (sex)",
     "PRO Women (sex)",
     "Doubles Men (dom)",
-    "Doubles Women (sex, dom)",
-    "Doubles Mixed (sab)",
+    "Doubles Women (dom)",
     "Doubles PRO Men (sab)",
     "Doubles PRO Women (sab)",
     "Relay Men (sex)",
@@ -1691,16 +1718,16 @@
    "publico": true,
    "categorias_esgotadas": [
     "Women",
+    "Doubles Men",
     "Doubles Women",
-    "Doubles Mixed"
+    "Doubles Mixed",
+    "Doubles PRO Men",
+    "Doubles PRO Women"
    ],
    "categorias_abertas": [
     "Men (sab)",
     "PRO Men (sab)",
     "PRO Women (sab)",
-    "Doubles Men (dom)",
-    "Doubles PRO Men (dom)",
-    "Doubles PRO Women (dom)",
     "Relay Men (dom)",
     "Relay Women (dom)",
     "Relay Mixed (dom)",
@@ -1737,12 +1764,28 @@
    "lat": 56.95,
    "lng": 24.11,
    "link": "https://hyrox.com/event/hyrox-riga/",
-   "status": "confira",
-   "atletas": "confira",
-   "publico": null,
-   "categorias_esgotadas": [],
-   "categorias_abertas": [],
-   "fonte_status": "https://hyrox.com/event/hyrox-riga/"
+   "status": "parcial",
+   "atletas": "parcial",
+   "publico": false,
+   "categorias_esgotadas": [
+    "Relay Men",
+    "Relay Women",
+    "Relay Mixed"
+   ],
+   "categorias_abertas": [
+    "Men (sex a sab)",
+    "Women (sex, dom)",
+    "PRO Men (sex)",
+    "PRO Women (sex)",
+    "Doubles Men (sex, dom)",
+    "Doubles Women (sex, dom)",
+    "Doubles Mixed (sex a sab)",
+    "Doubles PRO Men (sab)",
+    "Doubles PRO Women (sab)",
+    "Adaptive Men (sex a sab)",
+    "Adaptive Women (sex, dom)"
+   ],
+   "fonte_status": "https://www.roxradar.com/hyrox-ticket-status/hyrox-riga-2027"
   },
   {
    "nome": "PUMA HYROX World Championships Hong Kong",
@@ -1885,5 +1928,5 @@
    "fonte": "https://www.theyard.com.br/"
   }
  ],
- "status_conferido": "2026-12-21"
+ "status_conferido": "2026-12-28"
 }

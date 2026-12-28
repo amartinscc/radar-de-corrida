@@ -1,23 +1,6 @@
 {
- "conferido": "2026-12-21",
+ "conferido": "2026-12-28",
  "eventos": [
-  {
-   "titulo": "HYROX NIGHT CLUB (balada HYROX)",
-   "academia": "GTX CrossTraining (não oficial)",
-   "tipo": "Aulão",
-   "bairro": "Residencial Costa Paranhos",
-   "cidade": "Goiânia",
-   "uf": "GO",
-   "inicio": "2026-12-26",
-   "hora": "19h30 às 22h",
-   "valor": "R$ 35",
-   "acesso": "Aberto a alunos e não alunos (inscrição no Sympla)",
-   "link": "https://www.sympla.com.br/evento/hyrox-night-club/3687775",
-   "fonte": "https://www.sympla.com.br/evento/hyrox-night-club/3687775",
-   "obs": "Av. Anápolis, 3778. Último aulão aberto de 2026, com DJ.",
-   "lat": -16.63,
-   "lng": -49.31
-  },
   {
    "titulo": "HYROX Salinas",
    "academia": "HYROX Salinas (corrida de fitness híbrida, não oficial)",
@@ -98,6 +81,23 @@
    "obs": "Av. Pres. Juscelino Kubitschek, 8118.",
    "lat": -23.22,
    "lng": -45.9
+  },
+  {
+   "titulo": "Surya Day 13ª edição: introdução ao HYROX (com yoga, recovery e brunch)",
+   "academia": "Surya Wellness Club (Thais Fialho e Bianca Carelli)",
+   "tipo": "Aulão",
+   "bairro": "Recreio dos Bandeirantes",
+   "cidade": "Rio de Janeiro",
+   "uf": "RJ",
+   "inicio": "2027-01-17",
+   "hora": "07h às 12h",
+   "valor": "",
+   "acesso": "Ingresso no Sympla",
+   "link": "https://www.sympla.com.br/evento/surya-day-13o-edicao/3683255",
+   "fonte": "https://www.sympla.com.br/evento/surya-day-13o-edicao/3683255",
+   "obs": "Sítio Toca do Lobo, Rua Professora Francisca Caldeira, 05. Primeira edição com HYROX (Bianca Carelli, apoio Flash Fit).",
+   "lat": -23.012,
+   "lng": -43.46
   },
   {
    "titulo": "Hybrid Challenge Três Pontas",
