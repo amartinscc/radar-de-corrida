@@ -587,10 +587,11 @@ section h2{font:800 22px/1 var(--display);margin:8px 0 10px}
 .pb .pcup.ok{background:var(--accent);color:var(--surface);border-style:solid;border-color:var(--accent)}
 .pb.alvo .pbc{animation:pbpulse 1.4s ease-in-out 3}
 @keyframes pbpulse{50%{box-shadow:0 0 0 4px var(--mauve),0 4px 12px rgba(29,18,32,.1)}}
-.pb{position:relative}
-.pb .pshare{position:absolute;top:-6px;left:calc(50% + 17px);width:26px;height:26px;padding:0;border-radius:50%;border:2px solid var(--surface);background:var(--accent);color:var(--surface);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 6px rgba(29,18,32,.25)}
-.pb .pshare::after{content:'';position:absolute;inset:-6px}
-@media (min-width:560px){.pb .pshare{left:calc(50% + 21px)}}
+.pb .pbr{display:flex;align-items:center;justify-content:center;gap:3px;width:100%;min-width:0}
+.pb .pbr a.pbl{width:auto;flex:0 1 auto}
+.pb .pshare{position:relative;flex:none;width:20px;height:20px;padding:0;border-radius:50%;border:0;background:color-mix(in srgb,var(--mauve) 22%,transparent);color:var(--accent);display:grid;place-items:center;cursor:pointer}
+.pb .pshare svg{width:11px;height:11px}
+.pb .pshare::after{content:'';position:absolute;inset:-7px}
 .pb .pbk{border:0;background:none;color:var(--muted);font:600 10.5px var(--body);cursor:pointer;padding:2px}
 /* Fotógrafos (aprovado em 25/11/2026; filtro por estado e link para o Instagram desde 26/11/2026): botão na aba Provas troca a lista de provas pelos fotógrafos; dados em radar-data "fotografos" e "fotos_oficiais"; prova com campo "fotos" ganha o botão Fotos oficiais */
 /* Busca de prova pelo nome e botão Com cupom (05/12/2026, pedido do Leandro) */
@@ -15393,10 +15394,14 @@ section h2{font:800 22px/1 var(--display);margin:8px 0 10px}
         if(camp){ const tg = document.createElement('span'); tg.className = 'pbt'; tg.textContent = /black/i.test(camp) ? 'Black' : camp.slice(0, 10); c.appendChild(tg); }
         a.addEventListener('click', () => ev('clique_parceiro', {parceiro: m.nome, onde: 'bolinha'}));
         b.appendChild(a);
+        // setinha embaixo, à direita do nome (Leandro, 29/12/2026: em cima atrapalhava o logo)
+        const rn = document.createElement('div'); rn.className = 'pbr';
+        const an = a.cloneNode(false); an.className = 'pbl'; an.tabIndex = -1; an.appendChild(a.querySelector('.pbn'));
+        an.addEventListener('click', () => ev('clique_parceiro', {parceiro: m.nome, onde: 'bolinha'}));
         const sh = document.createElement('button'); sh.type = 'button'; sh.className = 'pshare'; sh.setAttribute('aria-label', 'Compartilhar ' + m.nome); sh.title = 'Compartilhar';
         sh.innerHTML = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0-6 6v4"/></svg>';
         sh.addEventListener('click', () => { ev('compartilhar_parceiro', {parceiro: m.nome}); openShare(Object.assign({parceiro: true}, dadosParceiro(m, sl, cupomDe(m) || ((m.cupons || [])[0] || {}).cupom))); });
-        b.appendChild(sh);
+        rn.append(an, sh); b.appendChild(rn);
         const cps = cupomDe(m) ? [{cupom: cupomDe(m), texto: m.cupom_regra}] : ((m.cupons || []).filter(x => x && x.cupom).slice(0, 1));
         if(!cps.length){ const ol = ofs.find(o => o.cupom); if(ol) cps.push({cupom: ol.cupom, texto: ol.titulo, loja: true}); }
         cps.slice(0, 1).forEach(cu => {
