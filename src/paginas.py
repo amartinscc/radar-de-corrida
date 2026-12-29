@@ -8,7 +8,7 @@ import base64, hashlib, html, io, json, math, re, sys, unicodedata, pathlib, dat
 # Campos de controle dos achados (gravados pela tarefa de achados): não entram na chave das imagens de prévia.
 CAMPOS_CONTROLE = ('desde', 'conferido', 'motivos', 'hyrox')
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 VERSAO = 'v3'  # v2 (27/11/2026): padrão profissional do Radar, sem foto/@ da Aline  # mude para forçar a regravação de todas as imagens
 root = pathlib.Path(__file__).resolve().parent.parent
@@ -395,6 +395,101 @@ def capas_locais(provas, hoje):
     print(f'capas: {len(mapa)} no site ({novas} novas, {apagadas} apagadas, {falhas} sem cópia)')
 
 
+def arte_parceiro(m, cupom):
+    """prévia 1200x630 do link do parceiro, no modelo do Kit Parceria v3."""
+    import base64, io, urllib.request
+    from PIL import ImageDraw, ImageChops, ImageEnhance
+    W, H = 1200, 630
+    im = Image.new('RGB', (W, H), '#1D1220')
+    luz = Image.new('L', (W, H), 0); ImageDraw.Draw(luz).ellipse([-260, -250, 860, 760], fill=255)
+    im.paste(Image.new('RGB', (W, H), '#5b3a61'), (0, 0), luz.filter(ImageFilter.GaussianBlur(130)))
+    an = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(an)
+    for r in range(90, 640, 90): d.ellipse([285 - r, 315 - r, 285 + r, 315 + r], outline=(178, 138, 177, 38), width=2)
+    im.paste(an, (0, 0), an)
+    aline = Image.open(root / 'hero.jpg').convert('L'); w = 430; k = max(w / aline.width, H / aline.height)
+    aline = aline.resize((round(aline.width * k), round(aline.height * k)), Image.LANCZOS)
+    x0, y0 = round((aline.width - w) * .6), round((aline.height - H) * .15); aline = aline.crop((x0, y0, x0 + w, y0 + H))
+    masc = Image.new('L', (w, H), 0)
+    for x in range(w): ImageDraw.Draw(masc).line([x, 0, x, H], fill=int(62 * min(1, x / (w * .6))))
+    cor = Image.merge('RGB', [aline.point(lambda v, f=f: min(255, int(v * f))) for f in (1.0, .82, 1.02)])
+    im.paste(cor, (W - w, 0), masc)
+    d = ImageDraw.Draw(im)
+    marca = Image.open(root / 'src' / 'kit-parceiro' / 'logo-horizontal.png').convert('RGBA'); mw = round(marca.width * 76 / marca.height); marca = marca.resize((mw, 76), Image.LANCZOS)
+    d.rounded_rectangle([285 - mw // 2 - 30, 34, 285 + mw // 2 + 30, 134], 50, fill='#1D1220', outline='#5f4666', width=3)
+    im.paste(marca, (285 - mw // 2, 46), marca)
+    var = lambda nome, tam, peso: _var(nome, tam, peso)
+    selo = (m.get('selo_kit') or ('NOVO PARCEIRO DO RADAR' if m.get('selo') == 'Novo' else 'PARCEIRO DO RADAR')).replace(' DE CORRIDA', '')
+    fs = var('PlusJakartaSans-var.ttf', 22, 800); sw = d.textlength(selo, font=fs) + 76
+    d.rounded_rectangle([285 - sw / 2, 156, 285 + sw / 2, 206], 25, fill='#B4501F')
+    d.ellipse([285 - sw / 2 + 24, 175, 285 - sw / 2 + 36, 187], fill='#fff'); d.text((285 - sw / 2 + 48, 181), selo, font=fs, fill='#fff', anchor='lm')
+    d.ellipse([285 - 176, 410 - 176, 285 + 176, 410 + 176], fill='#6f5175'); d.ellipse([285 - 162, 410 - 162, 285 + 162, 410 + 162], fill='#fff')
+    logo = None
+    try:
+        u = m.get('logo') or ''
+        if u.startswith('data:'): logo = Image.open(io.BytesIO(base64.b64decode(u.split(',', 1)[1])))
+        elif u.startswith('http'):
+            logo = Image.open(io.BytesIO(urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'}), timeout=20).read()))
+    except Exception as e:
+        print(f"logo de {m['nome']}: sem cópia ({e})")
+    if logo is not None:
+        logo = logo.convert('RGBA')
+        if (m.get('logo') or '').startswith('http'): logo.save(root / 'og' / f"logo-{slug(m['nome'])}.png")
+        plano = Image.new('RGB', logo.size, 'white'); plano.paste(logo, (0, 0), logo)
+        bb = ImageChops.difference(plano, Image.new('RGB', logo.size, 'white')).convert('L').point(lambda v: 255 if v > 18 else 0).getbbox()
+        if bb and plano.getpixel((1, 1)) == plano.getpixel((logo.width - 2, logo.height - 2)) and sum(plano.getpixel((1, 1))) > 730: logo = logo.crop(bb)
+        p = logo.getpixel((1, 1)) if logo.getpixel((1, 1))[3] > 200 else (255, 255, 255, 0)
+        d2 = 324
+        disco = Image.new('RGBA', (d2, d2), (255, 255, 255, 255))
+        if p[3] > 200 and sum(p[:3]) < 700 and m.get('logo_ajuste') != 'contain': k = max(d2 / logo.width, d2 / logo.height)
+        else: k = min(243 / logo.width, 243 / logo.height, 308 / (logo.width ** 2 + logo.height ** 2) ** .5)
+        lg = logo.resize((max(1, round(logo.width * k)), max(1, round(logo.height * k))), Image.LANCZOS)
+        disco.paste(lg, ((d2 - lg.width) // 2, (d2 - lg.height) // 2), lg)
+        mk = Image.new('L', (d2 * 4, d2 * 4), 0); ImageDraw.Draw(mk).ellipse([0, 0, d2 * 4, d2 * 4], fill=255)
+        im.paste(disco.convert('RGB'), (285 - d2 // 2, 410 - d2 // 2), mk.resize((d2, d2), Image.LANCZOS))
+    else:
+        d.text((285, 410), m['nome'][0].upper(), font=var('Urbanist-var.ttf', 150, 800), fill='#7A4E7D', anchor='mm')
+    # lado direito
+    cx, larg = 830, 560
+    tn = 82; f = var('Urbanist-var.ttf', tn, 800)
+    while d.textlength(m['nome'], font=f) > larg and tn > 50: tn -= 4; f = var('Urbanist-var.ttf', tn, 800)
+    nome = quebra(d, m['nome'], f, larg, 2)
+    ff = var('PlusJakartaSans-var.ttf', 30, 600); frase = quebra(d, m.get('descricao') or 'Parceiro do Radar de Corrida', ff, larg, 3)
+    pil = ('CUPOM ' + cupom) if cupom else (m.get('beneficio') or '').upper()
+    alt = len(nome) * tn * 1.05 + 16 + len(frase) * 42 + (96 if pil else 0) + 70
+    y = (H - alt) / 2
+    for l in nome: d.text((cx, y), l, font=f, fill='#fff', anchor='ma'); y += tn * 1.05
+    y += 16
+    for l in frase: d.text((cx, y), l, font=ff, fill='#E9D6E8', anchor='ma'); y += 42
+    if pil:
+        fp = var('Urbanist-var.ttf', 32, 800); pw = d.textlength(pil, font=fp) + 60; y += 24
+        d.rounded_rectangle([cx - pw / 2, y, cx + pw / 2, y + 60], 30, fill='#F7B58F'); d.text((cx, y + 30), pil, font=fp, fill='#1D1220', anchor='mm'); y += 72
+    d.text((cx, y + 34), 'radardecorrida.com.br', font=var('PlusJakartaSans-var.ttf', 28, 700), fill='#F7B58F', anchor='ma')
+    b = io.BytesIO(); im.save(b, 'JPEG', quality=90); return b.getvalue()
+
+
+def _var(nome, tam, peso):
+    f = ImageFont.truetype(str(FONTES / nome), tam); f.set_variation_by_axes([peso]); return f
+
+
+def paginas_parceiros(d, man, novos_man):
+    """/parceiro/<slug>/ com a prévia de cada parceiro, para o link compartilhado (desde 29/12/2026)."""
+    pc = d.get('parceiros') or {}; ativos = set()
+    for m in pc.get('marcas') or []:
+        if m.get('oculto') or not m.get('link'): continue
+        sl = slug(m['nome']); ativos.add(sl); img = f'og/parceiro-{sl}.jpg'
+        cupom = (m.get('cupom') if 'cupom' in m else pc.get('cupom')) or next((c.get('cupom') for c in m.get('cupons') or []), '')
+        chave = hashlib.sha1(json.dumps([2, m, cupom], ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+        if man.get(img) != chave or not (root / img).exists(): (root / img).write_bytes(arte_parceiro(m, cupom))
+        novos_man[img] = chave
+        desc = ' · '.join(x for x in [m.get('descricao'), ('Cupom ' + cupom) if cupom else m.get('beneficio')] if x) + ' · Parceiro do Radar de Corrida.'
+        pasta = root / 'parceiro' / sl; pasta.mkdir(parents=True, exist_ok=True)
+        (pasta / 'index.html').write_text(pagina('parceiro', sl, m['nome'] + ' no Radar de Corrida', desc, img, f'#parceiro={sl}', 'Ir à loja', afil(m['link']), True))
+    for pasta in sorted((root / 'parceiro').iterdir()):
+        if pasta.name in ativos or not (pasta / 'index.html').exists(): continue
+        (pasta / 'index.html').write_text('<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=/#parceiros"><a href="/#parceiros">Veja os parceiros do Radar</a>')
+    print(f'parceiros: {len(ativos)} páginas')
+
+
 def main():
     s = (root / 'index.html').read_text()
     d = json.loads(re.search(r'<script id="radar-data" type="application/json">(.*?)</script>', s, re.S).group(1))
@@ -469,6 +564,10 @@ def main():
             encerradas += 1
     for img in man:
         if img not in novos_man and (root / img).exists(): novos_man[img] = man[img]  # imagens de páginas encerradas
+    try:
+        paginas_parceiros(d, man, novos_man)
+    except Exception as e:
+        print(f'parceiros: ERRO ({e}); páginas geradas normalmente')
     sitemap(ativos['prova'], hoje)
     manpath.write_text(json.dumps(novos_man, ensure_ascii=False, indent=0, sort_keys=True))
     print(f'páginas: {len(ativos["prova"])} provas, {len(ativos["tenis"])} tênis; imagens novas/alteradas: {gravadas}; encerradas agora: {encerradas}')

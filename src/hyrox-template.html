@@ -256,6 +256,7 @@ __TREINO_HTML__
     <div class="btns">
       <button class="follow" type="button" id="sh-share">Compartilhar imagem e link</button>
       <a class="follow alt" id="sh-wa" target="_blank" rel="noopener">Enviar link no WhatsApp</a>
+      <button class="follow alt" type="button" id="sh-story" hidden>Story do Instagram</button>
       <button class="follow alt" type="button" id="sh-copy">Copiar link</button>
       <p class="hint" id="sh-hint" hidden>Toque e segure a imagem para salvar ou enviar. Mande o link junto: é ele que abre o radar.</p>
       <p class="hint">Nos Stories do Instagram: publique a imagem e adicione o adesivo “Link” com o link copiado.</p>
@@ -668,10 +669,11 @@ __AFIL_JS__
     const c = document.querySelector('#tab-roupas .c'); if(c) c.textContent = String(PARC.length);
   })();
 
+__ARTE_PARCEIRO__
   // ===== compartilhar (mesmas ferramentas do radar principal: imagem de story, WhatsApp, copiar link; métricas o=/q=) =====
   const BASE = 'https://radardecorrida.com.br/hyrox/';
   const slugHx = s => String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60);
-  const slugDe = (k, x) => k === 'prova' ? slugHx(x.nome + '-' + x.inicio) : k === 'evento' ? slugHx(x.titulo + '-' + (x.inicio || '')) : k === 'local' ? slugHx(x.nome + '-' + x.cidade) : slugHx(x.loja + '-' + x.nome + '-' + (x.genero || ''));
+  const slugDe = (k, x) => k === 'parceiro' ? slugHx(x.nome) : k === 'prova' ? slugHx(x.nome + '-' + x.inicio) : k === 'evento' ? slugHx(x.titulo + '-' + (x.inicio || '')) : k === 'local' ? slugHx(x.nome + '-' + x.cidade) : slugHx(x.loja + '-' + x.nome + '-' + (x.genero || ''));
   let modoAline = false, shQuem = '';
   try{ modoAline = localStorage.getItem('radar-aline') === '1'; shQuem = localStorage.getItem('radar-quem') || ''; }catch(e){}
   const MESF = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
@@ -679,7 +681,7 @@ __AFIL_JS__
   const shareEl = document.getElementById('share'), shImg = document.getElementById('sh-img');
   let shBlob = null, shName = 'radar-hyrox.png', shTxt = '', shMsg = '', shKind = '', shSlug = '', shItem = null, shVou = false, shFmt = 'story', dlApi = null;
   try{ window.claude?.use?.('downloads').then(api => { dlApi = api; }).catch(()=>{}); }catch(e){}
-  const shLinkCanal = canal => BASE + '?o=' + canal + (shQuem ? '&q=' + shQuem : '') + (shSlug ? '#' + shKind + '=' + shSlug : '');
+  const shLinkCanal = canal => shKind === 'parceiro' ? 'https://radardecorrida.com.br/parceiro/' + shSlug + '/?c=1&o=' + canal + (shQuem ? '&q=' + shQuem : '') : BASE + '?o=' + canal + (shQuem ? '&q=' + shQuem : '') + (shSlug ? '#' + shKind + '=' + shSlug : '');
   const avatar = new Image(); avatar.src = '../fotos/aline-calculadora.jpg';
   function rr(c,x,y,w,h,r){ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
   function wrapTxt(c, text, x, y, maxW, lh, maxLines){
@@ -767,21 +769,27 @@ __AFIL_JS__
   }
   async function desenhaShare(){
     shImg.removeAttribute('src');
-    const cv = await drawHx(shKind, shItem, shFmt);
-    shImg.style.aspectRatio = shFmt === 'feed' ? '4/5' : '9/16';
+    const parc = shKind === 'parceiro';
+    const cv = parc ? await arteParceiro(shItem.arte) : await drawHx(shKind, shItem, shFmt);
+    shImg.style.aspectRatio = !parc && shFmt === 'feed' ? '4/5' : '9/16';
     shImg.src = cv.toDataURL('image/png');
     shBlob = await new Promise(res => cv.toBlob(res, 'image/png'));
     shName = 'radar-hyrox-' + (shVou ? 'eu-vou-' : '') + shKind + '-' + shSlug + (shFmt === 'feed' ? '-feed' : '') + '.png';
   }
   async function openShare(kind, x, vou){
     shKind = kind; shItem = x; shVou = !!vou; shSlug = slugDe(kind, x); shareEl.hidden = false;
-    const al = document.getElementById('sh-aline'); al.hidden = !modoAline; document.getElementById('sh-leg-grp').hidden = !modoAline;
-    if(modoAline) document.getElementById('sh-leg').value = legenda(kind, x);
-    if(kind === 'prova') shTxt = x.nome + ' · ' + faixa(x.inicio, x.fim) + ' · ' + x.cidade + ' · ' + AT[atl(x)].toLowerCase() + (x.aline ? ' · a Aline vai competir!' : '');
+    const parc = kind === 'parceiro';
+    const al = document.getElementById('sh-aline'); al.hidden = !modoAline || parc; document.getElementById('sh-leg-grp').hidden = !modoAline || parc;
+    document.getElementById('sh-story').hidden = !parc;
+    document.getElementById('sh-share').textContent = parc ? 'WhatsApp com imagem e link' : 'Compartilhar imagem e link';
+    document.getElementById('sh-wa').textContent = parc ? 'Só o link no WhatsApp' : 'Enviar link no WhatsApp';
+    if(modoAline && !parc) document.getElementById('sh-leg').value = legenda(kind, x);
+    if(parc) shTxt = x.nome + ', parceiro do Radar de Corrida' + (x.arte.cupom ? ' · ' + x.arte.cupom.replace('CUPOM ', 'cupom ') : '');
+    else if(kind === 'prova') shTxt = x.nome + ' · ' + faixa(x.inicio, x.fim) + ' · ' + x.cidade + ' · ' + AT[atl(x)].toLowerCase() + (x.aline ? ' · a Aline vai competir!' : '');
     else if(kind === 'local') shTxt = 'Onde treinar HYROX: ' + x.nome + ' · ' + (x.bairro ? x.bairro + ', ' : '') + x.cidade + '/' + x.uf + (x.oficial ? ' · HYROX Training Club oficial' : '');
     else if(kind === 'evento') shTxt = x.titulo + ' · ' + (x.inicio ? faixa(x.inicio, x.fim) : 'data a anunciar') + ' · ' + x.academia + ', ' + x.cidade + (x.valor ? ' · ' + x.valor : '');
     else { const off = x.de && x.de > x.preco ? Math.round((1 - x.preco/x.de) * 100) : 0; shTxt = x.nome + ' por ' + brl(x.preco) + (off ? ' (-' + off + '%)' : '') + ' na ' + x.loja; }
-    shTxt += '\nNo Radar HYROX da Aline 👉';
+    shTxt += parc ? '\nVeja no Radar de Corrida 👉' : '\nNo Radar HYROX da Aline 👉';
     shMsg = shTxt + ' ' + shLinkCanal('st');
     document.getElementById('sh-wa').href = 'https://wa.me/?text=' + encodeURIComponent(shTxt + ' ' + shLinkCanal('wa'));
     document.getElementById('sh-hint').hidden = true;
@@ -793,6 +801,18 @@ __AFIL_JS__
     const b = document.getElementById('sh-copy'), lk = shLinkCanal('lk');
     try{ await navigator.clipboard.writeText(lk); b.textContent = 'Link copiado!'; }catch(e){ prompt('Copie o link:', lk); }
     setTimeout(() => { b.textContent = 'Copiar link'; }, 2200); shTrack('copiar');
+  });
+  // Story do Instagram (parceiros): copia o link para a figurinha e manda só a imagem para o menu do celular
+  document.getElementById('sh-story').addEventListener('click', async () => {
+    const hint = document.getElementById('sh-hint'), lk = shLinkCanal('ig');
+    if(!shBlob) return;
+    let copiou = true; try{ await navigator.clipboard.writeText(lk); }catch(e){ copiou = false; }
+    hint.textContent = (copiou ? 'Link copiado. ' : 'Toque em "Copiar link". ') + 'No Instagram, publique a imagem nos Stories e cole o link na figurinha "Link".';
+    hint.hidden = false; shTrack('story');
+    try{ const arq = new File([shBlob], shName, {type:'image/png'});
+      if(navigator.canShare && navigator.canShare({files:[arq]})){ await navigator.share({files:[arq]}); return; } }catch(e){ if(e && e.name === 'AbortError') return; }
+    if(dlApi){ try{ await dlApi.save({filename: shName, data: shBlob}); return; }catch(e){} }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(shBlob); a.download = shName; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   });
   const closeShare = () => { shareEl.hidden = true; };
   document.getElementById('sh-x').addEventListener('click', closeShare);
@@ -820,6 +840,8 @@ __AFIL_JS__
     b.addEventListener('click', () => { ev('hyrox_compartilhar', {tipo: kind, item: el.dataset.slug}); openShare(kind, x); });
     el.appendChild(b);
   }
+  // setinha nos parceiros (os cartões são montados antes, por isso o botão entra aqui)
+  document.querySelectorAll('#pa-list > article').forEach((el, i) => botaoShare(el, 'parceiro', __PARC_HYROX__[i]));
   // link compartilhado: /hyrox/#prova=<slug>, #evento=<slug> ou #achado=<slug> abre e destaca o item
   const pedido = (location.hash || '').match(/^#(prova|evento|local|achado)=([a-z0-9-]+)$/);
   function abreCompartilhado(onde){

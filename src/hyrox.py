@@ -36,7 +36,12 @@ PARC_HX = [('Puma', 'Parceira oficial do HYROX', 'Tênis, roupas e acessórios d
            ('Amazon', 'Parceira oficial do HYROX', 'Tênis, relógios, suplementos e equipamentos para treinar e competir no HYROX, com entrega rápida.', 'https://www.amazon.com.br/'),
            ('Decathlon', 'Loja parceira', 'Tênis de treino, kettlebell, corda, luvas e roupas para treinar HYROX, com preço de Decathlon.', 'https://www.decathlon.com.br/')]
 _mk = {m['nome']: m for m in data['parceiros']['marcas']}
-parc_hx = [{'nome': n, 'selo': sl, 'texto': tx, 'loja': lj, 'logo': _mk[n].get('logo', '')} for n, sl, tx, lj in PARC_HX if n in _mk and not _mk[n].get('oculto')]
+_cg = data['parceiros'].get('cupom') or ''
+def _arte(n, tx):
+    m = _mk[n]; cup = m.get('cupom', _cg) if 'cupom' in m else _cg
+    return {'slug': re.sub(r'[^a-z0-9]+', '-', n.lower()).strip('-'), 'nome': n, 'frase': tx, 'logo': m.get('logo', ''), 'ajuste': m.get('logo_ajuste'), 'cupom': 'CUPOM ' + cup if cup else '', 'selo': 'PARCEIRO DO RADAR'}
+arte_parc = t[t.index('  // [arte-parceiro]'):t.index('  // [/arte-parceiro]')]
+parc_hx = [{'nome': n, 'arte': _arte(n, tx), 'selo': sl, 'texto': tx, 'loja': lj, 'logo': _mk[n].get('logo', '')} for n, sl, tx, lj in PARC_HX if n in _mk and not _mk[n].get('oculto')]
 # vitrine "Melhores do momento" da aba Tênis: os modelos HYROX e CrossFit do ranking do radar principal (campo manual ranking_tenis)
 _rk = data.get('ranking_tenis') or {}
 _rk_mod = [m for m in (_rk.get('modelos') or []) if m.get('modalidade') in ('HYROX', 'CrossFit')]
@@ -74,7 +79,7 @@ ld = {'@context': 'https://schema.org', '@graph': [
     {'@type': 'FAQPage', 'mainEntity': faq}]}
 jsonld = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace('</', '<\\/') + '</script>'
 for k, v in {'__MAIN_CSS__': css, '__TABS__': tabs.rstrip('\n'), '__TREINO_HTML__': treino_html.rstrip('\n'),
-             '__TREINO_JS__': treino_js.rstrip('\n'), '__STATES__': states,
+             '__TREINO_JS__': treino_js.rstrip('\n'), '__ARTE_PARCEIRO__': arte_parc.rstrip('\n'), '__STATES__': states,
              '__DATA__': json.dumps(dados, ensure_ascii=False), '__JSONLD__': jsonld, '__AFIL_JS__': afil_js, '__ADM_HASH__': adm_hash, '__TELA_LINKS__': tela_links, '__DESTAQUES_JS__': destaques_js, '__PARC_HYROX__': json.dumps(parc_hx, ensure_ascii=False).replace('</', '<\\/')}.items():
     assert k in h, k
     h = h.replace(k, v)

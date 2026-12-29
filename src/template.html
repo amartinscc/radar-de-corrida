@@ -531,6 +531,10 @@ section h2{font:800 22px/1 var(--display);margin:8px 0 10px}
 .pb .pcup.ok{background:var(--accent);color:var(--surface);border-style:solid;border-color:var(--accent)}
 .pb.alvo .pbc{animation:pbpulse 1.4s ease-in-out 3}
 @keyframes pbpulse{50%{box-shadow:0 0 0 4px var(--mauve),0 4px 12px rgba(29,18,32,.1)}}
+.pb{position:relative}
+.pb .pshare{position:absolute;top:-6px;left:calc(50% + 17px);width:26px;height:26px;padding:0;border-radius:50%;border:2px solid var(--surface);background:var(--accent);color:var(--surface);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 6px rgba(29,18,32,.25)}
+.pb .pshare::after{content:'';position:absolute;inset:-6px}
+@media (min-width:560px){.pb .pshare{left:calc(50% + 21px)}}
 .pb .pbk{border:0;background:none;color:var(--muted);font:600 10.5px var(--body);cursor:pointer;padding:2px}
 /* Fotógrafos (aprovado em 25/11/2026; filtro por estado e link para o Instagram desde 26/11/2026): botão na aba Provas troca a lista de provas pelos fotógrafos; dados em radar-data "fotografos" e "fotos_oficiais"; prova com campo "fotos" ganha o botão Fotos oficiais */
 /* Busca de prova pelo nome e botão Com cupom (05/12/2026, pedido do Leandro) */
@@ -853,6 +857,7 @@ section h2{font:800 22px/1 var(--display);margin:8px 0 10px}
     <div class="btns">
       <button class="follow" type="button" id="sh-share">Compartilhar imagem e link</button>
       <a class="follow alt" id="sh-wa" target="_blank" rel="noopener">Enviar link no WhatsApp</a>
+      <button class="follow alt" type="button" id="sh-story" hidden>Story do Instagram</button>
       <button class="follow alt" type="button" id="sh-copy">Copiar link</button>
       <p class="hint" id="sh-hint" hidden>Toque e segure a imagem para salvar ou enviar. Mande o link junto: é ele que abre o radar.</p>
       <p class="hint">Nos Stories do Instagram: publique a imagem e adicione o adesivo “Link” com o link copiado.</p>
@@ -1798,7 +1803,7 @@ __DATA__
       history.replaceState(null, '', location.pathname + location.hash);
     }
   }catch(e){}
-  const shLinkCanal = canal => (shKind === 'parceiro' || shKind === 'fotografo') ? RADAR_URL + '?o=' + canal + (shQuem ? '&q=' + shQuem : '') + '#' + shKind + '=' + shSlug : shSlug ? RADAR_URL + shKind + '/' + shSlug + '/?c=1&o=' + canal + (shQuem ? '&q=' + shQuem : '') : RADAR_URL + '?o=' + canal + (shQuem ? '&q=' + shQuem : '');
+  const shLinkCanal = canal => (shKind === 'fotografo') ? RADAR_URL + '?o=' + canal + (shQuem ? '&q=' + shQuem : '') + '#' + shKind + '=' + shSlug : shSlug ? RADAR_URL + shKind + '/' + shSlug + '/?c=1&o=' + canal + (shQuem ? '&q=' + shQuem : '') : RADAR_URL + '?o=' + canal + (shQuem ? '&q=' + shQuem : '');
   const shareEl = document.getElementById('share');
   const shImg = document.getElementById('sh-img');
   let shBlob = null, shUrl = null, dlApi = null;
@@ -1823,6 +1828,73 @@ __DATA__
     const m = u.match(/^https?:\/\/(www\.)?radardecorrida\.com\.br\/(.*)$/i); if(m) return m[2];
     return (await capaMapaCarrega())[u] || null;
   }
+  // [arte-parceiro] arte de compartilhar parceiro, no modelo do Kit Parceria v3 (29/12/2026); o src/hyrox.py copia este bloco
+  async function arteParceiro(m){
+    const U = "'Urbanist',system-ui,sans-serif", J = "'Plus Jakarta Sans',system-ui,sans-serif";
+    try{ await Promise.all(['800 90px Urbanist','800 27px "Plus Jakarta Sans"','600 40px "Plus Jakarta Sans"','700 29px "Plus Jakarta Sans"'].map(f => document.fonts.load(f))); }catch(e){}
+    const carrega = src => new Promise(res => { if(!src) return res(null); const im = new Image(); if(/^https?:/i.test(src)) im.crossOrigin = 'anonymous'; im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
+    const [marca, aline, logo0] = await Promise.all([carrega('/src/kit-parceiro/logo-horizontal.png'), carrega('/hero.jpg'), carrega(/^https?:/i.test(m.logo || '') ? '/og/logo-' + m.slug + '.png' : m.logo)]);
+    const W = 1080, H = 1920, TOP = 1180, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const c = cv.getContext('2d');
+    const caixa = (x, y, w, h, r) => { c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); };
+    const esp = v => { try{ c.letterSpacing = v; }catch(e){} };
+    c.fillStyle = '#1D1220'; c.fillRect(0, 0, W, H);
+    c.save(); c.translate(270, 540); c.scale(1.6, 1);
+    const g = c.createRadialGradient(0, 0, 0, 0, 0, 900); g.addColorStop(0, '#7A4E7D'); g.addColorStop(.55, '#3a2340'); g.addColorStop(1, '#1D1220');
+    c.fillStyle = g; c.fillRect(-W, -H, 2*W, 2*H); c.restore();
+    c.strokeStyle = 'rgba(178,138,177,.14)'; c.lineWidth = 2; for(let r = 110; r <= 700; r += 110){ c.beginPath(); c.arc(270, TOP/2, r, 0, Math.PI*2); c.stroke(); }
+    // a Aline correndo, em sombra, à direita
+    if(aline){ const w = 600, t = document.createElement('canvas'); t.width = w; t.height = TOP; const x = t.getContext('2d');
+      const s = Math.max(w/aline.naturalWidth, TOP/aline.naturalHeight), iw = aline.naturalWidth*s, ih = aline.naturalHeight*s;
+      x.drawImage(aline, (w - iw)*.6, (TOP - ih)*.15, iw, ih);
+      x.globalCompositeOperation = 'destination-in';
+      const h = x.createLinearGradient(0,0,w,0); h.addColorStop(0, 'rgba(0,0,0,0)'); h.addColorStop(.3, '#000'); x.fillStyle = h; x.fillRect(0,0,w,TOP);
+      const v = x.createLinearGradient(0,TOP,0,0); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(.18, '#000'); x.fillStyle = v; x.fillRect(0,0,w,TOP);
+      c.save(); c.globalAlpha = .55; c.globalCompositeOperation = 'luminosity'; c.drawImage(t, W - w, 0); c.restore(); }
+    // coluna da esquerda: logo do Radar, selo e logo do parceiro
+    const cx = 270, lh = 100, raio = 200;
+    if(marca){ const lw = marca.naturalWidth*lh/marca.naturalHeight; c.fillStyle = '#1D1220'; caixa(cx - lw/2 - 40, 130, lw + 80, lh + 30, (lh+30)/2); c.fill();
+      c.strokeStyle = 'rgba(178,138,177,.45)'; c.lineWidth = 3; c.stroke(); c.drawImage(marca, cx - lw/2, 145, lw, lh); }
+    c.font = '800 27px ' + J; esp('1px'); const selo = m.selo, sw = c.measureText(selo).width + 90;
+    c.fillStyle = '#B4501F'; caixa(cx - sw/2, 320, sw, 62, 31); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(cx - sw/2 + 33, 351, 7, 0, Math.PI*2); c.fill();
+    c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(selo, cx - sw/2 + 55, 353); esp('0px');
+    const ly = 690;
+    [[26, .18], [12, .55]].forEach(([d, a]) => { c.fillStyle = 'rgba(178,138,177,' + a + ')'; c.beginPath(); c.arc(cx, ly, raio + d, 0, Math.PI*2); c.fill(); });
+    c.fillStyle = '#fff'; c.beginPath(); c.arc(cx, ly, raio, 0, Math.PI*2); c.fill();
+    if(logo0){ let iw = logo0.naturalWidth, ih = logo0.naturalHeight, ox = 0, oy = 0, fundoCor = false;
+      try{ const t = document.createElement('canvas'); t.width = iw; t.height = ih; const x = t.getContext('2d'); x.drawImage(logo0, 0, 0);
+        const d = x.getImageData(0, 0, iw, ih).data, q = (1*iw + 1)*4; fundoCor = d[q+3] > 200 && (d[q] + d[q+1] + d[q+2]) < 700;
+        const u = ((ih-2)*iw + iw-2)*4, branco = i => d[i+3] < 20 || (d[i] > 243 && d[i+1] > 243 && d[i+2] > 243);
+        if(branco(q) && branco(u)){ let x0 = iw, y0 = ih, x1 = 0, y1 = 0; for(let j = 0; j < ih; j++) for(let i = 0; i < iw; i++) if(!branco((j*iw + i)*4)){ if(i < x0) x0 = i; if(i > x1) x1 = i; if(j < y0) y0 = j; if(j > y1) y1 = j; }
+          if(x1 > x0 && y1 > y0){ ox = x0; oy = y0; iw = x1 - x0 + 1; ih = y1 - y0 + 1; } } }catch(e){}
+      c.save(); c.beginPath(); c.arc(cx, ly, raio, 0, Math.PI*2); c.clip();
+      const s = (fundoCor && m.ajuste !== 'contain') ? Math.max(2*raio/iw, 2*raio/ih) : Math.min(1.5*raio/iw, 1.5*raio/ih, 1.9*raio/Math.hypot(iw, ih));
+      c.drawImage(logo0, ox, oy, iw, ih, cx - iw*s/2, ly - ih*s/2, iw*s, ih*s); c.restore(); }
+    else { c.fillStyle = '#7A4E7D'; c.textAlign = 'center'; c.font = '800 180px ' + U; c.fillText(m.nome.charAt(0).toUpperCase(), cx, ly + 8); }
+    // parte de baixo: nome, frase, cupom e onde achar (os 300 px finais ficam livres para a figurinha de link)
+    c.fillStyle = '#1D1220'; c.fillRect(0, TOP, W, H - TOP); c.fillStyle = 'rgba(178,138,177,.35)'; c.fillRect(0, TOP, W, 3);
+    const quebra = (txt, max) => { const l = []; let a = ''; String(txt || '').split(/\s+/).forEach(w => { const t = a ? a + ' ' + w : w; if(c.measureText(t).width > max && a){ l.push(a); a = w; } else a = t; }); if(a) l.push(a); return l; };
+    let tn = 96; c.font = '800 ' + tn + 'px ' + U; while(c.measureText(m.nome).width > 960 && tn > 58){ tn -= 4; c.font = '800 ' + tn + 'px ' + U; }
+    const nome = quebra(m.nome, 960).slice(0, 2);
+    let tf = 40; c.font = '600 ' + tf + 'px ' + J; let fr = quebra(m.frase, 920);
+    if(fr.length > 2){ tf = 34; c.font = '600 ' + tf + 'px ' + J; fr = quebra(m.frase, 940); }
+    if(fr.length > 3){ fr = fr.slice(0, 3); fr[2] = fr[2].replace(/\s*\S*$/, '') + '…'; }
+    const alt = nome.length*tn*1.04 + 14 + fr.length*tf*1.3 + (m.cupom ? 104 : 0) + 30 + 88;
+    let y = TOP + Math.max(24, (H - 300 - TOP - alt)/2);
+    c.textAlign = 'center'; c.textBaseline = 'top';
+    c.fillStyle = '#fff'; c.font = '800 ' + tn + 'px ' + U; nome.forEach(l => { c.fillText(l, 540, y); y += tn*1.04; });
+    y += 14; c.fillStyle = '#E9D6E8'; c.font = '600 ' + tf + 'px ' + J; fr.forEach(l => { c.fillText(l, 540, y); y += tf*1.3; });
+    if(m.cupom){ y += 22; c.font = '800 38px ' + U; esp('2px'); const t = m.cupom, w = c.measureText(t).width + 72; c.fillStyle = '#F7B58F'; caixa(540 - w/2, y, w, 70, 35); c.fill(); c.fillStyle = '#1D1220'; c.textBaseline = 'middle'; c.fillText(t, 540, y + 38); esp('0px'); c.textBaseline = 'top'; y += 82; }
+    y += 30; c.font = '600 29px ' + J; c.fillStyle = 'rgba(246,240,246,.85)'; c.fillText('Veja na aba Parceiros · radardecorrida.com.br', 540, y);
+    c.fillStyle = '#F7B58F'; c.font = '700 29px ' + J; c.fillText('@radardecorrida · @amartinscc', 540, y + 44);
+    return cv;
+  }
+  // dados da arte e do texto de um parceiro do cadastro
+  function dadosParceiro(m, sl, cupom){
+    return {slug: sl, nome: m.nome, frase: m.descricao || 'Parceiro do Radar de Corrida', logo: m.logo, ajuste: m.logo_ajuste,
+      cupom: cupom ? 'CUPOM ' + cupom : (m.beneficio ? m.beneficio.toUpperCase() : ''), selo: (m.selo_kit || (m.selo === 'Novo' ? 'NOVO PARCEIRO DO RADAR' : 'PARCEIRO DO RADAR')).replace(' DE CORRIDA', '')};
+  }
+  // [/arte-parceiro]
   // arte de compartilhar (desde 27/11/2026, pedido do Leandro): padrão profissional do Radar, igual ao Tênis do dia
   // (fundo escuro com anéis do radar, cartão branco, laranja nos destaques e o logo do Radar). Sem foto nem @ da Aline:
   // a marca é a empresa Radar de Corrida, para facilitar parcerias.
@@ -1953,20 +2025,24 @@ __DATA__
   let shName = 'radar-de-corrida.png', shLink = RADAR_URL, shMsg = '', shTxt = '', shKind = '', shSlug = '';
   async function openShare(o, p, f){
     shareEl.hidden = false; shImg.removeAttribute('src');
-    const cv = await drawStory(o, p, f);
+    const parc = !!(o && o.parceiro);
+    document.getElementById('sh-story').hidden = !parc;
+    document.getElementById('sh-share').textContent = parc ? 'WhatsApp com imagem e link' : 'Compartilhar imagem e link';
+    document.getElementById('sh-wa').textContent = parc ? 'Só o link no WhatsApp' : 'Enviar link no WhatsApp';
+    const cv = parc ? await arteParceiro(o) : await drawStory(o, p, f);
     shImg.src = cv.toDataURL('image/png');
     shBlob = await new Promise(res => cv.toBlob(res, 'image/png'));
     const slug = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
-    shName = 'radar-de-corrida-' + (f ? 'fotografo-' + slug(f.nome) : o ? (o.parceiro ? 'parceiro-' : '') + slug(o.marca + '-' + o.nome) : p ? 'prova-' + slug(p.nome) : 'ofertas') + '.png';
+    shName = 'radar-de-corrida-' + (f ? 'fotografo-' + slug(f.nome) : o ? (o.parceiro ? 'parceiro-' : '') + slug(o.parceiro ? o.nome : o.marca + '-' + o.nome) : p ? 'prova-' + slug(p.nome) : 'ofertas') + '.png';
     // link da página do item no radar (a prévia no WhatsApp mostra a imagem e o título; o toque abre o radar)
-    shKind = f ? 'fotografo' : o ? (o.parceiro ? 'parceiro' : 'tenis') : p ? 'prova' : ''; shSlug = (f ? f.slug : o ? (o.parceiro ? o.pslug : o.slug) : (p||{}).slug) || '';
-    shLink = (shKind === 'parceiro' || shKind === 'fotografo') ? RADAR_URL + '#' + shKind + '=' + shSlug : shSlug ? RADAR_URL + shKind + '/' + shSlug + '/?c=1' : RADAR_URL;
+    shKind = f ? 'fotografo' : o ? (o.parceiro ? 'parceiro' : 'tenis') : p ? 'prova' : ''; shSlug = (f ? f.slug : o ? (o.parceiro ? o.slug : o.slug) : (p||{}).slug) || '';
+    shLink = (shKind === 'fotografo') ? RADAR_URL + '#' + shKind + '=' + shSlug : shSlug ? RADAR_URL + shKind + '/' + shSlug + '/?c=1' : RADAR_URL;
     if(f){ const lg = [...(f.locais||[]), f.estado].filter(Boolean).join(' · '); shTxt = '📸 ' + f.nome + ', fotógrafo de corrida' + (lg ? ' (' + lg + ')' : '') + (f.cupom ? ' · cupom ' + f.cupom + ' nas fotos' : ''); }
     else if(p){ const [yy,mm,dd] = p.data.split('-'); shTxt = p.nome + ' · ' + (p.a_confirmar ? p.a_confirmar.toLowerCase() : dd + '/' + mm) + (p.local ? ' · ' + p.local : '') + (p.cupom ? ' · cupom ' + p.cupom + ' na inscrição' : ''); }
-    else if(o && o.parceiro){ shTxt = o.nome + (typeof o.preco === 'number' ? ' por ' + brl(o.preco) : '') + ' na ' + o.marca + (o.cupom ? ' · cupom ' + o.cupom : ''); }
+    else if(o && o.parceiro){ shTxt = o.nome + ', parceiro do Radar de Corrida' + (o.cupom ? ' · ' + o.cupom.replace('CUPOM ', 'cupom ') : ''); }
     else if(o){ shTxt = o.nome + ' por ' + brl(o.fin || o.preco) + (o.off ? ' (-' + o.off + '%)' : '') + ' na ' + o.loja + (o.cupom ? ', cupom ' + o.cupom : ''); }
     else shTxt = 'Provas e ofertas de corrida todos os dias';
-    shTxt += '\nAchado no Radar de Corrida 👉';
+    shTxt += parc ? '\nVeja no Radar de Corrida 👉' : '\nAchado no Radar de Corrida 👉';
     shMsg = shTxt + ' ' + shLinkCanal('st');
     document.getElementById('sh-wa').href = 'https://wa.me/?text=' + encodeURIComponent(shTxt + ' ' + shLinkCanal('wa'));
     document.getElementById('sh-hint').hidden = true;
@@ -1982,6 +2058,18 @@ __DATA__
     try{ await navigator.clipboard.writeText(lk); b.textContent = 'Link copiado!'; }
     catch(e){ prompt('Copie o link:', lk); }
     setTimeout(() => { b.textContent = 'Copiar link'; }, 2200); shTrack('copiar');
+  });
+  // Story do Instagram (parceiros): copia o link para a figurinha e manda só a imagem para o menu do celular
+  document.getElementById('sh-story').addEventListener('click', async () => {
+    const hint = document.getElementById('sh-hint'), lk = shLinkCanal('ig');
+    if(!shBlob) return;
+    let copiou = true; try{ await navigator.clipboard.writeText(lk); }catch(e){ copiou = false; }
+    hint.textContent = (copiou ? 'Link copiado. ' : 'Toque em "Copiar link". ') + 'No Instagram, publique a imagem nos Stories e cole o link na figurinha "Link".';
+    hint.hidden = false; shTrack('story');
+    try{ const arq = new File([shBlob], shName, {type:'image/png'});
+      if(navigator.canShare && navigator.canShare({files:[arq]})){ await navigator.share({files:[arq]}); return; } }catch(e){ if(e && e.name === 'AbortError') return; }
+    if(dlApi){ try{ await dlApi.save({filename: shName, data: shBlob}); return; }catch(e){} }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(shBlob); a.download = shName; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   });
   function closeShare(){ shareEl.hidden = true; }
   document.getElementById('sh-x').addEventListener('click', closeShare);
@@ -2172,6 +2260,10 @@ __DATA__
         if(camp){ const tg = document.createElement('span'); tg.className = 'pbt'; tg.textContent = /black/i.test(camp) ? 'Black' : camp.slice(0, 10); c.appendChild(tg); }
         a.addEventListener('click', () => ev('clique_parceiro', {parceiro: m.nome, onde: 'bolinha'}));
         b.appendChild(a);
+        const sh = document.createElement('button'); sh.type = 'button'; sh.className = 'pshare'; sh.setAttribute('aria-label', 'Compartilhar ' + m.nome); sh.title = 'Compartilhar';
+        sh.innerHTML = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0-6 6v4"/></svg>';
+        sh.addEventListener('click', () => { ev('compartilhar_parceiro', {parceiro: m.nome}); openShare(Object.assign({parceiro: true}, dadosParceiro(m, sl, cupomDe(m) || ((m.cupons || [])[0] || {}).cupom))); });
+        b.appendChild(sh);
         const cps = cupomDe(m) ? [{cupom: cupomDe(m), texto: m.cupom_regra}] : ((m.cupons || []).filter(x => x && x.cupom).slice(0, 1));
         if(!cps.length){ const ol = ofs.find(o => o.cupom); if(ol) cps.push({cupom: ol.cupom, texto: ol.titulo, loja: true}); }
         cps.slice(0, 1).forEach(cu => {
