@@ -1632,7 +1632,7 @@ __DATA__
           setTimeout(()=>{ msg.textContent = 'copiar'; }, 2200);
           if(window.posthog) posthog.capture('cupom_copiado', {parceiro: p.nome, cupom: p.cupom, tipo: 'prova'});
         });
-        const lb = document.createElement('span'); lb.textContent = 'Desconto com o cupom da Aline na inscrição';
+        const lb = document.createElement('span'); lb.textContent = /^AMARTINS/i.test(p.cupom) ? 'Desconto com o cupom da Aline na inscrição' : 'Desconto com o cupom do Radar na inscrição';
         rc.append(lb, cp); el.querySelector('.info').insertBefore(rc, el.querySelector('.links'));
       }
       el.querySelector('.ins').href = p.link;
@@ -2152,7 +2152,7 @@ __DATA__
   (function(){
     const grid = document.getElementById('pt-grid'); if(!grid) return;
     const cats = [...new Set(marcas.map(m => m.categoria))].sort((a, b) => (a === 'Lojas parceiras' ? -1 : b === 'Lojas parceiras' ? 1 : 0));
-    const TIT = {'Lojas parceiras': 'Lojas parceiras', 'Roupas': 'Moda fitness', 'Nutrição': 'Nutrição e suplementos', 'Recuperação': 'Recuperação e bem-estar', 'Hospedagem': 'Hospedagem'};
+    const TIT = {'Lojas parceiras': 'Lojas parceiras', 'Roupas': 'Moda fitness', 'Nutrição': 'Nutrição e suplementos', 'Recuperação': 'Recuperação e bem-estar', 'Hospedagem': 'Hospedagem', 'Provas': 'Provas parceiras'};
     cats.forEach(cat => {
       const sec = document.createElement('section'); sec.className = 'pgrp';
       const h = document.createElement('h3'); h.textContent = TIT[cat] || cat; sec.appendChild(h);
