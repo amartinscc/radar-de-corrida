@@ -940,5 +940,24 @@
    "valor_total": 399.99,
    "testado_em": "carrinho VTEX pela API (orderForm), item removido"
   }
+ ],
+ "2026-12-29 08h45": [
+  {
+   "loja": "Mizuno",
+   "cupom": "(nenhum aplicável)",
+   "resultado": "não testado no carrinho: SEJABEMVINDO só 1ª compra; Awin sem voucher da Mizuno",
+   "produto": "Tênis Mizuno Wave Sky 9 Feminino",
+   "valor_total": 529.99,
+   "tamanhos": "34 a 40",
+   "testado_em": "preço lido na página e na API VTEX 08h45 (R$ 476,99 no Pix)"
+  },
+  {
+   "loja": "Fila",
+   "cupom": "FILA10",
+   "resultado": "não elegível no KR7 Pro (teste de 28/12); não gravado como preco_final",
+   "produto": "Tênis Fila KR7 Pro Speed Tech M/F",
+   "valor_total": 399.99,
+   "testado_em": "referência ao teste de 28/12"
+  }
  ]
 }

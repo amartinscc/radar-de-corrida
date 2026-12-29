@@ -1,193 +1,4 @@
 {
- "2026-12-20 08h44": [
-  {
-   "modelo": "Adidas Adizero Drive RC",
-   "genero": "Masculino",
-   "casa": {
-    "preco": 599.99,
-    "cupom": null
-   },
-   "radar": {
-    "loja": "Mercado Livre",
-    "preco_final": 566.53,
-    "cupom": null,
-    "link": "https://www.mercadolivre.com.br/tenis-adidas-adizero-drive-rc-corrida-leve-energy-rods-azul/up/MLBU4358203769"
-   },
-   "resultado": "abaixo",
-   "obs": "loja oficial CenterSport; tamanhos não conferidos, por isso não foi ao Canal"
-  },
-  {
-   "modelo": "Adidas Adizero Drive RC",
-   "genero": "Feminino",
-   "casa": {
-    "preco": 569.99,
-    "cupom": null
-   },
-   "radar": {
-    "loja": "Netshoes",
-    "preco_final": 569.99,
-    "cupom": null,
-    "link": "https://www.netshoes.com.br/p/tenis-adidas-adizero-drive-rc-feminino-FBA-2174-018"
-   },
-   "resultado": "igual",
-   "obs": "-33%: não foi ao Canal"
-  },
-  {
-   "modelo": "Asics Gel-Nimbus 28",
-   "genero": "Masculino",
-   "casa": {
-    "preco": 679.99,
-    "cupom": "PRESENTE15"
-   },
-   "radar": {
-    "loja": "Netshoes",
-    "preco_final": 699.99,
-    "cupom": null,
-    "link": "https://www.netshoes.com.br/p/tenis-asics-gelnimbus-28-masculino-SG4-01UE-004"
-   },
-   "resultado": "acima"
-  },
-  {
-   "modelo": "New Balance FuelCell Rebel V5",
-   "genero": "Masculino",
-   "casa": {
-    "preco": 554.32,
-    "cupom": "TOPFUT"
-   },
-   "radar": {
-    "loja": "Mercado Livre",
-    "preco_final": 619.9,
-    "cupom": null,
-    "link": "https://www.mercadolivre.com.br/tenis-new-balance-fuelcell-rebel-v5-masculino/up/MLBU4025001229"
-   },
-   "resultado": "acima"
-  },
-  {
-   "modelo": "New Balance FuelCell Rebel V5",
-   "genero": "Feminino",
-   "casa": {
-    "preco": 554.32,
-    "cupom": "TOPFUT"
-   },
-   "radar": {
-    "loja": "Mercado Livre",
-    "preco_final": 652.0,
-    "cupom": null,
-    "link": "https://www.mercadolivre.com.br/tenis-new-balance-de-corrida-fuelcell-rebel-v5-feminino/up/MLBU3962269869"
-   },
-   "resultado": "acima"
-  },
-  {
-   "modelo": "Asics Magic Speed 5",
-   "genero": "Masculino",
-   "casa": {
-    "preco": 701.99,
-    "cupom": "ATLETA"
-   },
-   "radar": {
-    "loja": "Netshoes",
-    "preco_final": 799.99,
-    "cupom": null,
-    "link": "https://www.netshoes.com.br/p/tenis-asics-magic-speed-5-SG4-01QO-058"
-   },
-   "resultado": "acima"
-  },
-  {
-   "modelo": "Fila Speedrocker Skyfoam",
-   "genero": "Masculino e Feminino",
-   "casa": {
-    "preco": 499.99,
-    "cupom": null
-   },
-   "radar": null,
-   "resultado": "sem parceira",
-   "obs": "preço não conferido nas parceiras nesta rodada"
-  }
- ],
- "2026-12-21 08h55": [
-  {
-   "modelo": "Olympikus Corre 5",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 316.72,
-    "cupom": "TOPFUT"
-   },
-   "radar": {
-    "loja": "Mercado Livre",
-    "preco_final": 449.99,
-    "cupom": null,
-    "link": "https://www.mercadolivre.com.br/tenis-de-corrida-olympikus-corre-5-preto-unissex/up/MLBU5687359620"
-   },
-   "resultado": "acima",
-   "obs": "Casa usa a Fut Fanatics com TOPFUT (o Canal já postou essa oferta em 20/12 12h25)"
-  },
-  {
-   "modelo": "Fila Speedrocker Skyfoam",
-   "genero": "Feminino e Masculino",
-   "casa": {
-    "preco": 499.99,
-    "cupom": null
-   },
-   "radar": {
-    "loja": "Fila",
-    "preco_final": 699.99,
-    "cupom": null,
-    "link": "https://www.fila.com.br/tenis-fila-speedrocker-skyfoam-feminino-1360748/p"
-   },
-   "resultado": "acima"
-  },
-  {
-   "modelo": "adidas Adizero Drive RC",
-   "genero": "Masculino",
-   "casa": {
-    "preco": 599.99,
-    "cupom": null
-   },
-   "radar": {
-    "loja": "Mercado Livre",
-    "preco_final": 629.99,
-    "cupom": null,
-    "link": "https://www.mercadolivre.com.br/tenis-adidas-adizero-drive-rc-corrida-leve-energy-rods-azul/up/MLBU4358203769"
-   },
-   "resultado": "acima"
-  },
-  {
-   "modelo": "adidas Adizero Drive RC",
-   "genero": "Feminino",
-   "casa": {
-    "preco": 599.99,
-    "cupom": null
-   },
-   "radar": null,
-   "resultado": "acima",
-   "obs": "Netshoes R$ 699,99 (saiu do site: Centauro R$ 649,99)"
-  },
-  {
-   "modelo": "Asics Gel-Nimbus 28",
-   "genero": "Masculino",
-   "casa": {
-    "preco": 679.99,
-    "cupom": "PRESENTE15"
-   },
-   "radar": {
-    "loja": "Netshoes",
-    "preco_final": 699.99,
-    "cupom": null,
-    "link": "https://www.netshoes.com.br/p/tenis-asics-gelnimbus-28-masculino-SG4-01UE-004"
-   },
-   "resultado": "acima"
-  },
-  {
-   "modelo": "Li-Ning Red Hare 9 / Feidian Elite 7, Anta C202 G9 2.0 e C202 8, Xtep 160X 8 Pro, Dynafish Xiaonian, Shadow Wing 4",
-   "genero": "vários",
-   "casa": {
-    "preco": null,
-    "cupom": "ACASADOATLETA/SUPERCASA"
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  }
- ],
  "2026-12-22 09h30": [
   {
    "modelo": "New Balance FuelCell Rebel V5",
@@ -579,6 +390,123 @@
    },
    "radar": null,
    "resultado": "sem parceira"
+  }
+ ],
+ "2026-12-29 08h45": [
+  {
+   "modelo": "adidas Latin Run 3.0",
+   "genero": "Masculino/Feminino",
+   "casa": {
+    "preco": 332.49,
+    "cupom": null
+   },
+   "radar": null,
+   "resultado": "sem parceira",
+   "obs": "não conferido nas parceiras nesta rodada"
+  },
+  {
+   "modelo": "Fila Speedrocker Skyfoam",
+   "genero": "Masculino/Feminino",
+   "casa": {
+    "preco": 499.99,
+    "cupom": null
+   },
+   "radar": {
+    "loja": "Fila",
+    "preco_final": 699.99,
+    "cupom": null,
+    "link": "https://www.fila.com.br/tenis-fila-speedrocker-skyfoam-masculino-1360741/p"
+   },
+   "resultado": "acima"
+  },
+  {
+   "modelo": "adidas Adizero Evo SL EXO",
+   "genero": "Masculino",
+   "casa": {
+    "preco": 854.9,
+    "cupom": null
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  },
+  {
+   "modelo": "New Balance FuelCell Rebel V5",
+   "genero": "Masculino/Feminino",
+   "casa": {
+    "preco": 554.32,
+    "cupom": "TOPFUT (Fut Fanatics)"
+   },
+   "radar": {
+    "loja": "Decathlon",
+    "preco_final": 699.99,
+    "cupom": null,
+    "link": "https://www.decathlon.com.br/tenis-masculino-de-corrida-fuelcell-rebel-v5-preto-9045439-new-balance/p"
+   },
+   "resultado": "acima",
+   "obs": "já foi ao Canal em 22/12 pelo preço da Casa (Fut Fanatics)"
+  },
+  {
+   "modelo": "Asics Superblast 2",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 892.99,
+    "cupom": null
+   },
+   "radar": null,
+   "resultado": "sem parceira",
+   "obs": "Netshoes/Zattini R$ 892,99 em dias anteriores (não reconferido); Mercado Livre oficial R$ 1.179"
+  },
+  {
+   "modelo": "Olympikus Corre 5 Guaraná",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 395.92,
+    "cupom": "TOPFUT"
+   },
+   "radar": {
+    "loja": "Fut Fanatics",
+    "preco_final": 404.71,
+    "cupom": "TOPFUT",
+    "link": "https://www.futfanatics.com.br/tenis-olympikus-corre-5-branco"
+   },
+   "resultado": "acima",
+   "obs": "Casa R$ 439,91 no cartão / R$ 395,92 no Pix; o nosso R$ 404,71 / R$ 364,24 no Pix (cor branca) — no Pix o nosso fica abaixo; já saiu no Canal em 28/12"
+  },
+  {
+   "modelo": "Mizuno Neo Vista 3",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 837.0,
+    "cupom": "ATLETA"
+   },
+   "radar": {
+    "loja": "Mizuno",
+    "preco_final": 1399.99,
+    "cupom": null,
+    "link": "https://mizuno.com.br/tenis-de-corrida-mizuno-neo-vista-3-102409001-012/p"
+   },
+   "resultado": "acima"
+  },
+  {
+   "modelo": "adidas Adizero Prime X3 Strung",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 1614.99,
+    "cupom": "MAIS15 (adiClub)"
+   },
+   "radar": null,
+   "resultado": "sem parceira"
+  },
+  {
+   "modelo": "Olympikus Pos Corre (chinelo)",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 139.99,
+    "cupom": null
+   },
+   "radar": null,
+   "resultado": "sem parceira",
+   "obs": "chinelo, fora do foco"
   }
  ]
 }
