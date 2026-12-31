@@ -959,5 +959,31 @@
    "valor_total": 399.99,
    "testado_em": "referência ao teste de 28/12"
   }
+ ],
+ "2026-12-31 12h22": [
+  {
+   "loja": "Fila",
+   "cupom": "FILA10",
+   "resultado": "VALE: 10% (R$ 299,99 -> R$ 269,99; R$ 229,99 -> R$ 206,99)",
+   "produto": "Tênis Fila Float Flux Feminino / Fila Finisher Masculino",
+   "valor_total": 269.99,
+   "testado_em": "carrinho VTEX pela API (orderForm), item removido"
+  },
+  {
+   "loja": "Fila",
+   "cupom": "GIFT26 / ANONOVO10",
+   "resultado": "sem desconto / inválido",
+   "produto": "Tênis Fila Float Flux Feminino",
+   "valor_total": 299.99,
+   "testado_em": "carrinho VTEX pela API"
+  },
+  {
+   "loja": "New Balance",
+   "cupom": "PRIMEIRA10 / NB10 / RADAR10",
+   "resultado": "inválidos",
+   "produto": "FuelCell SuperComp Elite V5 Feminino",
+   "valor_total": 999.99,
+   "testado_em": "carrinho VTEX pela API, item removido"
+  }
  ]
 }
