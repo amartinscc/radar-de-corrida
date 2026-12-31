@@ -1,21 +1,6 @@
 {
- "conferido": "2026-12-28",
+ "conferido": "2026-12-31",
  "eventos": [
-  {
-   "titulo": "HYROX Salinas",
-   "academia": "HYROX Salinas (corrida de fitness híbrida, não oficial)",
-   "tipo": "Simulado",
-   "bairro": "Nova Orla do Maçarico",
-   "cidade": "Salinópolis",
-   "uf": "PA",
-   "inicio": "2026-12-30",
-   "valor": "",
-   "acesso": "Inscrição no WODEngage",
-   "link": "https://inscricoes.wodengage.games/eventos/hyrox-salinas",
-   "fonte": "https://hugocross.com.br/eventos/hyrox-salinas-salinopolis-2026/",
-   "lat": -0.6,
-   "lng": -47.32
-  },
   {
    "titulo": "Treinão HYROX + HYPE DRINK",
    "academia": "EG Assessoria (Eliseu Godoy, não oficial)",
