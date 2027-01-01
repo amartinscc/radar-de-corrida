@@ -985,5 +985,25 @@
    "valor_total": 999.99,
    "testado_em": "carrinho VTEX pela API, item removido"
   }
+ ],
+ "2027-01-01 12h25": [
+  {
+   "loja": "Fila",
+   "cupom": "FILA10",
+   "resultado": "VALE: 10% (Float Maxxi 2 M/F R$ 449,99 -> R$ 404,99; Racer Fastpace M/F R$ 329,99 -> R$ 296,99; Racer Speedzone SE/WE R$ 399,99 -> R$ 359,99; Recovery F R$ 269,99 -> R$ 242,99; Skywind F R$ 329,99 -> R$ 296,99); sem efeito no Float Maxxi 2 Pro F (R$ 549,99)",
+   "testado_em": "simulação de carrinho VTEX"
+  },
+  {
+   "loja": "Fila",
+   "cupom": "MAXXI20 e FILA15",
+   "resultado": "'Cupom expirado'",
+   "testado_em": "simulação de carrinho VTEX"
+  },
+  {
+   "loja": "Fila",
+   "cupom": "VERAO10 e ANONOVO",
+   "resultado": "'Cupom inválido'",
+   "testado_em": "simulação de carrinho VTEX"
+  }
  ]
 }
