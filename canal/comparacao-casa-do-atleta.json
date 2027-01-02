@@ -1,203 +1,4 @@
 {
- "2026-12-22 09h30": [
-  {
-   "modelo": "New Balance FuelCell Rebel V5",
-   "genero": "Masculino",
-   "casa": {
-    "preco": 615.91,
-    "cupom": "TOPFUT"
-   },
-   "radar": {
-    "loja": "Fut Fanatics",
-    "preco_final": 615.91,
-    "cupom": "TOPFUT",
-    "link": "https://www.futfanatics.com.br/tenis-new-balance-fuelcell-rebel-v5-cinza-e-vermelho"
-   },
-   "resultado": "igual",
-   "obs": "R$ 554,32 no Pix nos dois; no site fica o Mercado Livre (R$ 619,90, até R$ 10 a mais); Centauro R$ 633,50"
-  },
-  {
-   "modelo": "New Balance FuelCell Rebel V5",
-   "genero": "Feminino",
-   "casa": {
-    "preco": 615.91,
-    "cupom": "TOPFUT"
-   },
-   "radar": {
-    "loja": "Fut Fanatics",
-    "preco_final": 615.91,
-    "cupom": "TOPFUT",
-    "link": "https://www.futfanatics.com.br/tenis-new-balance-fuelcell-rebel-v5-feminino-rosa-claro"
-   },
-   "resultado": "igual",
-   "obs": "Mercado Livre R$ 652; Centauro R$ 663,20"
-  },
-  {
-   "modelo": "Asics Gel-Nimbus 28",
-   "genero": "Masculino",
-   "casa": {
-    "preco": 679.99,
-    "cupom": "PRESENTE15"
-   },
-   "radar": {
-    "loja": "Netshoes",
-    "preco_final": 699.99,
-    "cupom": null,
-    "link": "https://www.netshoes.com.br/p/tenis-asics-gelnimbus-28-masculino-SG4-01UE-004"
-   },
-   "resultado": "acima"
-  },
-  {
-   "modelo": "Fila Speedrocker Skyfoam",
-   "genero": "Feminino e Masculino",
-   "casa": {
-    "preco": 479.99,
-    "cupom": null
-   },
-   "radar": {
-    "loja": "Fila",
-    "preco_final": 699.99,
-    "cupom": null,
-    "link": "https://www.fila.com.br/tenis-fila-speedrocker-skyfoam-masculino-1360738/p"
-   },
-   "resultado": "acima"
-  },
-  {
-   "modelo": "Fila Speedzone 2",
-   "genero": "Feminino e Masculino",
-   "casa": {
-    "preco": 449.99,
-    "cupom": null
-   },
-   "radar": null,
-   "resultado": "sem parceira",
-   "obs": "promoção da Casa valia até 09h de 22/12"
-  },
-  {
-   "modelo": "Olympikus Pós Corre (chinelo)",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 139.99,
-    "cupom": null
-   },
-   "radar": {
-    "loja": "Olympikus",
-    "preco_final": 199.99,
-    "cupom": null,
-    "link": "https://www.olympikus.com.br/chinelo-olympikus-pos-corre-54111405-3-030/p"
-   },
-   "resultado": "acima"
-  },
-  {
-   "modelo": "Energy Gel Z2 Pitaya 10 un.",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 99.99,
-    "cupom": null
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  },
-  {
-   "modelo": "Qiaodan Feiying Plaid 2.0, Li-Ning Red Hare 9",
-   "genero": "vários",
-   "casa": {
-    "preco": null,
-    "cupom": "ACASADOATLETA"
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  }
- ],
- "2026-12-23 08h45": [
-  {
-   "modelo": "Olympikus Corre 5",
-   "genero": "Masculino",
-   "casa": {
-    "preco": 404.71,
-    "cupom": "TOPFUT (Fut Fanatics, branco)"
-   },
-   "radar": {
-    "loja": "Fut Fanatics",
-    "preco_final": 404.71,
-    "cupom": "TOPFUT",
-    "link": "https://www.futfanatics.com.br/tenis-olympikus-corre-5-branco"
-   },
-   "resultado": "igual",
-   "obs": "já foi ao Canal em 20/12 por R$ 351,91 (não repete)"
-  },
-  {
-   "modelo": "Olympikus Corre 5",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 351.91,
-    "cupom": "TOPFUT"
-   },
-   "radar": null,
-   "resultado": "sem parceira",
-   "obs": "preço de R$ 399,90 não encontrado hoje na Fut Fanatics (cores a R$ 459,90/R$ 499,90)"
-  },
-  {
-   "modelo": "adidas Adizero Drive RC",
-   "genero": "Masculino",
-   "casa": {
-    "preco": 615.91,
-    "cupom": "TOPFUT"
-   },
-   "radar": {
-    "loja": "Fut Fanatics",
-    "preco_final": 615.91,
-    "cupom": "TOPFUT",
-    "link": "https://www.futfanatics.com.br/tenis-adidas-adizero-drive-rc-azul-e-verde"
-   },
-   "resultado": "igual"
-  },
-  {
-   "modelo": "adidas Adizero Drive RC",
-   "genero": "Feminino",
-   "casa": {
-    "preco": 615.91,
-    "cupom": "TOPFUT"
-   },
-   "radar": {
-    "loja": "Fut Fanatics",
-    "preco_final": 615.91,
-    "cupom": "TOPFUT",
-    "link": "https://www.futfanatics.com.br/tenis-adidas-adizero-drive-rc-feminino-marinho"
-   },
-   "resultado": "igual"
-  },
-  {
-   "modelo": "adidas Adizero Prime X3 Strung",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 1614.99,
-    "cupom": "MAIS15 (adiClub)"
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  },
-  {
-   "modelo": "adidas Adizero SL2",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 509.99,
-    "cupom": "MAIS15 (adiClub)"
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  },
-  {
-   "modelo": "Li-Ning, Anta, Xtep, Qiaodan, Irunsvan (12 modelos)",
-   "genero": "Unissex",
-   "casa": {
-    "preco": 269.1,
-    "cupom": "SUPERCASA (loja própria)"
-   },
-   "radar": null,
-   "resultado": "sem parceira"
-  }
- ],
  "2026-12-26 13h25": [
   {
    "modelo": "New Balance FuelCell Rebel V5",
@@ -507,6 +308,61 @@
    "radar": null,
    "resultado": "sem parceira",
    "obs": "chinelo, fora do foco"
+  }
+ ],
+ "2027-01-02 09h05": [
+  {
+   "modelo": "Olympikus Corre 5 Guaraná Antarctica",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 395.92,
+    "cupom": "TOPFUT"
+   },
+   "radar": {
+    "loja": "Olympikus",
+    "preco_final": 499.99,
+    "cupom": null,
+    "link": "https://www.olympikus.com.br/tenis-olympikus-corre-5-guarana-antarctica-unissex-verde-12488/p"
+   },
+   "resultado": "acima",
+   "obs": "Casa R$ 439,91 no cartão / R$ 395,92 no Pix (TOPFUT, Fut Fanatics); Mercado Livre sem estoque (saiu do site); Corre 5 no ML R$ 449,99"
+  },
+  {
+   "modelo": "New Balance FuelCell Rebel V5",
+   "genero": "Masculino/Feminino",
+   "casa": {
+    "preco": 554.32,
+    "cupom": "TOPFUT"
+   },
+   "radar": null,
+   "resultado": "sem parceira",
+   "obs": "Casa R$ 615,91 / R$ 554,32 no Pix (TOPFUT); não reconferido nas parceiras nesta rodada (relâmpago ML R$ 583,34 em 31/12)"
+  },
+  {
+   "modelo": "adidas Latin Run 3.0",
+   "genero": "Unissex",
+   "casa": {
+    "preco": 332.49,
+    "cupom": null
+   },
+   "radar": {
+    "loja": "Netshoes",
+    "preco_final": 339.99,
+    "cupom": null,
+    "link": "https://www.netshoes.com.br/p/tenis-adidas-latin-run-3-0-unissex-FBA-86EX-939"
+   },
+   "resultado": "acima",
+   "obs": "Casa R$ 349,99 no cartão / R$ 332,49 no Pix; Netshoes pink R$ 339,99 sem Pix extra (cartão abaixo da Casa, Pix acima); outras cores R$ 349,99 / R$ 332,49 no Pix (igual)"
+  },
+  {
+   "modelo": "Anta C202 G9 2.0, Anta C202 8, Li-Ning Red Hare 9, Li-Ning Feidian Elite 6, Feidian 7 Challenger, Irunsvan Heat 4, Irunsvan Heat Carbon, Shadow Wing 3.0, Dynafish Xiaonian",
+   "genero": "-",
+   "casa": {
+    "preco": null,
+    "cupom": "SUPERCASA"
+   },
+   "radar": null,
+   "resultado": "sem parceira"
   }
  ]
 }
