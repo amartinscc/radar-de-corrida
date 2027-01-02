@@ -1005,5 +1005,13 @@
    "resultado": "'Cupom inválido'",
    "testado_em": "simulação de carrinho VTEX"
   }
+ ],
+ "2027-01-02 12h25": [
+  {
+   "loja": "Fila",
+   "cupom": "FILA10",
+   "resultado": "VALE: 10% (Racer Skytrail M R$ 599,99 -> R$ 539,99; Recovery F R$ 269,99 -> R$ 242,99)",
+   "testado_em": "carrinho VTEX pela API (orderForm), item removido"
+  }
  ]
 }
